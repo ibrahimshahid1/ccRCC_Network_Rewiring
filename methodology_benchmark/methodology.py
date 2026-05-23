@@ -43,7 +43,8 @@ from scipy import stats
 # KNOBS  --  the autoresearch loop tunes these (and the code below)
 # ==========================================================================
 STATISTIC = "edge_sum"        # "edge_sum" | "lioness" | "spectral"
-TOPK = 30                     # skeleton neighbours kept per gene
+SKELETON = "pooled"           # "pooled" | "condition_union"
+TOPK = 120                    # skeleton neighbours kept per gene
 N_PERM = 150                  # label permutations for the rewiring null
                               #   NOTE: "spectral" recomputes embeddings every
                               #   permutation -- use a smaller N_PERM (~30-50)
@@ -105,6 +106,24 @@ def build_skeleton(C: np.ndarray, topk: int) -> np.ndarray:
     skel |= skel.T
     np.fill_diagonal(skel, False)
     return skel
+
+
+def make_skeleton(X: np.ndarray, labels: np.ndarray) -> np.ndarray:
+    """Build the shared skeleton (held fixed across permutations).
+
+    "pooled"          -- top-k from the pooled correlation matrix.
+    "condition_union" -- union of each condition's own top-k. A rewired edge
+                         that is strong in only one condition has a diluted
+                         *pooled* correlation and can miss a pooled top-k cut;
+                         the per-condition union keeps it.
+    """
+    if SKELETON == "pooled":
+        return build_skeleton(corr_matrix(X), TOPK)
+    if SKELETON == "condition_union":
+        sA = build_skeleton(corr_matrix(X[labels == 0]), TOPK)
+        sB = build_skeleton(corr_matrix(X[labels == 1]), TOPK)
+        return sA | sB
+    raise ValueError(f"unknown SKELETON: {SKELETON!r}")
 
 
 def _maybe_center(X: np.ndarray, labels: np.ndarray) -> np.ndarray:
@@ -259,8 +278,8 @@ def run_methodology(X: np.ndarray, labels: np.ndarray, seed: int = 0) -> dict:
     rng = np.random.default_rng(seed)
     Xc = _maybe_center(X, labels)
 
-    # Shared skeleton from the pooled (label-independent) correlation matrix.
-    skel = build_skeleton(corr_matrix(Xc), TOPK)
+    # Shared skeleton (built once on the observed labels, then held fixed).
+    skel = make_skeleton(Xc, labels)
 
     # Label-independent precomputation (keeps the lioness permutation fast).
     precomp = {}
@@ -302,7 +321,8 @@ def run_methodology(X: np.ndarray, labels: np.ndarray, seed: int = 0) -> dict:
         "de_qvalue": de_q,
         "call": call,
         "knobs": {
-            "STATISTIC": STATISTIC, "TOPK": TOPK, "N_PERM": N_PERM,
+            "STATISTIC": STATISTIC, "SKELETON": SKELETON,
+            "TOPK": TOPK, "N_PERM": N_PERM,
             "EMBED_DIM": EMBED_DIM, "USE_FISHER_Z": USE_FISHER_Z,
             "CENTER_WITHIN_CONDITION": CENTER_WITHIN_CONDITION,
             "FDR_ALPHA": FDR_ALPHA, "DE_ALPHA": DE_ALPHA,
