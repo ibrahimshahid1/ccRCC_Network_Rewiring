@@ -125,3 +125,8 @@ ccrcc_data/cptac_ccrcc/
 
 # derived TCGA panel artifact (regenerate with ccrcc_analysis/prep_ccrcc.py)
 ccrcc_analysis/artifacts/panel.npz
+
+# latex build artifacts
+writeup/*.aux
+writeup/*.log
+writeup/*.out
