@@ -9,10 +9,14 @@ It runs ``methodology.run_methodology`` over a fixed panel of synthetic
 datasets (fixed n values, fixed seeds -> fully deterministic and comparable
 between runs) and prints a single headline number plus pass/fail gates:
 
-* ``benchmark_score`` -- mean AUROC of the rewiring score against the planted
-  silent-shifter genes, averaged over the cancer-relevant sample sizes
-  (n = 20, 50, 100 per bin). Higher is better. This is the number the loop
-  tries to maximise.
+* ``benchmark_score`` -- the number the loop maximises. It is the mean of two
+  things, so a method must both *rank* and *call* silent shifters well:
+      benchmark_score = 0.5 * AUROC  +  0.5 * sensitivity
+  where AUROC is the ranking quality of the rewiring score against the planted
+  silent-shifter genes, and sensitivity is the fraction of them actually
+  recovered at FDR 0.10 -- both averaged over the cancer-relevant sample sizes
+  (n = 20, 50, 100 per bin). A method that ranks perfectly but calls nothing
+  is useless for the real analysis, so AUROC alone is not enough.
 
 * ``null_fpr`` GATE -- on null datasets (nothing rewired) the silent-shifter
   call rate must stay <= FDR_ALPHA. Stops the loop from "winning" by inflating
@@ -84,6 +88,7 @@ def evaluate(verbose: bool = True) -> dict:
 
     auroc = float(np.mean([r["auroc"] for r in signal]))
     sensitivity = float(np.mean([r["sensitivity"] for r in signal]))
+    benchmark_score = 0.5 * auroc + 0.5 * sensitivity
     null_fpr = float(np.mean([r["null_fpr"] for r in null]))
     de_fcr = float(np.mean([r["de_fcr"] for r in signal + null]))
 
@@ -92,7 +97,8 @@ def evaluate(verbose: bool = True) -> dict:
     gates_pass = bool(null_gate and de_gate)
 
     result = {
-        "benchmark_score": auroc,
+        "benchmark_score": benchmark_score,
+        "auroc": auroc,
         "sensitivity": sensitivity,
         "null_fpr": null_fpr,
         "de_fcr": de_fcr,
@@ -120,8 +126,10 @@ def _print_block(r: dict) -> None:
     print("benchmark.py  --  silent-shifter detection")
     print("-" * 54)
     print(f"benchmark_score:  {r['benchmark_score']:.6f}   "
-          f"(mean AUROC, n=20/50/100)")
-    print(f"sensitivity:      {r['sensitivity']:.6f}   "
+          f"(0.5*AUROC + 0.5*sensitivity)")
+    print(f"  auroc:          {r['auroc']:.6f}   "
+          f"(ranking quality, n=20/50/100)")
+    print(f"  sensitivity:    {r['sensitivity']:.6f}   "
           f"(recall at FDR {GATE_ALPHA:.2f})")
     print(f"null_fpr:         {r['null_fpr']:.6f}   "
           f"gate <= {GATE_ALPHA:.2f}  ->  {gate(r['null_gate'])}")
