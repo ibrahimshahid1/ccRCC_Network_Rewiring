@@ -49,6 +49,7 @@ TCGA_FILES = [
     "TCGA-KIRC.star_tpm.tsv.gz",                  # STAR gene-level TPM
     "TCGA-KIRC.clinical.tsv.gz",                  # GDC clinical (has AJCC stage)
     "gencode.v36.annotation.gtf.gene.probemap",   # Ensembl ID -> gene symbol map
+    "TCGA-KIRC.somaticmutation_wxs.tsv.gz",       # somatic mutations (VHL/PBRM1/BAP1/SETD2)
 ]
 # The GDC clinical file does NOT carry KIRC histologic grade ("Not Reported").
 # Grade lives in the legacy UCSC Xena TCGA hub clinical matrix.
