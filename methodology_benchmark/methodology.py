@@ -157,13 +157,26 @@ def run_methodology(X: np.ndarray, labels: np.ndarray, seed: int = 0) -> dict:
 
     obs = _rewiring_stat(Xc, labels, skel)
 
-    # Label-permutation null for the rewiring statistic.
+    # Label-permutation null with a POOLED null distribution. We keep the full
+    # null matrix, standardise each gene's statistic by its own permutation
+    # mean/sd, then pool every gene's permuted z-scores into one null. This
+    # gives p-value resolution ~1/(N_PERM*G) instead of ~1/N_PERM, so genuinely
+    # rewired genes can survive BH-FDR -- a per-gene empirical p floor of
+    # 1/(N_PERM+1) otherwise makes FDR significance unreachable over a panel of
+    # hundreds of genes.
     G = X.shape[1]
-    ge = np.zeros(G, dtype=int)
-    for _ in range(N_PERM):
+    null = np.empty((N_PERM, G))
+    for i in range(N_PERM):
         perm = rng.permutation(labels)
-        ge += _rewiring_stat(Xc, perm, skel) >= obs
-    pval = (1 + ge) / (1 + N_PERM)
+        null[i] = _rewiring_stat(Xc, perm, skel)
+    mu = null.mean(axis=0)
+    sd = null.std(axis=0)
+    sd[sd == 0] = 1.0
+    z_obs = (obs - mu) / sd
+    pooled = np.sort(((null - mu) / sd).ravel())
+    n_pool = pooled.size
+    ge = n_pool - np.searchsorted(pooled, z_obs, side="left")
+    pval = (1 + ge) / (1 + n_pool)
     qval = bh_fdr(pval)
 
     # Differential expression -- on the ORIGINAL (un-centered) matrix.
