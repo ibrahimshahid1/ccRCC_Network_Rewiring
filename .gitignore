@@ -118,3 +118,7 @@ deconv_log*.txt
 # autoresearch harness experiment log + run logs (per program.md)
 methodology_benchmark/results.tsv
 methodology_benchmark/run.log
+
+# downloaded ccRCC data (large; fetched locally via ccrcc_data/fetch_ccrcc_data.py)
+ccrcc_data/tcga_kirc/
+ccrcc_data/cptac_ccrcc/
