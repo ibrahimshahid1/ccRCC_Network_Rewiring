@@ -1,0 +1,33 @@
+SILENT-SHIFTER NETWORK SCORE -- TCGA KIRC SURVIVAL ANALYSIS
+frozen 60-gene set; score computed before any survival data used
+
+================  OVERALL SURVIVAL  ================
+patients with outcome: 529   events: 173
+
+Kaplan-Meier (median split of score):
+  high-score n=264  low-score n=265
+  log-rank p = 0.3207
+
+univariate Cox on score (per SD):
+  HR = 1.000  95% CI [0.868, 1.152]  p = 0.9971
+  concordance index = 0.449
+
+multivariable Cox (score + age + sex + grade + stage), n=518:
+  score HR = 1.201  95% CI [1.027, 1.405]  p = 0.02195
+  age         HR = 1.028  p = 0.0001166
+  sex_male    HR = 1.020  p = 0.9037
+  grade_high  HR = 1.816  p = 0.00122
+  stage_high  HR = 3.308  p = 7.802e-12
+
+model comparison (concordance index):
+  grade only                   C-index = 0.627
+  stage only                   C-index = 0.696
+  grade + stage                C-index = 0.714
+  grade + stage + age + sex    C-index = 0.742
+  clinical + score             C-index = 0.745
+
+likelihood-ratio test, adding score to the clinical model:
+  LR chi2 = 4.462  df = 1  p = 0.03466
+
+bootstrap (300 resamples) C-index gain from the score:
+  mean = +0.0009  95% CI [-0.0160, +0.0106]
