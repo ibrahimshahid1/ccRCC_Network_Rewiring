@@ -114,3 +114,7 @@ tmp/
 # Debug logs in root (from deconvolution runs)
 debug_*.txt
 deconv_log*.txt
+
+# autoresearch harness experiment log + run logs (per program.md)
+methodology_benchmark/results.tsv
+methodology_benchmark/run.log

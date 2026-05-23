@@ -30,7 +30,7 @@ Three roles, exactly as in `autoresearch` (`prepare.py` / `train.py` /
 |-------------------|---------------------------------------------------|---------------------|
 | `simulate.py`     | synthetic data: planted DE-null rewiring (silent shifters), loud DE-confounders, background, and a null variant | no — frozen |
 | `score.py`        | scoring helpers (AUROC, etc.)                     | no — frozen |
-| `benchmark.py`    | the frozen evaluation: one `benchmark_score` (mean AUROC) plus two hard gates (`null_fpr`, `de_fcr`) | no — frozen |
+| `benchmark.py`    | the frozen evaluation: one `benchmark_score` (`0.5*AUROC + 0.5*sensitivity`) plus two hard gates (`null_fpr`, `de_fcr`) | no — frozen |
 | `methodology.py`  | the silent-shifter detector — skeleton, rewiring statistic, permutation FDR, DE filter | **yes — the only editable file** |
 | `program.md`      | the loop instructions + integrity guardrails      | by the human |
 | `results.tsv`     | experiment log                                    | appended |
@@ -46,8 +46,8 @@ Run the autoresearch loop: point a coding agent at `program.md`.
 
 ### The gates — why this is not p-hacking
 
-`benchmark_score` (mean AUROC of detecting planted silent shifters) is only
-accepted if **both** gates pass:
+`benchmark_score` (`0.5*AUROC + 0.5*sensitivity` for detecting planted silent
+shifters) is only accepted if **both** gates pass:
 
 * `null_fpr` ≤ 0.10 — on data with nothing rewired, the method must not
   manufacture calls.

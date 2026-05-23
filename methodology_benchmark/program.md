@@ -16,10 +16,10 @@ Three roles, exactly as in `autoresearch`:
 | `methodology.py`  | the silent-shifter detector   | **the agent edits this, and only this** |
 | `results.tsv`     | experiment log                | appended, not committed |
 
-The goal: **maximise `benchmark_score`** (mean AUROC for detecting planted
-silent shifters) reported by `python benchmark.py`, while keeping both gates
-green. The evaluation is deterministic and takes well under a minute, so expect
-many experiments per hour.
+The goal: **maximise `benchmark_score`** (`0.5*AUROC + 0.5*sensitivity` for
+detecting planted silent shifters) reported by `python benchmark.py`, while
+keeping both gates green. The evaluation is deterministic and takes well under
+a minute, so expect many experiments per hour.
 
 ## Hard rules (the integrity guardrails)
 
