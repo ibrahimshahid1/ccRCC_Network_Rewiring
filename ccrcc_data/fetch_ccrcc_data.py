@@ -76,34 +76,45 @@ def fetch_tcga_kirc() -> None:
 # ---------------------------------------------------------------------------
 
 def fetch_cptac_ccrcc() -> None:
+    """Download CPTAC ccRCC. The current cptac API requires a *source* argument
+    on every getter, so we try the known sources for each data type."""
     import cptac
 
     out = HERE / "cptac_ccrcc"
     out.mkdir(parents=True, exist_ok=True)
+    print(f"[cptac] cptac version {getattr(cptac, '__version__', '?')}")
 
-    # The cptac API has changed across versions; try the current then the older.
+    cc = cptac.Ccrcc()
     try:
-        cc = cptac.Ccrcc()
-        def get(kind):
-            return getattr(cc, f"get_{kind}")()
-    except AttributeError:
-        cc = cptac.Cancer("ccrcc")
-        sources = cc.list_data_sources()
-        print(f"[cptac] data sources:\n{sources}")
-        def get(kind):
-            # pick the first source that offers this data type
-            src = sources.loc[sources["Data type"] == kind, "Source"].iloc[0]
-            return cc.get_dataframe(kind, src)
+        srcs = cc.list_data_sources()
+        print(f"[cptac] data sources for ccRCC:\n{srcs}\n")
+    except Exception as exc:  # noqa: BLE001
+        print(f"[cptac] (could not list sources: {exc})")
 
-    for kind in ("transcriptomics", "proteomics",
-                 "phosphoproteomics", "clinical"):
-        try:
-            df = get(kind)
-            dest = out / f"{kind}.csv"
-            df.to_csv(dest)
-            print(f"[cptac] wrote {dest}  shape={df.shape}")
-        except Exception as exc:  # noqa: BLE001
-            print(f"[cptac] WARNING could not fetch {kind}: {exc}")
+    # data type -> sources to try, in order of preference
+    wanted = {
+        "transcriptomics":   ["washu", "bcm", "broad"],
+        "proteomics":        ["umich", "bcm"],
+        "phosphoproteomics": ["umich", "bcm"],
+        "clinical":          ["mssm", "harmonized"],
+    }
+    for kind, src_candidates in wanted.items():
+        getter = getattr(cc, f"get_{kind}", None)
+        if getter is None:
+            print(f"[cptac] WARNING no getter for {kind}")
+            continue
+        for src in src_candidates:
+            try:
+                df = getter(src)                       # source is required
+                dest = out / f"{kind}.csv"
+                df.to_csv(dest)
+                print(f"[cptac] wrote {dest}  source='{src}'  shape={df.shape}")
+                break
+            except Exception as exc:  # noqa: BLE001
+                last = exc
+        else:
+            print(f"[cptac] WARNING {kind}: none of {src_candidates} worked "
+                  f"(last error: {last})")
 
 
 if __name__ == "__main__":
