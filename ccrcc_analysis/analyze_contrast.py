@@ -82,6 +82,7 @@ def main() -> None:
     npz = np.load(ART / "panel.npz", allow_pickle=True)
     X_all = npz["X"]
     gene_ids = npz["gene_ids"]
+    symbols = npz["symbols"] if "symbols" in npz.files else gene_ids
     meta = pd.read_csv(ART / "samples.csv")
 
     g0, g1, name0, name1 = build_contrast(meta, args.contrast)
@@ -102,6 +103,7 @@ def main() -> None:
 
     out = pd.DataFrame({
         "gene_id": gene_ids,
+        "gene_symbol": symbols,
         "rewiring_score": res["score"],
         "rewiring_qvalue": res["qvalue"],
         "de_qvalue": res["de_qvalue"],
@@ -117,10 +119,11 @@ def main() -> None:
     print(f"  SILENT SHIFTERS (rewired & not DE): {n_ss}")
     print(f"  elapsed: {time.time()-t:.0f}s   ->  {dest}")
     if n_ss:
-        top = out[out["silent_shifter"]].head(15)
-        print("  top silent shifters (gene_id  rewiring_q  de_q):")
+        top = out[out["silent_shifter"]].head(20)
+        print("  top silent shifters (symbol  rewiring_q  de_q):")
         for _, r in top.iterrows():
-            print(f"    {r.gene_id}  q={r.rewiring_qvalue:.4f}  de_q={r.de_qvalue:.3f}")
+            print(f"    {str(r.gene_symbol):<14s} q={r.rewiring_qvalue:.4f}  "
+                  f"de_q={r.de_qvalue:.3f}")
 
 
 if __name__ == "__main__":

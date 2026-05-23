@@ -85,6 +85,17 @@ def load_metadata(barcodes: list[str]) -> pd.DataFrame:
     return meta
 
 
+def load_symbol_map() -> dict:
+    """Ensembl gene ID (version-stripped) -> HGNC symbol, from the probemap."""
+    p = TCGA / "gencode.v36.annotation.gtf.gene.probemap"
+    if not p.exists():
+        print("[prep] NOTE no probemap -- results will use Ensembl IDs only.")
+        return {}
+    pm = pd.read_csv(p, sep="\t", dtype=str)
+    pm["ens"] = pm["id"].str.split(".").str[0]
+    return dict(zip(pm["ens"], pm["gene"]))
+
+
 def build_panel(X: pd.DataFrame) -> list[str]:
     """Most-variable expressed genes."""
     mean = X.mean(axis=0)
@@ -102,10 +113,14 @@ def main() -> None:
     meta = load_metadata(list(X.index))
     panel = build_panel(X)
 
+    symap = load_symbol_map()
+    symbols = np.array([symap.get(g, g) for g in panel])
+
     Xp = X[panel].to_numpy(dtype=np.float32)
     np.savez_compressed(ART / "panel.npz",
                         X=Xp,
                         gene_ids=np.array(panel),
+                        symbols=symbols,
                         barcodes=np.array(X.index))
     meta.to_csv(ART / "samples.csv", index=False)
 
