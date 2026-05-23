@@ -122,3 +122,6 @@ methodology_benchmark/run.log
 # downloaded ccRCC data (large; fetched locally via ccrcc_data/fetch_ccrcc_data.py)
 ccrcc_data/tcga_kirc/
 ccrcc_data/cptac_ccrcc/
+
+# derived TCGA panel artifact (regenerate with ccrcc_analysis/prep_ccrcc.py)
+ccrcc_analysis/artifacts/panel.npz

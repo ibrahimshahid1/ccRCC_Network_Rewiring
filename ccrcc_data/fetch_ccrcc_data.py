@@ -46,9 +46,15 @@ HERE = Path(__file__).resolve().parent
 # ---------------------------------------------------------------------------
 XENA_BASE = "https://gdc-hub.s3.us-east-1.amazonaws.com/download/"
 TCGA_FILES = [
-    "TCGA-KIRC.star_tpm.tsv.gz",     # STAR gene-level TPM, gene x sample
-    "TCGA-KIRC.clinical.tsv.gz",     # clinical: neoplasm grade, AJCC stage, etc.
+    "TCGA-KIRC.star_tpm.tsv.gz",                  # STAR gene-level TPM
+    "TCGA-KIRC.clinical.tsv.gz",                  # GDC clinical (has AJCC stage)
+    "gencode.v36.annotation.gtf.gene.probemap",   # Ensembl ID -> gene symbol map
 ]
+# The GDC clinical file does NOT carry KIRC histologic grade ("Not Reported").
+# Grade lives in the legacy UCSC Xena TCGA hub clinical matrix.
+GRADE_URL = ("https://tcga-xena-hub.s3.us-east-1.amazonaws.com/download/"
+             "TCGA.KIRC.sampleMap%2FKIRC_clinicalMatrix")
+GRADE_DEST = "KIRC_clinicalMatrix"
 
 
 def fetch_tcga_kirc() -> None:
@@ -56,19 +62,32 @@ def fetch_tcga_kirc() -> None:
 
     out = HERE / "tcga_kirc"
     out.mkdir(parents=True, exist_ok=True)
-    for fname in TCGA_FILES:
-        dest = out / fname
+
+    def _download(url: str, dest) -> bool:
         if dest.exists():
-            print(f"[tcga] already have {fname}")
-            continue
-        url = XENA_BASE + fname
+            print(f"[tcga] already have {dest.name}")
+            return True
         print(f"[tcga] downloading {url}")
-        with requests.get(url, stream=True, timeout=120) as r:
-            r.raise_for_status()
-            with dest.open("wb") as fh:
-                for chunk in r.iter_content(chunk_size=1 << 20):
-                    fh.write(chunk)
+        try:
+            with requests.get(url, stream=True, timeout=120) as r:
+                r.raise_for_status()
+                with dest.open("wb") as fh:
+                    for chunk in r.iter_content(chunk_size=1 << 20):
+                        fh.write(chunk)
+        except Exception as exc:  # noqa: BLE001
+            print(f"[tcga] WARNING failed: {exc}")
+            return False
         print(f"[tcga] wrote {dest}  ({dest.stat().st_size/1e6:.1f} MB)")
+        return True
+
+    for fname in TCGA_FILES:
+        _download(XENA_BASE + fname, out / fname)
+
+    # Histologic grade (legacy hub). If the URL has drifted, download manually:
+    #   https://xenabrowser.net/datapages/?dataset=TCGA.KIRC.sampleMap/KIRC_clinicalMatrix
+    if not _download(GRADE_URL, out / GRADE_DEST):
+        print("[tcga] grade matrix failed -- get KIRC_clinicalMatrix manually "
+              "from the Xena datapage above and drop it in tcga_kirc/.")
 
 
 # ---------------------------------------------------------------------------
