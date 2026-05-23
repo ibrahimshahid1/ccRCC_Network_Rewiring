@@ -39,7 +39,7 @@ from scipy import stats
 # ==========================================================================
 TOPK = 30                     # skeleton neighbours kept per gene
 N_PERM = 150                  # label permutations for the rewiring null
-USE_FISHER_Z = False          # Fisher-z stabilise correlations before differencing
+USE_FISHER_Z = True           # Fisher-z stabilise correlations before differencing
 CENTER_WITHIN_CONDITION = False  # subtract each condition's gene means first
 FDR_ALPHA = 0.10              # rewiring BH-FDR threshold for a "rewired" call
 DE_ALPHA = 0.10               # a gene with DE q <= this is too "loud" to be silent
