@@ -70,38 +70,44 @@ def main() -> None:
 
     ccrcc = load_anno("GSE159115_ccRCC_anno.csv.gz")
     normal = load_anno("GSE159115_normal_anno.csv.gz")
-    # cell -> (group, patient)
+    # cell -> (group, patient, total_UMI, no_genes, pct_MT)
+    # the technical covariates are kept so the analysis can regress out the
+    # per-cell library-size / depth confound.
     want = {}
-    for _, r in ccrcc[ccrcc["anno"] == "Tumor"].iterrows():
-        want[r["cell"]] = ("malignant", r["patient"])
-    for _, r in normal[normal["anno"] == "PT-A"].iterrows():
-        want[r["cell"]] = ("normal_pt", r["patient"])
+    for df, grp in [(ccrcc[ccrcc["anno"] == "Tumor"], "malignant"),
+                    (normal[normal["anno"] == "PT-A"], "normal_pt")]:
+        for _, r in df.iterrows():
+            want[r["cell"]] = (grp, r["patient"], float(r["total_UMI"]),
+                               float(r["no_genes"]), float(r["pct_MT"]))
     print(f"[prep] target cells: malignant={sum(v[0]=='malignant' for v in want.values())}"
           f"  normal_pt={sum(v[0]=='normal_pt' for v in want.values())}")
 
     h5_files = sorted((SCRNA / "h5").glob("*.h5"))
-    rows, groups, patients, symbols0 = [], [], [], None
+    rows, groups, patients, tech, symbols0 = [], [], [], [], None
     for h5 in h5_files:
         sid = sample_id(h5.name)
         X, barcodes, symbols = read_10x_h5(h5)
         if symbols0 is None:
             symbols0 = symbols
-        keep_idx, keep_grp, keep_pat = [], [], []
+        keep_idx, keep_grp, keep_pat, keep_tech = [], [], [], []
         for i, bc in enumerate(barcodes):
             cid = f"{sid}_{bc}"
             if cid in want:
                 keep_idx.append(i)
                 keep_grp.append(want[cid][0])
                 keep_pat.append(want[cid][1])
+                keep_tech.append(want[cid][2:5])       # total_UMI, no_genes, pct_MT
         if keep_idx:
             rows.append(X[keep_idx])
             groups += keep_grp
             patients += keep_pat
+            tech += keep_tech
             print(f"[prep]   {sid}: kept {len(keep_idx)} cells")
 
     X = sp.vstack(rows).tocsr().astype(np.float32)     # cells x genes (counts)
     groups = np.array(groups)
     patients = np.array(patients)
+    tech = np.array(tech, dtype=np.float64)            # (cells, 3)
     print(f"[prep] assembled {X.shape[0]} cells x {X.shape[1]} genes")
 
     # library-size normalise (counts per 10k) then log1p
@@ -131,6 +137,8 @@ def main() -> None:
         X_normal_pt=Xp[norm],
         patient_malignant=patients[malig],
         patient_normal=patients[norm],
+        tech_malignant=tech[malig],          # total_UMI, no_genes, pct_MT
+        tech_normal=tech[norm],
         genes=symbols0[panel],
     )
     print(f"[prep] wrote {ART/'scrna_panel.npz'}")

@@ -39,11 +39,27 @@ MAX_MALIGNANT = 3000   # subsample cap for the pooled run (co-expression is
 MIN_PATIENT_CELLS = 100
 
 
-def run_one(Xn, Xm, seed):
-    """normal-PT (label 0) vs malignant (label 1) rewiring."""
+def _residualize(X, T):
+    """Regress per-cell technical covariates (+ intercept) out of expression."""
+    T1 = np.column_stack([np.ones(len(T)), T])
+    B, *_ = np.linalg.lstsq(T1, X, rcond=None)
+    return X - T1 @ B
+
+
+def run_one(Xn, Xm, Tn, Tm, seed):
+    """normal-PT (label 0) vs malignant (label 1) rewiring.
+
+    The per-cell technical covariates (log total-UMI, log gene-count, mito
+    fraction) are regressed out first -- the single-cell analogue of the
+    composition adjustment, removing the library-size/depth confound that
+    otherwise makes housekeeping genes co-vary spuriously."""
     X = np.vstack([Xn, Xm])
+    T = np.vstack([Tn, Tm])
+    Tt = np.column_stack([np.log1p(T[:, 0]), np.log1p(T[:, 1]), T[:, 2]])
+    Tt = (Tt - Tt.mean(0)) / (Tt.std(0) + 1e-9)
+    Xr = _residualize(X, Tt)
     labels = np.concatenate([np.zeros(len(Xn), int), np.ones(len(Xm), int)])
-    return M.run_methodology(X, labels, seed=seed)
+    return M.run_methodology(Xr, labels, seed=seed)
 
 
 def main() -> None:
@@ -54,6 +70,8 @@ def main() -> None:
     genes = npz["genes"][:PANEL]
     Xm_all = npz["X_malignant"][:, :PANEL].astype(np.float64)
     Xn = npz["X_normal_pt"][:, :PANEL].astype(np.float64)
+    Tm_all = npz["tech_malignant"]
+    Tn = npz["tech_normal"]
     pat = npz["patient_malignant"]
     patients = sorted(set(pat))
     print(f"[scrna] malignant {Xm_all.shape}, normal-PT {Xn.shape}, "
@@ -73,15 +91,16 @@ def main() -> None:
             rng = np.random.default_rng(0)
             idx = rng.choice(len(Xm_all), min(MAX_MALIGNANT, len(Xm_all)),
                              replace=False)
-            Xm = Xm_all[idx]
+            Xm, Tm = Xm_all[idx], Tm_all[idx]
         else:
-            Xm = Xm_all[pat == run]
+            sel = pat == run
+            Xm, Tm = Xm_all[sel], Tm_all[sel]
             if len(Xm) < MIN_PATIENT_CELLS:
                 np.savez(cf, call=np.zeros(PANEL, bool), score=np.zeros(PANEL),
                          n=len(Xm))
                 print(f"[scrna] {run}: {len(Xm)} malignant cells (<{MIN_PATIENT_CELLS}) -- skipped")
                 continue
-        res = run_one(Xn, Xm, seed=0)
+        res = run_one(Xn, Xm, Tn, Tm, seed=0)
         np.savez(cf, call=res["call"], score=res["score"],
                  qvalue=res["qvalue"], n=len(Xm))
         done += 1
