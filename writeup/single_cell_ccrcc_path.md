@@ -125,11 +125,46 @@ Two honest outcomes, both worth having:
   simulator, a re-tuned benchmark, then the re-run. It is the natural next
   project, not a same-session addition.
 
-## 6. Bottom line
+## 6. Harness verdict (update — the design was tested, and revised)
 
-Single cell is the correct route, but the powered, feasible form of it is
-**deconvolution-anchored** — scRNA for the reference, TCGA bulk for the power,
-the malignant compartment as the analysis target. It removes the composition
-confound by modelling rather than by blind adjustment, keeps n≈600, reuses the
-RRRM-2 deconvolution infrastructure, and turns the bulk project's cautionary
-negative into a question that can be genuinely answered.
+Before committing to Design B, it was built into the harness and tested
+against ground truth: a cell-mixture simulator (synthetic pseudobulk — bulk =
+proportion-weighted sum of cell-type compartments, rewiring planted in the
+malignant compartment, proportions shifted between conditions) and three
+composition-adjustment modes scored on it.
+
+| adjustment | what it does | benchmark_score |
+|---|---|---|
+| `pca` | regress out top sample-space components (blind) | 0.568 |
+| `proportions` | deconvolve proportions, regress them out | 0.577 |
+| `deconvolve` | recover the malignant compartment, analyse within it | **0.339** |
+
+**The deconvolution-anchored recovery design fails.** `deconvolve` — Design B's
+"recover the malignant compartment" step — scored *worst*, and stayed bad
+(AUROC 0.57) even with a perfectly clean reference. The reason is fundamental,
+not an implementation detail: subtracting the non-malignant compartments
+removes their *mean* profile but not their *per-sample biological variation*,
+and dividing by tumour purity amplifies that residual contamination. Naive
+high-resolution deconvolution does not recover a clean compartment.
+
+Revised recommendation:
+- The robust composition control is **residualisation** — blind PCA or
+  proportion-regression, equivalent (~0.57) and gate-passing. Use that, not
+  compartment recovery.
+- A genuine compartment-recovery path would need a real probabilistic
+  high-resolution deconvolution (bMIND-style, with a prior constraining the
+  non-target compartments' per-sample variation), and that method must itself
+  clear the cell-mixture gates before being trusted.
+- Single cell still helps — but as a *reference for proportion estimation*
+  feeding residualisation, not as a route to a clean per-patient malignant
+  expression matrix from bulk.
+
+## 7. Bottom line
+
+Single cell is the correct route, and a cell-type reference genuinely improves
+composition control — but only through proportion-informed *residualisation*.
+The harness showed that the more ambitious "recover the malignant compartment
+and analyse within it" design is noise-dominated and should not be trusted
+without a proper probabilistic deconvolution that has itself passed the
+cell-mixture gates. This is the harness doing its job: a plausible, recommended
+design was tested against ground truth and revised before it reached real data.
