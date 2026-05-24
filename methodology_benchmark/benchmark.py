@@ -51,11 +51,21 @@ import methodology
 EVAL_N_VALUES = (50, 100, 150)     # cancer-relevant per-bin sample sizes
 EVAL_SEEDS = (0, 1, 2)             # repeats per cell
 GATE_ALPHA = 0.10                  # gates must stay at/below this
+REF_NOISE = 0.35                   # noise added to the cell-type reference, so
+                                   # the harness tests deconvolution against an
+                                   # IMPERFECT reference (as real scRNA is)
 
 
 def _eval_one(data, seed: int) -> dict:
-    """Run the methodology on one simulated dataset and score it."""
-    res = methodology.run_methodology(data.X, data.labels, seed=seed)
+    """Run the methodology on one simulated dataset and score it.
+
+    The cell-type reference handed to the methodology is deliberately NOISY --
+    a real single-cell reference is imperfect, and the gates must hold under
+    that imperfection (this is what tests deconvolution robustness)."""
+    rng = np.random.default_rng(seed + 777)
+    noisy_ref = data.reference + rng.normal(0.0, REF_NOISE, data.reference.shape)
+    res = methodology.run_methodology(data.X, data.labels, seed=seed,
+                                      reference=noisy_ref)
     call = res["call"]
     truth = data.truth_mask
     de = data.de_mask

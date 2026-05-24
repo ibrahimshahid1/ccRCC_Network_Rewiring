@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import numpy as np
 from scipy import stats
+from scipy.optimize import nnls
 
 # ==========================================================================
 # KNOBS  --  the autoresearch loop tunes these (and the code below)
@@ -47,7 +48,9 @@ N_PERM = 150                  # label permutations for the rewiring null
 EMBED_DIM = 16                # embedding dimension for STATISTIC="spectral"
 USE_FISHER_Z = True           # Fisher-z stabilise correlations before differencing
 CENTER_WITHIN_CONDITION = False  # subtract each condition's gene means first
-N_COMPONENTS_REMOVED = 3      # leading components regressed out (composition adj.)
+COMPOSITION_ADJUST = "pca"    # "pca" | "proportions" | "deconvolve" | "none"
+MALIGNANT_INDEX = 0           # which reference row is the compartment of interest
+N_COMPONENTS_REMOVED = 3      # leading components removed when COMPOSITION_ADJUST="pca"
 FDR_ALPHA = 0.10              # rewiring BH-FDR threshold for a "rewired" call
 EQUIV_MARGIN = 0.30           # expression-equivalence margin (log2 / SD units)
 EQUIV_ALPHA = 0.05            # TOST significance for "expression-equivalent"
@@ -57,8 +60,8 @@ def get_knobs() -> dict:
     """Current knob values (for logging by benchmark.py)."""
     return {k: globals()[k] for k in (
         "STATISTIC", "SKELETON", "TOPK", "N_PERM", "EMBED_DIM", "USE_FISHER_Z",
-        "CENTER_WITHIN_CONDITION", "N_COMPONENTS_REMOVED", "FDR_ALPHA",
-        "EQUIV_MARGIN", "EQUIV_ALPHA")}
+        "CENTER_WITHIN_CONDITION", "COMPOSITION_ADJUST", "N_COMPONENTS_REMOVED",
+        "FDR_ALPHA", "EQUIV_MARGIN", "EQUIV_ALPHA")}
 
 
 # --------------------------------------------------------------------------
@@ -145,6 +148,53 @@ def remove_components(X: np.ndarray, k: int) -> np.ndarray:
     k = int(min(k, U.shape[1] - 1))
     proj = U[:, :k] @ (U[:, :k].T @ Xc)
     return Xc - proj
+
+
+def estimate_proportions(X: np.ndarray, reference: np.ndarray) -> np.ndarray:
+    """Per-sample cell-type proportions by non-negative least squares against a
+    cell-type reference -- the deconvolution step (MuSiC/CIBERSORT in spirit)."""
+    Rt = reference.T                                  # (genes, cell_types)
+    P = np.zeros((X.shape[0], reference.shape[0]))
+    for i in range(X.shape[0]):
+        p, _ = nnls(Rt, X[i])
+        s = p.sum()
+        P[i] = p / s if s > 0 else np.full(reference.shape[0], 1.0 / len(p))
+    return P
+
+
+def adjust_composition(X: np.ndarray, reference) -> np.ndarray:
+    """Composition control. Returns a mean-centred, composition-adjusted matrix.
+
+    "pca"         -- regress out the top sample-space components (blind).
+    "proportions" -- deconvolve per-sample cell-type proportions against the
+                     reference, then regress those proportions out (removes the
+                     linear composition axis).
+    "deconvolve"  -- the deconvolution-anchored adjustment: estimate
+                     proportions, subtract the non-target compartments'
+                     contribution, and divide by the target-compartment
+                     proportion to RECOVER the target (malignant) compartment's
+                     expression. Rewiring is then detected within that
+                     compartment, where there is no mixture left to confound it.
+    "none"        -- centre only.
+    """
+    Xc = X - X.mean(axis=0, keepdims=True)
+    if COMPOSITION_ADJUST == "none":
+        return Xc
+    if COMPOSITION_ADJUST == "pca" or reference is None:
+        return remove_components(X, N_COMPONENTS_REMOVED)
+    if COMPOSITION_ADJUST == "proportions":
+        P = estimate_proportions(X, reference)
+        Pc = P - P.mean(axis=0, keepdims=True)
+        B, *_ = np.linalg.lstsq(Pc, Xc, rcond=None)
+        return Xc - Pc @ B
+    if COMPOSITION_ADJUST == "deconvolve":
+        P = estimate_proportions(X, reference)
+        others = [c for c in range(reference.shape[0]) if c != MALIGNANT_INDEX]
+        nonmalig = P[:, others] @ reference[others]        # mixture contribution
+        p_target = np.clip(P[:, MALIGNANT_INDEX:MALIGNANT_INDEX + 1], 0.05, None)
+        recovered = (X - nonmalig) / p_target              # target compartment
+        return recovered - recovered.mean(axis=0, keepdims=True)
+    raise ValueError(f"unknown COMPOSITION_ADJUST: {COMPOSITION_ADJUST!r}")
 
 
 # --------------------------------------------------------------------------
@@ -261,13 +311,20 @@ def _compute_stat(X, labels, skel, precomp) -> np.ndarray:
 # Main entry point
 # --------------------------------------------------------------------------
 
-def run_methodology(X: np.ndarray, labels: np.ndarray, seed: int = 0) -> dict:
-    """Detect silent shifters in a two-condition expression matrix."""
+def run_methodology(X: np.ndarray, labels: np.ndarray, seed: int = 0,
+                    reference: np.ndarray | None = None) -> dict:
+    """Detect silent shifters in a two-condition expression matrix.
+
+    ``reference`` (cell_types x genes) enables the deconvolution-anchored
+    composition adjustment (COMPOSITION_ADJUST="proportions"); on real data it
+    is a single-cell-derived cell-type signature matrix. If absent, the blind
+    PCA adjustment is used.
+    """
     rng = np.random.default_rng(seed)
 
     # Composition adjustment is on the (label-independent) pooled matrix.
     Xc = _maybe_center(X, labels)
-    Xadj = remove_components(Xc, N_COMPONENTS_REMOVED)
+    Xadj = adjust_composition(Xc, reference)
 
     skel = make_skeleton(Xadj, labels)
     precomp = {}
