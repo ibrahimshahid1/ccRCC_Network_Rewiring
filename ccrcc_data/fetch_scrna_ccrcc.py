@@ -59,7 +59,9 @@ def fetch(gse: str) -> None:
 
     # parse file links from the directory listing
     files = sorted(set(re.findall(r'href="([^"?/][^"]*)"', index)))
-    files = [f for f in files if not f.startswith("/")]
+    # keep only actual files in this directory (drop absolute URLs / footer links)
+    files = [f for f in files if "://" not in f and not f.startswith("/")
+             and f != "filelist.txt"]
     if not files:
         sys.exit("[scrna] no files found -- check the accession or use the "
                  "CZ CELLxGENE alternative described in the docstring.")
