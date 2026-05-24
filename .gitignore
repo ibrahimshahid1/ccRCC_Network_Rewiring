@@ -130,3 +130,5 @@ ccrcc_analysis/artifacts/panel.npz
 writeup/*.aux
 writeup/*.log
 writeup/*.out
+
+ccrcc_analysis/artifacts/_mutcache/
