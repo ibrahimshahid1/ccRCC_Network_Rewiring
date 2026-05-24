@@ -47,7 +47,7 @@ N_PERM = 150                  # label permutations for the rewiring null
 EMBED_DIM = 16                # embedding dimension for STATISTIC="spectral"
 USE_FISHER_Z = True           # Fisher-z stabilise correlations before differencing
 CENTER_WITHIN_CONDITION = False  # subtract each condition's gene means first
-N_COMPONENTS_REMOVED = 0      # leading components regressed out (composition adj.)
+N_COMPONENTS_REMOVED = 1      # leading components regressed out (composition adj.)
 FDR_ALPHA = 0.10              # rewiring BH-FDR threshold for a "rewired" call
 EQUIV_MARGIN = 0.30           # expression-equivalence margin (log2 / SD units)
 EQUIV_ALPHA = 0.05            # TOST significance for "expression-equivalent"
