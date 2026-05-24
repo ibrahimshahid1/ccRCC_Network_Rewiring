@@ -19,12 +19,14 @@ Four classes of gene are planted:
    detector must reject them: they are differentially expressed, not rewired.
 
 3. **Composition-confounder genes (mixture artifact -- must NOT be called).**
-   These load on a shared "cell-type-composition" factor whose VARIANCE differs
+   These load on shared "cell-type-composition" factors whose VARIANCE differs
    between conditions. Their pairwise correlations therefore differ between
    conditions -- they look rewired -- but this is a bulk-tissue mixture
-   artifact, not regulation. This is the dominant real-world confound for bulk
-   co-expression analysis (differential tumour purity / stromal-immune
-   content). A correct detector must reject them.
+   artifact, not regulation. There are SEVERAL such factors
+   (``n_composition_factors``, default 3), modelling the multiple independent
+   mixture axes of real bulk tissue -- tumour purity, immune infiltration,
+   stromal content. A correct detector must reject all of them, which requires
+   adjusting for more than one component.
 
 4. **Background genes (TRUE NEGATIVES).** Stable structure, no shift.
 
@@ -49,8 +51,9 @@ class SimConfig:
     module_size: int = 30          # genes per planted rewired module
     n_de_confounders: int = 40     # loud DE genes (not rewired)
     de_shift: float = 0.70         # mean shift applied to DE-confounders
-    n_composition_genes: int = 200  # genes driven by the cell-mixture factor
-    composition_loading: float = 0.55   # their loading on the composition factor
+    n_composition_genes: int = 210  # genes driven by the cell-mixture factors
+    n_composition_factors: int = 3  # independent mixture axes (purity/immune/stroma)
+    composition_loading: float = 0.55   # gene loading on its composition factor
     composition_imbalance: float = 0.60  # composition factor SD is (1+this) in B
     bg_loading: float = 0.60       # loading of every gene on its background factor
     rewiring_strength: float = 0.65  # loading of a rewired gene on the rewire factor
@@ -79,39 +82,38 @@ def _gen_condition(
     bg_loading: float,
     rw_members: np.ndarray,
     rw_loading: float,
-    comp_members: np.ndarray,
-    comp_loading: float,
+    comp_load_vec: np.ndarray,
+    comp_factor_of: np.ndarray,
+    n_comp_factors: int,
     comp_std: float,
     rng: np.random.Generator,
 ) -> np.ndarray:
     """Draw ``n`` samples for one condition (before any DE shift is applied).
 
-    ``comp_std`` is the standard deviation of the shared composition factor in
-    this condition -- differing it between conditions is what makes the
-    composition genes look (spuriously) rewired.
+    ``comp_std`` is the standard deviation of the composition factors in this
+    condition -- differing it between conditions makes the composition genes
+    look (spuriously) rewired. There are ``n_comp_factors`` such factors.
     """
     bg_factors = rng.standard_normal((n, n_bg_modules))
     rw_factor = rng.standard_normal((n, 1))
-    comp_factor = rng.standard_normal((n, 1)) * comp_std
+    comp_factors = rng.standard_normal((n, n_comp_factors)) * comp_std
 
     rw_load_vec = np.zeros(n_genes)
     rw_load_vec[rw_members] = rw_loading
-    comp_load_vec = np.zeros(n_genes)
-    comp_load_vec[comp_members] = comp_loading
 
-    # Private variance fixed so total variance is 1 at the baseline composition
-    # SD (= 1.0); in the other condition the composition genes' variance moves,
-    # which is part of the confound.
     priv_var = 1.0 - bg_loading**2 - rw_load_vec**2 - comp_load_vec**2
     if np.any(priv_var < 0):
         raise ValueError("loadings exceed unit variance budget")
     priv_sd = np.sqrt(priv_var)
     private = rng.standard_normal((n, n_genes))
 
+    # each composition gene loads on the one factor it is assigned to
+    comp_contrib = comp_factors[:, comp_factor_of]            # (n, n_genes)
+
     return (
         bg_loading * bg_factors[:, bg_assign]
         + rw_load_vec[None, :] * rw_factor
-        + comp_load_vec[None, :] * comp_factor
+        + comp_load_vec[None, :] * comp_contrib
         + priv_sd[None, :] * private
     )
 
@@ -144,15 +146,22 @@ def simulate(config: SimConfig | None = None, **overrides) -> SimData:
         mod_B = np.array([], dtype=int)
         rewired = np.array([], dtype=int)
 
-    # Composition genes load on the shared composition factor in BOTH
-    # conditions; its SD is 1.0 in A and (1 + imbalance) in B.
+    # Composition genes load on the composition factors in BOTH conditions;
+    # the factors' SD is 1.0 in A and (1 + imbalance) in B. Each composition
+    # gene is assigned (round-robin) to one of n_composition_factors axes.
+    K = max(1, config.n_composition_factors)
+    comp_load_vec = np.zeros(G)
+    comp_load_vec[comp_genes] = config.composition_loading
+    comp_factor_of = np.zeros(G, dtype=int)
+    comp_factor_of[comp_genes] = np.arange(len(comp_genes)) % K
+
     comp_std_B = 1.0 + config.composition_imbalance
     XA = _gen_condition(config.n_per_bin, G, bg_assign, config.n_bg_modules,
                         config.bg_loading, mod_A, rw,
-                        comp_genes, config.composition_loading, 1.0, rng)
+                        comp_load_vec, comp_factor_of, K, 1.0, rng)
     XB = _gen_condition(config.n_per_bin, G, bg_assign, config.n_bg_modules,
                         config.bg_loading, mod_B, rw,
-                        comp_genes, config.composition_loading, comp_std_B, rng)
+                        comp_load_vec, comp_factor_of, K, comp_std_B, rng)
 
     # DE confounder: a pure mean shift on condition B.
     XB[:, de_genes] += config.de_shift
