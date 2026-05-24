@@ -2,36 +2,34 @@
 methodology.py  --  THE SINGLE AGENT-EDITABLE FILE
 ==================================================
 
-This is the analogue of ``train.py`` in Karpathy's autoresearch repo. The
-autoresearch loop edits *this file and only this file*, trying to raise the
-``benchmark_score`` reported by ``benchmark.py`` while keeping the calibration
-gates green.
+Analogue of ``train.py`` in Karpathy's autoresearch repo. The autoresearch loop
+edits this file (and only this file) to raise ``benchmark.py``'s
+``benchmark_score`` while keeping the calibration gates green.
 
-It implements a **silent-shifter detector**: genes whose co-expression network
-neighbourhood is rewired between two conditions but whose mean expression is
-NOT differentially expressed. That is the analysis we will run on real ccRCC
-data (TCGA KIRC / CPTAC) to ask which genes rewire with tumour aggressiveness
-without showing up in a standard differential-expression scan.
+It detects SILENT SHIFTERS: genes whose co-expression network neighbourhood is
+rewired between two conditions while their expression level is unchanged.
 
-Three rewiring statistics are implemented, selected by the ``STATISTIC`` knob.
-All three feed the same shared machinery: shared skeleton -> per-gene rewiring
-score -> label-permutation null -> pooled BH-FDR -> DE filter.
+The silent-shifter definition is the redefined, rigorous one:
 
-  * ``edge_sum``  -- per-gene sum |C_A - C_B| over skeleton edges
-                     (METHODOLOGY.md Phase 6 edge-sum node rewiring).
-  * ``lioness``   -- LIONESS single-sample networks aggregated to per-gene node
-                     strength, then a between-condition node-strength contrast
-                     (METHODOLOGY.md Phase 2 LIONESS layer).
-  * ``spectral``  -- node2vec-family: each condition's network is embedded
-                     (spectral embedding, the matrix-factorisation that node2vec
-                     approximates), the embeddings are Procrustes-aligned, and
-                     the per-gene displacement is the rewiring score
-                     (METHODOLOGY.md Phase 3 node2vec + Procrustes layer).
+  rewired      -- the per-gene rewiring statistic is significant under a
+                  label-permutation null (BH-FDR q <= FDR_ALPHA), computed
+                  AFTER composition adjustment (see below);
 
-What the loop MAY do: change the knobs, change a statistic, change the
-skeleton, change the permutation/FDR scheme, combine statistics, etc.
-What the loop MUST NOT do: edit benchmark.py, simulate.py, or score.py; weaken
-a gate; or tune anything against real data.
+  expression-  -- a two-one-sided-test (TOST) of equivalence POSITIVELY
+  equivalent      establishes that the gene's expression change lies within a
+                  fixed biological margin EQUIV_MARGIN (equivalence p <=
+                  EQUIV_ALPHA). This replaces the old "DE test not significant"
+                  filter, which was sample-size unstable (it accepted whatever
+                  the DE test was too weak to catch). TOST is a positive claim
+                  and is conservative -- not anti-conservative -- at small n.
+
+Composition adjustment: bulk-tissue co-expression is confounded by differences
+in cell-type mixture between groups (tumour purity, stromal/immune content).
+``remove_components`` regresses out the leading sample-space components of the
+pooled expression, which carry the mixture axis, so the rewiring statistic
+reflects regulatory rewiring rather than a mixture artifact. The number of
+components removed (N_COMPONENTS_REMOVED) is a knob the loop tunes against the
+benchmark's composition gate.
 """
 
 from __future__ import annotations
@@ -46,14 +44,21 @@ STATISTIC = "edge_sum"        # "edge_sum" | "lioness" | "spectral"
 SKELETON = "pooled"           # "pooled" | "condition_union"
 TOPK = 120                    # skeleton neighbours kept per gene
 N_PERM = 150                  # label permutations for the rewiring null
-                              #   NOTE: "spectral" recomputes embeddings every
-                              #   permutation -- use a smaller N_PERM (~30-50)
-                              #   for that statistic.
 EMBED_DIM = 16                # embedding dimension for STATISTIC="spectral"
 USE_FISHER_Z = True           # Fisher-z stabilise correlations before differencing
 CENTER_WITHIN_CONDITION = False  # subtract each condition's gene means first
+N_COMPONENTS_REMOVED = 0      # leading components regressed out (composition adj.)
 FDR_ALPHA = 0.10              # rewiring BH-FDR threshold for a "rewired" call
-DE_ALPHA = 0.10               # a gene with DE q <= this is too "loud" to be silent
+EQUIV_MARGIN = 0.30           # expression-equivalence margin (log2 / SD units)
+EQUIV_ALPHA = 0.05            # TOST significance for "expression-equivalent"
+
+
+def get_knobs() -> dict:
+    """Current knob values (for logging by benchmark.py)."""
+    return {k: globals()[k] for k in (
+        "STATISTIC", "SKELETON", "TOPK", "N_PERM", "EMBED_DIM", "USE_FISHER_Z",
+        "CENTER_WITHIN_CONDITION", "N_COMPONENTS_REMOVED", "FDR_ALPHA",
+        "EQUIV_MARGIN", "EQUIV_ALPHA")}
 
 
 # --------------------------------------------------------------------------
@@ -61,7 +66,6 @@ DE_ALPHA = 0.10               # a gene with DE q <= this is too "loud" to be sil
 # --------------------------------------------------------------------------
 
 def standardize(X: np.ndarray) -> np.ndarray:
-    """Z-score each gene (column) over all samples."""
     Xc = X - X.mean(axis=0, keepdims=True)
     sd = Xc.std(axis=0, ddof=0, keepdims=True)
     sd[sd == 0] = 1.0
@@ -69,7 +73,6 @@ def standardize(X: np.ndarray) -> np.ndarray:
 
 
 def corr_matrix(X: np.ndarray) -> np.ndarray:
-    """Gene-by-gene Pearson correlation from a (samples x genes) matrix."""
     Xs = standardize(X)
     C = (Xs.T @ Xs) / X.shape[0]
     np.clip(C, -1.0, 1.0, out=C)
@@ -77,12 +80,10 @@ def corr_matrix(X: np.ndarray) -> np.ndarray:
 
 
 def fisher_z(C: np.ndarray) -> np.ndarray:
-    """Variance-stabilising Fisher z-transform of a correlation matrix."""
     return np.arctanh(np.clip(C, -0.999999, 0.999999))
 
 
 def bh_fdr(pvals: np.ndarray) -> np.ndarray:
-    """Benjamini-Hochberg FDR q-values."""
     p = np.asarray(pvals, dtype=float)
     n = p.size
     order = np.argsort(p)
@@ -94,7 +95,6 @@ def bh_fdr(pvals: np.ndarray) -> np.ndarray:
 
 
 def build_skeleton(C: np.ndarray, topk: int) -> np.ndarray:
-    """Shared top-k co-expression skeleton (boolean adjacency, union-symmetric)."""
     G = C.shape[0]
     topk = int(min(topk, G - 1))
     A = np.abs(C).copy()
@@ -109,14 +109,7 @@ def build_skeleton(C: np.ndarray, topk: int) -> np.ndarray:
 
 
 def make_skeleton(X: np.ndarray, labels: np.ndarray) -> np.ndarray:
-    """Build the shared skeleton (held fixed across permutations).
-
-    "pooled"          -- top-k from the pooled correlation matrix.
-    "condition_union" -- union of each condition's own top-k. A rewired edge
-                         that is strong in only one condition has a diluted
-                         *pooled* correlation and can miss a pooled top-k cut;
-                         the per-condition union keeps it.
-    """
+    """Shared skeleton, built once on the observed labels then held fixed."""
     if SKELETON == "pooled":
         return build_skeleton(corr_matrix(X), TOPK)
     if SKELETON == "condition_union":
@@ -127,7 +120,6 @@ def make_skeleton(X: np.ndarray, labels: np.ndarray) -> np.ndarray:
 
 
 def _maybe_center(X: np.ndarray, labels: np.ndarray) -> np.ndarray:
-    """Optionally remove each condition's per-gene mean (kills DE confounding)."""
     if not CENTER_WITHIN_CONDITION:
         return X
     Xc = X.copy()
@@ -137,24 +129,69 @@ def _maybe_center(X: np.ndarray, labels: np.ndarray) -> np.ndarray:
     return Xc
 
 
-def differential_expression(X: np.ndarray, labels: np.ndarray) -> np.ndarray:
-    """Welch t-test per gene; returns BH-FDR q-values of the DE p-values."""
+def remove_components(X: np.ndarray, k: int) -> np.ndarray:
+    """Composition adjustment: regress out the top-k sample-space components.
+
+    Bulk-tissue cell-mixture variation is a leading axis of expression
+    covariation; projecting it out leaves a residual whose co-expression
+    reflects within-state regulation rather than the mixture. Done on the
+    pooled matrix (label-independent), so it does not bias the permutation
+    null.
+    """
+    if k <= 0:
+        return X
+    Xc = X - X.mean(axis=0, keepdims=True)
+    U, _, _ = np.linalg.svd(Xc, full_matrices=False)
+    k = int(min(k, U.shape[1] - 1))
+    proj = U[:, :k] @ (U[:, :k].T @ Xc)
+    return Xc - proj
+
+
+# --------------------------------------------------------------------------
+# Expression-change tests (on the ORIGINAL expression)
+# --------------------------------------------------------------------------
+
+def _welch(X, labels):
     A, B = X[labels == 0], X[labels == 1]
     nA, nB = A.shape[0], B.shape[0]
     mA, mB = A.mean(0), B.mean(0)
     vA, vB = A.var(0, ddof=1), B.var(0, ddof=1)
     se = np.sqrt(vA / nA + vB / nB)
     se[se == 0] = 1e-12
-    t = (mA - mB) / se
     df = (vA / nA + vB / nB) ** 2 / (
-        (vA / nA) ** 2 / (nA - 1) + (vB / nB) ** 2 / (nB - 1)
-    )
-    p = 2.0 * stats.t.sf(np.abs(t), df)
+        (vA / nA) ** 2 / (nA - 1) + (vB / nB) ** 2 / (nB - 1))
+    return (mA - mB), se, df
+
+
+def differential_expression(X, labels) -> np.ndarray:
+    """BH-FDR q-values of a Welch DE test (reported for context)."""
+    d, se, df = _welch(X, labels)
+    p = 2.0 * stats.t.sf(np.abs(d / se), df)
     return bh_fdr(p)
 
 
-def _condition_corrs(X, labels, skel):
-    """Per-condition correlation matrices (optionally Fisher-z), masked to skel."""
+def equivalence_pvalue(X, labels, margin) -> np.ndarray:
+    """TOST equivalence p-value per gene.
+
+    Tests whether the expression difference lies within +/- margin. A small
+    value POSITIVELY establishes the gene is expression-equivalent. Unlike
+    "DE test not significant", this is sample-size stable: more data makes the
+    call more confident, and small n is conservative (will not declare
+    equivalence without evidence).
+    """
+    d, se, df = _welch(X, labels)
+    t_low = (d + margin) / se          # H0: d <= -margin
+    t_high = (d - margin) / se         # H0: d >= +margin
+    p_low = stats.t.sf(t_low, df)
+    p_high = stats.t.cdf(t_high, df)
+    return np.maximum(p_low, p_high)
+
+
+# --------------------------------------------------------------------------
+# Rewiring statistics
+# --------------------------------------------------------------------------
+
+def _condition_corrs(X, labels):
     CA = corr_matrix(X[labels == 0])
     CB = corr_matrix(X[labels == 1])
     if USE_FISHER_Z:
@@ -162,99 +199,55 @@ def _condition_corrs(X, labels, skel):
     return CA, CB
 
 
-# --------------------------------------------------------------------------
-# Statistic 1 -- edge-sum node rewiring  (Phase 6)
-# --------------------------------------------------------------------------
-
 def _edge_sum_stat(X, labels, skel) -> np.ndarray:
-    """Per-gene edge-sum rewiring statistic: sum |C_A - C_B| over skeleton edges."""
-    CA, CB = _condition_corrs(X, labels, skel)
+    CA, CB = _condition_corrs(X, labels)
     delta = np.abs(CA - CB)
     delta[~skel] = 0.0
     return delta.sum(axis=1)
 
 
-# --------------------------------------------------------------------------
-# Statistic 2 -- LIONESS single-sample node strength  (Phase 2)
-# --------------------------------------------------------------------------
-
 def lioness_node_strength(X, skel) -> np.ndarray:
-    """LIONESS single-sample networks aggregated to per-gene node strength.
-
-    The LIONESS estimate of sample i's network is
-        Q_i = n * C_all  -  (n - 1) * C_(-i)
-    where C_(-i) is the correlation matrix with sample i left out (and
-    re-standardised). Node strength of gene g in sample i is the sum of
-    |Q_i[g,h]| over its skeleton edges. The returned (samples x genes) matrix
-    does NOT depend on the condition labels, so permutation only re-splits it,
-    which keeps the permutation null fast.
-    """
     n, G = X.shape
     C_all = corr_matrix(X)
     idx = np.arange(n)
     S = np.empty((n, G))
     for i in range(n):
         C_i = corr_matrix(X[idx != i])
-        Q = np.abs(n * C_all - (n - 1) * C_i)   # single-sample network
+        Q = np.abs(n * C_all - (n - 1) * C_i)
         Q[~skel] = 0.0
         S[i] = Q.sum(axis=1)
     return S
 
 
 def _lioness_stat(node_strength, labels) -> np.ndarray:
-    """Between-condition contrast of LIONESS node strength, per gene.
-
-    Uses a plain |mean_A - mean_B|. A Welch t-statistic was tried and is worse:
-    co-expression rewiring makes the node strength of a rewired gene
-    heteroscedastic (high variance in the condition where its module is
-    co-expressed), which inflates the t denominator and deflates exactly the
-    genes we want to find. This contrast is weak but unbiased -- improving it
-    is open work for the autoresearch loop.
-    """
     A = node_strength[labels == 0]
     B = node_strength[labels == 1]
     return np.abs(A.mean(0) - B.mean(0))
 
 
-# --------------------------------------------------------------------------
-# Statistic 3 -- node2vec-family spectral embedding displacement  (Phase 3)
-# --------------------------------------------------------------------------
-
 def _spectral_embed(W, dim) -> np.ndarray:
-    """Embed a weighted graph by its top eigenvectors of the normalised
-    adjacency -- the matrix factorisation that node2vec approximates."""
     d = W.sum(axis=1)
     d[d == 0] = 1.0
     dinv = 1.0 / np.sqrt(d)
     Wn = dinv[:, None] * W * dinv[None, :]
-    vals, vecs = np.linalg.eigh(Wn)            # ascending eigenvalues
+    vals, vecs = np.linalg.eigh(Wn)
     idx = np.argsort(np.abs(vals))[::-1][:dim]
     return vecs[:, idx] * np.sqrt(np.abs(vals[idx]))[None, :]
 
 
 def _procrustes(E_ref, E_mov) -> np.ndarray:
-    """Orthogonally align E_mov onto E_ref (rotation + reflection)."""
     U, _, Vt = np.linalg.svd(E_mov.T @ E_ref)
     return E_mov @ (U @ Vt)
 
 
 def _spectral_stat(X, labels, skel, dim) -> np.ndarray:
-    """Per-gene node2vec-style local-neighbourhood displacement between the two
-    condition networks, after Procrustes alignment."""
-    CA, CB = _condition_corrs(X, labels, skel)
-    WA = np.abs(CA) * skel
-    WB = np.abs(CB) * skel
-    EA = _spectral_embed(WA, dim)
-    EB = _procrustes(EA, _spectral_embed(WB, dim))
+    CA, CB = _condition_corrs(X, labels)
+    EA = _spectral_embed(np.abs(CA) * skel, dim)
+    EB = _procrustes(EA, _spectral_embed(np.abs(CB) * skel, dim))
     return np.linalg.norm(EA - EB, axis=1)
 
 
-# --------------------------------------------------------------------------
-# Statistic dispatch
-# --------------------------------------------------------------------------
-
 def _compute_stat(X, labels, skel, precomp) -> np.ndarray:
-    """Per-gene rewiring score for the selected STATISTIC and a label vector."""
     if STATISTIC == "edge_sum":
         return _edge_sum_stat(X, labels, skel)
     if STATISTIC == "lioness":
@@ -265,84 +258,68 @@ def _compute_stat(X, labels, skel, precomp) -> np.ndarray:
 
 
 # --------------------------------------------------------------------------
-# Main entry point  --  benchmark.py and run_benchmark.py call this
+# Main entry point
 # --------------------------------------------------------------------------
 
 def run_methodology(X: np.ndarray, labels: np.ndarray, seed: int = 0) -> dict:
-    """Detect silent shifters in a two-condition expression matrix.
-
-    Returns per-gene arrays: ``score`` (rewiring statistic), ``pvalue`` and
-    ``qvalue`` (rewiring FDR), ``de_qvalue`` (differential expression FDR),
-    ``call`` (bool, True = SILENT SHIFTER), plus ``knobs`` for logging.
-    """
+    """Detect silent shifters in a two-condition expression matrix."""
     rng = np.random.default_rng(seed)
+
+    # Composition adjustment is on the (label-independent) pooled matrix.
     Xc = _maybe_center(X, labels)
+    Xadj = remove_components(Xc, N_COMPONENTS_REMOVED)
 
-    # Shared skeleton (built once on the observed labels, then held fixed).
-    skel = make_skeleton(Xc, labels)
-
-    # Label-independent precomputation (keeps the lioness permutation fast).
+    skel = make_skeleton(Xadj, labels)
     precomp = {}
     if STATISTIC == "lioness":
-        precomp["node_strength"] = lioness_node_strength(Xc, skel)
+        precomp["node_strength"] = lioness_node_strength(Xadj, skel)
 
-    obs = _compute_stat(Xc, labels, skel, precomp)
+    obs = _compute_stat(Xadj, labels, skel, precomp)
 
-    # Label-permutation null with a POOLED null distribution: standardise each
-    # gene's statistic by its own permutation mean/sd, then pool every gene's
-    # permuted z-scores into one null. This gives p-value resolution
-    # ~1/(N_PERM*G) instead of ~1/N_PERM, so genuinely rewired genes can
-    # survive BH-FDR.
+    # Pooled permutation null for the rewiring statistic.
     G = X.shape[1]
     null = np.empty((N_PERM, G))
     for i in range(N_PERM):
         perm = rng.permutation(labels)
-        null[i] = _compute_stat(Xc, perm, skel, precomp)
-    mu = null.mean(axis=0)
-    sd = null.std(axis=0)
+        null[i] = _compute_stat(Xadj, perm, skel, precomp)
+    mu, sd = null.mean(0), null.std(0)
     sd[sd == 0] = 1.0
     z_obs = (obs - mu) / sd
     pooled = np.sort(((null - mu) / sd).ravel())
-    n_pool = pooled.size
-    ge = n_pool - np.searchsorted(pooled, z_obs, side="left")
-    pval = (1 + ge) / (1 + n_pool)
+    ge = pooled.size - np.searchsorted(pooled, z_obs, side="left")
+    pval = (1 + ge) / (1 + pooled.size)
     qval = bh_fdr(pval)
 
-    # Differential expression -- on the ORIGINAL (un-centered) matrix.
+    # Expression-change tests on the ORIGINAL expression.
     de_q = differential_expression(X, labels)
+    equiv_p = equivalence_pvalue(X, labels, EQUIV_MARGIN)
 
-    # Silent shifter = significantly rewired AND not differentially expressed.
-    call = (qval <= FDR_ALPHA) & (de_q > DE_ALPHA)
+    # Silent shifter = significantly rewired AND positively expression-equivalent.
+    call = (qval <= FDR_ALPHA) & (equiv_p <= EQUIV_ALPHA)
 
     return {
         "score": obs,
         "pvalue": pval,
         "qvalue": qval,
         "de_qvalue": de_q,
+        "equiv_pvalue": equiv_p,
         "call": call,
-        "knobs": {
-            "STATISTIC": STATISTIC, "SKELETON": SKELETON,
-            "TOPK": TOPK, "N_PERM": N_PERM,
-            "EMBED_DIM": EMBED_DIM, "USE_FISHER_Z": USE_FISHER_Z,
-            "CENTER_WITHIN_CONDITION": CENTER_WITHIN_CONDITION,
-            "FDR_ALPHA": FDR_ALPHA, "DE_ALPHA": DE_ALPHA,
-        },
+        "knobs": get_knobs(),
     }
 
 
 if __name__ == "__main__":
     from simulate import simulate
 
-    d = simulate(n_per_bin=80, seed=0)
-    for stat in ("edge_sum", "lioness", "spectral"):
-        STATISTIC = stat
-        np_save = N_PERM
-        if stat == "spectral":
-            N_PERM = 40
-        res = run_methodology(d.X, d.labels, seed=0)
-        call = res["call"]
-        print(f"[{stat:9s}] calls={call.sum():3d}  "
-              f"TP={(call & d.truth_mask).sum():3d}  "
-              f"FP-bg={(call & ~d.truth_mask & ~d.de_mask).sum():3d}  "
-              f"FP-de={(call & d.de_mask).sum():3d}")
-        N_PERM = np_save
+    d = simulate(n_per_bin=120, seed=0)
+    res = run_methodology(d.X, d.labels, seed=0)
+    call = res["call"]
+    bg = ~d.truth_mask & ~d.de_mask & ~d.composition_mask
+    print(f"knobs: {res['knobs']}")
+    print(f"planted rewired={d.truth_mask.sum()}  de={d.de_mask.sum()}  "
+          f"composition={d.composition_mask.sum()}")
+    print(f"silent-shifter calls           : {call.sum()}")
+    print(f"  true positives (rewired)     : {(call & d.truth_mask).sum()}")
+    print(f"  false: background            : {(call & bg).sum()}")
+    print(f"  false: DE-confounders        : {(call & d.de_mask).sum()}")
+    print(f"  false: composition-confounders: {(call & d.composition_mask).sum()}")
