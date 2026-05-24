@@ -9,8 +9,9 @@
 \setlist{itemsep=2pt,topsep=3pt}
 \graphicspath{{../methodology_benchmark/results/}{../ccrcc_analysis/artifacts/}}
 
-\title{\textbf{An Autoresearch Harness for Network-Rewiring Methodology,\\
-and its Application to Silent Shifters of Clear-Cell\\Renal Cell Carcinoma Aggressiveness}}
+\title{\textbf{An Autoresearch Harness for Network-Rewiring Methodology:\\
+Ground-Truth-Calibrated Method Development,\\
+with a Worked Application to Renal Cell Carcinoma}}
 \author{Ibrahim Shahid}
 \date{May 2026}
 
@@ -19,120 +20,110 @@ and its Application to Silent Shifters of Clear-Cell\\Renal Cell Carcinoma Aggre
 
 \begin{abstract}
 \noindent
-This report documents the full scope of a methods-development project. Its
-starting point was a question: could an autonomous ``autoresearch'' loop, in
-the style of Karpathy's \texttt{autoresearch} repository, be used to improve
-the network-rewiring methodology (node2vec / LIONESS / co-expression
-rewiring) developed for the RRRM-2 kidney transcriptome project, whose central
-weakness was too few mice per experimental bin? We built such a harness around
-a synthetic ground-truth benchmark, ran an autonomous optimisation loop that
-raised a held-out detection metric from $0.42$ to $0.70$ while a calibration
-gate automatically rejected a p-hacking shortcut, and then applied the frozen,
-optimised methodology to a real large-$n$ cancer cohort. In TCGA clear-cell
-renal cell carcinoma (ccRCC, $n\approx600$) the methodology identified a
-reproducible set of $60$ \emph{silent shifters} of tumour aggressiveness ---
-genes whose co-expression network neighbourhood reorganises with grade and
-stage while their mean expression does not. Two pre-registered validations
-were then run. Cross-omic validation in CPTAC ccRCC ($n\approx110$, matched
-proteome and phosphoproteome) showed the silent shifters do \emph{not}
-translate to protein-abundance or phosphorylation change. A survival analysis
-with a frozen $60$-gene network score showed it carries \emph{no} prognostic
-value once honestly validated out-of-bag. The scientific outcome is therefore
-a careful negative: the silent shifters are a reproducible RNA co-expression
-phenomenon that is decoupled from the proteome and from patient outcome. The
-durable contribution is the harness itself --- a way to develop and calibrate
-network methodology against known ground truth rather than against real-data
-discovery counts.
+Co-expression network-rewiring methods --- sample-specific LIONESS networks,
+node2vec embeddings, edge-rewiring statistics --- are hard to develop
+\emph{rigorously}. They have no ground-truth metric, so a developer tuning a
+pipeline has nothing honest to tune against; tuning against a real-data
+outcome (a discovery count, a $p$-value) is simply automated p-hacking. This
+report's contribution is an \textbf{autoresearch harness} that solves this:
+a synthetic ground-truth benchmark, a single agent-editable methodology file,
+and a frozen evaluation guarded by hard calibration gates, around which an
+autonomous loop can safely optimise the methodology. The loop is shown working
+--- it raised a held-out detection score from $0.42$ to $0.70$ and
+\emph{automatically rejected} a change that scored $0.93$ by breaking a
+calibration gate. The harness is then exercised on a real problem: detecting
+``silent shifters'' (genes rewired without differential expression) of
+clear-cell renal cell carcinoma (ccRCC) in TCGA and CPTAC. That worked example
+is reported in full and honestly: the harness-built methodology detected
+reproducible rewiring, but under pre-registered validation the silent-shifter
+signal did not translate to protein or phosphorylation, did not predict
+survival, and did not anchor to driver-mutation biology --- and the analysis
+surfaced a genuine methodological caveat, that the silent-shifter definition is
+not sample-size stable. The durable result is therefore the harness itself
+--- demonstrably a way to develop network methodology against known truth
+rather than against wishful thinking --- together with a cautionary,
+multiply-validated negative about what co-expression rewiring analysis can
+deliver.
 \end{abstract}
 
-\section{Motivation}
+\section{The problem: developing network methodology without a metric}
 
-The RRRM-2 kidney transcriptome project established, across several revisions,
-that its network-rewiring layer --- sample-specific LIONESS networks, node2vec
-embeddings, and edge-rewiring statistics --- was its weakest component. The
-manuscript's own conclusion was that ``sample-specific network and embedding
-methods at $n=5$ per cell are best treated as hypothesis-generating
-annotation,'' and that network-prioritised candidates ``did not translate'' to
-protein-level biology. The lethal constraint was sample size: with five mice
-per Age $\times$ Arm $\times$ Environment cell, per-sample network inference
-had no statistical footing.
+The RRRM-2 kidney transcriptome project concluded, across several revisions,
+that its network-rewiring layer was its weakest: sample-specific network and
+embedding methods ``at $n=5$ per cell are best treated as hypothesis-generating
+annotation,'' and network-prioritised candidates ``did not translate'' to
+protein-level biology.
 
-This project asked whether two moves could rescue the methodology rather than
-the manuscript. First, \textbf{port the autoresearch idea}: instead of a human
-hand-tuning the network pipeline, let an autonomous agent iterate on it
-overnight, the way \texttt{autoresearch} lets an agent iterate on a neural-net
-training script. Second, \textbf{change the data regime}: apply the methodology
-to cancer cohorts, where sample sizes per molecular bin run into the hundreds
-rather than five.
+Why is this layer so hard to get right? Because there is no honest target to
+develop it against. A neural-network training script can be tuned because it
+has a fast, automated, ungameable metric (validation loss). A network-rewiring
+pipeline has no such metric. A developer who tunes the pipeline until it
+``finds more genes'' or ``reaches significance'' on real data has not improved
+the method --- they have p-hacked it, and silently undone the rigour that
+careful analysis installed.
 
-A crucial design problem had to be solved first. \texttt{autoresearch} works
-because its metric (validation bits-per-byte) is fast, automated, and
-impossible to game. A network methodology has no such metric. An autonomous
-loop optimised against a real-data outcome --- a discovery count, a $p$-value,
-a recurrence score --- is simply an automated p-hacking machine, and would
-undo precisely the rigour the RRRM-2 remediation installed. The project's
-first deliverable was therefore a metric that an agent \emph{cannot} game.
+This project began as a question --- could the autonomous ``autoresearch''
+idea (an agent iterating on code overnight) be ported to this methodology? ---
+and the answer turned out to require solving the metric problem first. The
+contribution is the solution: a harness in which an autonomous loop optimises
+network methodology against \emph{known planted truth}, behind gates that make
+the cheap, dishonest wins structurally impossible.
 
 \section{The autoresearch harness}
 
-The harness lives in \texttt{methodology\_benchmark/} and mirrors the
-three-file design of \texttt{autoresearch}.
+The harness (\texttt{methodology\_benchmark/}) mirrors the three-file design of
+Karpathy's \texttt{autoresearch}: frozen data preparation, a single editable
+file, and a loop instruction file.
 
 \subsection{A synthetic ground-truth benchmark}
 
-\texttt{simulate.py} generates two-condition gene-expression matrices with
-\emph{planted} co-expression rewiring. A latent-factor model produces three
-classes of gene: (i) \textbf{rewired genes} --- two disjoint modules,
-co-expressed in one condition and decorrelated in the other, with marginal mean
-and variance held \emph{equal} across conditions, so the signal is pure
-topology change (the ``silent shifter'' definition); (ii) \textbf{DE-confounder
-genes} --- a real mean shift but unchanged co-expression, which a correct
-silent-shifter detector must reject; (iii) \textbf{background genes}. A
-\texttt{null} mode plants no rewiring at all.
+\texttt{simulate.py} generates two-condition expression matrices with
+\emph{planted} co-expression rewiring under a latent-factor model. It plants
+three gene classes: rewired genes (two modules, co-expressed in one condition
+and decorrelated in the other, with marginal mean and variance held equal
+across conditions --- pure topology change); DE-confounder genes (a real mean
+shift but unchanged wiring, which a correct detector must reject); and stable
+background. A \texttt{null} mode plants no rewiring at all. Because the truth
+is known, sensitivity and false-positive rate are both directly measurable.
 
-Because truth is known, sensitivity and false-positive rate are both
-measurable. The benchmark therefore answers a question the kidney project could
-never answer about itself --- \emph{at what per-bin sample size does this
-methodology work?} Figure~\ref{fig:nsweep} gives the answer for the baseline
-method.
+This benchmark also answered, as a by-product, a question the kidney project
+could never answer about itself --- \emph{at what per-bin sample size does this
+methodology work?} Figure~\ref{fig:nsweep} shows detectability is at chance for
+$n=5$ (confirming the manuscript's stated weakness) and becomes strong only by
+$n\approx50$--$100$, which is what motivated moving to large-$n$ cancer cohorts.
 
 \begin{figure}[h]
 \centering
 \includegraphics[width=\textwidth]{n_sweep.png}
-\caption{Sample-size sweep of the baseline edge-sum rewiring method on
-synthetic data. Detectability (AUROC) is at chance for $n=5$ --- empirically
-confirming the RRRM-2 manuscript's stated weakness --- and is strong only by
-$n\approx50$--$100$, the cancer-scale regime. The false-positive rate on null
-data is $\approx0$ throughout.}
+\caption{Synthetic sample-size sweep of the baseline rewiring method.
+Detectability (AUROC) is at chance at $n=5$ and strong only by
+$n\approx50$--$100$; the null false-positive rate is $\approx0$ throughout.}
 \label{fig:nsweep}
 \end{figure}
 
-\subsection{The editable methodology and the frozen evaluation}
+\subsection{The editable methodology and the gated evaluation}
 
-\texttt{methodology.py} is the single agent-editable file: a silent-shifter
-detector with a shared top-$k$ co-expression skeleton, a rewiring statistic, a
-label-permutation false-discovery-rate procedure, and a differential-expression
-filter. Three rewiring statistics are implemented --- \texttt{edge\_sum} (sum
-of $|\Delta\text{correlation}|$ over skeleton edges), \texttt{lioness}
-(single-sample-network node strength), and \texttt{spectral} (node2vec-family
-graph-embedding displacement after Procrustes alignment).
+\texttt{methodology.py} is the single agent-editable file --- a silent-shifter
+detector built from a shared top-$k$ co-expression skeleton, a rewiring
+statistic, a label-permutation false-discovery procedure, and a
+differential-expression filter, with three interchangeable statistics
+(\texttt{edge\_sum}; \texttt{lioness} single-sample node strength;
+\texttt{spectral} node2vec-family embedding displacement).
 
 \texttt{benchmark.py} is the frozen evaluation. It reports one number,
-\[
-\texttt{benchmark\_score} = 0.5 \cdot \text{AUROC} + 0.5 \cdot \text{sensitivity},
-\]
-behind two \textbf{hard gates}: the false-positive rate on null data and the
-rate at which loud DE genes are mis-called as silent shifters must each stay
-$\le 0.10$. A run that fails a gate is invalid regardless of its score. This is
-the structural reason the loop cannot become a p-hacking machine: the only way
-to move the score is to genuinely detect planted rewiring, because the gates
-forbid the cheap wins.
+$\texttt{benchmark\_score}=0.5\cdot\text{AUROC}+0.5\cdot\text{sensitivity}$,
+behind two \textbf{hard gates}: on null data the false-positive rate must stay
+$\le0.10$, and loud DE genes must not be mis-called as silent shifters at a
+rate above $0.10$. A gate failure invalidates the run regardless of its score.
+This is the structural reason the loop cannot p-hack: the only way to raise the
+score is to genuinely detect planted rewiring, because the gates forbid the
+shortcuts.
 
-\subsection{The autoresearch loop}
+\subsection{The loop, and the gate catching a p-hacking move}
 
 An autonomous loop edited \texttt{methodology.py}, ran \texttt{benchmark.py},
-and kept changes only when the score improved \emph{and} the gates stayed
-green. Table~\ref{tab:loop} records it.
+and kept a change only if the score improved \emph{and} both gates stayed
+green (Table~\ref{tab:loop}).
 
 \begin{table}[h]
 \centering
@@ -144,37 +135,36 @@ baseline & edge-sum, per-gene permutation FDR & 0.423 & keep \\
 iter 1 & Fisher-$z$ stabilisation of correlations & 0.431 & keep \\
 iter 2 & pooled permutation null (fine $p$-resolution) & 0.562 & keep \\
 iter 3 & add LIONESS / node2vec statistic surface & 0.562 & keep \\
-\textit{screened} & \textit{condition-union skeleton} & \textit{0.932} & \textbf{discard (gate failed)} \\
-iter 4 & skeleton top-$k$: $30 \rightarrow 120$ & \textbf{0.701} & keep \\
+\textit{screened} & \textit{condition-union skeleton} & \textit{0.932} & \textbf{discard: gate failed} \\
+iter 4 & skeleton top-$k$: $30\rightarrow120$ & \textbf{0.701} & keep \\
 \bottomrule
 \end{tabular}
 \caption{The autoresearch loop. Four kept iterations took the score from
 $0.42$ to $0.70$ (final AUROC $0.892$, sensitivity $0.511$, both gates green).
-The discarded \textit{condition-union skeleton} scored $0.93$ but failed the
-null-false-positive gate at $0.94$: a label-informed skeleton inflates the
-observed statistic relative to the permutation null. The harness caught and
-rejected this p-hacking move automatically --- the central demonstration that
-the design works.}
+The discarded \textit{condition-union skeleton} scored $0.93$ --- but it built
+the skeleton using the condition labels, which inflates the observed statistic
+relative to the permutation null, and it failed the null-false-positive gate at
+$0.94$. The harness rejected this p-hacking move automatically. This is the
+central demonstration that the design works: a tempting, score-doubling change
+was caught and discarded without a human in the loop.}
 \label{tab:loop}
 \end{table}
 
-\section{From method to data: cancer dataset scoping}
+\section{Worked application: silent shifters in renal cell carcinoma}
 
-With a calibrated methodology, the data regime was chosen. Among candidate
-large-$n$ cancer resources, clear-cell renal cell carcinoma was selected for
-four reasons: it is a \emph{kidney} cancer, so the existing RRRM-2 domain
-knowledge transfers; TCGA KIRC provides $\sim$600 RNA-seq tumours, comfortably
-in the powered regime; CPTAC ccRCC provides $\sim$110 tumours with matched
-transcriptome, proteome, and phosphoproteome, enabling a properly powered
-cross-omic test; and LIONESS-style methods were originally developed on TCGA.
-The research question chosen was the detection of \emph{silent shifters of
-ccRCC aggressiveness}.
+To exercise the harness on a real problem, the optimised, then frozen,
+methodology was applied to clear-cell renal cell carcinoma --- chosen because
+it is a kidney cancer (domain continuity with RRRM-2), because TCGA KIRC
+provides $\sim$600 RNA-seq tumours (well into the powered regime of
+Figure~\ref{fig:nsweep}), and because CPTAC ccRCC adds $\sim$110 tumours with
+matched proteome and phosphoproteome for cross-omic tests. The question: are
+there \emph{silent shifters} --- genes whose co-expression neighbourhood
+rewires with a biological contrast while their mean expression does not?
 
-\section{Discovery in TCGA KIRC}
+\subsection{Discovery in TCGA KIRC}
 
-TCGA KIRC STAR-TPM expression ($60{,}616$ genes $\times$ $610$ samples) was
-reduced to a panel of the $1{,}200$ most variable expressed genes. The frozen
-methodology was applied to four contrasts (Table~\ref{tab:contrasts}).
+Expression was reduced to a $1{,}200$-gene most-variable panel and the frozen
+methodology applied to four contrasts (Table~\ref{tab:contrasts}).
 
 \begin{table}[h]
 \centering
@@ -188,32 +178,22 @@ Concordant extremes & sensitivity & $200$ vs $160$ & $531$ & $166$ \\
 Tumour vs normal & positive control & $72$ vs $538$ & $1109$ & $86$ \\
 \bottomrule
 \end{tabular}
-\caption{TCGA KIRC contrasts. ``Rewired'' and ``silent shifters'' are counts
-out of the $1{,}200$-gene panel. The positive control (tumour vs normal) lights
-up $92\%$ of the panel, as a massive biological contrast should; the
-aggressiveness contrasts are appropriately more selective.}
+\caption{TCGA KIRC contrasts (counts out of the $1{,}200$-gene panel). The
+positive control behaves correctly; the aggressiveness contrasts are more
+selective. Sixty genes were silent shifters in all three aggressiveness
+contrasts, $137$ in at least two.}
 \label{tab:contrasts}
 \end{table}
 
-Sixty genes were silent shifters in \emph{all three} aggressiveness contrasts
-(grade, stage, and the concordant-extremes sensitivity analysis), with $137$
-recurrent in at least two. This robust core is enriched for epithelial-identity
-and cell-junction genes (\textit{CLDN7}, \textit{MUC1}, \textit{ST14},
-\textit{CDHR5}, \textit{KRT17}, \textit{CADM3/4}, \textit{TSPAN1}),
-proliferation genes (\textit{CDCA2}, \textit{GAS2L3}), and established renal
-cancer markers (\textit{MME}/CD10, \textit{ENPP3}, \textit{GPNMB},
-\textit{WFDC2}, \textit{STC2}) --- a coherent picture of epithelial
-dedifferentiation manifesting as network rewiring rather than expression
-change. A small number of hits are Y-chromosome genes (\textit{USP9Y},
-\textit{UTY}) and are most likely loss-of-Y sex confounding, not biology.
+\subsection{Validation 1 --- cross-omic (CPTAC)}
 
-\section{Cross-omic validation in CPTAC ccRCC}
-
-The pre-registered question: do the TCGA silent shifters show grade-associated
-change at the protein or phosphorylation level in the independent CPTAC ccRCC
-cohort ($60$ low- vs $50$ high-grade tumours)? Within the TCGA panel, a
-Fisher's exact test asked whether silent shifters were enriched, relative to
-non-silent panel genes, among grade-differential proteins and phosphosites.
+Do the $60$ core silent shifters show grade-associated change at the protein
+or phosphorylation level in CPTAC ccRCC ($60$ low- vs $50$ high-grade
+tumours)? They do not (Table~\ref{tab:cptac}): $1/41$ at the protein level,
+$0/24$ at the phospho level, both \emph{below} the cohort background. The
+silent shifters are a pure-RNA-network phenomenon that does not translate to
+protein abundance or phosphorylation --- confirming, now at $n\approx110$
+rather than the RRRM-2 anchor's $n=20$, a cross-omic decoupling.
 
 \begin{table}[h]
 \centering
@@ -221,129 +201,145 @@ non-silent panel genes, among grade-differential proteins and phosphosites.
 \toprule
 Omic layer & Silent shifters differential & Background rate & Fisher's exact \\
 \midrule
-Protein abundance & 1 / 41 & $1296/10603 \approx 12\%$ & OR $0.38$, $p=0.93$ \\
-Phosphorylation & 0 / 24 & $574/6910 \approx 8\%$ & OR $0.00$, $p=1.00$ \\
+Protein abundance & 1 / 41 & $\approx12\%$ & OR $0.38$, $p=0.93$ \\
+Phosphorylation & 0 / 24 & $\approx8\%$ & OR $0.00$, $p=1.00$ \\
 \bottomrule
 \end{tabular}
-\caption{CPTAC cross-omic validation of the $60$ core silent shifters. They are
-not enriched --- if anything they are depleted --- for grade-associated change
-at either the protein or the phosphorylation level.}
+\caption{CPTAC cross-omic validation of the $60$ core silent shifters: not
+enriched --- if anything depleted --- for grade-associated cross-omic change.}
 \label{tab:cptac}
 \end{table}
 
-The silent shifters of ccRCC aggressiveness are therefore a pure-RNA-network
-phenomenon: a reproducible co-expression rewiring that does not surface as
-protein-abundance or phosphorylation change. This independently confirms, now
-at $n\approx110$ rather than the underpowered $n=20$ of the RRRM-2 OSD-462
-anchor, the manuscript's ``cross-omic decoupling'' thesis.
+\subsection{Validation 2 --- survival}
 
-\section{Survival analysis}
+A frozen $60$-gene per-patient network score (mean $z$-scored single-sample
+node strength; the $60$ genes fixed, and the score never tuned, before any
+survival data was touched) was tested against overall survival in TCGA KIRC
+($529$ patients, $173$ deaths). The result is null. The Kaplan--Meier median
+split is non-significant (log-rank $p=0.32$); univariate Cox is flat
+(HR $1.00$, $p=0.997$, concordance $0.449$). A multivariable model adjusted for
+age, sex, grade and stage shows a nominal score effect ($p=0.022$), but it does
+not survive validation: the concordance index rises only $0.742\rightarrow0.745$,
+and an out-of-bag bootstrap of that gain is $+0.0009$ with $95\%$ CI
+$[-0.016,+0.011]$, straddling zero. The score carries no prognostic
+information.
 
-The decisive test: does the silent-shifter network state predict patient
-outcome? A frozen per-patient score was defined as the mean, over the $60$
-core silent shifters, of $z$-scored single-sample network node strength. The
-$60$ genes were fixed before any survival data was examined; the score was
-not tuned, oriented, or thresholded against survival.
+\subsection{Validation 3 --- driver-mutation rewiring}
+
+A stronger framing was then tried: mutation status (VHL, PBRM1, BAP1, SETD2) is
+an upstream molecular event, so a mutant-vs-wild-type contrast is
+mechanistically cleaner. Raw per-driver counts are confounded by group size, so
+each driver was also run power-matched at $40$ mutant $+$ $40$ wild-type
+(Table~\ref{tab:driver}). VHL produces a strong, distinctive rewiring; the
+others little at matched power.
 
 \begin{table}[h]
 \centering
 \begin{tabular}{lrr}
 \toprule
-Model & Concordance index & Notes \\
+Driver & Silent shifters (raw $n$) & Silent shifters (matched $40{+}40$) \\
 \midrule
-grade only & 0.627 & \\
-stage only & 0.696 & \\
-grade + stage & 0.714 & \\
-grade + stage + age + sex & 0.742 & clinical model \\
-clinical + silent-shifter score & 0.745 & \\
+VHL & 217 & 76 \\
+PBRM1 & 274 & 10 \\
+BAP1 & 47 & 4 \\
+SETD2 & 6 & 1 \\
 \bottomrule
 \end{tabular}
-\caption{Nested Cox models for overall survival in TCGA KIRC
-($529$ patients, $173$ deaths).}
-\label{tab:surv}
+\caption{Driver-mutation rewiring. At matched power VHL dominates; no gene was
+a silent shifter for $\ge3$ drivers.}
+\label{tab:driver}
 \end{table}
 
-The result is honestly negative. The Kaplan--Meier median split is
-non-significant (log-rank $p=0.32$). The univariate Cox model on the score is
-completely null --- hazard ratio $1.00$, $p=0.997$, concordance index $0.449$.
-A multivariable Cox model adjusted for age, sex, grade, and stage shows a
-nominal score effect (HR $1.20$ per SD, $p=0.022$; likelihood-ratio
-$p=0.035$), but this does not survive honest validation: the concordance index
-rises only from $0.742$ to $0.745$, and an out-of-bag bootstrap of that gain
-gives $+0.0009$ with a $95\%$ confidence interval of $[-0.016, +0.011]$,
-straddling zero. A covariate that is null univariately yet marginally
-``significant'' multivariably, with no out-of-sample gain, is an in-sample
-artefact, not prognostic signal.
+The VHL signal initially looked mechanistic --- the matched VHL silent shifters
+were enriched for hypoxia/HIF-target genes (Fisher OR $5.9$, $p=0.0018$). But
+this does not survive scrutiny. The ``silent shifter'' definition requires
+\emph{not differentially expressed}, and the DE filter's power scales with $n$:
+at $n=40$ the test misses small but real expression differences in HIF-program
+genes, which then leak through as ``silent''; at $n\approx174$ the test detects
+them and correctly excludes them, and the enrichment vanishes (OR $0.21$,
+$p=0.99$). The VHL rewiring is the HIF program --- which is itself
+differentially expressed. It is rewired-\emph{and}-DE, not silent.
 
-The silent-shifter network score carries no meaningful prognostic information.
+\section{A methodological finding: the silent-shifter definition is not
+sample-size stable}
 
-\section{Discussion: an honest negative}
+The hypoxia artifact above is worth stating as a result in its own right.
+``Silent shifter'' is defined as \emph{rewired AND not differentially
+expressed}. The second clause is a hypothesis test whose power depends on
+sample size. The set of genes that pass ``not DE'' therefore shrinks as $n$
+grows: at small $n$, ``silent'' is contaminated by genes that are truly DE but
+undetected; at large $n$, genuinely-rewired-and-mildly-DE genes are correctly
+removed. The silent-shifter set is thus not a stable construct across cohorts
+of different size --- a caveat that applies to any rewired-but-not-DE analysis,
+and one that the harness-disciplined workflow surfaced only because every step
+was checked against the alternative.
 
-Three results, taken together, classify the finding. The silent shifters are
-(i) \textbf{reproducible} --- $60$ genes recur across three independent
-aggressiveness definitions in TCGA; (ii) \textbf{cross-omically decoupled} ---
-they do not translate to protein or phosphorylation change in CPTAC; and
-(iii) \textbf{prognostically inert} --- they do not predict survival once
-validated out-of-bag.
+\section{Discussion}
 
-Against the four interpretations posed at the outset --- (A) a biologically
-meaningful network state not captured by abundance omics; (B) a pure
-co-expression artefact; (C) clinical signal hidden in RNA network structure;
-(D) network churn with no phenotype relevance --- the evidence does not support
-(A) or (C). It is most consistent with (D), or with (B): a reproducible feature
-of co-expression structure with no demonstrated phenotypic consequence.
-Reproducibility alone, as the project's guiding instinct correctly held, is not
-evidence of relevance.
+The worked example returned three pre-registered negatives --- no cross-omic
+translation, no prognostic value, no driver-specific anchoring --- plus the
+sample-size-stability caveat. Read together: the methodology reliably detects
+co-expression rewiring, but the \emph{silent-shifter residual} (rewired yet
+non-DE) does not isolate a signal that anchors to protein, phenotype, or driver
+biology. This is not a tooling failure. It is the harness working: every
+real-data step was a pre-registered test, the gates kept the synthetic
+optimisation honest, and the analysis reported negatives rather than
+manufacturing a positive. The outcome independently corroborates the RRRM-2
+v10 conclusion that the network/rewiring layer is the weak one.
 
-This is not a failure of the harness; it is the harness working. The autoresearch
-loop produced a methodology that is powerful and calibrated on synthetic ground
-truth, and the pre-registered real-data validations then returned a clean,
-honestly-reported null. The durable contribution of the project is therefore
-methodological: a demonstrated way to develop and calibrate network-rewiring
-methodology against known ground truth, with hard gates that make autonomous
-iteration safe --- and a worked example showing that such a methodology, applied
-with discipline, will report a negative result rather than manufacture a
-positive one.
+The durable contribution is therefore the harness, not the silent shifters.
+What the project demonstrates is a transferable way to do network-methodology
+development:
+\begin{itemize}
+\item a synthetic ground-truth benchmark gives an honest, fast, ungameable
+metric where real data offers none;
+\item hard calibration gates make autonomous iteration safe --- shown
+concretely by the loop auto-rejecting a score-doubling p-hacking move;
+\item the same frozen methodology, carried unchanged to real data and applied
+through pre-registered tests, will report a clean negative when the signal is
+not there.
+\end{itemize}
+The ccRCC study is the worked validation that the harness behaves this way ---
+and, as a secondary scientific result, a cautionary, multiply-validated
+negative about what co-expression ``silent shifter'' analysis can deliver.
 
 \section{Limitations}
 
 \begin{itemize}
-\item Real-data calibration cannot be directly verified; the synthetic gates
-guarantee calibration only under the simulator's assumptions. The high
-rewired-fraction in the stage contrast ($51\%$) suggests the permutation null
-may be somewhat anti-conservative on real data, so per-contrast counts are best
-read as ranked prioritisation.
-\item Silent shifters are selected for RNA expression stability, which is
-positively correlated with protein stability; part of the cross-omic
-``depletion'' may be a selection effect rather than biology.
-\item The survival analysis covers overall survival only; a progression
-endpoint was available but not powered.
-\item The node2vec-family (\texttt{spectral}) and LIONESS statistics remain
-weak on the benchmark and were not the workhorse; \texttt{edge\_sum} carried
-the analysis.
-\item Loss-of-Y confounding affects a small number of hits.
+\item Synthetic-benchmark gates guarantee calibration only under the
+simulator's latent-factor assumptions; real-data calibration cannot be directly
+verified, and the high rewired-fraction in some contrasts suggests the
+permutation null may be mildly anti-conservative on real data.
+\item The \texttt{lioness} and \texttt{spectral} statistics remained weak on
+the benchmark; \texttt{edge\_sum} carried the worked example.
+\item The survival analysis covered overall survival only.
+\item Silent shifters are selected for RNA stability, partly correlated with
+protein stability, so some of the cross-omic ``depletion'' may be a selection
+effect.
 \end{itemize}
 
 \section{Next steps}
 
-Two contained follow-ups remain, in order. First, \textbf{replicate the
-rewiring itself in CPTAC's own transcriptome} --- an independent-cohort test of
-whether the silent shifters re-rewire, separate from cross-omic translation.
-Second, if that too is unremarkable, \textbf{pivot the harness to a different
-question} --- driver-mutation rewiring (VHL/PBRM1/BAP1) or metabolic-module
-dissolution --- reusing the same calibrated methodology and the same datasets.
+The harness is reusable as-is. Productive directions: add a real-data
+calibration diagnostic (e.g.\ a negative-control contrast) to complement the
+synthetic gates; make the silent-shifter definition sample-size aware (an
+effect-size DE threshold rather than a power-dependent significance threshold);
+and apply the harness to questions where the contrast is itself a network
+construct, for which abundance-based analysis has no equivalent.
 
 \appendix
 \section{Repository}
 
 All work lives in \texttt{RRRM2\_Methodology\_Autoresearch}, a standalone clone
 of the RRRM-2 repository (the original was left untouched).
-\texttt{methodology\_benchmark/} holds the autoresearch harness
-(\texttt{simulate.py}, \texttt{methodology.py}, \texttt{benchmark.py},
-\texttt{program.md}, \texttt{results.tsv}). \texttt{ccrcc\_data/} holds the
-data-fetch script. \texttt{ccrcc\_analysis/} holds the real-data pipeline
+\texttt{methodology\_benchmark/} holds the harness (\texttt{simulate.py},
+\texttt{methodology.py}, \texttt{benchmark.py}, \texttt{program.md},
+\texttt{results.tsv}). \texttt{ccrcc\_data/} holds the data-fetch script.
+\texttt{ccrcc\_analysis/} holds the worked-example pipeline
 (\texttt{prep\_ccrcc.py}, \texttt{analyze\_contrast.py},
-\texttt{cptac\_validate.py}, \texttt{survival\_analysis.py}) and all result
-artefacts.
+\texttt{cptac\_validate.py}, \texttt{survival\_analysis.py},
+\texttt{analyze\_mutation\_contrast.py}, \texttt{mutation\_specificity.py}) and
+all result artefacts. The aggressiveness analysis is frozen at git tag
+\texttt{silent-shifters-aggressiveness-v1}.
 
 \end{document}
