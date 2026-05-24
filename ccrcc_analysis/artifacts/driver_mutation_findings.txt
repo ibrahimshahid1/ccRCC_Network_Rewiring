@@ -1,0 +1,47 @@
+DRIVER-MUTATION REWIRING -- FINDINGS
+====================================
+
+Raw per-driver contrasts (TCGA KIRC, mutant vs wild-type, 1200-gene panel):
+  driver  n_mutant  n_wt   rewired  silent_shifters
+  VHL     174       203    588      217
+  PBRM1   155       222    740      274
+  BAP1    41        336    77       47
+  SETD2   46        331    7        6
+  -> counts confounded by group size; not comparable across drivers.
+
+Power-matched contrasts (40 mutant + 40 wild-type, majority of 3 subsamples):
+  VHL     76 silent shifters
+  PBRM1   10
+  BAP1    4
+  SETD2   1
+  shared across >=3 drivers: 0
+  -> VHL produces a strong, distinctive co-expression rewiring; PBRM1 modest;
+     BAP1 and SETD2 essentially nothing at matched power.
+
+Hypoxia / HIF-target enrichment of VHL silent shifters (Fisher exact,
+background = 1200-gene panel, 22 hypoxia genes in panel):
+  matched VHL silent shifters (n=76):  6 hypoxia hits, OR=5.93, p=0.0018
+     (ALDOC, CA9, IGFBP3, NDUFA4L2, PGF, PLIN2)
+  raw VHL silent shifters   (n=217):   1 hypoxia hit,  OR=0.21, p=0.99 (HK2)
+
+INTERPRETATION
+--------------
+The matched-run enrichment is NOT clean evidence of non-DE hypoxia rewiring.
+The "silent shifter" definition is rewired AND not differentially expressed,
+and the not-DE filter is sample-size dependent: at n=40 the DE test misses
+small-but-real expression differences in HIF-program genes, so they slip
+through as "silent"; at n~174 the DE test detects them and correctly excludes
+them. When DE is properly powered, VHL silent shifters are NOT hypoxia-
+enriched.
+
+CONCLUSION
+----------
+The driver-mutation pivot reproduces the pattern of the aggressiveness arc:
+the methodology detects reproducible co-expression rewiring, but the "silent"
+(rewired, non-DE) residual does not anchor to interpretable driver biology
+once differential expression is properly controlled. The VHL rewiring signal
+is the HIF program, which is itself differentially expressed -- it is a
+rewired-AND-DE phenomenon, not a silent one.
+
+A genuine methodological caveat surfaced: the silent-shifter definition is not
+sample-size stable, because the DE filter's power varies with n.
