@@ -48,8 +48,9 @@ N_PERM = 150                  # label permutations for the rewiring null
 EMBED_DIM = 16                # embedding dimension for STATISTIC="spectral"
 USE_FISHER_Z = True           # Fisher-z stabilise correlations before differencing
 CENTER_WITHIN_CONDITION = False  # subtract each condition's gene means first
-COMPOSITION_ADJUST = "pca"    # "pca" | "proportions" | "deconvolve" | "none"
+COMPOSITION_ADJUST = "pca"    # "pca" | "proportions" | "deconvolve" | "bmind" | "none"
 MALIGNANT_INDEX = 0           # which reference row is the compartment of interest
+BMIND_SHRINKAGE = 1.0         # Bayesian prior strength for COMPOSITION_ADJUST="bmind"
 N_COMPONENTS_REMOVED = 3      # leading components removed when COMPOSITION_ADJUST="pca"
 FDR_ALPHA = 0.10              # rewiring BH-FDR threshold for a "rewired" call
 EQUIV_MARGIN = 0.30           # expression-equivalence margin (log2 / SD units)
@@ -61,7 +62,7 @@ def get_knobs() -> dict:
     return {k: globals()[k] for k in (
         "STATISTIC", "SKELETON", "TOPK", "N_PERM", "EMBED_DIM", "USE_FISHER_Z",
         "CENTER_WITHIN_CONDITION", "COMPOSITION_ADJUST", "N_COMPONENTS_REMOVED",
-        "FDR_ALPHA", "EQUIV_MARGIN", "EQUIV_ALPHA")}
+        "BMIND_SHRINKAGE", "FDR_ALPHA", "EQUIV_MARGIN", "EQUIV_ALPHA")}
 
 
 # --------------------------------------------------------------------------
@@ -193,6 +194,22 @@ def adjust_composition(X: np.ndarray, reference) -> np.ndarray:
         nonmalig = P[:, others] @ reference[others]        # mixture contribution
         p_target = np.clip(P[:, MALIGNANT_INDEX:MALIGNANT_INDEX + 1], 0.05, None)
         recovered = (X - nonmalig) / p_target              # target compartment
+        return recovered - recovered.mean(axis=0, keepdims=True)
+    if COMPOSITION_ADJUST == "bmind":
+        # bMIND-style high-resolution deconvolution. Closed-form linear-Gaussian
+        # posterior mean for the target compartment: a prior centred on the
+        # reference profile regularises the per-sample estimate, which is what
+        # the naive "deconvolve" lacked. With prior e ~ N(mu, tau^2 I) and
+        # noise sigma^2, the posterior weight on the bulk residual is
+        #   w_i = p_target,i / (||p_i||^2 + lambda),  lambda = sigma^2 / tau^2.
+        # lambda -> 0 recovers the (noise-amplifying) naive estimate; large
+        # lambda shrinks the estimate to the reference. BMIND_SHRINKAGE is
+        # lambda and is tuned by the loop.
+        P = estimate_proportions(X, reference)
+        resid = X - P @ reference                          # bulk minus prior mean
+        pnorm2 = (P ** 2).sum(axis=1, keepdims=True)
+        w = P[:, MALIGNANT_INDEX:MALIGNANT_INDEX + 1] / (pnorm2 + BMIND_SHRINKAGE)
+        recovered = reference[MALIGNANT_INDEX][None, :] + w * resid
         return recovered - recovered.mean(axis=0, keepdims=True)
     raise ValueError(f"unknown COMPOSITION_ADJUST: {COMPOSITION_ADJUST!r}")
 
