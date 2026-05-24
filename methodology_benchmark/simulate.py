@@ -1,37 +1,39 @@
 """
-Synthetic co-expression rewiring simulator.
-===========================================
+Synthetic cell-mixture simulator (pseudobulk with planted rewiring).
+====================================================================
 
-Generates two-condition gene-expression matrices with *planted* co-expression
-rewiring, so a network-rewiring method can be scored against known ground
-truth. This is FROZEN harness code -- the autoresearch agent must not edit it.
+FROZEN harness code -- the autoresearch agent must not edit it.
 
-Four classes of gene are planted:
+This replaces the earlier latent-factor simulator with a genuine **cell
+mixture**, mirroring the RRRM-2 deconvolution / pseudobulk-test design: each
+bulk sample is a proportion-weighted sum of cell-type-specific expression
+profiles. This is what makes the harness able to test a deconvolution-anchored
+methodology against ground truth.
 
-1. **Rewired genes (the silent shifters -- TRUE POSITIVES).**
-   Two disjoint modules, co-expressed in one condition and decorrelated in the
-   other. Marginal mean and variance are held EQUAL across conditions -- only
-   the co-expression partners change. This is the genuine silent-shifter
-   signal: a regulatory rewiring with no expression change.
+Structure
+---------
+* ``n_cell_types`` compartments; compartment 0 is **malignant**.
+* The **planted rewiring lives in the malignant compartment**: two gene modules
+  co-expressed in condition A and decorrelated in B, mean- and variance-matched
+  (the genuine silent-shifter signal).
+* Non-malignant compartments (immune / stromal / endothelial) carry only their
+  cell-type identity profile plus noise.
+* Per sample, cell-type **proportions** are drawn from a Dirichlet whose mean
+  differs between conditions -- this is the cell-composition confound (e.g. a
+  shift in tumour purity / immune content between groups).
+* The observed bulk matrix is ``X = sum_c proportion_c * compartment_c``.
 
-2. **DE-confounder genes (loud DE -- must NOT be called).**
-   A real mean shift, unchanged co-expression. A correct silent-shifter
-   detector must reject them: they are differentially expressed, not rewired.
+Ground-truth gene classes
+-------------------------
+* ``truth_mask``        -- planted rewired genes (malignant-compartment).
+* ``de_mask``           -- malignant-compartment mean shift (loud DE).
+* ``composition_mask``  -- marker genes of non-malignant compartments; these
+                           co-vary with the (condition-shifted) proportions and
+                           so look rewired in bulk without any regulation.
 
-3. **Composition-confounder genes (mixture artifact -- must NOT be called).**
-   These load on shared "cell-type-composition" factors whose VARIANCE differs
-   between conditions. Their pairwise correlations therefore differ between
-   conditions -- they look rewired -- but this is a bulk-tissue mixture
-   artifact, not regulation. There are SEVERAL such factors
-   (``n_composition_factors``, default 3), modelling the multiple independent
-   mixture axes of real bulk tissue -- tumour purity, immune infiltration,
-   stromal content. A correct detector must reject all of them, which requires
-   adjusting for more than one component.
-
-4. **Background genes (TRUE NEGATIVES).** Stable structure, no shift.
-
-A ``null`` mode plants no rewiring (classes 2-4 stay present), so the
-composition and DE confounders can be scored against a no-true-signal baseline.
+``reference`` (n_cell_types x n_genes) holds the cell-type mean profiles -- the
+analogue of a single-cell reference for deconvolution. A ``null`` mode plants no
+rewiring (confounders stay).
 """
 
 from __future__ import annotations
@@ -43,159 +45,144 @@ import numpy as np
 
 @dataclass
 class SimConfig:
-    """Parameters for one synthetic dataset."""
-
-    n_per_bin: int = 20            # samples per condition
-    n_genes: int = 600             # total genes in the panel
-    n_bg_modules: int = 24         # background co-expression modules
-    module_size: int = 30          # genes per planted rewired module
-    n_de_confounders: int = 40     # loud DE genes (not rewired)
-    de_shift: float = 0.70         # mean shift applied to DE-confounders
-    n_composition_genes: int = 210  # genes driven by the cell-mixture factors
-    n_composition_factors: int = 3  # independent mixture axes (purity/immune/stroma)
-    composition_loading: float = 0.55   # gene loading on its composition factor
-    composition_imbalance: float = 0.60  # composition factor SD is (1+this) in B
-    bg_loading: float = 0.60       # loading of every gene on its background factor
-    rewiring_strength: float = 0.65  # loading of a rewired gene on the rewire factor
-    null: bool = False             # if True, plant no rewiring
+    n_per_bin: int = 20             # samples per condition
+    n_genes: int = 600              # genes
+    n_cell_types: int = 4           # compartments; 0 = malignant
+    n_bg_modules: int = 20          # malignant-compartment background modules
+    module_size: int = 30           # genes per planted rewired module
+    n_de_confounders: int = 40      # malignant-compartment loud-DE genes
+    de_shift: float = 1.10          # mean shift on DE genes (malignant compartment)
+    marker_fraction: float = 0.55   # fraction of genes that are cell-type markers
+    marker_boost: float = 2.0       # added mean for a gene in its marker cell type
+    bg_loading: float = 0.60        # malignant background-module loading
+    rewiring_strength: float = 0.65  # malignant rewired-module loading
+    malignant_frac_A: float = 0.62  # mean malignant proportion, condition A
+    malignant_frac_B: float = 0.45  # mean malignant proportion, condition B (confound)
+    dirichlet_conc: float = 9.0     # Dirichlet concentration (proportion spread)
+    null: bool = False
     seed: int = 0
 
 
 @dataclass
 class SimData:
-    """Output of one simulation."""
-
-    X: np.ndarray                  # (2*n_per_bin, n_genes) expression matrix
-    labels: np.ndarray             # (2*n_per_bin,) condition labels, 0 = A, 1 = B
-    truth_mask: np.ndarray         # (n_genes,) bool, True for planted REWIRED genes
-    de_mask: np.ndarray            # (n_genes,) bool, True for DE-confounder genes
-    composition_mask: np.ndarray   # (n_genes,) bool, True for composition genes
-    rewired_genes: np.ndarray      # indices of planted rewired genes
+    X: np.ndarray                   # (2*n_per_bin, n_genes) observed bulk mixture
+    labels: np.ndarray              # condition labels, 0 = A, 1 = B
+    truth_mask: np.ndarray          # planted rewired genes (malignant)
+    de_mask: np.ndarray             # malignant-compartment DE genes
+    composition_mask: np.ndarray    # non-malignant marker genes
+    proportions: np.ndarray         # (2*n_per_bin, n_cell_types) true proportions
+    reference: np.ndarray           # (n_cell_types, n_genes) cell-type mean profiles
+    rewired_genes: np.ndarray
     config: SimConfig = field(default_factory=SimConfig)
 
 
-def _gen_condition(
-    n: int,
-    n_genes: int,
-    bg_assign: np.ndarray,
-    n_bg_modules: int,
-    bg_loading: float,
-    rw_members: np.ndarray,
-    rw_loading: float,
-    comp_load_vec: np.ndarray,
-    comp_factor_of: np.ndarray,
-    n_comp_factors: int,
-    comp_std: float,
-    rng: np.random.Generator,
-) -> np.ndarray:
-    """Draw ``n`` samples for one condition (before any DE shift is applied).
-
-    ``comp_std`` is the standard deviation of the composition factors in this
-    condition -- differing it between conditions makes the composition genes
-    look (spuriously) rewired. There are ``n_comp_factors`` such factors.
-    """
-    bg_factors = rng.standard_normal((n, n_bg_modules))
+def _malignant_compartment(n, G, mu, bg_assign, n_bg, bg_loading,
+                           rw_members, rw_loading, rng):
+    """Malignant-cell expression: identity profile + background modules +
+    (condition-specific) rewired modules + private noise."""
+    bg_factors = rng.standard_normal((n, n_bg))
     rw_factor = rng.standard_normal((n, 1))
-    comp_factors = rng.standard_normal((n, n_comp_factors)) * comp_std
+    rw_load = np.zeros(G)
+    rw_load[rw_members] = rw_loading
+    priv_var = np.clip(1.0 - bg_loading**2 - rw_load**2, 1e-6, None)
+    priv = rng.standard_normal((n, G))
+    return (mu[None, :]
+            + bg_loading * bg_factors[:, bg_assign]
+            + rw_load[None, :] * rw_factor
+            + np.sqrt(priv_var)[None, :] * priv)
 
-    rw_load_vec = np.zeros(n_genes)
-    rw_load_vec[rw_members] = rw_loading
 
-    priv_var = 1.0 - bg_loading**2 - rw_load_vec**2 - comp_load_vec**2
-    if np.any(priv_var < 0):
-        raise ValueError("loadings exceed unit variance budget")
-    priv_sd = np.sqrt(priv_var)
-    private = rng.standard_normal((n, n_genes))
+def _other_compartment(n, G, mu, rng):
+    """Non-malignant cell expression: identity profile + noise."""
+    return mu[None, :] + rng.standard_normal((n, G))
 
-    # each composition gene loads on the one factor it is assigned to
-    comp_contrib = comp_factors[:, comp_factor_of]            # (n, n_genes)
 
-    return (
-        bg_loading * bg_factors[:, bg_assign]
-        + rw_load_vec[None, :] * rw_factor
-        + comp_load_vec[None, :] * comp_contrib
-        + priv_sd[None, :] * private
-    )
+def _condition(n, cfg, bg_assign, mod_A_genes, reference, malig_frac,
+               de_genes, apply_de, rng):
+    """Draw n bulk samples for one condition."""
+    G, C = cfg.n_genes, cfg.n_cell_types
+    # cell-type proportions: Dirichlet with malignant mean = malig_frac
+    other = (1.0 - malig_frac) / (C - 1)
+    alpha = np.array([malig_frac] + [other] * (C - 1)) * cfg.dirichlet_conc
+    props = rng.dirichlet(alpha, size=n)                       # (n, C)
+
+    # malignant compartment carries the rewiring (mod_A_genes co-expressed here)
+    malig = _malignant_compartment(n, G, reference[0], bg_assign, cfg.n_bg_modules,
+                                   cfg.bg_loading, mod_A_genes,
+                                   cfg.rewiring_strength, rng)
+    if apply_de:
+        malig[:, de_genes] += cfg.de_shift
+
+    X = props[:, 0:1] * malig
+    for c in range(1, C):
+        X = X + props[:, c:c + 1] * _other_compartment(n, G, reference[c], rng)
+    return X, props
 
 
 def simulate(config: SimConfig | None = None, **overrides) -> SimData:
-    """Generate one synthetic two-condition dataset."""
     if config is None:
         config = SimConfig()
     if overrides:
         config = SimConfig(**{**config.__dict__, **overrides})
+    cfg = config
+    rng = np.random.default_rng(cfg.seed)
+    G, C = cfg.n_genes, cfg.n_cell_types
 
-    rng = np.random.default_rng(config.seed)
-    G = config.n_genes
-    bg_assign = rng.integers(0, config.n_bg_modules, size=G)
+    bg_assign = rng.integers(0, cfg.n_bg_modules, size=G)
 
-    # Carve disjoint gene roles from one permutation.
+    # cell-type marker assignment -> reference profiles
+    primary = np.full(G, -1, dtype=int)            # -1 = not a marker
+    n_markers = int(cfg.marker_fraction * G)
+    marker_genes = rng.permutation(G)[:n_markers]
+    primary[marker_genes] = rng.integers(0, C, size=n_markers)
+    reference = np.zeros((C, G))
+    for c in range(C):
+        reference[c, primary == c] = cfg.marker_boost
+
+    # planted gene roles, carved from non-marker (or any) genes
     perm = rng.permutation(G)
-    m = config.module_size
-    nd = config.n_de_confounders
-    nc = config.n_composition_genes
+    m, nd = cfg.module_size, cfg.n_de_confounders
     mod_A = perm[:m]
     mod_B = perm[m:2 * m]
     de_genes = perm[2 * m:2 * m + nd]
-    comp_genes = perm[2 * m + nd:2 * m + nd + nc]
     rewired = np.concatenate([mod_A, mod_B])
-
-    rw = 0.0 if config.null else config.rewiring_strength
-    if config.null:
+    if cfg.null:
         mod_A = np.array([], dtype=int)
         mod_B = np.array([], dtype=int)
         rewired = np.array([], dtype=int)
 
-    # Composition genes load on the composition factors in BOTH conditions;
-    # the factors' SD is 1.0 in A and (1 + imbalance) in B. Each composition
-    # gene is assigned (round-robin) to one of n_composition_factors axes.
-    K = max(1, config.n_composition_factors)
-    comp_load_vec = np.zeros(G)
-    comp_load_vec[comp_genes] = config.composition_loading
-    comp_factor_of = np.zeros(G, dtype=int)
-    comp_factor_of[comp_genes] = np.arange(len(comp_genes)) % K
-
-    comp_std_B = 1.0 + config.composition_imbalance
-    XA = _gen_condition(config.n_per_bin, G, bg_assign, config.n_bg_modules,
-                        config.bg_loading, mod_A, rw,
-                        comp_load_vec, comp_factor_of, K, 1.0, rng)
-    XB = _gen_condition(config.n_per_bin, G, bg_assign, config.n_bg_modules,
-                        config.bg_loading, mod_B, rw,
-                        comp_load_vec, comp_factor_of, K, comp_std_B, rng)
-
-    # DE confounder: a pure mean shift on condition B.
-    XB[:, de_genes] += config.de_shift
+    XA, pA = _condition(cfg.n_per_bin, cfg, bg_assign, mod_A, reference,
+                        cfg.malignant_frac_A, de_genes, False, rng)
+    XB, pB = _condition(cfg.n_per_bin, cfg, bg_assign, mod_B, reference,
+                        cfg.malignant_frac_B, de_genes, True, rng)
 
     X = np.vstack([XA, XB])
-    labels = np.concatenate([np.zeros(config.n_per_bin, dtype=int),
-                             np.ones(config.n_per_bin, dtype=int)])
+    labels = np.concatenate([np.zeros(cfg.n_per_bin, int),
+                             np.ones(cfg.n_per_bin, int)])
+    proportions = np.vstack([pA, pB])
 
     truth_mask = np.zeros(G, dtype=bool)
     truth_mask[rewired] = True
     de_mask = np.zeros(G, dtype=bool)
     de_mask[de_genes] = True
-    composition_mask = np.zeros(G, dtype=bool)
-    composition_mask[comp_genes] = True
+    composition_mask = (primary > 0) & ~truth_mask & ~de_mask  # non-malignant markers
 
-    return SimData(
-        X=X, labels=labels, truth_mask=truth_mask, de_mask=de_mask,
-        composition_mask=composition_mask, rewired_genes=np.sort(rewired),
-        config=config,
-    )
+    return SimData(X=X, labels=labels, truth_mask=truth_mask, de_mask=de_mask,
+                   composition_mask=composition_mask, proportions=proportions,
+                   reference=reference, rewired_genes=np.sort(rewired), config=cfg)
 
 
 if __name__ == "__main__":
     d = simulate(n_per_bin=200, seed=1)
     A, B = d.X[d.labels == 0], d.X[d.labels == 1]
+    print(f"genes={d.config.n_genes}  cell_types={d.config.n_cell_types}")
+    print(f"rewired={d.truth_mask.sum()}  de={d.de_mask.sum()}  "
+          f"composition(non-malignant markers)={d.composition_mask.sum()}")
+    print(f"malignant proportion: A mean={d.proportions[d.labels==0,0].mean():.3f}  "
+          f"B mean={d.proportions[d.labels==1,0].mean():.3f}  (confound)")
     dmean = np.abs(A.mean(0) - B.mean(0))
-    print(f"genes={d.config.n_genes}  rewired={d.truth_mask.sum()}  "
-          f"de={d.de_mask.sum()}  composition={d.composition_mask.sum()}")
-    print(f"mean |Dmean| rewired      = {dmean[d.truth_mask].mean():.3f} (~0)")
-    print(f"mean |Dmean| composition  = {dmean[d.composition_mask].mean():.3f} (~0)")
-    print(f"mean |Dmean| DE genes     = {dmean[d.de_mask].mean():.3f} "
-          f"(~{d.config.de_shift})")
-    # composition genes should show a between-condition variance change
-    dvar = np.abs(A.var(0) - B.var(0))
-    bg = ~d.truth_mask & ~d.de_mask & ~d.composition_mask
-    print(f"mean |Dvar|  composition  = {dvar[d.composition_mask].mean():.3f}")
-    print(f"mean |Dvar|  background   = {dvar[bg].mean():.3f}")
+    print(f"mean |Dmean| rewired     = {dmean[d.truth_mask].mean():.3f}")
+    print(f"mean |Dmean| background  = "
+          f"{dmean[~d.truth_mask & ~d.de_mask & ~d.composition_mask].mean():.3f}")
+    print(f"mean |Dmean| composition = {dmean[d.composition_mask].mean():.3f} "
+          f"(non-zero: proportion shift leaks into bulk means)")
