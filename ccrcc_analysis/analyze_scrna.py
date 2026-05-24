@@ -49,13 +49,15 @@ def _residualize(X, T):
 def run_one(Xn, Xm, Tn, Tm, seed):
     """normal-PT (label 0) vs malignant (label 1) rewiring.
 
-    The per-cell technical covariates (log total-UMI, log gene-count, mito
-    fraction) are regressed out first -- the single-cell analogue of the
-    composition adjustment, removing the library-size/depth confound that
-    otherwise makes housekeeping genes co-vary spuriously."""
+    Per-cell confound covariates are regressed out first -- the single-cell
+    analogue of composition adjustment. Four covariates: log total-UMI, log
+    gene-count, mito fraction (basic scRNA QC), and the translation-program
+    score (mean ribosomal-protein expression -- the global cell-state axis
+    that otherwise dominates single-cell co-expression)."""
     X = np.vstack([Xn, Xm])
     T = np.vstack([Tn, Tm])
-    Tt = np.column_stack([np.log1p(T[:, 0]), np.log1p(T[:, 1]), T[:, 2]])
+    Tt = np.column_stack([np.log1p(T[:, 0]), np.log1p(T[:, 1]),
+                          T[:, 2], T[:, 3]])
     Tt = (Tt - Tt.mean(0)) / (Tt.std(0) + 1e-9)
     Xr = _residualize(X, Tt)
     labels = np.concatenate([np.zeros(len(Xn), int), np.ones(len(Xm), int)])

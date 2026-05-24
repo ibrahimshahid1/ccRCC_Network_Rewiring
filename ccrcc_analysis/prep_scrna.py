@@ -27,6 +27,7 @@ Output:
 from __future__ import annotations
 
 import gzip
+import re
 from pathlib import Path
 
 import numpy as np
@@ -115,6 +116,15 @@ def main() -> None:
     lib[lib == 0] = 1.0
     X = X.multiply(1e4 / lib[:, None]).tocsr()
     X.data = np.log1p(X.data)
+
+    # per-cell translation-program score: mean expression over ribosomal-protein
+    # genes (the global translation/cell-state axis). Saved as a 4th technical
+    # covariate so the analysis can regress it out.
+    ribo_mask = np.array([bool(re.match(r"^(RPL|RPS|MRPL|MRPS)\d", str(s)))
+                          for s in symbols0])
+    ribo = np.asarray(X[:, ribo_mask].mean(axis=1)).ravel()
+    tech = np.column_stack([tech, ribo])               # (cells, 4)
+    print(f"[prep] translation score from {int(ribo_mask.sum())} ribosomal genes")
 
     malig = groups == "malignant"
     norm = groups == "normal_pt"
