@@ -132,3 +132,6 @@ writeup/*.log
 writeup/*.out
 
 ccrcc_analysis/artifacts/_mutcache/
+
+# downloaded single-cell ccRCC data
+ccrcc_data/scrna/
