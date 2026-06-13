@@ -30,10 +30,12 @@ and not automated p-hacking.
    or `score.py`. If a change only helps by editing those, it does not count.
 2. **The gates are absolute.** A run with `gates: FAIL` is INVALID no matter
    how high its `benchmark_score`. Discard it. The gates are:
-   - `null_fpr` ≤ 0.10 — on data with nothing rewired, the method must not
+   - `null_fpr` <= 0.10 — on data with nothing rewired, the method must not
      manufacture silent-shifter calls.
-   - `de_fcr` ≤ 0.10 — loud differentially-expressed genes must not be called
+   - `de_fcr` <= 0.10 — loud differentially-expressed genes must not be called
      as silent shifters (a DE gene is not "silent").
+   - `comp_fcr` <= 0.10 — composition-confounder genes must not be called as
+     silent shifters.
 3. **Never tune against real data.** This loop only ever sees synthetic data
    with known planted truth. Real ccRCC data (TCGA KIRC / CPTAC) is touched
    only *after* the methodology is frozen, and is never used to pick knobs.

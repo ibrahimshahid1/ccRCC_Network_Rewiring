@@ -1,39 +1,3 @@
-"""
-fetch_ccrcc_data.py  --  download the real ccRCC data for the silent-shifter analysis
-=====================================================================================
-
-RUN THIS ON YOUR OWN MACHINE, not in the Cowork sandbox. The sandbox can only
-reach pypi; GDC, CPTAC, and UCSC Xena are all unreachable from it. On a normal
-machine with internet this script downloads everything and writes it next to
-itself, where the methodology can pick it up.
-
-    pip install cptac pandas requests
-    python fetch_ccrcc_data.py
-
-It fetches two cohorts:
-
-* TCGA KIRC  -- discovery cohort, ~600 clear-cell RCC RNA-seq tumours, via the
-  UCSC Xena GDC hub. Used to discover silent shifters of aggressiveness.
-* CPTAC ccRCC -- cross-omic validation cohort, ~100-300 tumours with matched
-  transcriptome / proteome / phosphoproteome, via the `cptac` package. Used to
-  test whether the silent shifters translate to protein / phospho changes.
-
-Output layout (all written under this directory):
-
-    ccrcc_data/
-      tcga_kirc/
-        TCGA-KIRC.star_tpm.tsv.gz      gene x sample expression
-        TCGA-KIRC.clinical.tsv.gz      clinical (tumour grade, stage, ...)
-      cptac_ccrcc/
-        transcriptomics.csv
-        proteomics.csv
-        phosphoproteomics.csv
-        clinical.csv
-
-If a URL has changed, the Xena page to check is:
-  https://xenabrowser.net/datapages/?cohort=GDC%20TCGA%20Kidney%20Clear%20Cell%20Carcinoma%20(KIRC)
-"""
-
 from __future__ import annotations
 
 import sys
@@ -41,9 +5,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
-# ---------------------------------------------------------------------------
-# 1. TCGA KIRC via the UCSC Xena GDC hub
-# ---------------------------------------------------------------------------
+# TCGA KIRC files from UCSC Xena.
 XENA_BASE = "https://gdc-hub.s3.us-east-1.amazonaws.com/download/"
 TCGA_FILES = [
     "TCGA-KIRC.star_tpm.tsv.gz",                  # STAR gene-level TPM
@@ -91,13 +53,8 @@ def fetch_tcga_kirc() -> None:
               "from the Xena datapage above and drop it in tcga_kirc/.")
 
 
-# ---------------------------------------------------------------------------
-# 2. CPTAC ccRCC via the cptac package
-# ---------------------------------------------------------------------------
-
 def fetch_cptac_ccrcc() -> None:
-    """Download CPTAC ccRCC. The current cptac API requires a *source* argument
-    on every getter, so we try the known sources for each data type."""
+    """Download CPTAC tables by trying known sources for each data type."""
     import cptac
 
     out = HERE / "cptac_ccrcc"
@@ -142,11 +99,10 @@ if __name__ == "__main__":
     try:
         fetch_tcga_kirc()
     except Exception as exc:  # noqa: BLE001
-        print(f"[tcga] FAILED: {exc}\n  -> check the Xena URL in the docstring.")
+        print(f"[tcga] FAILED: {exc}\n  -> check the Xena download URLs.")
     try:
         fetch_cptac_ccrcc()
     except Exception as exc:  # noqa: BLE001
         print(f"[cptac] FAILED: {exc}\n  -> pip install cptac, then retry.")
-    print("\nDone. Commit the ccrcc_data/ folder (or keep it local) and tell "
-          "Claude it is ready.")
+    print("\nDone. The downloaded data are ready for preprocessing.")
     sys.exit(0)

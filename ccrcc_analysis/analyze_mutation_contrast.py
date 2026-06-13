@@ -1,31 +1,3 @@
-"""
-analyze_mutation_contrast.py  --  driver-mutation network rewiring in ccRCC.
-============================================================================
-
-The pivot question. ccRCC is driven by a small set of recurrent mutations
-(VHL, PBRM1, BAP1, SETD2). Mutation status is an upstream molecular event, so
-a mutant-vs-wild-type contrast is mechanistically cleaner than aggressive-vs-
-indolent. This script asks, for each driver:
-
-  Does the gene co-expression network rewire between mutant and wild-type
-  tumours -- and are there SILENT SHIFTERS, genes rewired around the driver
-  without being differentially expressed?
-
-The story it tests: "can silent network rewiring reveal driver-mutation-
-specific regulatory states in ccRCC, even among non-differentially-expressed
-genes?"
-
-It applies the same frozen, autoresearch-optimised methodology used for the
-aggressiveness analysis (methodology_benchmark/methodology.py).
-
-Input (downloaded by ccrcc_data/fetch_ccrcc_data.py):
-    ccrcc_data/tcga_kirc/TCGA-KIRC.somaticmutation_wxs.tsv.gz
-plus the panel artifact from prep_ccrcc.py.
-
-Usage:  python analyze_mutation_contrast.py            # all four drivers
-        python analyze_mutation_contrast.py VHL        # one driver
-"""
-
 from __future__ import annotations
 
 import sys
@@ -60,8 +32,7 @@ def patient_of(barcode: str) -> str:
 
 
 def load_mutations() -> dict:
-    """Return {patient -> set of non-silently mutated gene symbols} and the set
-    of all patients present in the mutation cohort (the WT-eligible set)."""
+    """Load nonsilent mutations and the mutation-profiled patient set."""
     if not MUT_FILE.exists():
         sys.exit(f"[error] mutation file not found: {MUT_FILE}\n"
                  "  re-run ccrcc_data/fetch_ccrcc_data.py to download it.")

@@ -1,24 +1,3 @@
-"""
-Scoring -- the ground-truth metric for the benchmark.
-=====================================================
-
-This is the file that, in the eventual autoresearch harness, plays the role of
-``prepare.py``'s ``evaluate_bpb``: it is the *frozen, ungameable* objective.
-A methodology variant is good if and only if it scores well here, against
-*known* planted truth -- never against a real-data discovery count.
-
-Two regimes:
-
-* **Signal runs** (rewiring planted): the headline numbers are sensitivity
-  (recall of planted rewired genes at a fixed FDR) and AUROC of the per-gene
-  rewiring score.
-* **Null runs** (no rewiring planted): every gene is a true negative, so the
-  fraction of genes called significant *is* the empirical false-positive rate.
-  A trustworthy method keeps this at or below the nominal FDR level. This is
-  the calibration guard that stops the autoresearch loop from "winning" by
-  inflating its own significance.
-"""
-
 from __future__ import annotations
 
 import numpy as np
@@ -29,14 +8,7 @@ def evaluate(
     truth_mask: np.ndarray,
     alpha: float = 0.10,
 ) -> dict:
-    """Score one method run.
-
-    Parameters
-    ----------
-    result : dict with keys ``score``, ``pvalue``, ``qvalue`` (per gene).
-    truth_mask : bool array, True for planted rewired genes.
-    alpha : FDR threshold for the call-based metrics.
-    """
+    """Score one method run against planted truth."""
     truth = np.asarray(truth_mask, dtype=bool)
     score = np.asarray(result["score"], dtype=float)
     qval = np.asarray(result["qvalue"], dtype=float)

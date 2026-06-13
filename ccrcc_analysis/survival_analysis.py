@@ -1,39 +1,3 @@
-"""
-survival_analysis.py  --  does the silent-shifter network state predict outcome?
-================================================================================
-
-The decisive test of the silent shifters of ccRCC aggressiveness. A frozen
-60-gene set (silent shifters in 3/3 TCGA aggressiveness contrasts) defines a
-per-patient network score; we ask whether that score predicts survival in
-TCGA KIRC, on top of grade and stage.
-
-FROZEN-SCORE GUARANTEE
-----------------------
-* The 60 genes were fixed by the grade/stage/concordant contrasts BEFORE any
-  survival data was touched. They are not reselected here.
-* The score is a fixed computation: per-patient LIONESS-style node strength
-  over the 60 genes (mean of per-gene z-scores). No survival-driven tuning,
-  no sign flipping, no threshold search.
-* Survival is only ever the OUTCOME, never an input to the score.
-
-Score definition
------------------
-Per patient i, single-sample network node strength is the fast LIONESS
-estimate |z_i[g]| * sum_{h in skeleton(g)} |z_i[h]|, on the shared top-k
-skeleton built from tumour samples. The patient score is the mean, over the
-60 silent-shifter genes, of that node strength z-scored across patients.
-
-Analyses (overall survival; new-tumour-event-free survival as secondary):
-  * Kaplan-Meier, high vs low score by median split, log-rank test
-  * univariate Cox on the score
-  * multivariable Cox: score + age + sex + grade + stage
-  * nested model comparison: grade-only / stage-only / grade+stage /
-    grade+stage+score  -- concordance index + likelihood-ratio test
-  * bootstrap of the concordance-index gain from adding the score
-
-Usage:  python survival_analysis.py
-"""
-
 from __future__ import annotations
 
 import sys
@@ -61,9 +25,7 @@ def patient_of(barcode: str) -> str:
     return "-".join(str(barcode).split("-")[:3])
 
 
-# ---------------------------------------------------------------------------
-# 1. Frozen 60-gene silent-shifter network score
-# ---------------------------------------------------------------------------
+# Build the frozen network score.
 
 def compute_score():
     npz = np.load(ART / "panel.npz", allow_pickle=True)
@@ -95,9 +57,7 @@ def compute_score():
                          "score": score})
 
 
-# ---------------------------------------------------------------------------
-# 2. Clinical / survival table
-# ---------------------------------------------------------------------------
+# Assemble clinical and survival data.
 
 def build_table(score_df: pd.DataFrame) -> pd.DataFrame:
     meta = pd.read_csv(ART / "samples.csv")
@@ -141,9 +101,7 @@ def build_table(score_df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-# ---------------------------------------------------------------------------
-# 3. Survival models
-# ---------------------------------------------------------------------------
+# Fit survival models and validation metrics.
 
 def cox(df, cols, dur="os_time", evt="os_event"):
     d = df[cols + [dur, evt]].dropna()
@@ -168,12 +126,7 @@ def lr_test(m_full, m_red):
 
 
 def bootstrap_cindex_gain(df, n_boot=300, seed=0):
-    """Out-of-bag bootstrap of the C-index gain from adding the score.
-
-    Each replicate fits the clinical and clinical+score models on the in-bag
-    sample and scores both on the held-out (OOB) patients -- so this is an
-    honest, optimism-corrected estimate of the score's added value.
-    """
+    """Estimate C-index gain with out-of-bag bootstrap evaluation."""
     rng = np.random.default_rng(seed)
     cov = ["age", "sex_male", "grade_high", "stage_high"]
     d = df[cov + ["score_z", "os_time", "os_event"]].dropna().reset_index(

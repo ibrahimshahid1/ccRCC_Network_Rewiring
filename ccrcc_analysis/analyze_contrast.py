@@ -1,21 +1,3 @@
-"""
-analyze_contrast.py  --  run the frozen methodology on a real ccRCC contrast.
-
-Applies the autoresearch-optimised silent-shifter detector
-(methodology_benchmark/methodology.py) to TCGA KIRC, for one contrast:
-
-    stage         indolent  = AJCC Stage I/II      aggressive = Stage III/IV   (tumour only)
-    grade         indolent  = histologic G1/G2     aggressive = G3/G4          (tumour only)
-    concordant    indolent  = G1/G2 AND Stage I/II aggressive = G3/G4 AND III/IV
-                  (discordant cases excluded -- sensitivity analysis)
-    tumor_normal  group0 = normal-adjacent         group1 = primary tumour     (positive control)
-
-A "silent shifter" = a gene significantly rewired in the co-expression network
-between the two groups, yet NOT differentially expressed (DE q > DE_ALPHA).
-
-Usage:  python analyze_contrast.py <contrast> [--n-perm N]
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -33,10 +15,7 @@ import methodology as M  # noqa: E402
 
 
 def build_contrast(meta: pd.DataFrame, contrast: str):
-    """Return (mask, labels, name0, name1) for the requested contrast.
-
-    labels: 0 = indolent/normal group, 1 = aggressive/tumour group.
-    """
+    """Return group masks and labels for a named contrast."""
     tumor = meta["sample_type"].to_numpy() == "tumor"
     stage = meta["stage"].fillna("")
     low_stage = stage.isin(["Stage I", "Stage II"]).to_numpy()
@@ -116,7 +95,7 @@ def main() -> None:
 
     n_ss = int(res["call"].sum())
     print(f"  rewired genes (q<={M.FDR_ALPHA}): {int(rewired.sum())}")
-    print(f"  SILENT SHIFTERS (rewired & not DE): {n_ss}")
+    print(f"  SILENT SHIFTERS (rewired & expression-equivalent): {n_ss}")
     print(f"  elapsed: {time.time()-t:.0f}s   ->  {dest}")
     if n_ss:
         top = out[out["silent_shifter"]].head(20)

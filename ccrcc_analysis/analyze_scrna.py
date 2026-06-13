@@ -1,25 +1,3 @@
-"""
-analyze_scrna.py  --  single-cell malignant-transformation rewiring.
-====================================================================
-
-Runs the rewiring methodology on real single-cell ccRCC data (GSE159115):
-co-expression network rewiring between malignant ccRCC cells and normal
-proximal-tubule cells -- the cell of origin. Because each group is a PURE cell
-population, there is no cell mixture and no composition confound: this is the
-analysis the bulk work structurally could not do.
-
-Two layers (resumable -- each run is cached, a couple per invocation):
-  * pooled    -- malignant cells (subsampled) vs normal-PT cells. The
-                 silent-shifter ranking is robust; the cell-level permutation
-                 p-values are optimistic (cells within a patient are not
-                 independent), so the pooled call is read as prioritisation.
-  * per-patient -- each of the 7 ccRCC patients' malignant cells vs the
-                 normal-PT pool. Recurrence across patients is the honest
-                 evidence, the single-cell analogue of cross-cohort replication.
-
-Usage:  python analyze_scrna.py        (re-run until it prints the summary)
-"""
-
 from __future__ import annotations
 
 import sys
@@ -47,13 +25,7 @@ def _residualize(X, T):
 
 
 def run_one(Xn, Xm, Tn, Tm, seed):
-    """normal-PT (label 0) vs malignant (label 1) rewiring.
-
-    Per-cell confound covariates are regressed out first -- the single-cell
-    analogue of composition adjustment. Four covariates: log total-UMI, log
-    gene-count, mito fraction (basic scRNA QC), and the translation-program
-    score (mean ribosomal-protein expression -- the global cell-state axis
-    that otherwise dominates single-cell co-expression)."""
+    """Compare normal-PT and malignant cells after technical residualization."""
     X = np.vstack([Xn, Xm])
     T = np.vstack([Tn, Tm])
     Tt = np.column_stack([np.log1p(T[:, 0]), np.log1p(T[:, 1]),

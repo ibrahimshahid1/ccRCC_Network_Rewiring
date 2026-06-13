@@ -1,41 +1,3 @@
-"""
-Synthetic cell-mixture simulator (pseudobulk with planted rewiring).
-====================================================================
-
-FROZEN harness code -- the autoresearch agent must not edit it.
-
-This replaces the earlier latent-factor simulator with a genuine **cell
-mixture**, mirroring the RRRM-2 deconvolution / pseudobulk-test design: each
-bulk sample is a proportion-weighted sum of cell-type-specific expression
-profiles. This is what makes the harness able to test a deconvolution-anchored
-methodology against ground truth.
-
-Structure
----------
-* ``n_cell_types`` compartments; compartment 0 is **malignant**.
-* The **planted rewiring lives in the malignant compartment**: two gene modules
-  co-expressed in condition A and decorrelated in B, mean- and variance-matched
-  (the genuine silent-shifter signal).
-* Non-malignant compartments (immune / stromal / endothelial) carry only their
-  cell-type identity profile plus noise.
-* Per sample, cell-type **proportions** are drawn from a Dirichlet whose mean
-  differs between conditions -- this is the cell-composition confound (e.g. a
-  shift in tumour purity / immune content between groups).
-* The observed bulk matrix is ``X = sum_c proportion_c * compartment_c``.
-
-Ground-truth gene classes
--------------------------
-* ``truth_mask``        -- planted rewired genes (malignant-compartment).
-* ``de_mask``           -- malignant-compartment mean shift (loud DE).
-* ``composition_mask``  -- marker genes of non-malignant compartments; these
-                           co-vary with the (condition-shifted) proportions and
-                           so look rewired in bulk without any regulation.
-
-``reference`` (n_cell_types x n_genes) holds the cell-type mean profiles -- the
-analogue of a single-cell reference for deconvolution. A ``null`` mode plants no
-rewiring (confounders stay).
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -78,8 +40,7 @@ class SimData:
 
 def _malignant_compartment(n, G, mu, bg_assign, n_bg, bg_loading,
                            rw_members, rw_loading, rng):
-    """Malignant-cell expression: identity profile + background modules +
-    (condition-specific) rewired modules + private noise."""
+    """Generate malignant-cell expression with planted module structure."""
     bg_factors = rng.standard_normal((n, n_bg))
     rw_factor = rng.standard_normal((n, 1))
     rw_load = np.zeros(G)

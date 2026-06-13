@@ -1,46 +1,10 @@
-"""
-methodology.py  --  THE SINGLE AGENT-EDITABLE FILE
-==================================================
-
-Analogue of ``train.py`` in Karpathy's autoresearch repo. The autoresearch loop
-edits this file (and only this file) to raise ``benchmark.py``'s
-``benchmark_score`` while keeping the calibration gates green.
-
-It detects SILENT SHIFTERS: genes whose co-expression network neighbourhood is
-rewired between two conditions while their expression level is unchanged.
-
-The silent-shifter definition is the redefined, rigorous one:
-
-  rewired      -- the per-gene rewiring statistic is significant under a
-                  label-permutation null (BH-FDR q <= FDR_ALPHA), computed
-                  AFTER composition adjustment (see below);
-
-  expression-  -- a two-one-sided-test (TOST) of equivalence POSITIVELY
-  equivalent      establishes that the gene's expression change lies within a
-                  fixed biological margin EQUIV_MARGIN (equivalence p <=
-                  EQUIV_ALPHA). This replaces the old "DE test not significant"
-                  filter, which was sample-size unstable (it accepted whatever
-                  the DE test was too weak to catch). TOST is a positive claim
-                  and is conservative -- not anti-conservative -- at small n.
-
-Composition adjustment: bulk-tissue co-expression is confounded by differences
-in cell-type mixture between groups (tumour purity, stromal/immune content).
-``remove_components`` regresses out the leading sample-space components of the
-pooled expression, which carry the mixture axis, so the rewiring statistic
-reflects regulatory rewiring rather than a mixture artifact. The number of
-components removed (N_COMPONENTS_REMOVED) is a knob the loop tunes against the
-benchmark's composition gate.
-"""
-
 from __future__ import annotations
 
 import numpy as np
 from scipy import stats
 from scipy.optimize import nnls
 
-# ==========================================================================
-# KNOBS  --  the autoresearch loop tunes these (and the code below)
-# ==========================================================================
+# Method configuration.
 STATISTIC = "edge_sum"        # "edge_sum" | "lioness" | "spectral"
 SKELETON = "pooled"           # "pooled" | "condition_union"
 TOPK = 120                    # skeleton neighbours kept per gene
@@ -65,9 +29,7 @@ def get_knobs() -> dict:
         "BMIND_SHRINKAGE", "FDR_ALPHA", "EQUIV_MARGIN", "EQUIV_ALPHA")}
 
 
-# --------------------------------------------------------------------------
-# Helpers
-# --------------------------------------------------------------------------
+# Statistical helpers.
 
 def standardize(X: np.ndarray) -> np.ndarray:
     Xc = X - X.mean(axis=0, keepdims=True)
@@ -134,14 +96,7 @@ def _maybe_center(X: np.ndarray, labels: np.ndarray) -> np.ndarray:
 
 
 def remove_components(X: np.ndarray, k: int) -> np.ndarray:
-    """Composition adjustment: regress out the top-k sample-space components.
-
-    Bulk-tissue cell-mixture variation is a leading axis of expression
-    covariation; projecting it out leaves a residual whose co-expression
-    reflects within-state regulation rather than the mixture. Done on the
-    pooled matrix (label-independent), so it does not bias the permutation
-    null.
-    """
+    """Regress out the top sample-space components."""
     if k <= 0:
         return X
     Xc = X - X.mean(axis=0, keepdims=True)
@@ -152,8 +107,7 @@ def remove_components(X: np.ndarray, k: int) -> np.ndarray:
 
 
 def estimate_proportions(X: np.ndarray, reference: np.ndarray) -> np.ndarray:
-    """Per-sample cell-type proportions by non-negative least squares against a
-    cell-type reference -- the deconvolution step (MuSiC/CIBERSORT in spirit)."""
+    """Estimate cell-type proportions with non-negative least squares."""
     Rt = reference.T                                  # (genes, cell_types)
     P = np.zeros((X.shape[0], reference.shape[0]))
     for i in range(X.shape[0]):
@@ -164,20 +118,7 @@ def estimate_proportions(X: np.ndarray, reference: np.ndarray) -> np.ndarray:
 
 
 def adjust_composition(X: np.ndarray, reference) -> np.ndarray:
-    """Composition control. Returns a mean-centred, composition-adjusted matrix.
-
-    "pca"         -- regress out the top sample-space components (blind).
-    "proportions" -- deconvolve per-sample cell-type proportions against the
-                     reference, then regress those proportions out (removes the
-                     linear composition axis).
-    "deconvolve"  -- the deconvolution-anchored adjustment: estimate
-                     proportions, subtract the non-target compartments'
-                     contribution, and divide by the target-compartment
-                     proportion to RECOVER the target (malignant) compartment's
-                     expression. Rewiring is then detected within that
-                     compartment, where there is no mixture left to confound it.
-    "none"        -- centre only.
-    """
+    """Return a mean-centered, composition-adjusted matrix."""
     Xc = X - X.mean(axis=0, keepdims=True)
     if COMPOSITION_ADJUST == "none":
         return Xc
@@ -196,15 +137,7 @@ def adjust_composition(X: np.ndarray, reference) -> np.ndarray:
         recovered = (X - nonmalig) / p_target              # target compartment
         return recovered - recovered.mean(axis=0, keepdims=True)
     if COMPOSITION_ADJUST == "bmind":
-        # bMIND-style high-resolution deconvolution. Closed-form linear-Gaussian
-        # posterior mean for the target compartment: a prior centred on the
-        # reference profile regularises the per-sample estimate, which is what
-        # the naive "deconvolve" lacked. With prior e ~ N(mu, tau^2 I) and
-        # noise sigma^2, the posterior weight on the bulk residual is
-        #   w_i = p_target,i / (||p_i||^2 + lambda),  lambda = sigma^2 / tau^2.
-        # lambda -> 0 recovers the (noise-amplifying) naive estimate; large
-        # lambda shrinks the estimate to the reference. BMIND_SHRINKAGE is
-        # lambda and is tuned by the loop.
+        # Shrink the target-compartment residual toward its reference profile.
         P = estimate_proportions(X, reference)
         resid = X - P @ reference                          # bulk minus prior mean
         pnorm2 = (P ** 2).sum(axis=1, keepdims=True)
@@ -214,9 +147,7 @@ def adjust_composition(X: np.ndarray, reference) -> np.ndarray:
     raise ValueError(f"unknown COMPOSITION_ADJUST: {COMPOSITION_ADJUST!r}")
 
 
-# --------------------------------------------------------------------------
-# Expression-change tests (on the ORIGINAL expression)
-# --------------------------------------------------------------------------
+# Expression-change tests use the original expression matrix.
 
 def _welch(X, labels):
     A, B = X[labels == 0], X[labels == 1]
@@ -238,14 +169,7 @@ def differential_expression(X, labels) -> np.ndarray:
 
 
 def equivalence_pvalue(X, labels, margin) -> np.ndarray:
-    """TOST equivalence p-value per gene.
-
-    Tests whether the expression difference lies within +/- margin. A small
-    value POSITIVELY establishes the gene is expression-equivalent. Unlike
-    "DE test not significant", this is sample-size stable: more data makes the
-    call more confident, and small n is conservative (will not declare
-    equivalence without evidence).
-    """
+    """Compute per-gene TOST equivalence p-values."""
     d, se, df = _welch(X, labels)
     t_low = (d + margin) / se          # H0: d <= -margin
     t_high = (d - margin) / se         # H0: d >= +margin
@@ -254,9 +178,7 @@ def equivalence_pvalue(X, labels, margin) -> np.ndarray:
     return np.maximum(p_low, p_high)
 
 
-# --------------------------------------------------------------------------
-# Rewiring statistics
-# --------------------------------------------------------------------------
+# Rewiring statistics.
 
 def _condition_corrs(X, labels):
     CA = corr_matrix(X[labels == 0])
@@ -324,19 +246,9 @@ def _compute_stat(X, labels, skel, precomp) -> np.ndarray:
     raise ValueError(f"unknown STATISTIC: {STATISTIC!r}")
 
 
-# --------------------------------------------------------------------------
-# Main entry point
-# --------------------------------------------------------------------------
-
 def run_methodology(X: np.ndarray, labels: np.ndarray, seed: int = 0,
                     reference: np.ndarray | None = None) -> dict:
-    """Detect silent shifters in a two-condition expression matrix.
-
-    ``reference`` (cell_types x genes) enables the deconvolution-anchored
-    composition adjustment (COMPOSITION_ADJUST="proportions"); on real data it
-    is a single-cell-derived cell-type signature matrix. If absent, the blind
-    PCA adjustment is used.
-    """
+    """Detect silent shifters in a two-condition expression matrix."""
     rng = np.random.default_rng(seed)
 
     # Composition adjustment is on the (label-independent) pooled matrix.

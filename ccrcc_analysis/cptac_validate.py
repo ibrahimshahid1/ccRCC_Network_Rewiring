@@ -1,26 +1,3 @@
-"""
-cptac_validate.py  --  cross-omic validation of the TCGA silent shifters.
-=========================================================================
-
-The silent shifters were discovered in TCGA KIRC as genes whose RNA
-co-expression network rewires with ccRCC aggressiveness while their RNA mean
-expression does NOT change. This script asks, in the independent CPTAC ccRCC
-cohort (matched proteome + phosphoproteome, ~110 tumours):
-
-  Do those silent shifters show grade-associated change at the PROTEIN level,
-  or at the PHOSPHORYLATION level, or neither?
-
-This is the v10 "cross-omic decoupling" question, run with power: RNA network
-rewiring may be a pure-RNA phenomenon, may translate to protein abundance, or
-may resolve at phosphorylation.
-
-Test: within the TCGA 1200-gene panel, are the silent shifters enriched (vs the
-non-silent-shifter panel genes) among proteins / phosphosites that differ by
-histologic grade in CPTAC? Fisher's exact test.
-
-Usage:  python cptac_validate.py
-"""
-
 from __future__ import annotations
 
 from pathlib import Path
@@ -101,7 +78,7 @@ def fisher(panel_genes, ss_set, diff_set):
 
 
 def main() -> None:
-    # ---- CPTAC grade groups -------------------------------------------------
+    # Define CPTAC grade groups.
     clin = pd.read_csv(CPTAC / "clinical.csv", dtype=str).set_index("Patient_ID")
     grade = clin["histologic_grade"].fillna("").str.extract(r"(G[1-4])")[0]
     low_pat = set(grade[grade.isin(["G1", "G2"])].index)
@@ -109,7 +86,7 @@ def main() -> None:
     print(f"CPTAC grade groups: low(G1/G2)={len(low_pat)}  "
           f"high(G3/G4)={len(high_pat)}")
 
-    # ---- TCGA silent shifters ----------------------------------------------
+    # Load the frozen TCGA silent-shifter set.
     ss = pd.read_csv(ART / "silent_shifters_aggressiveness.csv")
     ss["gene_symbol"] = ss["gene_symbol"].astype(str)
     panel = ss["gene_symbol"].tolist()
@@ -117,7 +94,7 @@ def main() -> None:
     broad = set(ss.loc[ss["recurrence"] >= 2, "gene_symbol"])     # >=2/3
     print(f"TCGA silent shifters: core(3/3)={len(core)}  broad(>=2/3)={len(broad)}")
 
-    # ---- per-omic differential-by-grade test --------------------------------
+    # Test grade differences in each omic layer.
     results = {}
     for omic, fname, n_header in [
         ("protein", "proteomics.csv", 2),
@@ -143,7 +120,7 @@ def main() -> None:
             print(f"[{omic}] {label}: {ss_hit}/{ss_tot} silent shifters are "
                   f"grade-differential  |  Fisher OR={odds:.2f} p={pf:.4f}")
 
-    # ---- per-gene cross-omic table for the core set -------------------------
+    # Write the core-set cross-omic table.
     rows = []
     for g in sorted(core):
         rows.append({

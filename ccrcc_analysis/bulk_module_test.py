@@ -1,25 +1,3 @@
-"""
-bulk_module_test.py  --  do the single-cell modules matter across 600 patients?
-===============================================================================
-
-Step 3 of the integrated design. The single-cell analysis (steps 1-2) found
-the malignant-transformation network transition: a coordinated hypoxia-
-glycolysis module assembles while the proximal-tubule identity neighbourhood
-dissolves. Single cell answered "what is the transition?" with 7 patients.
-
-This script asks whether that transition MATTERS across the ~600-patient TCGA
-KIRC cohort, by converting the two single-cell modules into per-patient
-expression scores and testing their association with grade, stage, driver
-mutations, and overall survival -- adjusted for a tumour-purity proxy
-(the bulk confound this whole project had to learn to respect).
-
-Note on what is and isn't being tested: single cell found a *rewiring*
-(coordination) signal; bulk has one sample per patient and cannot measure
-per-patient coordination, so here the module becomes a MEAN-EXPRESSION score.
-This tests whether the module's expression is clinically relevant -- a
-complementary question, honestly labelled.
-"""
-
 from __future__ import annotations
 
 import sys
@@ -32,7 +10,7 @@ HERE = Path(__file__).resolve().parent
 ART = HERE / "artifacts"
 TCGA = HERE.parent / "ccrcc_data" / "tcga_kirc"
 
-# ---- modules from the single-cell finding -------------------------------
+# Modules and a simple immune/stromal purity proxy.
 HYPOXIA_GLYCOLYSIS = ["HK1", "HK2", "GPI", "PFKL", "PFKP", "ALDOA", "ALDOC",
     "TPI1", "GAPDH", "PGK1", "PGAM1", "ENO1", "ENO2", "PKM", "LDHA", "LDHB",
     "SLC2A1", "SLC16A3", "BNIP3", "BNIP3L", "FAM162A", "CITED2", "SLC3A2"]
@@ -143,7 +121,7 @@ def main() -> None:
         rep.append(assoc(score, "stage_high", "stage I/II vs III/IV"))
     rep.append("")
 
-    # ---- driver mutations ------------------------------------------------
+    # Driver-mutation associations.
     mut, cohort = driver_status()
     df["in_mut_cohort"] = df["patient"].isin(cohort)
     rep.append("## Association with driver mutations (mutant vs wild-type)")
@@ -158,7 +136,7 @@ def main() -> None:
                        f"{m.mean():+.3f} vs {w.mean():+.3f}  p={p:.2e}")
     rep.append("")
 
-    # ---- survival --------------------------------------------------------
+    # Overall-survival associations.
     surv = pd.read_csv(ART / "survival_table.csv")
     sm = surv.set_index(surv.columns[0])
     s = df.set_index("patient")

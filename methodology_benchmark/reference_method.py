@@ -1,37 +1,9 @@
-"""
-Reference network-rewiring method (baseline) + a DE contrast baseline.
-======================================================================
-
-This module provides the *baseline* methodology that the autoresearch harness
-will later try to improve on. It is a fast, self-contained reimplementation of
-the core idea behind the RRRM-2 Phase 2 / Phase 6 pipeline:
-
-    shared top-k co-expression skeleton  ->  per-gene edge-sum rewiring
-    statistic  ->  label-permutation null  ->  BH-FDR q-values.
-
-The statistic matches ``METHODOLOGY.md`` Phase 6: an edge-sum node-rewiring
-score, ``sum(abs(delta_edge))`` over the skeleton edges incident on each gene.
-Calibration comes from permuting the condition labels, exactly as the repo's
-``permutation_bootstrap`` module does.
-
-It deliberately does NOT call the heavy multi-phase R/Python pipeline -- the
-whole point of an autoresearch loop is fast iteration. A method here just maps
-``(X, labels) -> per-gene score, pvalue, qvalue``. Any future variant
-(node2vec embedding displacement, LIONESS single-sample networks, alternative
-FDR schemes) can be registered into ``METHODS`` with the same signature and
-scored by the same benchmark.
-
-Every method returns a dict with keys: ``score``, ``pvalue``, ``qvalue``.
-"""
-
 from __future__ import annotations
 
 import numpy as np
 
 
-# --------------------------------------------------------------------------
-# Small statistical helpers
-# --------------------------------------------------------------------------
+# Statistical helpers.
 
 def corr_matrix(X: np.ndarray) -> np.ndarray:
     """Gene-by-gene Pearson correlation from a (samples x genes) matrix."""
@@ -57,11 +29,7 @@ def bh_fdr(pvals: np.ndarray) -> np.ndarray:
 
 
 def build_skeleton(C: np.ndarray, topk: int) -> np.ndarray:
-    """Shared top-k co-expression skeleton.
-
-    For each gene keep its ``topk`` strongest absolute-correlation partners,
-    then symmetrise by union. Returns a boolean (genes x genes) adjacency.
-    """
+    """Build a symmetric top-k co-expression skeleton."""
     G = C.shape[0]
     topk = int(min(topk, G - 1))
     A = np.abs(C).copy()
@@ -75,9 +43,7 @@ def build_skeleton(C: np.ndarray, topk: int) -> np.ndarray:
     return skel
 
 
-# --------------------------------------------------------------------------
-# Method 1 -- edge-sum node rewiring (the baseline being optimised)
-# --------------------------------------------------------------------------
+# Edge-sum node-rewiring baseline.
 
 def _edge_sum_stat(X: np.ndarray, labels: np.ndarray, skel: np.ndarray) -> np.ndarray:
     """Per-gene edge-sum rewiring statistic: sum |C_A - C_B| over skeleton edges."""
@@ -97,12 +63,7 @@ def node_rewiring(
     n_perm: int = 150,
     seed: int = 0,
 ) -> dict:
-    """Baseline edge-sum node-rewiring test with label-permutation FDR.
-
-    The skeleton is built once from the pooled (label-independent) correlation
-    matrix, so it is identical for the observed split and every permutation --
-    permuting labels therefore tests *rewiring* and nothing else.
-    """
+    """Run edge-sum rewiring with a label-permutation null."""
     rng = np.random.default_rng(seed)
     C_all = corr_matrix(X)
     skel = build_skeleton(C_all, topk)
@@ -116,29 +77,20 @@ def node_rewiring(
         null = _edge_sum_stat(X, perm, skel)
         ge += null >= obs
 
-    # One-sided empirical p-value (the statistic is non-negative; bigger = more
-    # rewired). The +1 is the standard add-one correction.
+    # One-sided empirical p-value with the standard add-one correction.
     pval = (1 + ge) / (1 + n_perm)
     qval = bh_fdr(pval)
     return {"score": obs, "pvalue": pval, "qvalue": qval}
 
 
-# --------------------------------------------------------------------------
-# Method 2 -- differential expression (negative-control contrast)
-# --------------------------------------------------------------------------
+# Differential-expression comparison.
 
 def differential_expression(
     X: np.ndarray,
     labels: np.ndarray,
     **_ignored,
 ) -> dict:
-    """Per-gene Welch t-test of mean expression between conditions.
-
-    Included as a *contrast*: the synthetic data is DE-null, so a correct
-    benchmark should show this method finding essentially nothing. If DE picks
-    up the planted modules, the simulator is leaking mean shifts and the
-    rewiring signal is not cleanly isolated.
-    """
+    """Run per-gene Welch tests between conditions."""
     A = X[labels == 0]
     B = X[labels == 1]
     nA, nB = A.shape[0], B.shape[0]
@@ -158,9 +110,7 @@ def differential_expression(
     return {"score": np.abs(t), "pvalue": pval, "qvalue": qval}
 
 
-# --------------------------------------------------------------------------
-# Registry -- the benchmark scores anything registered here
-# --------------------------------------------------------------------------
+# Methods scored by the sample-size benchmark.
 
 METHODS = {
     "node_rewiring": node_rewiring,           # the baseline to be optimised

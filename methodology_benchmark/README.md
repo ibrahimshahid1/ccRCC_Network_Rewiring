@@ -44,15 +44,17 @@ python benchmark.py            # prints benchmark_score + gate status (~8 s)
 
 Run the autoresearch loop: point a coding agent at `program.md`.
 
-### The gates — why this is not p-hacking
+### Calibration gates
 
 `benchmark_score` (`0.5*AUROC + 0.5*sensitivity` for detecting planted silent
 shifters) is only accepted if **both** gates pass:
 
-* `null_fpr` ≤ 0.10 — on data with nothing rewired, the method must not
+* `null_fpr` <= 0.10 — on data with nothing rewired, the method must not
   manufacture calls.
-* `de_fcr` ≤ 0.10 — loud differentially-expressed genes must not be called as
+* `de_fcr` <= 0.10 — loud differentially-expressed genes must not be called as
   silent shifters (enforces the "silent" half of "silent shifter").
+* `comp_fcr` <= 0.10 — non-malignant marker genes driven by composition shifts
+  must not be called as silent shifters.
 
 A run that fails a gate is INVALID regardless of its score. The only way to
 move the score is to genuinely detect planted rewiring.
@@ -86,11 +88,9 @@ Headline result (baseline edge-sum method, 600-gene panel, FDR 0.10):
   obvious first target for the autoresearch loop.
 * Null false-positive rate ≈ 0 everywhere — the permutation FDR is calibrated.
 
-## Where this is going
+## Current use
 
-Once the autoresearch loop has produced a methodology that is both powerful
-(high `benchmark_score`) and calibrated (gates green), `methodology.py` is
-frozen and applied to real data — TCGA KIRC for discovery (n ≈ 600), CPTAC
-ccRCC for cross-omic validation (matched RNA / proteome / phosphoproteome,
-n ≈ 100–300) — to identify silent shifters of ccRCC aggressiveness. The loop
-never sees that real data.
+The method has been applied to TCGA KIRC, CPTAC ccRCC, and GSE159115. See the
+repository root README for the June 2026 statistical audit, current result
+counts, stale-artifact warnings, and the distinction between development-
+benchmark performance and real-data calibration.

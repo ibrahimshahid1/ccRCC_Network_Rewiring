@@ -1,29 +1,3 @@
-"""
-Benchmark runner -- the sample-size sweep.
-==========================================
-
-Answers the question the RRRM-2 kidney project could never answer about
-itself: *at what per-bin sample size does the network-rewiring methodology
-actually work?*
-
-For each value of ``n_per_bin`` it runs, over several random repeats:
-
-* **signal** simulations (rewiring planted)  -> sensitivity, AUROC, observed FDR
-* **null**   simulations (no rewiring)       -> empirical false-positive rate
-
-and writes a results table (CSV) plus a summary plot (PNG).
-
-Usage
------
-    python run_benchmark.py                       # default sweep
-    python run_benchmark.py --n-list 5 20 100 --repeats 8
-    python run_benchmark.py --quick               # fast smoke test
-
-This runner is method-agnostic: it scores every method registered in
-``reference_method.METHODS``. The autoresearch harness will later iterate on
-the ``node_rewiring`` method while this runner / scorer stay frozen.
-"""
-
 from __future__ import annotations
 
 import argparse

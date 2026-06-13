@@ -1,29 +1,3 @@
-"""
-prep_scrna.py  --  build the single-cell analysis matrices (GSE159115, Bi et al.)
-=================================================================================
-
-Real single-cell ccRCC data. This is the route the bulk work could not take:
-co-expression is computed WITHIN a pure cell population, so there is no cell
-mixture and therefore no composition confound to adjust away.
-
-It assembles two cell populations from the 10x data + the GEO annotations:
-  * malignant   -- "Tumor"-annotated cells from the ccRCC samples (7 patients)
-  * normal_pt   -- "PT-A" proximal-tubule cells from the normal-kidney samples
-                   (proximal tubule is the cell of origin of ccRCC)
-
-The downstream question is the co-expression network rewiring of malignant
-transformation: which genes are rewired between the normal-PT and malignant
-networks while their expression level is unchanged (single-cell silent
-shifters).
-
-Input  (downloaded by ccrcc_data/fetch_scrna_ccrcc.py):
-    ccrcc_data/scrna/GSE159115/h5/*.h5            10x v2 filtered matrices
-    ccrcc_data/scrna/GSE159115/GSE159115_ccRCC_anno.csv.gz
-    ccrcc_data/scrna/GSE159115/GSE159115_normal_anno.csv.gz
-Output:
-    ccrcc_analysis/artifacts/scrna_panel.npz
-"""
-
 from __future__ import annotations
 
 import gzip
@@ -44,8 +18,7 @@ MIN_DETECT_FRAC = 0.10        # gene must be detected in >=10% of cells (each gr
 
 
 def read_10x_h5(path: Path):
-    """Read a CellRanger v2 filtered_gene_bc_matrices h5 -> (cells x genes CSR,
-    barcodes, gene symbols)."""
+    """Read a CellRanger v2 matrix as cells by genes."""
     with h5py.File(path, "r") as f:
         g = f[list(f.keys())[0]]                       # genome group
         mat = sp.csc_matrix(
@@ -71,9 +44,7 @@ def main() -> None:
 
     ccrcc = load_anno("GSE159115_ccRCC_anno.csv.gz")
     normal = load_anno("GSE159115_normal_anno.csv.gz")
-    # cell -> (group, patient, total_UMI, no_genes, pct_MT)
-    # the technical covariates are kept so the analysis can regress out the
-    # per-cell library-size / depth confound.
+    # Map cells to group, patient, and technical covariates.
     want = {}
     for df, grp in [(ccrcc[ccrcc["anno"] == "Tumor"], "malignant"),
                     (normal[normal["anno"] == "PT-A"], "normal_pt")]:
@@ -117,9 +88,7 @@ def main() -> None:
     X = X.multiply(1e4 / lib[:, None]).tocsr()
     X.data = np.log1p(X.data)
 
-    # per-cell translation-program score: mean expression over ribosomal-protein
-    # genes (the global translation/cell-state axis). Saved as a 4th technical
-    # covariate so the analysis can regress it out.
+    # Use mean ribosomal expression as a translation-state covariate.
     ribo_mask = np.array([bool(re.match(r"^(RPL|RPS|MRPL|MRPS)\d", str(s)))
                           for s in symbols0])
     ribo = np.asarray(X[:, ribo_mask].mean(axis=1)).ravel()

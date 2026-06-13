@@ -1,45 +1,43 @@
-# ccrcc_data
+# ccRCC Data
 
-Real clear-cell renal cell carcinoma (ccRCC) data for the silent-shifter-of-
-aggressiveness analysis. **The Cowork sandbox cannot reach the data servers
-(GDC, CPTAC, UCSC Xena are all blocked — only pypi is reachable), so the
-download must be run on a normal machine.**
+Download scripts and local data directories for TCGA KIRC, CPTAC ccRCC, and
+GSE159115. Large cohort files are ignored by Git.
 
-## How to get the data
-
-On your own computer (with internet):
+## Bulk Data
 
 ```bash
-pip install cptac pandas requests
-cd ccrcc_data
-python fetch_ccrcc_data.py
+python -m pip install cptac pandas requests
+python ccrcc_data/fetch_ccrcc_data.py
 ```
 
-This writes:
+This creates:
 
+```text
+ccrcc_data/tcga_kirc/     TCGA RNA, clinical, grade, mutation, and gene map
+ccrcc_data/cptac_ccrcc/   CPTAC clinical, RNA, protein, and phosphoprotein CSVs
 ```
-ccrcc_data/
-  tcga_kirc/      TCGA KIRC — ~600 ccRCC RNA-seq tumours + clinical (grade/stage)
-  cptac_ccrcc/    CPTAC ccRCC — matched transcriptome / proteome / phosphoproteome
+
+TCGA is used for bulk discovery, mutation contrasts, module scoring, and
+survival analysis. CPTAC is used for independent protein and phosphoprotein
+follow-up.
+
+## Single-Cell Data
+
+```bash
+python ccrcc_data/fetch_scrna_ccrcc.py GSE159115
 ```
 
-Then tell Claude the data is ready and it will proceed with the analysis.
+For GSE159115, extract the downloaded raw archive so the 10x HDF5 files are
+available under:
 
-## What each cohort is for
+```text
+ccrcc_data/scrna/GSE159115/h5/
+```
 
-* **TCGA KIRC** — discovery. ~600 tumours is comfortably in the regime where
-  the synthetic benchmark says the network methodology has real power. The
-  indolent-vs-aggressive bins (low vs high tumour grade / stage) become the two
-  conditions for silent-shifter detection.
-* **CPTAC ccRCC** — cross-omic validation. The one cohort with RNA, protein,
-  and phosphoprotein on the *same* tumours, at n ≈ 100–300 — enough to test,
-  with power, whether discovered silent shifters translate to the protein /
-  phospho layers (the v10 manuscript could only do this at n = 20).
+`ccrcc_analysis/prep_scrna.py` also expects the ccRCC and normal annotation
+CSV files in the GSE159115 directory.
 
-## Manual download (if the script's URLs have drifted)
+## Reproducibility Note
 
-* TCGA KIRC — UCSC Xena: <https://xenabrowser.net/datapages/?cohort=GDC%20TCGA%20Kidney%20Clear%20Cell%20Carcinoma%20(KIRC)>
-  Take a gene-expression dataset (STAR TPM or FPKM-UQ) and the clinical/phenotype
-  dataset; drop both into `tcga_kirc/`.
-* CPTAC ccRCC — the `cptac` package (`cptac.Ccrcc()`), or the Proteomic Data
-  Commons portal.
+The URLs and CPTAC package sources are not version-pinned or checksum-verified.
+Record source versions and hashes before using regenerated data for a release.

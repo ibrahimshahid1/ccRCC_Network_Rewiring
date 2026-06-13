@@ -1,24 +1,3 @@
-"""
-cptac_pt_validate.py  --  step 4: protein/phospho support for the PT-identity module.
-=====================================================================================
-
-The single-cell -> bulk arc found that the proximal-tubule-identity module
-(LRP2, CDHR5, SLC22A5, FBP1, GATM, GLYAT, MIOX, CUBN, SLC34A1, ALDOB, PCK1) is
-an independent prognostic signal in TCGA KIRC. This asks whether that module
-has support at the protein layer in CPTAC ccRCC:
-
-  1. coherence  -- do the PT-identity proteins form a positively-correlated
-                   module across tumours (as a real program should)?
-  2. grade      -- is the protein-level PT-identity score lower in high-grade
-                   tumours, matching the RNA direction?
-  3. phospho    -- do PT-identity genes carry grade-associated phosphosites?
-
-This is a fairer cross-omic test than the earlier silent-shifter one: PT-
-identity genes genuinely change expression, so they SHOULD show protein change
-if the biology is real -- unlike silent shifters, which were selected to be
-expression-flat.
-"""
-
 from __future__ import annotations
 
 from pathlib import Path
@@ -52,7 +31,7 @@ def main() -> None:
            f"CPTAC grade groups: low(G1/G2)={len(low)}  high(G3/G4)={len(high)}",
            ""]
 
-    # ---- proteome -------------------------------------------------------
+    # Protein-level coherence and grade association.
     prot = load_cptac(CPTAC / "proteomics.csv", 2)
     tumor = [s for s in prot.index if s in low or s in high]
     P = prot.loc[tumor]
@@ -64,13 +43,13 @@ def main() -> None:
     sub = P[measured]
     z = (sub - sub.mean(0)) / (sub.std(0) + 1e-9)
 
-    # 1. coherence: mean pairwise correlation among the proteins
+    # Mean pairwise correlation among module proteins.
     C = np.corrcoef(z.fillna(0).to_numpy().T)
     iu = np.triu_indices(len(measured), 1)
     rep.append(f"module coherence (mean pairwise protein correlation): "
                f"{np.nanmean(C[iu]):+.3f}")
 
-    # 2. grade association of the protein-level module score
+    # Grade association of the protein-level module score.
     score = z.mean(axis=1)
     lo = score[[s for s in tumor if s in low]]
     hi = score[[s for s in tumor if s in high]]
@@ -90,7 +69,7 @@ def main() -> None:
             arrow = "down" if gh.mean() < gl.mean() else "up"
             rep.append(f"  {g:9s} {arrow} in high grade  p={pg:.2e}")
 
-    # ---- phosphoproteome ------------------------------------------------
+    # Phosphosite grade associations.
     rep.append("\n## Phosphoproteome")
     phos = load_cptac(CPTAC / "phosphoproteomics.csv", 4)
     pt_sites = [c for c in phos.columns if c in PT_IDENTITY]

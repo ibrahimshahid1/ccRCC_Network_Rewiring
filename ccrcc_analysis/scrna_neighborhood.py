@@ -1,28 +1,3 @@
-"""
-scrna_neighborhood.py  --  neighborhood-level biology of malignant transformation.
-==================================================================================
-
-The biological question, not the method question:
-  What network-state transition occurs when a normal proximal-tubule cell
-  becomes a ccRCC malignant cell?
-
-Built on the technically-adjusted single-cell data (GSE159115). For focus genes
-it describes the co-expression NEIGHBOURHOOD in the normal-PT network vs the
-malignant network -- which edges are lost, which are gained, and what biology
-the lost/gained partners belong to. Outputs a biological report, not a metric.
-
-Six parts (per the analysis spec):
- 1. PT-identity genes (LRP2, CDHR5, SLC22A5): lost/gained neighbours + programs.
- 2. HIF/hypoxia genes (BNIP3, BNIP3L, FAM162A, CITED2): gained neighbours and
-    which programs they connect into.
- 3. Glycolysis genes (TPI1, GAPDH, PGAM1, SLC3A2): do they become a coordinated
-    malignant module?
- 4. Honest gene classification: rewired+DE / rewired+equivalent / rewired+
-    ambiguous / ribosomal-technical -- the "silent shifter" label is NOT forced.
- 5. Patient recurrence of key edges and of the glycolysis module (7 patients).
- 6. Synthesis: malignant-transformation network architecture.
-"""
-
 from __future__ import annotations
 
 import re
@@ -130,7 +105,7 @@ def main() -> None:
            "(depth / mito / gene-count / translation-program). "
            f"Neighbourhood = top-{TOPK} absolute-correlation partners.", ""]
 
-    # ---- Parts 1 & 2: focus-gene neighbourhood rewiring -------------------
+    # Compare focus-gene neighborhoods.
     edge_rows = []
     for cls, gene_list in FOCUS.items():
         rep.append(f"## {cls} genes")
@@ -151,14 +126,14 @@ def main() -> None:
                            ("; ".join(f"{k} [{','.join(v)}]"
                                       for k, v in hits.items())
                             if hits else "no curated-program enrichment"))
-            # key edges for patient-recurrence (top gained/lost by |dC|)
+            # Record example gained and lost edges for recurrence summaries.
             for h in list(gained)[:3]:
                 edge_rows.append((g, genes[h], "gained"))
             for h in list(lost)[:3]:
                 edge_rows.append((g, genes[h], "lost"))
         rep.append("")
 
-    # ---- Part 3: glycolysis module coordination --------------------------
+    # Measure glycolysis module coordination.
     gly = [idx[g] for g in PROGRAMS["glycolysis"] if g in idx]
     rep.append("## Glycolysis module coordination")
     rep.append(f"glycolysis genes in panel: {len(gly)}")
@@ -173,7 +148,7 @@ def main() -> None:
     rep.append(f"mean within-module |corr|: normal-PT {coh_n:.3f}  ->  "
                f"malignant {coh_m:.3f}  (delta {coh_m - coh_n:+.3f})")
 
-    # ---- Part 5: patient recurrence (edges + glycolysis module) ----------
+    # Summarize recurrence by tumor patient.
     rep.append("")
     rep.append("## Patient recurrence (7 patients)")
     rep.append("### glycolysis module coordination per patient")
@@ -200,7 +175,7 @@ def main() -> None:
     for g, h, kind, cnt, tot in edge_recur:
         rep.append(f"- {g} -- {h}  ({kind}): recurs in {cnt}/{tot} patients")
 
-    # ---- Part 4: honest gene classification ------------------------------
+    # Classify rewired genes without forcing a silent-shifter label.
     rep.append("")
     rep.append("## Gene classification (silent-shifter label NOT forced)")
     M.COMPOSITION_ADJUST = "none"
@@ -234,7 +209,7 @@ def main() -> None:
     out[rewired].sort_values("rewiring_qvalue").to_csv(
         ART / "scrna_gene_classification.csv", index=False)
 
-    # ---- Part 6: synthesis -----------------------------------------------
+    # Write the biological synthesis.
     rep.append("")
     rep.append("## Synthesis -- malignant-transformation network architecture")
     rep.append(

@@ -1,23 +1,3 @@
-"""
-mutation_specificity.py  --  power-matched, driver-specific silent shifters.
-============================================================================
-
-The raw per-driver run (analyze_mutation_contrast.py) is confounded: VHL and
-PBRM1 have ~155-174 mutant tumours while BAP1 and SETD2 have ~41-46, so their
-rewired-gene counts are not comparable -- more samples simply means more power.
-
-This script fixes that. Every driver is subsampled to a COMMON group size
-(MATCH_N mutant + MATCH_N wild-type), repeated over several seeds; a gene is a
-"matched silent shifter" for a driver if it is called in a majority of
-subsamples. The result is comparable across drivers, so we can ask the real
-question:
-
-  Which silent shifters are DRIVER-SPECIFIC (a regulatory state tied to one
-  driver mutation) versus shared across drivers?
-
-Usage:  python mutation_specificity.py
-"""
-
 from __future__ import annotations
 
 import sys
@@ -34,8 +14,7 @@ import analyze_mutation_contrast as amc  # noqa: E402
 
 MATCH_N = 40          # mutant = wild-type group size for every driver
 SEEDS = [0, 1, 2]     # subsample repeats; majority call across seeds
-M.N_PERM = 100        # lighter null for the subsampled runs (stability comes
-                      # from the majority-of-seeds rule, not from N_PERM)
+M.N_PERM = 100        # majority voting supplies additional run stability
 
 
 def main() -> None:
@@ -51,8 +30,7 @@ def main() -> None:
     mut, cohort = amc.load_mutations()
     in_cohort = np.array([p in cohort for p in patients])
 
-    # Resumable: each driver's matched calls are cached to disk, so the (slow)
-    # subsampling can be spread over several invocations.
+    # Cache each driver so slow subsampling can resume across invocations.
     cache = ART / "_mutcache"
     cache.mkdir(exist_ok=True)
     computed_this_call = 0

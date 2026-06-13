@@ -1,18 +1,3 @@
-"""
-prep_ccrcc.py  --  load TCGA KIRC, build a co-expression gene panel, attach
-metadata. Run once; writes a compact artifact the per-contrast analysis loads.
-
-Input  (downloaded by ccrcc_data/fetch_ccrcc_data.py):
-    ccrcc_data/tcga_kirc/TCGA-KIRC.star_tpm.tsv.gz   genes x samples, log2(tpm)
-    ccrcc_data/tcga_kirc/TCGA-KIRC.clinical.tsv.gz   GDC clinical (has AJCC stage)
-    ccrcc_data/tcga_kirc/KIRC_clinicalMatrix(.gz)    OPTIONAL legacy Xena clinical
-                                                     (has neoplasm_histologic_grade)
-
-Output:
-    ccrcc_analysis/artifacts/panel.npz   X (samples x panel genes), gene_ids, barcodes
-    ccrcc_analysis/artifacts/samples.csv barcode, sample_type, stage, grade
-"""
-
 from __future__ import annotations
 
 import time
