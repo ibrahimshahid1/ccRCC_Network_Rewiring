@@ -140,3 +140,6 @@ ccrcc_analysis/artifacts/_scrnacache/
 
 # Local archive of expanded code commentary.
 CODE_NOTES.md
+
+# Local literature PDFs.
+cancer_texts/
