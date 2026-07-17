@@ -81,6 +81,36 @@ def load_symbol_map() -> dict:
     return dict(zip(pm["ens"], pm["gene"]))
 
 
+def dedup_tumor_keep(meta: pd.DataFrame) -> np.ndarray:
+    """Boolean keep-mask over meta rows: all normals + one tumor row per patient.
+
+    Concern 2 fix. Among a patient's tumor samples, keep the primary-tumor sample
+    with the earliest sample-type/vial code (e.g. '01A' before '01B'; primary '01'
+    before additional-primary '05'). Rows are otherwise treated as independent
+    patients downstream, so collapsing duplicates restores one experimental unit
+    per patient.
+    """
+    m = meta.copy()
+    m["patient"] = m["barcode"].map(lambda b: "-".join(str(b).split("-")[:3]))
+    # the field after the patient barcode, e.g. '01A' / '01B' / '05A'
+    m["svkey"] = m["barcode"].map(
+        lambda b: str(b).split("-")[3] if len(str(b).split("-")) > 3 else "")
+    keep = np.ones(len(m), dtype=bool)
+    tum = m["sample_type"] == "tumor"
+    dropped = []
+    for _, grp in m[tum].groupby("patient"):
+        if len(grp) > 1:
+            keeper = grp.sort_values("svkey").index[0]
+            for i in grp.index:
+                if i != keeper:
+                    keep[i] = False
+                    dropped.append(m.at[i, "barcode"])
+    if dropped:
+        print(f"[prep] de-dup: dropped {len(dropped)} duplicate tumor rows "
+              f"({', '.join(dropped)})")
+    return keep
+
+
 def build_panel(X: pd.DataFrame) -> list[str]:
     """Most-variable expressed genes."""
     mean = X.mean(axis=0)
@@ -96,6 +126,15 @@ def main() -> None:
     ART.mkdir(parents=True, exist_ok=True)
     X = load_expression()
     meta = load_metadata(list(X.index))
+
+    # Concern 2: collapse duplicate tumor samples to one row per patient.
+    keep = dedup_tumor_keep(meta)
+    X = X.iloc[keep]
+    meta = meta.iloc[keep].reset_index(drop=True)
+    print(f"[prep] after de-dup: {X.shape[0]} samples "
+          f"({int((meta['sample_type'] == 'tumor').sum())} tumor, "
+          f"{int((meta['sample_type'] == 'normal').sum())} normal)")
+
     panel = build_panel(X)
 
     symap = load_symbol_map()

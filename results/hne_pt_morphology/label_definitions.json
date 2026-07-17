@@ -1,0 +1,127 @@
+{
+  "created_utc": "2026-07-02T02:51:46.614631Z",
+  "cohort": "TCGA-KIRC (per-patient primary tumor)",
+  "n_patients": 533,
+  "scoring": "per-sample mean of across-sample z-scored log2-TPM (modules.module_score)",
+  "note_fbp1": "FBP1 excluded from the PT axis (robustness control); has no bearing on the image side.",
+  "join_key": "patient barcode (TCGA-XX-XXXX) == GDC case submitter_id for diagnostic slides",
+  "frozen_before_imaging": true,
+  "label_genes": {
+    "pt_identity_no_fbp1": [
+      "LRP2",
+      "CDHR5",
+      "SLC22A5",
+      "GATM",
+      "GLYAT",
+      "MIOX",
+      "CUBN",
+      "SLC34A1",
+      "ALDOB",
+      "PCK1"
+    ],
+    "myeloid_inflammation": [
+      "IL6",
+      "CXCL1",
+      "CXCL2",
+      "CXCL3",
+      "CXCL8",
+      "PTGS2",
+      "IL1B",
+      "CXCL5",
+      "CCL2",
+      "S100A8",
+      "S100A9",
+      "SPP1",
+      "IL1RN"
+    ],
+    "emt": [
+      "VIM",
+      "CD44",
+      "ZEB1",
+      "ZEB2",
+      "SNAI1",
+      "SNAI2",
+      "FN1",
+      "TWIST1"
+    ],
+    "fatty_acid_oxidation": [
+      "CPT1A",
+      "CPT2",
+      "ACADM",
+      "ACADVL",
+      "HADHA",
+      "HADHB",
+      "ACOX1",
+      "EHHADH",
+      "ECI1"
+    ],
+    "hif_target": [
+      "CA9",
+      "VEGFA",
+      "EGLN3",
+      "BNIP3",
+      "BNIP3L",
+      "FAM162A",
+      "DDIT4",
+      "LDHA",
+      "PGK1",
+      "NDRG1",
+      "ADM"
+    ],
+    "vegf_ligand_hypoxia": [
+      "VEGFA",
+      "CA9",
+      "EGLN3",
+      "EGLN1",
+      "ADM",
+      "ANGPTL4",
+      "NDRG1",
+      "DDIT4",
+      "BNIP3"
+    ]
+  },
+  "gene_presence": {
+    "pt_identity_no_fbp1": {
+      "n_requested": 10,
+      "n_present": 10,
+      "missing": []
+    },
+    "myeloid_inflammation": {
+      "n_requested": 13,
+      "n_present": 13,
+      "missing": []
+    },
+    "emt": {
+      "n_requested": 8,
+      "n_present": 8,
+      "missing": []
+    },
+    "fatty_acid_oxidation": {
+      "n_requested": 9,
+      "n_present": 9,
+      "missing": []
+    },
+    "hif_target": {
+      "n_requested": 11,
+      "n_present": 11,
+      "missing": []
+    },
+    "vegf_ligand_hypoxia": {
+      "n_requested": 9,
+      "n_present": 9,
+      "missing": []
+    }
+  },
+  "clinical_columns": [
+    "os_time",
+    "os_event",
+    "age",
+    "sex_male",
+    "grade_high",
+    "stage_high"
+  ],
+  "source": [
+    "artifacts/tcga_module_expr.csv",
+    "artifacts/survival_table.csv"
+  ]
+}

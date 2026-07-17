@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,parskip}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+
+\title{\textbf{Does glycolytic \emph{coordination} precede mean \emph{level}\\
+along the proximal-tubule\,$\to$\,malignant transition?}\\[3pt]
+\large A pre-registered single-cell timing test in ccRCC (GSE159115) --- negative result}
+\author{Ibrahim Shahid}
+\date{July 2026}
+
+\begin{document}
+\maketitle
+
+\section{Question and why it escapes the information bound}
+At the patient level, glycolytic co-expression \emph{coordination} (mean within-module
+$|\text{corr}|$) is higher in malignant cells than in normal proximal tubule (PT)
+(7/7 patients, exact $p=0.008$). This raises a question with a \emph{direction}: along the
+PT$\to$malignant transition, does the second moment (glycolytic coordination $C_S$) shift
+\emph{before} the first moment (glycolytic mean level $\mu_S$)?
+
+This is not bounded by the data-processing inequality of the companion note
+(\texttt{network\_information\_bound.tex}): there is \emph{no external label $Y$}. We compare
+two functionals of the same $X$ --- a first moment and a second moment --- to each other, as a
+function of a differentiation coordinate. A lead/lag between them is a statement about the
+\emph{shape of how} $P(X)$ \emph{evolves}, and is invisible to any expression-only/DE analysis,
+which only ever sees $\mu_S$. If real, it is a new observable rather than a reparameterization
+of expression.
+
+\section{Design (honest-by-construction)}
+Each choice neutralizes a known failure mode.
+\begin{itemize}
+\item \textbf{Orthogonal clock.} Differentiation coordinate $u\in[0,1]$ ($u{=}1$ most
+dedifferentiated) $=$ PT-identity score on 9 PT genes that are \emph{disjoint} from the 12
+glycolysis genes, so the clock is not conditioned on the glycolytic first or second moment.
+(RNA velocity was unavailable: no spliced/unspliced counts.)
+\item \textbf{Second-moment estimator asymmetry.} Equal-cell-count sliding windows
+($K{=}800$ cells, step $400$, $26$ windows) match the bias/variance of the second moment
+across the trajectory --- otherwise a spurious lead can be manufactured by window-dependent
+cell density (Prop.~1 of the companion note).
+\item \textbf{Two convergent lead metrics.} $\Delta = u_{1/2}(C_S) - u_{1/2}(\mu_S)$ on
+min--max normalized curves, and the threshold-free
+$\mathrm{Area}=\overline{\big(C_S^{\text{norm}}-\mu_S^{\text{norm}}\big)}$.
+Coordination leads $\iff \Delta<0$ and $\mathrm{Area}>0$.
+\item \textbf{Nulls.} Null-A shuffles each gene within a window (kills coordination, preserves
+marginals) to confirm coordination is real; Null-B permutes the clock across cells (destroys
+the trajectory) to test timing significance.
+\item \textbf{Specificity.} $100$ size-matched random gene sets, plus OXPHOS and EMT.
+\item \textbf{Units.} Patient/donor bootstrap and leave-one-unit-out (7 malignant patients,
+3 normal donors; tumor status is confounded with donor --- descriptive/hypothesis-generating).
+\end{itemize}
+
+\section{Results}
+Coordination itself \emph{is} real and rises along the transition (Null-A: observed $C_S$ range
+$[0.07,0.23]$ vs.\ shuffled $[0.027,0.029]$). But the apparent lead does not survive:
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Test & Statistic & Reading \\
+\midrule
+Point estimate & $\Delta=-0.056$,\ \ $\mathrm{Area}=+0.073$ & nominally a small lead \\
+Specificity (vs.\ random) & glyc at \textbf{46th percentile}; random $\mathrm{Area}=+0.072\pm0.146$ & \textbf{not specific} \\
+Null-B (clock permuted) & $p(\mathrm{Area})=0.203$,\ \ $p(\Delta)=0.339$ & not significant \\
+Patient bootstrap & $\mathrm{Area}$ 95\% CI $[-0.267,+0.325]$; $>0$ in 65\% & unstable \\
+Leave-one-unit-out & $\mathrm{Area}\in[-0.055,+0.185]$ & sign-flips \\
+Biological control & OXPHOS $\mathrm{Area}=+0.070$ & same as glycolysis \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The decisive line is specificity: a \emph{random} 12-gene set produces the same
+$\mathrm{Area}\approx+0.07$ on this clock, so the nominal lead is a generic property of the
+estimator/clock, not glycolysis biology. Without that control the value would have looked like
+a real lead.
+
+\begin{center}
+\includegraphics[width=0.86\textwidth]{scrna_coordination_timing.png}
+\end{center}
+
+\section{Verdict and scope}
+\textbf{The coordination-before-level lead is not supported in this cohort.} Glycolytic
+coordination rises across the PT$\to$malignant transition, but its \emph{timing relative to the
+mean} is not resolvable: the effect is non-specific, non-significant against clock permutation,
+and unstable across patients. This is the DPI-safe question answered honestly in the negative;
+it should not be built upon.
+
+\emph{Scope.} This is ``not supported here,'' not a universal disproof. The cross-donor
+confound (tumor vs.\ normal $\equiv$ 7 patients vs.\ 3 donors), the sparse middle of the
+transition, and the absence of a velocity clock all cap resolution. A cohort with genuine
+intermediate cell states, or spliced/unspliced counts for a velocity-based clock, could revisit
+the question with real power.
+
+\end{document}

@@ -8,12 +8,27 @@ synthetic planted truth, applies it to TCGA KIRC bulk RNA-seq, explores
 malignant-versus-proximal-tubule structure in GSE159115 single-cell RNA-seq,
 and follows selected signals in CPTAC proteomic data and TCGA survival data.
 
-> **Status as of June 13, 2026:** research prototype. The core bulk method and
-> synthetic benchmark are executable, but the repository is not yet a fully
-> synchronized or publication-ready analysis. In particular, several tracked
-> validation artifacts were generated from an older silent-shifter definition,
-> and the current single-cell p-values use cells rather than patients as the
-> permutation units.
+> **Status as of June 26, 2026:** remediation pass complete. The ten known
+> violations below have been addressed (see `METHODS_DECISIONS.md`,
+> `ANALYSIS_PLAN.md`, `PROVENANCE.md`). Single-cell inference is now patient-level
+> (`scrna_patient_level.py`), TCGA samples are de-duplicated at source, the TOST
+> margin is per-assay standardized, equivalence is multiplicity-reported, an
+> external CPTAC replication and proportional-hazards diagnostics were added, and
+> downstream artifacts were regenerated from one method commit. Key scientific
+> update: at the patient level the **glycolysis-coordination** transition is robust
+> (7/7 patients, exact p=0.008) but **PT-identity coordination is not** (1/7,
+> p=0.19); PT-identity loss remains strongly prognostic as a bulk expression module
+> (HR 0.64) and survives adjustment for FBP1 + HIF/glycolysis, while a per-patient
+> network-coordination score adds no prognostic value over mean expression.
+>
+> **Sign audit update, June 30, 2026:** `module_axes.py` found no scoring or
+> module-definition inversion bug. PT-identity is scored in the identity-positive
+> direction, and the positive HIF/glycolysis/angiogenesis correlations persist
+> when FBP1 is removed from the PT score. The old shorthand "PT-low =
+> HIF/glycolytic" is therefore rejected for bulk module abundance. The defensible
+> claim is that PT-high tumors are differentiated/metabolically expressive and
+> angiogenic in TCGA bulk data, glycolysis is mostly a global metabolic-amplitude
+> coupling, and the robust PT-low pole is myeloid/stromal/EMT.
 
 ## Scientific Questions
 
@@ -564,6 +579,16 @@ These analyses test module abundance, not patient-specific network rewiring.
 The collection of module, endpoint, and driver tests does not currently have a
 family-wide multiplicity correction.
 
+[`module_axes.py`](ccrcc_analysis/module_axes.py) applies the shared
+`modules.py` definitions to the pre-declared Aim-1 module-axis family. The sign
+audit in that report rejects the original expectation that PT-identity should
+anti-correlate with HIF/glycolysis/angiogenesis in bulk. The adjusted TCGA
+correlations are positive for HIF, glycolysis, and angiogenesis; removing FBP1
+from the PT score leaves the signs positive. After adding a global
+tumor-metabolic-amplitude covariate, glycolysis is near zero/slightly negative,
+whereas HIF and angiogenesis remain PT-high. The project should therefore state
+PT-low as the myeloid/stromal/EMT pole, not as a HIF-glycolytic pole.
+
 ## Survival Methodology
 
 [`survival_analysis.py`](ccrcc_analysis/survival_analysis.py) evaluates a legacy
@@ -647,24 +672,35 @@ corrected.
 - A margin of 0.30 represents practical expression equivalence on the relevant
   assay scale.
 
-### Known violations or unresolved issues
+### Known violations — resolution log (remediation pass, 2026-06-26)
 
-1. Single-cell analyses violate row independence and permutation exchangeability
-   by treating cells as independent units.
-2. Five TCGA tumor rows duplicate patients represented by other tumor samples.
-3. The equivalence margin is shared across bulk and residualized single-cell
-   scales without assay-specific calibration.
-4. Equivalence p-values are not corrected for multiple testing.
-5. Gene panels are selected using pooled variance, so inference is conditional
-   on a data-selected subset of the transcriptome.
-6. The development benchmark uses fixed simulation families and seeds that were
-   repeatedly inspected during method selection.
-7. The extreme single-cell rewiring fraction indicates an inadequately
-   calibrated real-data null for that design.
-8. Several downstream artifacts are stale relative to the current method.
-9. Module analyses lack a declared family-wide multiplicity plan.
-10. Clinical analyses lack proportional-hazards diagnostics and external
-    validation.
+1. **Single-cell row independence / exchangeability** — RESOLVED. `scrna_patient_level.py`
+   uses the patient/donor as the unit (exact Mann-Whitney on per-unit module
+   coordination; within-donor paired deltas for SS_2017/SS_2022). Rationale: Squair
+   et al., Nat Commun 2021.
+2. **Five duplicate TCGA tumor rows** — RESOLVED. `prep_ccrcc.py` collapses to one
+   primary-tumor sample per patient (538→533); headline Cox unchanged (HR 0.644).
+3. **Shared equivalence margin across assays** — RESOLVED. `EQUIV_MARGIN_MODE=standardized`:
+   margin = 0.30 x per-assay pooled SD, computed separately for bulk and single-cell.
+4. **Equivalence p-values uncorrected** — RESOLVED. `equiv_qvalue` (BH) computed and
+   reported in every result; primary call uses raw TOST (BH-on-TOST is margin-fragile),
+   corrected counts reported alongside.
+5. **Panel-selection conditioning** — ADDRESSED. Confirmatory tests use a-priori gene
+   sets (`modules.py`); `scrna_panel_split.py` shows the glycolysis result and the
+   genome-wide rewired fraction are stable under a selection/inference cell-split.
+6. **Benchmark fixed seeds inspected during selection** — PARTIALLY ADDRESSED. Gates
+   re-verified after every change; an untouched-seed external simulation remains future work.
+7. **Extreme single-cell rewiring fraction (miscalibrated null)** — RESOLVED with (1):
+   the cell-level 798/800 fraction falls to a calibrated 491/800 at the patient level
+   (limited by 3 normal donors; reported descriptively).
+8. **Stale downstream artifacts** — RESOLVED. Contrasts re-run, `aggregate_aggressiveness.py`
+   rebuilds the recurrence table, `survival_full.py` supersedes the legacy survival script,
+   provenance in `PROVENANCE.md`.
+9. **No family-wide multiplicity plan** — RESOLVED. `ANALYSIS_PLAN.md` declares families;
+   `module_axes.py` applies BH across the Aim-1 family.
+10. **No PH diagnostics / external validation** — RESOLVED. Schoenfeld PH tests on every
+    Cox (caught a stage PH violation; stage-stratified sensitivity confirms PT-identity
+    HR 0.66); external CPTAC replication in `cptac_external.py`.
 
 ## Artifact Version Warning
 

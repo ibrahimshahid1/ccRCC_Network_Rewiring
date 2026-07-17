@@ -1,0 +1,21 @@
+# ccRCC_Network_Rewiring — Python dependencies
+#
+# IMPORTANT: use Python 3.10–3.13 (recommended: 3.12). These pins have prebuilt
+# wheels for 3.10–3.13 only. On Python 3.14 pip falls back to compiling SciPy
+# from source (needs OpenBLAS/gfortran) and fails. Build the venv explicitly:
+#   python3.12 -m venv .venv && source .venv/bin/activate
+#   pip install --upgrade pip && pip install -r requirements.txt
+
+# --- Core analysis pipeline (required by run_all.py and all canonical scripts) ---
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+lifelines==0.30.0
+matplotlib==3.10.9
+
+# --- Data fetch / preprocessing only ---
+# Needed solely to regenerate inputs from raw sources (fetch_*.py, prep_scrna.py).
+# Not required if ccrcc_data/* and artifacts/*.npz are already present.
+h5py>=3.10
+requests>=2.31
+cptac>=1.5.13

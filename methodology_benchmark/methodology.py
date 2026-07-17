@@ -17,8 +17,16 @@ MALIGNANT_INDEX = 0           # which reference row is the compartment of intere
 BMIND_SHRINKAGE = 1.0         # Bayesian prior strength for COMPOSITION_ADJUST="bmind"
 N_COMPONENTS_REMOVED = 3      # leading components removed when COMPOSITION_ADJUST="pca"
 FDR_ALPHA = 0.10              # rewiring BH-FDR threshold for a "rewired" call
-EQUIV_MARGIN = 0.30           # expression-equivalence margin (log2 / SD units)
+EQUIV_MARGIN = 0.30           # absolute expression-equivalence margin (legacy mode)
+EQUIV_MARGIN_MODE = "standardized"  # "standardized" (per-assay SD units) | "absolute"
+EQUIV_SESOI = 0.30            # standardized smallest-effect-of-interest (SD units)
 EQUIV_ALPHA = 0.05            # TOST significance for "expression-equivalent"
+EQUIV_MULTIPLICITY = "none"   # call uses raw TOST; equiv_qvalue (BH) always reported
+#   Concern 4: equiv_qvalue is computed and reported in every result. The primary
+#   call uses raw TOST because BH-on-TOST is highly margin-sensitive (a tighter
+#   per-assay margin can zero out every equivalence call); analyses report the
+#   equivalent-gene count under BOTH raw and BH so the more conservative,
+#   multiplicity-corrected count is always visible.
 
 
 def get_knobs() -> dict:
@@ -26,7 +34,8 @@ def get_knobs() -> dict:
     return {k: globals()[k] for k in (
         "STATISTIC", "SKELETON", "TOPK", "N_PERM", "EMBED_DIM", "USE_FISHER_Z",
         "CENTER_WITHIN_CONDITION", "COMPOSITION_ADJUST", "N_COMPONENTS_REMOVED",
-        "BMIND_SHRINKAGE", "FDR_ALPHA", "EQUIV_MARGIN", "EQUIV_ALPHA")}
+        "BMIND_SHRINKAGE", "FDR_ALPHA", "EQUIV_MARGIN", "EQUIV_MARGIN_MODE",
+        "EQUIV_SESOI", "EQUIV_ALPHA", "EQUIV_MULTIPLICITY")}
 
 
 # Statistical helpers.
@@ -168,11 +177,35 @@ def differential_expression(X, labels) -> np.ndarray:
     return bh_fdr(p)
 
 
-def equivalence_pvalue(X, labels, margin) -> np.ndarray:
-    """Compute per-gene TOST equivalence p-values."""
+def _pooled_within_sd(X, labels) -> np.ndarray:
+    """Per-gene pooled within-condition standard deviation."""
+    A, B = X[labels == 0], X[labels == 1]
+    nA, nB = A.shape[0], B.shape[0]
+    vA, vB = A.var(0, ddof=1), B.var(0, ddof=1)
+    pooled_var = ((nA - 1) * vA + (nB - 1) * vB) / max(nA + nB - 2, 1)
+    return np.sqrt(np.maximum(pooled_var, 0.0))
+
+
+def equivalence_margin(X, labels) -> np.ndarray:
+    """Per-gene equivalence margin on this assay's own scale (concern 3).
+
+    "standardized": margin_g = EQUIV_SESOI * pooled within-condition SD_g, so a
+    single smallest-effect-of-interest (in SD units) maps to the correct raw
+    margin for whichever assay's expression matrix is supplied (bulk log2-TPM vs
+    residualized single-cell). "absolute": the legacy fixed EQUIV_MARGIN.
+    """
+    if EQUIV_MARGIN_MODE == "standardized":
+        m = EQUIV_SESOI * _pooled_within_sd(X, labels)
+        return np.maximum(m, 1e-9)
+    return np.full(X.shape[1], float(EQUIV_MARGIN))
+
+
+def equivalence_pvalue(X, labels, margin=None) -> np.ndarray:
+    """Compute per-gene TOST equivalence p-values (margin may be per-gene)."""
     d, se, df = _welch(X, labels)
-    t_low = (d + margin) / se          # H0: d <= -margin
-    t_high = (d - margin) / se         # H0: d >= +margin
+    m = equivalence_margin(X, labels) if margin is None else margin
+    t_low = (d + m) / se               # H0: d <= -margin
+    t_high = (d - m) / se              # H0: d >= +margin
     p_low = stats.t.sf(t_low, df)
     p_high = stats.t.cdf(t_high, df)
     return np.maximum(p_low, p_high)
@@ -278,10 +311,12 @@ def run_methodology(X: np.ndarray, labels: np.ndarray, seed: int = 0,
 
     # Expression-change tests on the ORIGINAL expression.
     de_q = differential_expression(X, labels)
-    equiv_p = equivalence_pvalue(X, labels, EQUIV_MARGIN)
+    equiv_p = equivalence_pvalue(X, labels)               # per-assay margin (concern 3)
+    equiv_q = bh_fdr(equiv_p)                              # concern 4: multiplicity
+    equiv_sig = equiv_q if EQUIV_MULTIPLICITY == "bh" else equiv_p
 
     # Silent shifter = significantly rewired AND positively expression-equivalent.
-    call = (qval <= FDR_ALPHA) & (equiv_p <= EQUIV_ALPHA)
+    call = (qval <= FDR_ALPHA) & (equiv_sig <= EQUIV_ALPHA)
 
     return {
         "score": obs,
@@ -289,6 +324,7 @@ def run_methodology(X: np.ndarray, labels: np.ndarray, seed: int = 0,
         "qvalue": qval,
         "de_qvalue": de_q,
         "equiv_pvalue": equiv_p,
+        "equiv_qvalue": equiv_q,
         "call": call,
         "knobs": get_knobs(),
     }

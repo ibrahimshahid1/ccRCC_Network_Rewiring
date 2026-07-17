@@ -1,0 +1,513 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{parskip}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.4em}
+
+% ---- theorem environments ----
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+% ---- shorthands ----
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\arctanh}{\operatorname{arctanh}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\PMI}{\operatorname{PMI}}
+\newcommand{\Info}{I}
+\newcommand{\Norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\inner}[2]{\left\langle #1, #2 \right\rangle}
+\newcommand{\Gcal}{\mathcal{G}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Dcal}{\mathcal{D}}
+
+\title{\textbf{The Mathematics of Co-expression Network Rewiring}\\[3pt]
+\large Why a Network Statistic Derived from an Expression Matrix\\
+Cannot Add Information Beyond It}
+\author{Ibrahim Shahid}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+This note formalizes, stage by stage, the mathematics of the co-expression
+network-rewiring pipeline --- Spearman/Fisher-$z$ networks, \texttt{node2vec}
+embeddings, Procrustes alignment, cosine rewiring scores, and the
+permutation/bootstrap inference around them --- and isolates the precise reason
+the network layer does not add information beyond differential expression
+(DE). The argument reduces to one fact: every object downstream of the
+expression matrix $X$ is a deterministic function of $X$, so by the
+data-processing inequality no network statistic can carry more information
+about an outcome than $X$ itself. Three structural facts make the gap not just
+a ceiling but a loss in practice: (i)~the only genuinely new content a network
+could expose is \emph{second-order} (covariance) structure, whose estimation
+error is $O(1)$ per edge at the sample sizes in play; (ii)~the popular
+summaries (module eigengenes, gene-set scores, and many embedding contrasts)
+are \emph{linear functionals} of $X$, so a contrast on them is identically a DE
+test; and (iii)~the embedding step adds rotation non-identifiability and
+analyst degrees of freedom without propagating the upstream sampling
+uncertainty. We give the relevant variance computations, the Benjamini--Hochberg
+permutation-floor calculation, and full proofs of the orthogonal-Procrustes
+solution, the skip-gram$\,=\,$shifted-PMI factorization (Levy--Goldberg /
+NetMF), and the data-processing bound. The escape hatch is also made precise:
+information is added only when an \emph{external} variable $Z\not\to X$ is fused
+in, or when the prior it encodes reduces estimator variance in finite samples.
+\end{abstract}
+
+\section{Setup and notation}
+Let $X\in\R^{n\times m}$ be the expression matrix: $n$ samples, $m$ genes,
+entry $X_{ig}$ the (normalized, e.g.\ $\log$-CPM) expression of gene $g$ in
+sample $i$. Write $x_g\in\R^{n}$ for the column profile of gene $g$ across
+samples and $\tilde{x}_g = x_g - \bar{x}_g\mathbf{1}$ for its mean-centered
+version. Conditions (bins) are indexed $c$; in the spaceflight design
+$c\in\{\mathrm{YC},\mathrm{YF},\mathrm{OC},\mathrm{OF}\}$ with $n_c=5$ each, and
+in the ccRCC application $c\in\{\text{tumor},\text{normal}\}$ with $n_c$ in the
+hundreds. Let $Y$ denote the biological label of interest (age, flight, tumor
+status). The central observation, used repeatedly, is:
+\begin{center}
+\emph{every quantity computed below is a deterministic function of $X$.}
+\end{center}
+
+\section{Network construction}\label{sec:net}
+
+\paragraph{Correlation is a cosine.}
+Spearman correlation is Pearson correlation on ranks, so it suffices to write
+the Pearson form:
+\begin{equation}
+r_{gh}
+= \frac{\sum_{i}(X_{ig}-\bar x_g)(X_{ih}-\bar x_h)}
+       {\sqrt{\sum_i (X_{ig}-\bar x_g)^2}\,\sqrt{\sum_i (X_{ih}-\bar x_h)^2}}
+= \cos\!\big(\tilde x_g,\tilde x_h\big).
+\label{eq:corr}
+\end{equation}
+A correlation \emph{is} the cosine of the angle between two centered expression
+vectors. In matrix form, with sample covariance
+$\hat\Sigma=\tfrac{1}{n-1}\tilde X^\top\tilde X$ and $D=\diag(\hat\Sigma)$,
+the correlation matrix is $R = D^{-1/2}\hat\Sigma\,D^{-1/2}$.
+
+\paragraph{Rank deficiency at small $n$.}
+$\hat\Sigma$ is $m\times m$ but $\tilde X$ has at most rank $n-1$ (one degree of
+freedom lost to centering), so
+\begin{equation}
+\rank(\hat\Sigma)\le n-1.
+\end{equation}
+For $n=5$ this is rank $\le 4$ in a space of dimension $m\approx 10^4$:
+$\hat\Sigma$ is singular and the precision matrix $\Omega=\hat\Sigma^{-1}$
+\emph{does not exist}. Hence partial correlations,
+$\rho_{gh\cdot\mathrm{rest}} = -\Omega_{gh}/\sqrt{\Omega_{gg}\Omega_{hh}}$, which
+are the quantities that would isolate \emph{direct} edges from indirect
+coupling, are undefined without regularization (e.g.\ graphical lasso). Only
+marginal correlations are available, and they conflate direct with
+through-path association.
+
+\paragraph{Fisher $z$.}
+The variance-stabilizing transform
+\begin{equation}
+z_{gh} = \arctanh(r_{gh}) = \tfrac12\ln\frac{1+r_{gh}}{1-r_{gh}},
+\qquad
+z_{gh}\;\dot\sim\;\mathcal N\!\Big(\arctanh\rho_{gh},\;\tfrac{1}{n-3}\Big),
+\label{eq:fisher}
+\end{equation}
+makes the sampling variance of an edge weight approximately constant. At $n=5$,
+$\mathrm{SD}(z)=1/\sqrt{2}\approx 0.707$ --- the standard error on a
+\emph{single edge}.
+
+\paragraph{Adjacency.}
+A signed weighted network takes $W_{gh}=r_{gh}$, a soft-threshold network takes
+$W_{gh}=\big(\tfrac{1+r_{gh}}{2}\big)^{\beta}$ (WGCNA), and a hard-threshold
+network takes $A_{gh}=\mathbf 1[\,|r_{gh}|\ge\tau\,]$. In all cases the graph
+$\Gcal=(V,E,W)$ with $|V|=m$ is a fixed function of $R$, hence of $X$.
+
+\section{The cost of second-order structure}\label{sec:second}
+A mean is cheap to estimate; a covariance is not. This asymmetry is the
+quantitative core of the whole problem.
+
+\begin{proposition}[Differential-correlation variance]\label{prop:diffcorr}
+Let $r_{gh}^{(1)},r_{gh}^{(2)}$ be sample correlations of the same gene pair in
+two conditions with sample sizes $n_1,n_2$, and let
+$\Delta z_{gh}=\arctanh r_{gh}^{(1)}-\arctanh r_{gh}^{(2)}$. Then, to first
+order,
+\begin{equation}
+\Var\!\big(\Delta z_{gh}\big)\;\approx\;\frac{1}{n_1-3}+\frac{1}{n_2-3}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+By \eqref{eq:fisher} each term is asymptotically
+$\mathcal N(\cdot,(n_j-3)^{-1})$, and the two conditions use disjoint samples,
+so the transformed correlations are independent and their variances add.
+\end{proof}
+
+\noindent
+With $n_1=n_2=5$ this gives $\Var(\Delta z_{gh})=\tfrac12+\tfrac12=1$: a standard
+deviation of $1$ on the same scale as the effect being sought. The
+per-edge signal-to-noise ratio of differential co-expression is therefore
+$\approx 1$ \emph{before} any multiplicity correction. Contrast this with a
+mean, whose error is $\Var(\bar x_g)=\sigma_g^2/n\to 0$ at rate $1/n$ from a
+single parameter. Estimating the $\binom{m}{2}$ entries of a differential
+correlation matrix to the precision of a mean requires sample sizes that scale
+with $m$, not with $1$. This is why direct differential-correlation testing
+returns no FDR-significant pairs at $n=5$: the estimand is buried under
+$\Var=1$ noise.
+
+\section{Random-walk embeddings (\texttt{node2vec})}\label{sec:n2v}
+
+\paragraph{Biased second-order walk.}
+\texttt{node2vec} samples walks whose one-step transition, having just moved
+$t\to v$, assigns to candidate next node $x$ the unnormalized weight
+\begin{equation}
+\pi_{vx}=\alpha_{pq}(t,x)\,W_{vx},
+\qquad
+\alpha_{pq}(t,x)=
+\begin{cases}
+1/p & d_{tx}=0,\\
+1   & d_{tx}=1,\\
+1/q & d_{tx}=2,
+\end{cases}
+\end{equation}
+where $d_{tx}$ is the shortest-path distance and $p,q$ are the return and
+in--out parameters. Setting $p=q=1$ recovers DeepWalk's unbiased walk on the
+weighted graph.
+
+\paragraph{Skip-gram objective.}
+Treating walks as sentences, one learns $f:V\to\R^{d}$ ($d=128$) maximizing
+\begin{equation}
+\sum_{u\in V}\sum_{v\in N_S(u)}\log\Pr(v\mid u),
+\qquad
+\Pr(v\mid u)=\frac{\exp\!\big(f(v)^\top f(u)\big)}{\sum_{w\in V}\exp\!\big(f(w)^\top f(u)\big)},
+\end{equation}
+in practice via negative sampling (SGNS). The next result is what the optimizer
+is actually solving.
+
+\begin{theorem}[Skip-gram is shifted-PMI factorization; Levy--Goldberg 2014]
+\label{thm:sgns}
+For a center--context pair $(u,v)$ with empirical co-occurrence count
+$\#(u,v)$, marginal counts $\#(u),\#(v)$, corpus size $|\Dcal|$, and $k$
+negative samples, the SGNS objective is maximized (for embeddings of
+sufficient dimension, treating each inner product as free) at
+\begin{equation}
+f(u)^\top f(v) \;=\; \log\frac{\#(u,v)\,|\Dcal|}{\#(u)\,\#(v)} - \log k
+\;=\; \PMI(u,v) - \log k .
+\label{eq:pmi}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Collect the terms of the SGNS objective involving the single scalar
+$s:=f(u)^\top f(v)$. With $\sigma(t)=(1+e^{-t})^{-1}$ the logistic function, the
+positive pair contributes $\#(u,v)\log\sigma(s)$ and the $k$ negative draws
+contribute, in expectation under the unigram noise distribution
+$\#(v)/|\Dcal|$, the term $k\,\#(u)\,\tfrac{\#(v)}{|\Dcal|}\log\sigma(-s)$. Write
+$a=\#(u,v)$ and $b=k\,\#(u)\#(v)/|\Dcal|$. Differentiating
+$\ell(s)=a\log\sigma(s)+b\log\sigma(-s)$ and using $\sigma'=\sigma(1-\sigma)$,
+\[
+\ell'(s)=a\,(1-\sigma(s))-b\,\sigma(s)=0
+\;\Longrightarrow\;
+\sigma(s)=\frac{a}{a+b}.
+\]
+Hence $s=\log\frac{\sigma(s)}{1-\sigma(s)}=\log\frac{a}{b}
+=\log\frac{\#(u,v)|\Dcal|}{\#(u)\#(v)}-\log k$, which is \eqref{eq:pmi}.
+Because $\ell$ is concave in $s$ ($\ell''=-a\sigma(1-\sigma)-b\sigma(1-\sigma)<0$),
+the stationary point is the unique maximizer.
+\end{proof}
+
+\begin{corollary}[\texttt{node2vec} is a log-polynomial in the adjacency; NetMF]
+\label{cor:netmf}
+Under a length-$T$ context window, the expected center--context co-occurrence
+of a random walk on $\Gcal$ is proportional to a symmetrized sum of powers of
+the transition matrix $P=D^{-1}W$, while $\#(u)\propto d_u$ and
+$|\Dcal|\propto\vol(\Gcal)=\sum_{g,h}W_{gh}$. Substituting into \eqref{eq:pmi}
+gives the matrix identity
+\begin{equation}
+F F'^{\top}\;\approx\;
+\log\!\left(\frac{\vol(\Gcal)}{k}\cdot
+\frac{1}{T}\sum_{r=1}^{T}\big(D^{-1}W\big)^{r}D^{-1}\right),
+\label{eq:netmf}
+\end{equation}
+where $F,F'$ are the center and context embedding matrices. \texttt{node2vec}
+replaces $P$ by its biased second-order analogue.
+\end{corollary}
+
+Equation \eqref{eq:netmf} is the formal statement that the embedding is a
+(log of a) polynomial in the normalized adjacency. Composing the construction
+chain,
+\begin{equation}
+F \;=\; g(W)\;=\;g\big(h(R)\big)\;=\;g\big(h(k(X))\big),
+\label{eq:chain}
+\end{equation}
+the embedding is a deterministic transform of the expression matrix. It
+introduces no new measurement channel.
+
+\begin{lemma}[Rotation/reflection non-identifiability]\label{lem:rot}
+The skip-gram objective depends on $F$ only through the Gram matrix $FF^\top$.
+Consequently, for every orthogonal $Q\in O(d)$ the embedding $FQ$ attains the
+same objective value as $F$.
+\end{lemma}
+\begin{proof}
+The objective is a function of the inner products $f(u)^\top f(v)$, i.e.\ of the
+entries of $FF^\top$. For $Q^\top Q=I$,
+$(FQ)(FQ)^\top=F\,QQ^\top F^\top=FF^\top$, so all inner products---and hence the
+objective---are unchanged.
+\end{proof}
+
+Lemma~\ref{lem:rot} is why embeddings from different conditions or seeds live in
+arbitrary rotated/reflected frames and must be aligned before any cross-frame
+comparison; combined with random walk sampling and stochastic optimization, it
+is also the source of seed-to-seed variance. Crucially, multi-seed averaging
+damps this \emph{embedding-algorithm} variance but not the upstream
+\emph{sampling} variance of $R$ from Proposition~\ref{prop:diffcorr}.
+
+\section{Procrustes alignment}\label{sec:proc}
+Given a condition embedding $E_c\in\R^{m\times d}$, a reference $E_{\mathrm{ref}}$,
+and an anchor-gene set $\Acal$, alignment solves the orthogonal Procrustes
+problem on the anchor rows and applies the solution to all genes.
+
+\begin{theorem}[Orthogonal Procrustes solution]\label{thm:proc}
+Let $A=E_c^{\Acal}$ and $B=E_{\mathrm{ref}}^{\Acal}$ be the anchor-row blocks,
+and let $M=A^\top B$ have singular value decomposition $M=U\Sigma V^\top$. Then
+\begin{equation}
+Q^\star=\arg\min_{Q^\top Q=I}\Norm{AQ-B}_F^2 \;=\; U V^\top .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Since $Q$ is orthogonal, $\Norm{AQ}_F^2=\tr(Q^\top A^\top A Q)=\tr(A^\top A)=\Norm{A}_F^2$, so
+\[
+\Norm{AQ-B}_F^2=\Norm{A}_F^2-2\,\inner{AQ}{B}+\Norm{B}_F^2 ,
+\]
+and minimizing is equivalent to maximizing
+$\inner{AQ}{B}=\tr(Q^\top A^\top B)=\tr(Q^\top M)$. Substituting $M=U\Sigma V^\top$
+and setting $Z:=V^\top Q^\top U$ (orthogonal, since it is a product of
+orthogonal matrices),
+\[
+\tr(Q^\top M)=\tr(Q^\top U\Sigma V^\top)=\tr(V^\top Q^\top U\,\Sigma)=\tr(Z\Sigma)
+=\sum_{i}Z_{ii}\,\sigma_i\le\sum_i\sigma_i,
+\]
+because $|Z_{ii}|\le 1$ for an orthogonal $Z$ and each $\sigma_i\ge 0$. Equality
+holds iff $Z=I$, i.e.\ $V^\top Q^\top U=I$, giving $Q^\top=VU^\top$ and hence
+$Q^\star=UV^\top$.
+\end{proof}
+
+\paragraph{The circularity, stated precisely.}
+The rewiring of a non-anchor gene $g$ is its post-alignment displacement
+$\Norm{\tilde v_c(g)-v_{\mathrm{ref}}(g)}$, where $\tilde v_c=v_cQ^\star$ and
+$Q^\star$ is fit by Theorem~\ref{thm:proc} \emph{using $\Acal$}. When $\Acal$ is
+chosen as the low-displacement genes from a prior run, the alignment is fit to
+make exactly those genes stationary, which mechanically inflates the apparent
+displacement of the complement. The estimator of ``what moved'' is conditioned
+on a set selected to ``not move,'' biasing the null before any test is run.
+
+\section{The rewiring metric}\label{sec:rewire}
+With seed-averaged consensus embeddings
+$v_c(g)=\tfrac1S\sum_{s}\tilde E_c^{(s)}[g,:]$, the rewiring score is the cosine
+shift
+\begin{equation}
+\Delta(g)=1-\cos\!\big(v_1(g),v_2(g)\big)
+=1-\frac{v_1(g)^\top v_2(g)}{\Norm{v_1(g)}\,\Norm{v_2(g)}} .
+\end{equation}
+
+\begin{proposition}[Cosines of magnitude vectors are vacuous]\label{prop:mag}
+Let $\mu_1,\mu_2\in\R_{\ge 0}^{m}$ be entrywise non-negative (e.g.\ vectors of
+displacement magnitudes $\mu_c=(\Norm{v_c(g)})_g$). Then
+$\cos(\mu_1,\mu_2)\ge 0$, and if the entries have small relative dispersion
+(coefficient of variation $\to 0$) then $\cos(\mu_1,\mu_2)\to 1$.
+\end{proposition}
+\begin{proof}
+$\cos(\mu_1,\mu_2)=\frac{\sum_g \mu_{1g}\mu_{2g}}{\Norm{\mu_1}\Norm{\mu_2}}\ge 0$
+since every summand is non-negative; no cancellation is possible in the
+non-negative orthant. Writing $\mu_c=\bar\mu_c(\mathbf 1+\epsilon_c)$ with
+$\E\epsilon_c=0$, the cosine equals
+$\frac{1+\E[\epsilon_1\epsilon_2]}{\sqrt{1+\Var\epsilon_1}\sqrt{1+\Var\epsilon_2}}\to 1$
+as $\Var\epsilon_c\to 0$.
+\end{proof}
+
+\noindent
+Proposition~\ref{prop:mag} explains why a reported displacement-magnitude
+cosine of $+0.997$ measures nothing about rewiring: it is the near-inevitable
+value for two comparable non-negative vectors, not evidence of agreement
+between conditions.
+
+\section{Permutation inference and the multiplicity ceiling}\label{sec:perm}
+A label-permutation $p$-value is
+$\hat p=\big(1+\sum_{b}\mathbf 1[T(\pi_b)\ge T_{\mathrm{obs}}]\big)/(1+B)$, bounded
+below by the reciprocal of the number of distinct relabelings. For a balanced
+$5$-vs-$5$ contrast within an arm,
+\begin{equation}
+p_{\min}\ge\frac{1}{\binom{20}{5}}=\frac{1}{15{,}504}\approx 6.45\times10^{-5}.
+\end{equation}
+
+\begin{proposition}[Benjamini--Hochberg cannot reject a single gene at this floor]
+\label{prop:bh}
+Test $m=2500$ genes at level $\alpha=0.05$ with the BH step-up rule, which
+rejects the hypotheses of rank $k$ (ascending $p$) whenever
+$p_{(k)}\le\frac{k}{m}\alpha$. A gene pinned at the permutation floor $p_{\min}$
+can be rejected only if at least
+\begin{equation}
+k\;\ge\;\frac{m\,p_{\min}}{\alpha}
+=\frac{2500\cdot 6.45\times10^{-5}}{0.05}\approx 3.23
+\end{equation}
+genes simultaneously attain that floor, i.e.\ only if $\ge 4$ genes tie at
+$p_{\min}$.
+\end{proposition}
+\begin{proof}
+The least-stringent BH threshold available to a $p$-value equal to $p_{\min}$ is
+at the largest rank it can occupy. Solving $p_{\min}\le\frac{k}{m}\alpha$ for the
+smallest admissible $k$ gives $k\ge m\,p_{\min}/\alpha$; substituting the numbers
+yields $k\ge 3.23$, hence $k\ge 4$.
+\end{proof}
+
+\noindent
+With genes correlated and the $p$-value lattice quantized in steps of
+$1/15{,}504$, a four-way tie exactly at the floor is fragile and cannot
+underwrite a robust discovery list. The bootstrap inherits the mirror problem:
+the number of distinct resamples of $5$ points is small, so percentile
+intervals are supported on a coarse lattice and under-cover. Finally, if the
+permutation statistic $T$ is a node-strength/edge-sum proxy while the reported
+effect is the \texttt{node2vec}$\to$Procrustes$\to$cosine $\Delta$, then
+$\hat p$ is a valid $p$-value \emph{for a different statistic} than the one in
+the headline.
+
+\section{Why the scores collapse to differential expression}\label{sec:linear}
+Most network/module summaries are linear in expression, and a contrast on a
+linear functional of $X$ is a differential-expression test by construction.
+
+\begin{proposition}[Linear-functional contrasts are DE]\label{prop:linear}
+Let a per-sample score be $s=Xw$ for a fixed weight vector $w\in\R^m$ (a
+gene-set mean uses $w=|\Scal|^{-1}\mathbf 1_{\Scal}$; a WGCNA eigengene uses the
+first right singular vector $w=u_1$ of the centered module block). Fit the
+interaction model
+\begin{equation}
+s_i=\beta_0+\beta_1\,\mathrm{flight}_i+\beta_2\,\mathrm{arm}_i
++\beta_3(\mathrm{flight}\times\mathrm{arm})_i+\varepsilon_i .
+\end{equation}
+Then testing $\beta_3=0$ is identical to a differential-expression interaction
+test on the single composite feature $Xw$, and the ordinary-least-squares
+estimate $\hat\beta_3$ (with its permutation null on the labels) coincides with
+the output of a standard \texttt{limma}/\texttt{DESeq2} interaction term applied
+to $Xw$.
+\end{proposition}
+\begin{proof}
+$s=Xw$ is a fixed linear combination of genes, so the design, response, and
+label permutations are those of a linear model whose ``gene'' is $Xw$. The OLS
+estimator $\hat\beta_3=(Z^\top Z)^{-1}Z^\top s$ (with $Z$ the design matrix) is a
+linear function of $s=Xw$, identical to the DE interaction coefficient for the
+composite feature; any test statistic that is a monotone function of
+$\hat\beta_3$ (including the permutation statistic) therefore returns the same
+value and the same $p$-value.
+\end{proof}
+
+\noindent
+This is why a bespoke permutation/bootstrap apparatus reproduces
+\texttt{lm(score \textasciitilde\ flight*arm)} exactly: it \emph{is} that linear
+model. The network's only contribution is the choice of weights $w$, and by
+\eqref{eq:chain} those weights are themselves a function of $X$. To beat DE one
+needs a feature that is genuinely nonlinear and higher-order in $X$, not a
+re-weighting of it.
+
+\section{The governing inequality}\label{sec:dpi}
+The construction chain of Sections~\ref{sec:net}--\ref{sec:rewire} is a sequence
+of deterministic maps,
+\begin{equation}
+Y\;\longrightarrow\;X\;\longrightarrow\;R\;\longrightarrow\;W\;\longrightarrow\;F\;\longrightarrow\;\Delta ,
+\end{equation}
+where the only randomness given the data enters at $Y\to X$ (sampling) and the
+arrows after $X$ are functions. This is a Markov chain, and the following is the
+formal statement that the network layer cannot out-inform expression.
+
+\begin{theorem}[Data-processing bound]\label{thm:dpi}
+If $Y\to X\to Z$ is a Markov chain (in particular if $Z=\phi(X)$ is a
+deterministic function), then $\Info(Y;Z)\le \Info(Y;X)$. Consequently
+\begin{equation}
+\Info(Y;\Delta)\le \Info(Y;F)\le \Info(Y;W)\le \Info(Y;R)\le \Info(Y;X),
+\end{equation}
+with equality at a stage only if its map is a sufficient statistic for $Y$.
+\end{theorem}
+\begin{proof}
+Expand the mutual information of $Y$ with the pair $(X,Z)$ two ways using the
+chain rule:
+\[
+\Info(Y;X,Z)=\Info(Y;X)+\Info(Y;Z\mid X)=\Info(Y;Z)+\Info(Y;X\mid Z).
+\]
+The Markov property $Y\to X\to Z$ gives $\Info(Y;Z\mid X)=0$, and
+$\Info(Y;X\mid Z)\ge 0$ always. Hence
+$\Info(Y;Z)=\Info(Y;X)-\Info(Y;X\mid Z)\le\Info(Y;X)$. Applying this to each
+deterministic arrow $R=k(X)$, $W=h(R)$, $F=g(W)$, $\Delta=\psi(F)$ chains the
+inequalities. Equality requires $\Info(Y;X\mid Z)=0$, i.e.\ $Z$ retains all
+information $X$ carries about $Y$ --- the definition of a sufficient statistic.
+\end{proof}
+
+\noindent
+A lossy, rotation-ambiguous, high-variance embedding is the opposite of a
+sufficient statistic, so out-of-sample an expression model weakly dominates any
+network-derived feature. A leakage-safe cross-validation in which network
+features fail to beat an expression baseline --- even when leakage is arranged
+to favor them --- is Theorem~\ref{thm:dpi} measured empirically, with the
+inequality strict.
+
+\paragraph{The escape hatch.}
+The bound is on functions of $X$. Information is added only by a variable that
+is \emph{not} a function of $X$:
+\begin{equation}
+\Info\big(Y;(X,Z)\big)\ge \Info(Y;X),
+\quad\text{with strict gain possible iff } Z\not\to X .
+\end{equation}
+That $Z$ is precisely external knowledge --- curated protein--protein
+interaction graphs, pathway databases, regulons, network propagation over an
+exogenous interactome (e.g.\ network-based stratification, HotNet2) --- or
+interventional/causal data (CRISPR perturbation, eQTL/Mendelian
+randomization, time series) that breaks the observational Markov structure and
+can orient edges a single static cross-section cannot. A co-expression graph
+rebuilt from the same $X$ supplies neither.
+
+\section{The finite-sample caveat}\label{sec:reg}
+Theorem~\ref{thm:dpi} concerns information in the population sense. In finite
+samples a network can still help an \emph{estimator}, not by adding information
+but by trading bias for variance. Network-regularized regression,
+\begin{equation}
+\hat\beta=\arg\min_{\beta}\ \Norm{y-X\beta}_2^2+\lambda\,\beta^\top L\beta,
+\end{equation}
+with $L$ the graph Laplacian of an \emph{external} network, shrinks $\beta$
+toward graph-smooth solutions and can beat the unregularized fit when the prior
+aligns with truth. This is the prior reducing variance, conditional on the
+network being (i)~external and (ii)~approximately correct. It is not the
+co-expression graph estimated from $X$ containing anything $X$ did not.
+
+\section{Synthesis}\label{sec:synth}
+The pipeline is a chain of deterministic maps out of the expression matrix
+(\S\ref{sec:net},\,\ref{sec:n2v}; eq.~\ref{eq:chain}), so its information about
+any biological label is capped by that of $X$ (Theorem~\ref{thm:dpi}). The one
+genuinely new content a network could expose --- differential second-order
+structure --- carries $O(1)$ per-edge noise at the sample sizes in use
+(Proposition~\ref{prop:diffcorr}), and the multiplicity floor forbids
+single-gene discovery at $n=5$ (Proposition~\ref{prop:bh}). The summaries that
+do survive are linear functionals of $X$, hence differential expression in
+disguise (Proposition~\ref{prop:linear}), while the embedding step adds
+rotation non-identifiability (Lemma~\ref{lem:rot}), an alignment that can be
+fit circularly (\S\ref{sec:proc}), and metrics that can be trivially saturated
+(Proposition~\ref{prop:mag}). Larger and more strongly perturbed cohorts ---
+including cancer --- make the second-order signal more estimable and more real,
+which relaxes Proposition~\ref{prop:diffcorr} and Proposition~\ref{prop:bh}
+quantitatively, but they do not move Theorem~\ref{thm:dpi}: a network
+\emph{derived from} expression remains a reparameterization of expression,
+valuable as a prior or for interpretation, and informative beyond DE only when
+it imports data from outside the matrix.
+
+\end{document}

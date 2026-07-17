@@ -1,0 +1,23 @@
+# Core analysis (runs anywhere, CPU)
+numpy
+pandas
+scipy
+scikit-learn
+lifelines
+matplotlib
+tqdm
+
+# Whole-slide I/O + tiling (needs system libopenslide: `apt-get install openslide-tools` / `brew install openslide`)
+openslide-python
+pillow
+
+# Foundation-model embeddings (GPU)
+torch>=2.0
+timm>=0.9.16          # UNI = timm ViT-L/16
+huggingface_hub
+safetensors
+einops
+# CONCH (optional, gated): pip install git+https://github.com/mahmoodlab/CONCH.git
+
+# Bag storage
+h5py

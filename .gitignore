@@ -138,8 +138,16 @@ ccrcc_data/scrna/
 
 ccrcc_analysis/artifacts/_scrnacache/
 
+# downloaded pathology whole-slide images
+data/pathology/gdc_tcga_kirc/slides*/
+*.svs
+
 # Local archive of expanded code commentary.
 CODE_NOTES.md
 
 # Local literature PDFs.
 cancer_texts/
+
+# Pipeline run snapshots (run_all.py): keep each run's metadata.json for provenance,
+# ignore the bulky per-run artifact copies (per-run logs already covered by logs/ above).
+/results/run_*/artifacts/

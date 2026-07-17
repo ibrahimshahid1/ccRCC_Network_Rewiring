@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{parskip}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=1.4em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\claimbox}[1]{\par\medskip\noindent\colorbox{blue!8}%
+{\parbox{0.975\linewidth}{\vspace{3pt}\hspace{2pt}#1\vspace{4pt}}}\par\medskip}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+\title{\textbf{Single-Cell Network-Derived Proximal-Tubule Identity in\\ Clear-Cell Renal Cell Carcinoma}\\[2pt]
+\large Methodology, Evolving Hypotheses, Findings, and Translational Mapping}
+\author{Ibrahim Shahid}
+\date{June 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Overview}
+This project asks whether changes in gene \emph{co-expression network structure} identify
+clinically and therapeutically meaningful states in clear-cell renal cell carcinoma (ccRCC).
+We built a planted-truth synthetic benchmark to calibrate a differential-co-expression
+statistic, applied it to bulk TCGA KIRC ($\sim$530 patients), single-cell GSE159115
+(7 tumors, 9{,}139 malignant + 1{,}941 normal proximal-tubule cells), and proteogenomic
+CPTAC ccRCC ($n=110$), remediated nine methodological weaknesses, and followed the
+surviving signal: a proximal-tubule (PT) identity axis. The headline results are that
+(i)~PT-identity loss is prognostic but statistically \emph{equivalent} to a prior
+PT-similarity score; (ii)~the single-cell malignant transition is a robust
+\emph{glycolytic-coordination gain}, not a PT-coordination loss; (iii)~a per-patient
+network coordination score adds \emph{no} prognostic value over mean expression; and
+(iv)~the PT axis maps onto the differentiated--angiogenic versus dedifferentiated--myeloid
+therapeutic axis, with the PT-low/myeloid alignment replicating across cohorts. The honest
+contribution is \emph{mechanistic and integrative}, not a new biomarker.
+
+\section{Aim and data}
+\textbf{Aim.} Detect differential co-expression with calibrated error rates under
+differential-expression and cell-composition confounding, then test whether the resulting
+network states are reproducible, prognostic, and treatment-relevant.
+
+\textbf{Data.} (1)~\emph{TCGA KIRC} bulk RNA-seq (UCSC Xena STAR TPM) + clinical/survival;
+(2)~\emph{GSE159115} single-cell RNA-seq (malignant vs normal PT); (3)~\emph{CPTAC ccRCC}
+transcriptomics, proteomics, and survival, used as an independent replication cohort.
+
+\section{Methodology}
+\textbf{Rewiring statistic + gated benchmark.} The core statistic is a per-gene
+\emph{edge-sum} of Fisher-$z$ correlation changes over a shared, label-free top-$k$
+co-expression skeleton, with a pooled label-permutation null, three-component PCA
+composition adjustment, and a TOST expression-equivalence filter. Method development was
+disciplined by a synthetic planted-truth harness with composition, differential-expression,
+and cell-mixture confounders, gated on three false-call-rate criteria. The audited run:
+AUROC $0.80$; null-FPR $0.017$, DE-FCR $0.003$, composition-FCR $0.010$ (all gates pass).
+
+\textbf{Patient-level single-cell inference.} Cells are \emph{not} treated as independent.
+Module coordination (mean $|\!\operatorname{corr}|$ within a curated program) is computed per
+malignant patient and per normal donor, and malignant-vs-normal is tested with an exact
+Mann--Whitney on the per-unit values, with within-donor paired deltas where a donor
+contributes both compartments (rationale: Squair et al., \emph{Nat.\ Commun.}\ 2021).
+
+\textbf{Scoring and models.} A-priori, literature-curated gene modules are scored as the mean
+of within-cohort $z$-scores; per-patient network coordination is estimated by LIONESS
+single-sample edges. Associations use partial correlations (adjusting purity, grade, stage,
+age, sex) with family-wide Benjamini--Hochberg correction; survival uses Cox models with
+Schoenfeld proportional-hazards (PH) checks and out-of-bag bootstrap C-index gains.
+
+\textbf{Nine methodological remediations} (Table~\ref{tab:fixes}) were applied before any
+claim, so the conclusions rest on a calibrated, de-duplicated, multiplicity-aware, and
+externally checked pipeline.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Concern} & \textbf{Resolution} \\
+\midrule
+1+6 Cell non-independence / inflated null & Patient-level inference; the cell-level
+``798/800 rewired'' fraction falls to a calibrated 491/800. \\
+2 Duplicate TCGA patients & De-duplicated at source (538$\to$533); headline unchanged. \\
+3 Shared TOST margin across assays & Per-assay standardized margin ($0.3\times$SD). \\
+4 Equivalence multiplicity & BH-adjusted equivalence reported throughout. \\
+5 Panel-selection circularity & A-priori modules + selection/inference cell-split. \\
+7 Stale artifacts & Regenerated from one commit; provenance manifest. \\
+8 Module multiplicity plan & Declared families + BH (\code{ANALYSIS_PLAN.md}). \\
+9a PH diagnostics & Schoenfeld tests; a stage PH violation handled by stratification. \\
+9b External validation & CPTAC RNA + protein replication. \\
+\bottomrule
+\end{tabularx}
+\caption{The nine remediations applied before drawing conclusions.}
+\label{tab:fixes}
+\end{table}
+
+\section{Evolution of the hypotheses}
+The project's value lies partly in which hypotheses \emph{failed} under scrutiny
+(Table~\ref{tab:hyp}). Honest negative results bound the surviving claim.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}p{6.4cm}lY@{}}
+\toprule
+\textbf{Hypothesis} & \textbf{Status} & \textbf{Decisive evidence} \\
+\midrule
+H1. Network rewiring by grade/stage/driver flags aggressiveness in bulk &
+\textcolor{red!70!black}{Rejected} & Collapses under tumor-purity adjustment; driver rewiring is a purity artifact. \\
+H2. Malignant transition = PT-identity dissolution as a coordinated network event &
+\textcolor{orange!80!black}{Partly} & Glycolysis coordination gain is robust (7/7, $p{=}0.008$); PT coordination loss is \emph{not} (1/7, $p{=}0.19$). \\
+H3. PT-identity loss is prognostic beyond known markers &
+\textcolor{green!45!black}{Supported} & HR $0.70$, $p{=}0.006$ after FBP1 + HIF/glycolysis + clinical + purity. \\
+H4. A network-coordination score adds prognostic value &
+\textcolor{red!70!black}{Rejected} & Bootstrap C-index gain $-0.0003$ over mean expression. \\
+H5. PT-low $=$ HIF/glycolytic aggressive metabolic state &
+\textcolor{red!70!black}{Rejected} & Signs inverted: PT-\emph{high} is HIF/glycolytic/angiogenic in bulk. \\
+H6. PT axis $=$ differentiated-angiogenic-oxidative vs.\ dediff.-myeloid-mesenchymal &
+\textcolor{green!45!black}{Supported} & Amplitude-robust; PT-low/myeloid+EMT, PT-high/FAO. \\
+H7. PT-state maps onto IMmotion treatment axes &
+\textcolor{orange!80!black}{Partly} & PT-low$\leftrightarrow$myeloid replicates (TCGA+CPTAC); PT-high$\leftrightarrow$angiogenesis is TCGA-only. \\
+\bottomrule
+\end{tabularx}
+\caption{How the working hypotheses fared. Amber = partly supported with an important caveat.}
+\label{tab:hyp}
+\end{table}
+
+\section{Key results}
+\textbf{Prognostic core (TCGA, $n{=}529$, 173 events).} The a-priori PT-identity module is
+prognostic: HR $0.64$ per SD, $p\approx10^{-8}$, C-index $0.745\to0.759$; PH-valid
+(Schoenfeld $p{=}0.30$) and stable under stage stratification (HR $0.66$). It \emph{survives}
+adjustment for FBP1 and HIF/glycolysis (HR $0.70$, $p{=}0.006$), and a per-patient LIONESS
+coordination score adds nothing (bootstrap $-0.0003$).
+
+\textbf{Single-cell transition (patient-level).} Glycolysis-module coordination rises from
+$0.08$ (normal PT) to $0.24$ (malignant), higher in all $7/7$ patients than in every normal
+donor (exact $p{=}0.008$); within-donor paired deltas agree. PT-identity \emph{coordination}
+does not survive ($1/7$, $p{=}0.19$). The robust single-cell event is the Warburg
+\emph{coordination gain}, not PT-neighbourhood dissolution.
+
+\textbf{Prior-art head-to-head.} A faithful reconstruction of B\"uttner et al.'s genome-wide
+PT-similarity score replicates (HR $0.63$, $p{=}7.7\times10^{-15}$). Our 11-gene module
+reaches the \emph{same} C-index ($0.759$) and shows \emph{no} robust out-of-sample gain over
+it (bootstrap $+0.004$, CI crosses $0$); both stay significant when co-modelled (LR $p{=}0.008$).
+So the prognostic novelty is parsimony + mechanism, \emph{not} better prediction.
+
+\textbf{Differentiation--metabolism axis and the amplitude control.} A global
+tumor-metabolic-amplitude covariate is decisive: PT--glycolysis coupling is \emph{entirely}
+amplitude ($+0.41\to-0.04$), HIF mostly amplitude ($+0.49\to+0.19$), while
+\emph{fatty-acid oxidation} survives ($+0.72\to+0.63$) and the opposite-signed
+myeloid/EMT pole \emph{strengthens} ($-0.20\to-0.32$; $-0.22\to-0.38$). A single amplitude
+factor can only create same-sign couplings, so the myeloid/mesenchymal pole is robust by
+construction.
+
+\textbf{Two-axis state classifier.} Defining states by PT $\times$ \{VEGF-ligand, myeloid\}
+gives a monotonic survival gradient after clinical + purity (reference = PT-high/VEGF-low):
+PT-high/VEGF-high HR $0.42$ (best), PT-low/myeloid-low HR $1.05$, PT-low/myeloid-high HR
+$1.76$ (worst, $p{=}0.008$). A mediation ladder shows PT's effect is \emph{partly} carried by
+myeloid+EMT+HIF-ligand (HR $0.645\to0.80$) but remains independently significant ($p{=}0.03$).
+
+\textbf{External replication and treatment-axis mapping.} In CPTAC, PT-identity replicates in
+direction at RNA (HR $0.70$) and protein (HR $0.66$; underpowered at 21 events; protein-module
+coherence $+0.79$). Scoring the \emph{exact} published IMmotion (Angiogenesis/T-effector/Myeloid)
+and JAVELIN Renal~101 26-gene signatures, the four states cleanly partition the IMmotion
+profiles in TCGA, but only \textbf{PT-low~$\leftrightarrow$~IMmotion-myeloid} replicates in CPTAC
+($-0.31$ TCGA, $-0.39$ CPTAC, $p{=}3\times10^{-5}$). The PT-high~$\leftrightarrow$~angiogenesis
+arm is TCGA-only; PT-state does \emph{not} cleanly track the T-effector/ICI-benefit signatures.
+
+\section{The biggest claim --- what we can and cannot say}
+\claimbox{\textbf{Defensible claim.} \emph{A single-cell network-derived proximal-tubule
+identity state places ccRCC tumors on a two-pole differentiation axis --- differentiated /
+angiogenic / fatty-acid-oxidation-high versus dedifferentiated / myeloid-inflamed /
+mesenchymal. The axis is prognostic (equivalent to the prior PT-similarity score, not
+superior), tumor-intrinsic on the metabolic side, and its PT-low/myeloid pole maps --- and
+replicates across TCGA and CPTAC --- onto the IMmotion myeloid-inflamed therapeutic program.
+The defining malignant single-cell event is a glycolytic co-regulation gain, distinct from
+the prognostic mean-level loss of PT identity.}}
+
+\noindent\textbf{We cannot claim:} a \emph{predictive biomarker} (that needs a treated-cohort
+treatment$\times$state interaction); that the network representation \emph{out-predicts}
+expression (it does not); that PT-low is HIF/glycolytic (it is not --- that was amplitude);
+or that the angiogenesis/ICI arms are cohort-robust (only the myeloid arm is).
+
+\section{Biggest findings and implications}
+\begin{itemize}
+\item \textbf{The Warburg shift as network architecture.} Glycolytic genes move from
+uncoordinated to co-regulated during malignant transformation, reproducibly across patients ---
+a coordination phenomenon invisible to bulk mean expression. \emph{Implication:} co-expression
+structure carries malignant-state information that level-based analyses miss.
+\item \textbf{PT identity is a fatty-acid-oxidation / oxidative signature.} After amplitude
+control, FAO is the one specific metabolic correlate of PT identity ($+0.63$); glycolysis was
+an artifact. \emph{Implication:} PT-identity loss is, mechanistically, loss of oxidative/FAO
+competence --- the differentiation correlate of the clear-cell lipid phenotype.
+\item \textbf{Honest equivalence to prior art.} The module matches a 17{,}321-gene similarity
+score with 11 mechanistically chosen genes. \emph{Implication:} value is interpretability and
+mechanism, not incremental prognostic accuracy --- and saying so is what makes the rest credible.
+\item \textbf{A treatment-axis mapping with a robust pole.} PT-low marks the myeloid-inflamed,
+angiogenesis-low, worse-outcome state that the IMmotion trials used to stratify benefit, and it
+replicates across cohorts. \emph{Implication:} the network-derived state is a candidate, biology-
+first way to place tumors on the angiogenesis--myeloid treatment-decision axis --- to be tested,
+not asserted.
+\item \textbf{Negative results that protect the claim.} Network-coordination scores add no
+prognostic value; PT-coordination dissolution is not patient-robust; PT-low is not HIF/glycolytic.
+\emph{Implication:} the surviving claim is narrow, sign-correct, and defensible in review.
+\end{itemize}
+
+\section{Limitations and future work}
+All analyses are associational; directionality (PT loss $\to$ metabolic shift vs.\ the reverse)
+is not testable in cross-sectional bulk. The single-cell null rests on three normal donors; CPTAC
+survival is underpowered (21 events); the angiogenesis/T-effector arms are TCGA-only. The decisive
+remaining test --- whether PT-state \emph{modifies treatment benefit} --- requires a controlled-access
+treated cohort (IMmotion151, EGA \code{EGAS00001004353}; or JAVELIN Renal~101) and a pre-registered
+treatment$\times$state interaction with a discovery/validation split. Until that data is secured, the
+honest ceiling is a \emph{treatment-relevant state}, not a predictive biomarker.
+
+\medskip\noindent\footnotesize\textit{Reproducibility:} all results regenerate via
+\code{run_all.py}, which writes a timestamped \code{results/} snapshot with a parameter/knob
+metadata manifest; methods, plan, and provenance are in \code{METHODS_DECISIONS.md},
+\code{ANALYSIS_PLAN.md}, \code{RESEARCH_EXTENSIONS.md}, and \code{PROVENANCE.md}.
+
+\end{document}

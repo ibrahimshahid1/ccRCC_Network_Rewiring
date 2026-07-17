@@ -1,0 +1,94 @@
+{
+  "run_id": "run_2026-07-01_184250",
+  "initiated_at": "2026-07-01T18:42:50",
+  "parameters": {
+    "steps": "ligand_receptor",
+    "with_prep": false,
+    "seed": 0,
+    "note": "ligand-receptor-smoke"
+  },
+  "selected_steps": [
+    "ligand_receptor"
+  ],
+  "git_commit": "c770d96df8ef78334f45aa31746388f7099c3689",
+  "environment": {
+    "python": "3.12.13",
+    "platform": "macOS-15.7.5-arm64-arm-64bit"
+  },
+  "methodology_knobs": {
+    "STATISTIC": "edge_sum",
+    "SKELETON": "pooled",
+    "TOPK": 120,
+    "N_PERM": 150,
+    "EMBED_DIM": 16,
+    "USE_FISHER_Z": true,
+    "CENTER_WITHIN_CONDITION": false,
+    "COMPOSITION_ADJUST": "pca",
+    "N_COMPONENTS_REMOVED": 3,
+    "BMIND_SHRINKAGE": 1.0,
+    "FDR_ALPHA": 0.1,
+    "EQUIV_MARGIN": 0.3,
+    "EQUIV_MARGIN_MODE": "standardized",
+    "EQUIV_SESOI": 0.3,
+    "EQUIV_ALPHA": 0.05,
+    "EQUIV_MULTIPLICITY": "none"
+  },
+  "inputs": {
+    "tcga_tpm": {
+      "exists": true,
+      "bytes": 178315217,
+      "mtime": "2026-05-23T11:35:03",
+      "sha256": "skipped(>5MB)"
+    },
+    "tcga_clinical": {
+      "exists": true,
+      "bytes": 156680,
+      "mtime": "2026-05-23T11:35:04",
+      "sha256": "0ad39ca22e50264cdcd8f2b6fc386f44eefd0c3e4794fea5799587e96689271b"
+    },
+    "cptac_rna": {
+      "exists": true,
+      "bytes": 139168427,
+      "mtime": "2026-05-24T10:42:53",
+      "sha256": "skipped(>5MB)"
+    },
+    "cptac_protein": {
+      "exists": true,
+      "bytes": 37268269,
+      "mtime": "2026-05-24T10:42:54",
+      "sha256": "skipped(>5MB)"
+    },
+    "cptac_clinical": {
+      "exists": true,
+      "bytes": 178573,
+      "mtime": "2026-05-24T10:43:07",
+      "sha256": "461396070aba05f6996e376510e5148103ef142a3a1fb37f4cc0b45c99819b8f"
+    },
+    "scrna_panel": {
+      "exists": true,
+      "bytes": 13267088,
+      "mtime": "2026-05-24T11:01:40",
+      "sha256": "skipped(>5MB)"
+    },
+    "samples": {
+      "exists": true,
+      "bytes": 30781,
+      "mtime": "2026-06-26T13:29:47",
+      "sha256": "71df92896995971efe900a8389060291f638b57691ecad5e1e60adbf6cfdaa90"
+    }
+  },
+  "steps": [
+    {
+      "name": "ligand_receptor",
+      "status": "ok",
+      "seconds": 14.6,
+      "outputs": [
+        "ligand_receptor_pt_myeloid_report.md",
+        "ligand_receptor_pt_myeloid_pairs.csv",
+        "ligand_receptor_pt_myeloid_patient_scores.csv"
+      ],
+      "log": "logs/ligand_receptor.log"
+    }
+  ],
+  "finished_at": "2026-07-01T18:43:06"
+}
