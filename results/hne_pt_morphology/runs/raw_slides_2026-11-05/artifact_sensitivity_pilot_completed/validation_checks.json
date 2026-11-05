@@ -1,0 +1,36 @@
+{
+  "original_helper_equivalence": {
+    "fold": 0,
+    "condition": "original",
+    "max_abs_difference": 0.0
+  },
+  "independently_recomputed_clean_mean_samples": [
+    {
+      "patient": "TCGA-A3-3385",
+      "n_clean": 881,
+      "max_clean_mean_abs_difference": 0.0,
+      "tile_metrics_sha256": "e78db92bdba7808f135b9d5b7d54b03a2ddaad57224d32c0c553fbd03823d2d5",
+      "bag_sha256": "19dc29a32a1eb66344215e30a1cd9b7b12bdfdf899dd42b6b5a7b6f240acde0e"
+    },
+    {
+      "patient": "TCGA-CJ-4881",
+      "n_clean": 969,
+      "max_clean_mean_abs_difference": 0.0,
+      "tile_metrics_sha256": "befbca879a83e3d5bb0a60ec9e68fa3999521666db1946635acc0716bdddab15",
+      "bag_sha256": "d087349ba6eeb0115029aa3502c407a31607f060e5158dccd505e7864a805b21"
+    },
+    {
+      "patient": "TCGA-B8-4619",
+      "n_clean": 856,
+      "max_clean_mean_abs_difference": 0.0,
+      "tile_metrics_sha256": "3ff1cb2f4ae46f0104f3f97bcc0a4f2cdb974a1ce1f83a20fad2142d555ad2b1",
+      "bag_sha256": "c4fd6518fe019c03c9a3e70e4be4cf96cc5191a9eeafcc0999fed964d7a7d177"
+    }
+  ],
+  "patient_and_site_disjoint": true,
+  "train_fold_preprocessing": true,
+  "all_patients_five_oof_predictions": true,
+  "exact_same_patients_both_conditions": true,
+  "original_bags_modified": false,
+  "svs_bytes_read": false
+}

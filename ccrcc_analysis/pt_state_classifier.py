@@ -51,10 +51,10 @@ def main():
     sc["pt"] = mod.module_score(expr, [g for g in mod.PT_IDENTITY if g != "FBP1"])
     surv = pd.read_csv(ART / "survival_table.csv", index_col=0)
     df = sc.join(surv[["os_time", "os_event", "age", "sex_male", "grade_high", "stage_high"]])
-    df["purity_proxy"] = (z(df["immune"]) + z(df["stromal"])) / 2
+    df["immune_stromal_infiltration_score"] = (z(df["immune"]) + z(df["stromal"])) / 2
     df["amplitude"] = df[METAB].apply(z).mean(axis=1)          # tumor-metabolic amplitude
     for c in ["pt", "myeloid_inflammation", "vegf_ligand_hypoxia", "emt", "hif_target",
-              "fatty_acid_oxidation", "purity_proxy", "amplitude"]:
+              "fatty_acid_oxidation", "immune_stromal_infiltration_score", "amplitude"]:
         df[c] = z(df[c])
     df = df[df["os_time"] > 0]
 
@@ -67,7 +67,7 @@ def main():
                f"(differentiated tumors express more metabolic genes — the confound).")
     rep.append("- A single amplitude factor can only induce SAME-sign couplings; PT's "
                "OPPOSITE-signed myeloid/EMT arm is therefore amplitude-robust by construction.")
-    covs = ["age", "sex_male", "grade_high", "stage_high", "purity_proxy"]
+    covs = ["age", "sex_male", "grade_high", "stage_high", "immune_stromal_infiltration_score"]
     rep.append("")
     rep.append("| axis | r (adj) | r (adj + amplitude) | sign |")
     rep.append("|---|--:|--:|---|")
@@ -101,7 +101,7 @@ def main():
         categories=["PThi_VEGFlo", "PThi_VEGFhi", "PTlo_MYELOIDlo", "PTlo_MYELOIDhi"])
     dmat = pd.get_dummies(dd[["state"]], drop_first=True).astype(float)
     cfit_df = pd.concat([dmat, dd[["age", "sex_male", "grade_high", "stage_high",
-                                   "purity_proxy", "os_time", "os_event"]]], axis=1).dropna()
+                                   "immune_stromal_infiltration_score", "os_time", "os_event"]]], axis=1).dropna()
     cfit = CoxPHFitter().fit(cfit_df, "os_time", "os_event")
     for term in [c for c in cfit_df.columns if c.startswith("state_")]:
         r = cfit.summary.loc[term]
@@ -111,7 +111,7 @@ def main():
     # ---- 3. Mediation ladder ----
     rep.append("")
     rep.append("## 3. Mediation: does PT survival attenuate when adding myeloid/EMT?")
-    base = ["age", "sex_male", "grade_high", "stage_high", "purity_proxy"]
+    base = ["age", "sex_male", "grade_high", "stage_high", "immune_stromal_infiltration_score"]
     ladders = [
         ("clinical+purity+PT", base + ["pt"]),
         ("  +myeloid", base + ["pt", "myeloid_inflammation"]),

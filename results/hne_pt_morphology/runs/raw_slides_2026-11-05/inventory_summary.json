@@ -1,0 +1,41 @@
+{
+  "created_utc": "2026-11-05T17:24:51.461198+00:00",
+  "slide_root": "/Volumes/DATA/ccrcc_data/wsi",
+  "status_counts": {
+    "missing": 313,
+    "size_match": 197
+  },
+  "size_matched_bytes": 176103678414,
+  "available_sites": [
+    "3Z",
+    "6D",
+    "A3",
+    "AK",
+    "B0",
+    "B2",
+    "B4",
+    "B8",
+    "BP",
+    "CJ",
+    "CZ",
+    "DV",
+    "EU",
+    "G6",
+    "MM"
+  ],
+  "pilot_available": 6,
+  "pilot_missing": 19,
+  "missing_pilot_bytes": 19148435104,
+  "partial_files": [
+    {
+      "path": "/Volumes/DATA/ccrcc_data/wsi/2e9b1e92-8c3f-4470-9869-6eb5ebb39959/TCGA-B0-5109-01Z-00-DX1.7d4f557d-d4f5-4c89-886c-49ff27fd063a.svs.partial",
+      "bytes": 277872640
+    },
+    {
+      "path": "/Volumes/DATA/ccrcc_data/wsi/7954aa86-cf8a-4207-9708-814648ff6aa2/TCGA-BP-4986-01Z-00-DX1.5ec99523-8b9a-482a-8e74-f5b9a076a986.svs.partial",
+      "bytes": 353370112
+    }
+  ],
+  "unknown_svs": [],
+  "notes": "Size matching is not checksum verification; source drive is read-only in this workflow."
+}

@@ -1,0 +1,6 @@
+[GrandQC] 10/510 rows; eligible 10; elapsed 4.5s
+[GrandQC] 20/510 rows; eligible 20; elapsed 15.5s
+[GrandQC] 30/510 rows; eligible 30; elapsed 27.6s
+[GrandQC] 40/510 rows; eligible 40; elapsed 41.4s
+[GrandQC] 50/510 rows; eligible 50; elapsed 131.9s
+[GrandQC] 60/510 rows; eligible 60; elapsed 101.6s

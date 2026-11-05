@@ -1,0 +1,18 @@
+{
+  "created_utc": "2026-11-05T17:35:43.372246+00:00",
+  "status": "retrospective artifact-mask sensitivity; not tumor purity",
+  "source_record": "https://zenodo.org/records/14041578",
+  "source_archive_sha256": "84196d80876fb0b04e6116cf6fceccb458df2c15a05318c2dbc722771ddf4cb8",
+  "mask_mpp_um": 1.5,
+  "clean_rule": "one-mask-pixel-eroded class1 physical area fraction >= threshold",
+  "threshold": 0.9,
+  "minimum_retained_tiles": 300,
+  "projection": "official integer512-block grid with area-weighted tile overlap; class0/uncovered area unknown",
+  "geometry_acceptance": "exact expected mask dimensions from native width/height and measured MPP; isotropic MPP; bag geometry agrees",
+  "caveat": "Published generation commit unknown; compatibility with current official grid does not prove exact pixel registration. One-mask-pixel erosion protects against small boundary rounding, not segmentation error.",
+  "inventory_sha256": "1ec66283811e4164413e12160c5b02e0ccc37d1f74ce7c76753a1947190e3b3d",
+  "script_sha256": "4b9a30a14cf3eea2abdc405c3a894e7f47b5a10f23765ec9b53dd8833637644d",
+  "native_source_restriction": "native_qc_metadata or native_header_only; first-IFD-only case excluded pending crosscheck",
+  "derived_utc": "2026-11-05T17:48:12.255153+00:00",
+  "parent_patient_audit_sha256": "81cfd91b44cac2c1e7b9493e362e847336a356ba25662df6855c672248981b0a"
+}

@@ -1,0 +1,9 @@
+model,status,n,events,HR_per_SD,ci_lo,ci_hi,LR_p,fit_error
+original-plan clinical baseline,converged,495,165,0.675681592849327,0.5747053531035341,0.7943994473863136,3.4556123276287555e-06,
++ ABSOLUTE purity,converged,464,160,0.6541891785203616,0.5545939794848604,0.7716699010881136,1.014802291969204e-06,
+4-level grade and stage,unavailable: Cox did not converge,496,165,,,,,"Newton-Raphson convergence completed successfully but norm(delta) is still high, 0.780. This may imply non-unique solutions to the maximum likelihood. Perhaps there is collinearity or complete separation in the dataset?
+"
+stratified by site,converged,495,165,0.7095728134310822,0.5955625735960774,0.8454083582189316,0.00017343539254582264,
+stratified by stage,converged,495,165,0.681486549022788,0.5786486179041399,0.8026009258971846,6.504315681893228e-06,
+stage-stratified + ABSOLUTE,converged,464,160,0.6629606546086145,0.5610731659742458,0.7833502940670971,2.48718207775695e-06,
+nonlinear ABSOLUTE,converged,464,160,0.640908333525009,0.5396418391852442,0.7611779927997767,6.711327809930905e-07,

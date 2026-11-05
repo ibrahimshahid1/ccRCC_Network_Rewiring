@@ -1,0 +1,20 @@
+{
+  "model": "abmil",
+  "permute": 0,
+  "n_patients": 510,
+  "n_folds": 5,
+  "n_repeats": 5,
+  "targets": [
+    "pt_identity_no_fbp1",
+    "purity_absolute"
+  ],
+  "device": "cpu",
+  "epochs": 30,
+  "train_batch": 8,
+  "label_sha256": "c4d705b7295fa1704f6fcdea12a7b2ee3debc0d5fe433dff200c034dd3f4bc15",
+  "manifest_sha256": "8d01f25471ea423c25fa9b46d27e1ce4b27580c6b434627e5374948e95825e17",
+  "covariates_sha256": "f043636473367e3f63e58ad18d2bb37778c5c48bd4cb7f9b73da72a82eec6542",
+  "cv_sha256": "84608488ad42d03e4330eda4ee0489df31e50d2c92d741089f72f04d390e1f06",
+  "source_sha256": "d9120f0b7cf1e3ee28848c421741d8fea5e624d7c63a6fb5595b35201a0f0276",
+  "elapsed_seconds": 127.80185174942017
+}

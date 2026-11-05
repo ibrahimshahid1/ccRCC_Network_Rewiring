@@ -45,13 +45,8 @@ def pcorr(a, b, Z):
 
 
 def load_cptac_rna(genes):
-    all_cols = pd.read_csv(CPTAC / "transcriptomics.csv", nrows=0).columns
-    first = all_cols[0]
-    cols = [g for g in genes if g in all_cols]
-    df = pd.read_csv(CPTAC / "transcriptomics.csv", usecols=[first] + cols, index_col=first)
-    df = df.drop(index=[r for r in ("Database_ID", "Patient_ID") if r in df.index])
-    return df.apply(pd.to_numeric, errors="coerce")
-
+    from cptac_io import load_omic
+    return load_omic("transcriptomics.csv", genes, root=CPTAC)[0]
 
 def main():
     expr = mod.build_tcga_cache()
@@ -60,14 +55,14 @@ def main():
     sc["pt_no_fbp1"] = mod.module_score(expr, [g for g in mod.PT_IDENTITY if g != "FBP1"])
     surv = pd.read_csv(ART / "survival_table.csv", index_col=0)
     cov = surv[["age", "sex_male", "grade_high", "stage_high"]].reindex(sc.index)
-    cov["purity_proxy"] = (z(sc["immune"]) + z(sc["stromal"])) / 2
+    cov["immune_stromal_infiltration_score"] = (z(sc["immune"]) + z(sc["stromal"])) / 2
 
     rep = ["# PT-identity vs treatment-relevant axes — IMmotion mapping (TCGA KIRC)", "",
            "PT = PT_identity_no_FBP1. Partial correlations adjust for "
-           "age+sex+grade+stage+purity(immune+stromal). Family-wide BH.", ""]
+           "age+sex+grade+stage+immune/stromal infiltration. Family-wide BH.", ""]
 
     # ---- A. PT vs each refined axis ----
-    Zc = ["age", "sex_male", "grade_high", "stage_high", "purity_proxy"]
+    Zc = ["age", "sex_male", "grade_high", "stage_high", "immune_stromal_infiltration_score"]
     rows = []
     for ax in AXES:
         d = pd.concat([sc["pt_no_fbp1"].rename("pt"), sc[ax].rename("ax"), cov], axis=1).dropna()

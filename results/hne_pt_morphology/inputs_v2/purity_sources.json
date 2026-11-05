@@ -1,0 +1,16 @@
+{
+  "absolute": {
+    "url": "https://api.gdc.cancer.gov/data/4f277128-f793-4354-a13d-30cc7fe9f6b5",
+    "filename": "TCGA_mastercalls.abs_tables_JSedit.fixed.txt",
+    "sha256": "f430a975433d82e0098d7405619d4f12a0c765fcd97e7d63cc9b1de7f2d763cd",
+    "bytes": 901812,
+    "retrieved_utc": "2026-11-05T14:55:28.876562+00:00"
+  },
+  "aran_cpe": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4671203/supplementaryFiles",
+    "filename": "ncomms9971-s2.xlsx",
+    "sha256": "fce1ba13ff3a6432b7e4f260eb516e407c967d615ca87bc8dffa7765baf97529",
+    "bytes": 553082,
+    "retrieved_utc": "2026-11-05T14:59:17.641724+00:00"
+  }
+}

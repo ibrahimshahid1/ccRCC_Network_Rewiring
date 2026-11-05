@@ -1,0 +1,7 @@
+{
+  "recorded_utc": "2026-11-05T17:44:27.786867+00:00",
+  "cached_native_geometry_cases": 70,
+  "reason": "External drive reads stalled. No new native bytes are read in this execution; previously cached OpenSlide/header geometry and local masks/bags only.",
+  "label_or_outcome_used_for_selection": false,
+  "full_197_native_verification_completed": false
+}

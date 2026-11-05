@@ -2,7 +2,7 @@
 
 n = 518 tumors. Family-wide BH across 16 tests (concern 8). PT-identity correlation with each axis:
 
-| axis | r (unadj) | q (unadj) | r (adj: purity+grade+stage+age+sex) | q (adj) | r (adj + metabolic amplitude) |
+| axis | r (unadj) | q (unadj) | r (adj: infiltration+grade+stage+age+sex) | q (adj) | r (adj + metabolic amplitude) |
 |---|--:|--:|--:|--:|--:|
 | hif_target | +0.478 | 1.0e-29 | +0.473 | 1.8e-29 | +0.162 |
 | glycolysis | +0.427 | 7.8e-24 | +0.412 | 3.2e-22 | -0.049 |
@@ -20,4 +20,4 @@ n = 518 tumors. Family-wide BH across 16 tests (concern 8). PT-identity correlat
 - Genes present in cache: PT-identity 11/11; HIF-target 11/11; glycolysis 14/14; angiogenesis 8/8
 
 - PT-identity vs FBP1: r = +0.777 (p = 7.9e-109)
-- PT-identity vs FBP1 expected positive (FBP1 is a PT gene); the leave-one-out PT score (pt_no_fbp1) is used in survival to avoid tautology.
+- PT-identity vs FBP1 expected positive (FBP1 is a PT gene); the leave-one-out PT score (pt_no_fbp1) is used for the axis correlations here. The survival ladder fits pt_identity (M3, M5, M7) and pt_no_fbp1 (M3b) separately.

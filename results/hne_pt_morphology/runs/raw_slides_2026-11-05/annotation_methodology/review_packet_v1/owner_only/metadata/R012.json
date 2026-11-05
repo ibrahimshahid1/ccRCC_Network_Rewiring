@@ -1,0 +1,22 @@
+{
+  "schema_version": "slide_area_annotations_v1",
+  "review_id": "R012",
+  "patient": "TCGA-EU-5906",
+  "file_id": "6d8caf8b-a815-42bc-bb36-ca52862b24c6",
+  "file_name": "TCGA-EU-5906-01Z-00-DX1.49598f26-e980-424e-be04-98c9f6cb3d25.svs",
+  "coordinate_space": "native_level0_pixels",
+  "native_width": 97843,
+  "native_height": 78043,
+  "mpp_x": 0.252,
+  "mpp_y": 0.252,
+  "coverage_scope": "selected_regions",
+  "status": "draft",
+  "reviewer_type": null,
+  "reviewer_id": "",
+  "reviewer_role": "",
+  "blinded_to_rna": null,
+  "blinded_to_outcomes": null,
+  "annotation_method": "",
+  "annotation_assistance": "none",
+  "evidence_files": []
+}

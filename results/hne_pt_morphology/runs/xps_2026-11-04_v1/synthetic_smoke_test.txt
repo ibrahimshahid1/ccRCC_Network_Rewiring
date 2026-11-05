@@ -1,0 +1,11 @@
+[1] patient-level CV, no leakage (multi-slide): PASS  (10 splits over 50 patients)
+[2a] H1 recovery: PT rho=0.76, FAO rho=0.78  PASS
+[2b] H2 beat-grade: HR=0.52, LR p=1.48e-19, C 0.665->0.720, dC_oob=+0.0576 (0.0142, 0.0953)  PASS(runs)
+[2c] H3 coupling PT~FAO: rna_r=0.73, img_r=0.42, sign_preserved=True  PASS
+[3] gated-attention pooling: attn sums to 1.000000, pooled shape (8,)  PASS
+[4] grade-residual leakage-safe: |corr(resid,grade)|_train=7.57e-16  PASS
+[5] baselines near zero on unrelated covariates (max |rho| 0.11), residual rho 0.76, sensitivities run  PASS
+[5b] full report builds (8740 characters)  PASS
+[6] MIL planted signal r=1.00, permuted |r|=0.08  PASS
+
+==> ALL PASS

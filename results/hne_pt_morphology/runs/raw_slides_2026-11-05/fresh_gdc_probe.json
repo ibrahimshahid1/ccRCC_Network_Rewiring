@@ -1,0 +1,11 @@
+{
+  "patient": "TCGA-BP-4981",
+  "file_id": "06ef22fc-5867-47c9-af1e-a43c4d217171",
+  "url": "https://api.gdc.cancer.gov/data/06ef22fc-5867-47c9-af1e-a43c4d217171",
+  "bytes": 1158329676,
+  "md5": "4f9a18aef50dbf4fa6f3923026e56ffb",
+  "expected_md5": "4f9a18aef50dbf4fa6f3923026e56ffb",
+  "verified": true,
+  "local_path": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/data/processed/raw_slides_2026-11-05/gdc_working_cache/06ef22fc-5867-47c9-af1e-a43c4d217171/TCGA-BP-4981-01Z-00-DX1.9f97b4b6-e251-42dc-8d95-72c79063f344.svs",
+  "seconds": 139.42600545904133
+}

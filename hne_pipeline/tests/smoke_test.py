@@ -72,8 +72,8 @@ def main():
 
     # 2a. H1 recovery
     h1 = E.h1_recovery(df, B=300)
-    pt_rho = float(h1.loc[h1.label == "pt_identity_no_fbp1", "spearman"])
-    fao_rho = float(h1.loc[h1.label == "fatty_acid_oxidation", "spearman"])
+    pt_rho = float(h1.loc[h1.label == "pt_identity_no_fbp1", "spearman"].iloc[0])
+    fao_rho = float(h1.loc[h1.label == "fatty_acid_oxidation", "spearman"].iloc[0])
     p1 = pt_rho > 0.2 and fao_rho > 0.1
     ok &= p1
     print(f"[2a] H1 recovery: PT rho={pt_rho:.2f}, FAO rho={fao_rho:.2f}  {'PASS' if p1 else 'FAIL'}")
@@ -117,6 +117,65 @@ def main():
     ok &= p5
     print(f"[4] grade-residual leakage-safe: |corr(resid,grade)|_train={corr_tr:.2e}  "
           f"{'PASS' if p5 else 'FAIL'}")
+
+    # 5. baselines, purity checks and H2 sensitivities run on realistic columns
+    rng = np.random.default_rng(1)
+    full = df.copy()
+    full.index = [f"P{i:03d}" for i in range(len(full))]
+    full["grade4"] = rng.choice(["G1", "G2", "G3", "G4", None], len(full))
+    full["stage4"] = rng.choice(["Stage I", "Stage II", "Stage III", "Stage IV"], len(full))
+    full["tss"] = rng.choice(["BP", "B0", "CJ", "A3", "B8", "CZ", "CW", "AK"], len(full))
+    full["tss_group"] = full["tss"]
+    full["purity_absolute"] = np.where(rng.random(len(full)) < 0.06, np.nan, rng.random(len(full)))
+    full["img_purity"] = full["purity_absolute"].fillna(0.5) + rng.normal(0, 0.2, len(full))
+    base = E.h1_baselines(full, B=100)
+    beyond = E.h1_beyond_covariates(full, B=100)
+    purity = E.purity_checks(full, B=100)
+    sens = E.h2_sensitivities(full, "img_pt_identity_no_fbp1")
+    p6 = (len(base) == 9 and base["spearman"].abs().max() < 0.3 and beyond["spearman"] > 0.3
+          and len(purity) == 3 and len(sens) == 7 and sens["LR_p"].between(0, 1).all()
+          and sens["n"].iloc[1] < sens["n"].iloc[0])
+    ok &= p6
+    print(f"[5] baselines near zero on unrelated covariates (max |rho| "
+          f"{base['spearman'].abs().max():.2f}), residual rho {beyond['spearman']:.2f}, "
+          f"sensitivities run  {'PASS' if p6 else 'FAIL'}")
+
+    # 5b. the full report builds, including the ridge and six-head sections
+    report = "\n".join(E.real_section(full, full, full, B=5))
+    p6b = all(s in report for s in ("H1 gate", "Primary H2 unavailable", "H3 (secondary)"))
+    ok &= p6b
+    print(f"[5b] full report builds ({len(report)} characters)  {'PASS' if p6b else 'FAIL'}")
+
+    # 6. MIL training recovers a planted signal and finds nothing after permuting labels
+    if M.HAVE_TORCH:
+        import torch
+        rng = np.random.default_rng(2)
+        n_patients, dim = 150, 64
+        direction = rng.normal(size=dim)
+        direction /= np.linalg.norm(direction)
+        signal = rng.normal(size=n_patients)
+        bags = [rng.normal(size=(rng.integers(300, 700), dim)).astype(np.float32)
+                + (signal[i] * direction * 1.5).astype(np.float32) for i in range(n_patients)]
+        purity_target = np.where(rng.random(n_patients) < 0.1, np.nan, rng.normal(size=n_patients))
+        Y = np.column_stack([signal, purity_target])
+        ids = np.arange(n_patients)
+        splits = M.patient_cv_splits(ids, n_folds=3, n_repeats=1)
+
+        def out_of_fold(targets):
+            preds = np.zeros(n_patients)
+            for k, (train, test) in enumerate(splits):
+                preds[test] = M.fit_abmil(bags, targets, train, test, "cpu", k)[0][:, 0]
+            return abs(float(np.corrcoef(targets[:, 0], preds)[0, 1]))
+
+        torch.set_num_threads(4)
+        real_r = out_of_fold(Y)
+        null_r = out_of_fold(Y[rng.permutation(n_patients)])
+        p7 = real_r > 0.8 and null_r < 0.3
+        ok &= p7
+        print(f"[6] MIL planted signal r={real_r:.2f}, permuted |r|={null_r:.2f}  "
+              f"{'PASS' if p7 else 'FAIL'}")
+    else:
+        print("[6] MIL test skipped: torch not installed")
 
     print("\n==> ALL PASS" if ok else "\n==> FAILURES PRESENT")
     return 0 if ok else 1

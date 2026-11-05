@@ -26,14 +26,8 @@ from lifelines.statistics import proportional_hazard_test  # noqa: E402
 
 
 def load_omic(fname, want_genes):
-    """Read only the needed gene columns from a CPTAC samples x genes csv."""
-    all_cols = pd.read_csv(CPTAC / fname, nrows=0).columns
-    first = all_cols[0]
-    cols = [g for g in want_genes if g in all_cols]
-    df = pd.read_csv(CPTAC / fname, usecols=[first] + cols, index_col=first)
-    df = df.drop(index=[r for r in ("Database_ID", "Patient_ID") if r in df.index])
-    return df.apply(pd.to_numeric, errors="coerce"), cols
-
+    from cptac_io import load_omic as shared_loader
+    return shared_loader(fname, want_genes, root=CPTAC)
 
 def score(df, genes):
     present = [g for g in genes if g in df.columns]
@@ -60,6 +54,7 @@ def run_cox(df, score_col, rep, label):
     rep.append(f"\n### {label}")
     d = df[[score_col, "os_time", "os_event"]].dropna()
     d = d[d["os_time"] > 0]
+    d[score_col] = (d[score_col]-d[score_col].mean())/d[score_col].std(ddof=0)
     m = CoxPHFitter().fit(d, "os_time", "os_event")
     r = m.summary.loc[score_col]
     rep.append(f"- univariate: HR {np.exp(r['coef']):.3f} "
@@ -69,6 +64,7 @@ def run_cox(df, score_col, rep, label):
     d2 = df[[score_col] + cov + ["os_time", "os_event"]].dropna()
     d2 = d2[d2["os_time"] > 0]
     if d2["os_event"].sum() >= 10:
+        d2[score_col] = (d2[score_col]-d2[score_col].mean())/d2[score_col].std(ddof=0)
         m2 = CoxPHFitter().fit(d2, "os_time", "os_event")
         r = m2.summary.loc[score_col]
         try:
@@ -99,13 +95,17 @@ def main():
     df = clin.copy()
     df["pt_rna"] = score(rna, mod.PT_IDENTITY).reindex(df.index)
     df["pt_protein"] = score(pro, mod.PT_IDENTITY).reindex(df.index)
+    df["pt_rna_no_fbp1"] = score(rna, mod.PT_DIFFERENTIATION_NO_FBP1).reindex(df.index)
+    df["pt_protein_no_fbp1"] = score(pro, mod.PT_DIFFERENTIATION_NO_FBP1).reindex(df.index)
     df["hifgly_rna"] = score(rna, mod.HYPOXIA_GLYCOLYSIS).reindex(df.index)
-    for c in ["pt_rna", "pt_protein", "hifgly_rna"]:
+    for c in ["pt_rna", "pt_protein", "pt_rna_no_fbp1", "pt_protein_no_fbp1", "hifgly_rna"]:
         df[c] = (df[c] - df[c].mean()) / df[c].std()
 
     rep.append("## Cox replication (HR per SD; HR<1 = PT-identity protective, as in TCGA)")
-    run_cox(df, "pt_rna", rep, "PT-identity (RNA)")
-    run_cox(df, "pt_protein", rep, "PT-identity (protein)")
+    run_cox(df, "pt_rna_no_fbp1", rep, "No-FBP1 PT (RNA; primary definition)")
+    run_cox(df, "pt_protein_no_fbp1", rep, "No-FBP1 PT (protein; primary definition)")
+    run_cox(df, "pt_rna", rep, "Full PT (RNA; sensitivity)")
+    run_cox(df, "pt_protein", rep, "Full PT (protein; sensitivity)")
     run_cox(df, "hifgly_rna", rep, "HIF/glycolysis (RNA, contrast)")
 
     # Protein module coherence (replicates the +0.395 coherence claim).
@@ -114,7 +114,7 @@ def main():
     Pz = (P - P.mean()) / (P.std() + 1e-9)
     C = np.corrcoef(np.nan_to_num(Pz.to_numpy()).T)
     iu = np.triu_indices(len(present), 1)
-    rep.append(f"\n## PT-identity protein-module coherence")
+    rep.append(f"\n## Full PT protein-module coherence (sensitivity)")
     rep.append(f"- mean pairwise protein correlation = {C[iu].mean():+.3f} "
                f"({len(present)} proteins)")
 

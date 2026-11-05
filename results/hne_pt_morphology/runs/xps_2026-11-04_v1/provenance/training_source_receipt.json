@@ -1,0 +1,10 @@
+{
+  "sha256": "d9120f0b7cf1e3ee28848c421741d8fea5e624d7c63a6fb5595b35201a0f0276",
+  "method": "Reconstructed by reversing subsequent integrity/metadata changes; bytes verified against every completed run source digest",
+  "verified_models": [
+    "oof_abmil-multi.json",
+    "oof_abmil.json",
+    "oof_abmil_perm0.json",
+    "oof_ridge.json"
+  ]
+}

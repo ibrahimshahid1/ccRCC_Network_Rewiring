@@ -19,6 +19,8 @@ TCGA = HERE.parent / "ccrcc_data" / "tcga_kirc"
 # ---- A-priori modules (literature-curated; frozen before TCGA outcomes) ----
 PT_IDENTITY = ["LRP2", "CDHR5", "SLC22A5", "FBP1", "GATM", "GLYAT", "MIOX",
                "CUBN", "SLC34A1", "ALDOB", "PCK1"]
+PT_DIFFERENTIATION_FULL = tuple(PT_IDENTITY)
+PT_DIFFERENTIATION_NO_FBP1 = tuple(g for g in PT_DIFFERENTIATION_FULL if g != "FBP1")
 HYPOXIA_GLYCOLYSIS = ["HK1", "HK2", "GPI", "PFKL", "PFKP", "ALDOA", "ALDOC",
     "TPI1", "GAPDH", "PGK1", "PGAM1", "ENO1", "ENO2", "PKM", "LDHA", "LDHB",
     "SLC2A1", "SLC16A3", "BNIP3", "BNIP3L", "FAM162A", "CITED2", "SLC3A2"]

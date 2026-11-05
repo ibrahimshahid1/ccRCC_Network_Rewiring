@@ -85,7 +85,7 @@ def build_label_table() -> pd.DataFrame:
     if surv_path.exists():
         clinical = pd.read_csv(surv_path, index_col=0)
         keep = ["os_time", "os_event", "age", "sex_male", "grade_high",
-                "stage_high", "purity_proxy", "pt_coord"]
+                "stage_high", "immune_stromal_infiltration_score", "pt_coord"]
         scores = scores.join(clinical[[c for c in keep if c in clinical.columns]])
     scores.index.name = "case_id"
     return scores.reset_index()

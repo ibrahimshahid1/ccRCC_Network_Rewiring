@@ -1,0 +1,22 @@
+{
+  "schema_version": "slide_area_annotations_v1",
+  "review_id": "R017",
+  "patient": "TCGA-DV-A4VX",
+  "file_id": "3d13cd60-1692-4a6e-a478-fb768f130d6a",
+  "file_name": "TCGA-DV-A4VX-01Z-00-DX1.9E7036DB-6DD7-4D25-93BD-298206C85EDA.svs",
+  "coordinate_space": "native_level0_pixels",
+  "native_width": 108528,
+  "native_height": 86904,
+  "mpp_x": 0.2465,
+  "mpp_y": 0.2465,
+  "coverage_scope": "selected_regions",
+  "status": "draft",
+  "reviewer_type": null,
+  "reviewer_id": "",
+  "reviewer_role": "",
+  "blinded_to_rna": null,
+  "blinded_to_outcomes": null,
+  "annotation_method": "",
+  "annotation_assistance": "none",
+  "evidence_files": []
+}

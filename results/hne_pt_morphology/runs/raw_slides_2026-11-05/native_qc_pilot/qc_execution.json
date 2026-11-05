@@ -1,0 +1,7 @@
+{
+  "plan_sha256": "1c4aa2f849a751bf7b0610448ee87876530526e417a0d244217553e9ce84f9de",
+  "n_sampled_tiles": 24,
+  "openslide": "1.4.7",
+  "native_library": "4.0.1",
+  "purpose": "diagnostic image QC; no exclusions or purity estimates"
+}

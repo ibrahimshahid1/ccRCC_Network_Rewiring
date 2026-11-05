@@ -46,13 +46,8 @@ def pcorr(a, b, Z):
 
 
 def load_cptac_rna(genes):
-    cols0 = pd.read_csv(CPTAC / "transcriptomics.csv", nrows=0).columns
-    first = cols0[0]
-    cols = [g for g in genes if g in cols0]
-    df = pd.read_csv(CPTAC / "transcriptomics.csv", usecols=[first] + cols, index_col=first)
-    return df.drop(index=[r for r in ("Database_ID", "Patient_ID") if r in df.index]).apply(
-        pd.to_numeric, errors="coerce")
-
+    from cptac_io import load_omic
+    return load_omic("transcriptomics.csv", genes, root=CPTAC)[0]
 
 def main():
     expr = mod.build_tcga_cache()
@@ -61,17 +56,17 @@ def main():
     sc["pt"] = mod.module_score(expr, [g for g in mod.PT_IDENTITY if g != "FBP1"])
     surv = pd.read_csv(ART / "survival_table.csv", index_col=0)
     cov = surv[["age", "sex_male", "grade_high", "stage_high"]].reindex(sc.index)
-    cov["purity_proxy"] = (z(sc["immune"]) + z(sc["stromal"])) / 2
+    cov["immune_stromal_infiltration_score"] = (z(sc["immune"]) + z(sc["stromal"])) / 2
     cov["amplitude"] = sc[METAB].apply(z).mean(axis=1)
 
     rep = ["# PT-identity vs EXACT published treatment-predictive signatures", "",
            "PT = PT_identity_no_FBP1. IMmotion150/151 + JAVELIN-101 signatures. "
-           "Partial corr adjusts age+sex+grade+stage+purity; '+amp' also removes "
+           "Partial corr adjusts age+sex+grade+stage+infiltration; '+amp' also removes "
            "tumor-metabolic amplitude.", ""]
     rep.append("## A. PT-identity vs each published signature (TCGA)")
     rep.append("| signature | r (adj) | r (adj+amp) | PT pole | trial meaning |")
     rep.append("|---|--:|--:|---|---|")
-    base = ["age", "sex_male", "grade_high", "stage_high", "purity_proxy"]
+    base = ["age", "sex_male", "grade_high", "stage_high", "immune_stromal_infiltration_score"]
     for s in PUB:
         d = pd.concat([sc["pt"].rename("pt"), sc[s].rename("s"), cov], axis=1).dropna()
         r0 = pcorr(d["pt"].to_numpy(), d["s"].to_numpy(), d[base].to_numpy())[0]

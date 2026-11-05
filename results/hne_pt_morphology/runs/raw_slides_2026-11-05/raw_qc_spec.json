@@ -1,0 +1,11 @@
+{
+  "status": "retrospective diagnostic QC; original model outputs and review pilot remain unchanged",
+  "selection": "All197 size-matched retained slides; 24 deterministic uniform sampled saved tile coordinates per slide; 25-slide availability pilot covers15retained sites andincludes original6 availablepilot slides",
+  "seed": 20261105,
+  "rawtile_read": "OpenSlide at saved level0 coordinates and saved tile_l0; resize224 bicubic for diagnostic metriccomparison",
+  "metrics": "Foreground color fraction, blue/green color fraction, Laplacian variance; unvalidatedflags only, all flags independent",
+  "checksum": "MD5 all25availabilitypilot slides against frozenGDC metadata; remaining rawfiles size/header/sampledreads only",
+  "purity": "No tumor or benign fractions inferred from heuristic QC",
+  "io_scope_amendment": "Full-drive random tile reads proved slow. Pixel QC is restricted to the predefined25-slide availabilitypilot; prior additional spot checks remain separately available. All197 receive header/geometry checks viaGrandQC audit. No changes to original predictions or purity fields.",
+  "verified_GDC_fallback": "After sustained external reads and local copy stalled, finish the same7pilot cases usingGDC-workingcopies (7.16GBtotal), each verified against frozenexpectedbytes/MD5 beforeOpenSlide; cohort/labels/thresholds unchanged."
+}

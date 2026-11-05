@@ -1,0 +1,95 @@
+{
+  "created_utc": "2026-11-05T17:48:13.445388+00:00",
+  "status": "new retrospective artifact sensitivity after the original full-cohort results; not preregistration or external validation",
+  "target": "pt_identity_no_fbp1",
+  "target_sha256": "c4d705b7295fa1704f6fcdea12a7b2ee3debc0d5fe433dff200c034dd3f4bc15",
+  "tissue_threshold": 0.9,
+  "min_clean_tiles": 300,
+  "classes": "class1 tissue only; class0 is excluded, never inferred as clean",
+  "eligibility_column": "sensitivity_eligible",
+  "eligibility_values": [
+    "True"
+  ],
+  "geometry_column": "geometry_status",
+  "geometry_values": [
+    "validated_source_grid_dimensions"
+  ],
+  "geometry_scope": "native source-grid/dimension compatibility; not independent proof of exact pixel registration",
+  "upstream_projection": {
+    "created_utc": "2026-11-05T17:35:43.372246+00:00",
+    "status": "retrospective artifact-mask sensitivity; not tumor purity",
+    "source_record": "https://zenodo.org/records/14041578",
+    "source_archive_sha256": "84196d80876fb0b04e6116cf6fceccb458df2c15a05318c2dbc722771ddf4cb8",
+    "mask_mpp_um": 1.5,
+    "clean_rule": "one-mask-pixel-eroded class1 physical area fraction >= threshold",
+    "threshold": 0.9,
+    "minimum_retained_tiles": 300,
+    "projection": "official integer512-block grid with area-weighted tile overlap; class0/uncovered area unknown",
+    "geometry_acceptance": "exact expected mask dimensions from native width/height and measured MPP; isotropic MPP; bag geometry agrees",
+    "caveat": "Published generation commit unknown; compatibility with current official grid does not prove exact pixel registration. One-mask-pixel erosion protects against small boundary rounding, not segmentation error.",
+    "inventory_sha256": "1ec66283811e4164413e12160c5b02e0ccc37d1f74ce7c76753a1947190e3b3d",
+    "script_sha256": "4b9a30a14cf3eea2abdc405c3a894e7f47b5a10f23765ec9b53dd8833637644d",
+    "native_source_restriction": "native_qc_metadata or native_header_only; first-IFD-only case excluded pending crosscheck",
+    "derived_utc": "2026-11-05T17:48:12.255153+00:00",
+    "parent_patient_audit_sha256": "81cfd91b44cac2c1e7b9493e362e847336a356ba25662df6855c672248981b0a"
+  },
+  "upstream_execution_scope": "offline_cached_OpenSlide_geometry_only",
+  "environment": {
+    "python": "3.12.14",
+    "packages": {
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "scipy": "1.15.3",
+      "scikit-learn": "1.9.1",
+      "h5py": "3.16.0"
+    }
+  },
+  "n_audited": 510,
+  "n_eligible": 69,
+  "n_sites": 14,
+  "total_original_tiles": 69000,
+  "total_clean_tiles": 59625,
+  "original_mean_reference_max_abs_difference": 0.0,
+  "conditions": [
+    "original pooled means",
+    "GrandQC-clean pooled means"
+  ],
+  "original_predictions_reused": false,
+  "original_25_outer_fold_identities_preserved": true,
+  "estimator": {
+    "feature_preprocessing": "StandardScaler fit within each training fold",
+    "solver": "lsqr",
+    "ridge_alphas": [
+      1.0,
+      10.0,
+      100.0,
+      1000.0,
+      10000.0,
+      100000.0,
+      1000000.0
+    ],
+    "inner_cv": "GroupKFold(3) on original TSS sites",
+    "scoring": "neg_mean_squared_error",
+    "target_scaling": "none"
+  },
+  "bootstrap": {
+    "B": 1000,
+    "seed": 0,
+    "unit": "original TSS cluster",
+    "paired": true,
+    "refit_models": false
+  },
+  "sources_sha256": {
+    "results/hne_pt_morphology/runs/raw_slides_2026-11-05/grandqc_openslide_only/clean_mean_embeddings.npz": "b49560bfdd1e27723133aa4159a3dc4e9b66ce93df57e6a74e0543f70729bb2f",
+    "results/hne_pt_morphology/runs/raw_slides_2026-11-05/grandqc_openslide_only/grandqc_patient_audit.csv": "f6d35aafab83498106ab0e3c93de425621c7ec87ac5e1ae40ce5d8295eb93065",
+    "results/hne_pt_morphology/runs/raw_slides_2026-11-05/grandqc_openslide_only/audit_summary.json": "ae37b4f2a0061eb16b2d7a447ef88ecbfc3486403fef245dd797144311821c47",
+    "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/hne_pt_morphology/runs/xps_2026-11-04_v1/input_audit/mean_embeddings.npz": "8fe981a397a764b2e5ec7d106a86b422d2e489e53593a46f358b01a1ba06f75a",
+    "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/hne_pt_morphology/pt_morphology_labels.csv": "c4d705b7295fa1704f6fcdea12a7b2ee3debc0d5fe433dff200c034dd3f4bc15",
+    "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/hne_pt_morphology/runs/xps_2026-11-04_v1/cv_assignments.csv": "84608488ad42d03e4330eda4ee0489df31e50d2c92d741089f72f04d390e1f06",
+    "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/hne_pt_morphology/runs/xps_2026-11-04_v1/analysis_covariates.csv": "f043636473367e3f63e58ad18d2bb37778c5c48bd4cb7f9b73da72a82eec6542",
+    "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/hne_pipeline/artifact_sensitivity.py": "bc72a9f6545388752c0166e70dae85f9b2306495a7c421c9c7810863b2208f73",
+    "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/hne_pipeline/train_mil.py": "c0789cebaf3ed53fb6a627bbc46f9f716dc74106b099681fbf4b2d2d63451460",
+    "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/hne_pt_morphology/runs/xps_2026-11-04_v1/input_audit/bag_inventory.csv": "cbde05bcf869a5220650bcc29ec6ad4500d601348b55fa1394ec03bfd0547895",
+    "results/hne_pt_morphology/runs/raw_slides_2026-11-05/grandqc_openslide_only/sensitivity_spec.json": "e0105c500f64b19e8b1eb7394bfddb1e4530d0518e03c3b6e120f37ff3cd8c8c"
+  }
+}

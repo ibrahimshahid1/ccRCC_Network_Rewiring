@@ -1,0 +1,9 @@
+{
+  "availability_parser": "passed true/false/missing/unknown test",
+  "perfect_predictions": "passed rho=R2=1 and MAE=0",
+  "constant_one_site": "passed undefined rho and no finite bootstrap draws",
+  "saved_predictions": "all-cohort rho/CI reproduces original run",
+  "image_qa": "view_image inspected: visible marks and readable labels, no clipping",
+  "svs_bytes_read": false,
+  "models_retrained": false
+}

@@ -1,0 +1,7 @@
+{
+  "status": "completed",
+  "patient": "TCGA-BP-4981",
+  "elapsed_seconds": 0.06031824997626245,
+  "read_summary": "{\"first_bytes\": 1048576, \"last_bytes\": 1048576}",
+  "error": ""
+}

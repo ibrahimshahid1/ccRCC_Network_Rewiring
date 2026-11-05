@@ -1,0 +1,38 @@
+{
+  "n_selected": 510,
+  "status_counts": {
+    "native_geometry_unavailable": 309,
+    "native_unavailable_io": 125,
+    "clean_cache_eligible": 70,
+    "mask_identity_unmatched": 6
+  },
+  "n_geometry_validated": 70,
+  "n_sensitivity_eligible": 70,
+  "n_invalid_mappings": 0,
+  "class_mapping": {
+    "0": "unknown_or_unprocessed",
+    "1": "tissue_without_detected_artifact",
+    "2": "fold",
+    "3": "dark_spot_or_foreign_object",
+    "4": "pen",
+    "5": "edge_or_air_bubble",
+    "6": "out_of_focus",
+    "7": "background"
+  },
+  "threshold": 0.9,
+  "clean_threshold": 0.9,
+  "minimum_retained_tiles": 300,
+  "erosion_mask_pixels": 1,
+  "completed": true,
+  "completion_status": "complete",
+  "execution_scope": "offline_cached_native_geometry_only",
+  "all_197_native_slides_verified": false,
+  "source_archive_sha256": "84196d80876fb0b04e6116cf6fceccb458df2c15a05318c2dbc722771ddf4cb8",
+  "source_metadata_sha256": "c14076dbda7f3cc15dc6fd707a9f39e49ed6a089a43e536e74099da850e4284a",
+  "sensitivity_spec_sha256": "f44b94f338114d1e8513c2cf93ee8dbb81bbab7afd56178736c9c77787b2ffc9",
+  "patient_audit_sha256": "81cfd91b44cac2c1e7b9493e362e847336a356ba25662df6855c672248981b0a",
+  "cache_sha256": "5b4760202ec440c4ee34694a78846864463171a8f62e4ebfd7f5ace3b4f0cd0a",
+  "elapsed_seconds": 10.698462009429932,
+  "execution_source_sha256": "806a40ec17409e4eeeae7e5198713f377b069924e9bb230c82f6dc689ac8b09c",
+  "interpretation": "Artifact QC sensitivity only. Class1 means tissue without detected listed artifacts, not normal/benign tissue. No tumor purity estimated."
+}

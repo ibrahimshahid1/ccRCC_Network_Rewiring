@@ -1,0 +1,50 @@
+[GrandQC] 60/510 rows; eligible 59; elapsed 0.4s
+[GrandQC] 70/510 rows; eligible 60; elapsed 0.5s
+[GrandQC] 80/510 rows; eligible 60; elapsed 0.5s
+[GrandQC] 90/510 rows; eligible 61; elapsed 0.6s
+[GrandQC] 100/510 rows; eligible 61; elapsed 0.7s
+[GrandQC] 120/510 rows; eligible 66; elapsed 0.8s
+[GrandQC] 130/510 rows; eligible 67; elapsed 0.8s
+[GrandQC] 140/510 rows; eligible 67; elapsed 0.8s
+[GrandQC] 150/510 rows; eligible 69; elapsed 0.9s
+[GrandQC] 170/510 rows; eligible 71; elapsed 3.1s
+[GrandQC] 180/510 rows; eligible 71; elapsed 3.1s
+[GrandQC] 190/510 rows; eligible 75; elapsed 7.0s
+{
+  "n_selected": 510,
+  "status_counts": {
+    "native_geometry_unavailable": 309,
+    "native_unavailable_io": 119,
+    "clean_cache_eligible": 76,
+    "mask_identity_unmatched": 6
+  },
+  "n_geometry_validated": 76,
+  "n_sensitivity_eligible": 76,
+  "n_invalid_mappings": 0,
+  "class_mapping": {
+    "0": "unknown_or_unprocessed",
+    "1": "tissue_without_detected_artifact",
+    "2": "fold",
+    "3": "dark_spot_or_foreign_object",
+    "4": "pen",
+    "5": "edge_or_air_bubble",
+    "6": "out_of_focus",
+    "7": "background"
+  },
+  "threshold": 0.9,
+  "clean_threshold": 0.9,
+  "minimum_retained_tiles": 300,
+  "erosion_mask_pixels": 1,
+  "completed": true,
+  "completion_status": "complete",
+  "execution_scope": "offline_cached_native_geometry_only",
+  "all_197_native_slides_verified": false,
+  "source_archive_sha256": "84196d80876fb0b04e6116cf6fceccb458df2c15a05318c2dbc722771ddf4cb8",
+  "source_metadata_sha256": "c14076dbda7f3cc15dc6fd707a9f39e49ed6a089a43e536e74099da850e4284a",
+  "sensitivity_spec_sha256": "bf6d964272a0788a97b036015abc3420a3d64082df1e3fa6537c3aaa4efe8d4e",
+  "patient_audit_sha256": "80c5e9ddeceefabd0d7d37424187c4043c59051c4700ba7d9a401e4373a7df8e",
+  "cache_sha256": "678a246e1f02558b4479872c6431aa86fb95be0bd16a49bfb71e498f06294027",
+  "elapsed_seconds": 7.355982065200806,
+  "execution_source_sha256": "806a40ec17409e4eeeae7e5198713f377b069924e9bb230c82f6dc689ac8b09c",
+  "interpretation": "Artifact QC sensitivity only. Class1 means tissue without detected listed artifacts, not normal/benign tissue. No tumor purity estimated."
+}

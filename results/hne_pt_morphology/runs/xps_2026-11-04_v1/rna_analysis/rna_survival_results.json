@@ -1,0 +1,122 @@
+[
+  {
+    "model": "no-FBP1 PT + ABSOLUTE (primary RNA analysis)",
+    "n": 483,
+    "events": 164,
+    "image_HR": 0.6370556568473297,
+    "image_HR_ci": [
+      0.551,
+      0.736
+    ],
+    "lr_stat": 33.57194118175971,
+    "lr_p": 6.867629321290412e-09,
+    "ph_p": 0.20366653974757706,
+    "c_base": 0.7312422102201911,
+    "c_full": 0.7514333194848359,
+    "ph_all": {
+      "age": 0.7530802960439138,
+      "grade_high": 0.32842846531153363,
+      "image_pt": 0.20366653974757706,
+      "purity_absolute": 0.040481041022581085,
+      "sex_male": 0.8989796252718031,
+      "stage_high": 0.0006733794879987293
+    },
+    "bootstrap_successes": 300,
+    "bootstrap_requested": 300,
+    "dC_oob_mean": 0.020499967588679655,
+    "dC_oob_ci": [
+      -0.0144,
+      0.0461
+    ]
+  },
+  {
+    "model": "no-FBP1 PT + CPE sensitivity",
+    "n": 517,
+    "events": 171,
+    "image_HR": 0.6488714079200067,
+    "image_HR_ci": [
+      0.561,
+      0.751
+    ],
+    "lr_stat": 30.517019435759494,
+    "lr_p": 3.309503736497152e-08,
+    "ph_p": 0.3735025756535687,
+    "c_base": 0.7418209113710844,
+    "c_full": 0.7584628622690907,
+    "ph_all": {
+      "age": 0.8337387650078107,
+      "grade_high": 0.3886640823333506,
+      "image_pt": 0.3735025756535687,
+      "purity_cpe": 0.11544674990482984,
+      "sex_male": 0.6957931208067502,
+      "stage_high": 0.0006172170128028164
+    },
+    "bootstrap_successes": 300,
+    "bootstrap_requested": 300,
+    "dC_oob_mean": 0.019928425657375386,
+    "dC_oob_ci": [
+      -0.0061,
+      0.0414
+    ]
+  },
+  {
+    "model": "no-FBP1 PT + strict-vial ABSOLUTE sensitivity",
+    "n": 316,
+    "events": 84,
+    "image_HR": 0.659340936109475,
+    "image_HR_ci": [
+      0.539,
+      0.806
+    ],
+    "lr_stat": 14.813408434068947,
+    "lr_p": 0.00011868861593255782,
+    "ph_p": 0.6022692951104576,
+    "c_base": 0.7433910953706045,
+    "c_full": 0.7613205160637491,
+    "ph_all": {
+      "age": 0.23531193024435332,
+      "grade_high": 0.33232168093693415,
+      "image_pt": 0.6022692951104576,
+      "purity_absolute_strict_vial": 0.3820923604111972,
+      "sex_male": 0.6606482719067202,
+      "stage_high": 0.12499964057057011
+    },
+    "bootstrap_successes": 300,
+    "bootstrap_requested": 300,
+    "dC_oob_mean": 0.017270610116982218,
+    "dC_oob_ci": [
+      -0.0225,
+      0.0506
+    ]
+  },
+  {
+    "model": "full PT + ABSOLUTE sensitivity",
+    "n": 483,
+    "events": 164,
+    "image_HR": 0.6353913574235494,
+    "image_HR_ci": [
+      0.549,
+      0.735
+    ],
+    "lr_stat": 33.698272491656326,
+    "lr_p": 6.435781540495926e-09,
+    "ph_p": 0.167119830778944,
+    "c_base": 0.7312422102201911,
+    "c_full": 0.7513294557540506,
+    "ph_all": {
+      "age": 0.7623368777455075,
+      "grade_high": 0.30464364340383104,
+      "image_pt": 0.167119830778944,
+      "purity_absolute": 0.042168768558159875,
+      "sex_male": 0.8492245642568922,
+      "stage_high": 0.0006836264716599585
+    },
+    "bootstrap_successes": 300,
+    "bootstrap_requested": 300,
+    "dC_oob_mean": 0.020624558661212166,
+    "dC_oob_ci": [
+      -0.0142,
+      0.0465
+    ]
+  }
+]

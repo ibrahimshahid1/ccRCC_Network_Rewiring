@@ -1,6 +1,6 @@
 # PT-identity vs EXACT published treatment-predictive signatures
 
-PT = PT_identity_no_FBP1. IMmotion150/151 + JAVELIN-101 signatures. Partial corr adjusts age+sex+grade+stage+purity; '+amp' also removes tumor-metabolic amplitude.
+PT = PT_identity_no_FBP1. IMmotion150/151 + JAVELIN-101 signatures. Partial corr adjusts age+sex+grade+stage+infiltration; '+amp' also removes tumor-metabolic amplitude.
 
 ## A. PT-identity vs each published signature (TCGA)
 | signature | r (adj) | r (adj+amp) | PT pole | trial meaning |
@@ -19,7 +19,7 @@ PT = PT_identity_no_FBP1. IMmotion150/151 + JAVELIN-101 signatures. Partial corr
 | PTlo_MYELOIDhi | -0.18 | +0.04 | +0.85 | +0.14 |
 
 ## C. CPTAC RNA replication (adjust age+sex+grade)
-- PT vs immotion_angio: r=+0.028 (p=0.77, n=109)
-- PT vs immotion_teff: r=-0.039 (p=0.69, n=109)
-- PT vs immotion_myeloid: r=-0.391 (p=2.7e-05, n=109)
-- PT vs javelin26: r=-0.125 (p=0.2, n=109)
+- PT vs immotion_angio: r=+0.060 (p=0.54, n=109)
+- PT vs immotion_teff: r=+0.002 (p=0.98, n=109)
+- PT vs immotion_myeloid: r=-0.353 (p=0.00017, n=109)
+- PT vs javelin26: r=-0.082 (p=0.4, n=109)

@@ -1,0 +1,12 @@
+{
+  "hne_pipeline/grandqc_audit.py": "806a40ec17409e4eeeae7e5198713f377b069924e9bb230c82f6dc689ac8b09c",
+  "hne_pipeline/artifact_sensitivity.py": "bc72a9f6545388752c0166e70dae85f9b2306495a7c421c9c7810863b2208f73",
+  "hne_pipeline/raw_slide_qc.py": "76262fd2ce8fc531bd843f4fe2486fd6f65fd0b5fb7b62908fdc1290620b7322",
+  "hne_pipeline/resume_pilot_qc.py": "610e0e7050fcdd045a652acda59f309cf3a1440214d6761bfdfc75208d3c7898",
+  "hne_pipeline/fetch_qc_working_copies.py": "f5a6aa3b1dbbd8614b58e119702a40eea5efc104be3284f4c9cd44de40e6b371",
+  "hne_pipeline/render_mounted_analysis.py": "6a3127c07f8c4e22b720aca69a4275cf73719188bad7b0ec4519d96d3353c79d",
+  "hne_pipeline/config.py": "cb96877cd7c2169d183cf47165d05bfe7950309cb4fe62e545275af7b124eb98",
+  "hne_pipeline/03_extract_embeddings.py": "e19d0a5423ff7fe3f8441e5f449915c288cc9b28930518f00be4e46d94dd6a9b",
+  "hne_pipeline/requirements-qc.lock": "ecef7b4b92cce725e6b4dcfe2bb86a29c70fd0c5aaf7e497cd63ddad4e07cde4",
+  "hne_pipeline/tests/test_raw_qc.py": "fdaab1b50d82236ba4c0644b2751bd7565ae73d91e373d01908c8ede44ae9dc5"
+}

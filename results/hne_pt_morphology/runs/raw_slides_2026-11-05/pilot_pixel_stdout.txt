@@ -1,0 +1,13 @@
+[qc] 6/25 TCGA-G6-A8L6 sampled_reads_passed 3.3s
+[qc] 7/25 TCGA-BP-4166 sampled_reads_passed 4.8s
+[qc] 8/25 TCGA-DV-A4VX sampled_reads_passed 34.3s
+[qc] 9/25 TCGA-B0-5707 sampled_reads_passed 30.0s
+[qc] 10/25 TCGA-CZ-5453 sampled_reads_passed 8.7s
+[qc] 11/25 TCGA-B8-A54D sampled_reads_passed 1.9s
+[qc] 12/25 TCGA-AK-3425 sampled_reads_passed 2.4s
+[qc] 13/25 TCGA-B2-5636 sampled_reads_passed 4.8s
+[qc] 14/25 TCGA-B8-5546 sampled_reads_passed 5.2s
+[qc] 15/25 TCGA-B4-5836 sampled_reads_passed 11.2s
+[qc] 16/25 TCGA-G6-A8L7 sampled_reads_passed 20.0s
+[qc] 17/25 TCGA-AK-3455 sampled_reads_passed 15.7s
+[qc] 18/25 TCGA-BP-5194 sampled_reads_passed 76.8s

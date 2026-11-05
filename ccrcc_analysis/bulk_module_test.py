@@ -77,7 +77,7 @@ def main() -> None:
     ptid, g2 = module_score(expr_t, PT_IDENTITY)
     imm, _ = module_score(expr_t, IMMUNE)
     strom, _ = module_score(expr_t, STROMAL)
-    purity_proxy = ((imm - imm.mean()) / imm.std()
+    immune_stromal_infiltration_score = ((imm - imm.mean()) / imm.std()
                     + (strom - strom.mean()) / strom.std()) / 2
 
     df = pd.DataFrame({
@@ -85,7 +85,7 @@ def main() -> None:
         "patient": [patient_of(b) for b in expr_t.index],
         "hypoxia_glycolysis": glyhif.values,
         "pt_identity": ptid.values,
-        "purity_proxy": purity_proxy.values,
+        "immune_stromal_infiltration_score": immune_stromal_infiltration_score.values,
     })
     meta = samples.set_index("barcode")
     df["grade_high"] = df["barcode"].map(
@@ -102,13 +102,13 @@ def main() -> None:
     rep.append("")
 
     def assoc(score, group, label):
-        d = df[[score, group, "purity_proxy"]].dropna()
+        d = df[[score, group, "immune_stromal_infiltration_score"]].dropna()
         lo = d[d[group] == 0][score]
         hi = d[d[group] == 1][score]
         t, p = stats.ttest_ind(hi, lo, equal_var=False)
         # purity-adjusted: residualise score on purity proxy, retest
         res = d[score] - np.polyval(
-            np.polyfit(d["purity_proxy"], d[score], 1), d["purity_proxy"])
+            np.polyfit(d["immune_stromal_infiltration_score"], d[score], 1), d["immune_stromal_infiltration_score"])
         t2, p2 = stats.ttest_ind(res[d[group] == 1], res[d[group] == 0],
                                  equal_var=False)
         return (f"  {label}: mean {hi.mean():+.3f} (high) vs {lo.mean():+.3f} "
@@ -143,7 +143,7 @@ def main() -> None:
     for c in ["os_time", "os_event", "age", "sex_male"]:
         s[c] = sm[c]
     s = s.dropna(subset=["os_time", "os_event"])
-    for c in ["hypoxia_glycolysis", "pt_identity", "purity_proxy"]:
+    for c in ["hypoxia_glycolysis", "pt_identity", "immune_stromal_infiltration_score"]:
         s[c] = (s[c] - s[c].mean()) / s[c].std()
 
     rep.append("## Overall survival (Cox, TCGA KIRC)")
@@ -169,7 +169,7 @@ def main() -> None:
                    f"{np.exp(r['coef upper 95%']):.3f}]  p={r['p']:.2e}  "
                    f"C={m.concordance_index_:.3f}")
         # + purity proxy
-        d = s[[score] + cov + ["purity_proxy", "os_time", "os_event"]].dropna()
+        d = s[[score] + cov + ["immune_stromal_infiltration_score", "os_time", "os_event"]].dropna()
         m = CoxPHFitter().fit(d, "os_time", "os_event")
         r = m.summary.loc[score]
         rep.append(f"  + clinical + purity:  HR={np.exp(r['coef']):.3f} "

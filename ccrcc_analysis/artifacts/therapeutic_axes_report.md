@@ -1,6 +1,6 @@
 # PT-identity vs treatment-relevant axes — IMmotion mapping (TCGA KIRC)
 
-PT = PT_identity_no_FBP1. Partial correlations adjust for age+sex+grade+stage+purity(immune+stromal). Family-wide BH.
+PT = PT_identity_no_FBP1. Partial correlations adjust for age+sex+grade+stage+immune/stromal infiltration. Family-wide BH.
 
 ## A. PT-identity partial correlation with each axis
 | axis | r (adj) | q | PT-high or PT-low? |
@@ -52,8 +52,8 @@ PT = PT_identity_no_FBP1. Partial correlations adjust for age+sex+grade+stage+pu
 | emt | +0.04 | +0.06 | -0.10 |
 
 ## E. CPTAC RNA replication (key axes)
-- PT vs endothelial_angio: r=-0.009 (p=0.93, n=109)
-- PT vs t_effector: r=-0.058 (p=0.55, n=109)
-- PT vs myeloid_inflammation: r=-0.339 (p=0.00032, n=109)
-- PT vs vegf_ligand_hypoxia: r=+0.221 (p=0.021, n=109)
-- PT vs hif_target: r=+0.257 (p=0.007, n=109)
+- PT vs endothelial_angio: r=+0.024 (p=0.81, n=109)
+- PT vs t_effector: r=-0.028 (p=0.77, n=109)
+- PT vs myeloid_inflammation: r=-0.321 (p=0.00067, n=109)
+- PT vs vegf_ligand_hypoxia: r=+0.190 (p=0.048, n=109)
+- PT vs hif_target: r=+0.220 (p=0.021, n=109)

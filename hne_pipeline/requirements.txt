@@ -1,23 +1,22 @@
-# Core analysis (runs anywhere, CPU)
+# Core analysis
 numpy
 pandas
 scipy
 scikit-learn
 lifelines
+tabulate
 matplotlib
 tqdm
 
-# Whole-slide I/O + tiling (needs system libopenslide: `apt-get install openslide-tools` / `brew install openslide`)
+# Whole-slide reading. openslide-bin ships the native library on Windows, macOS and Linux.
 openslide-python
+openslide-bin
 pillow
 
-# Foundation-model embeddings (GPU)
+# Embeddings. On an NVIDIA machine install CUDA torch first; see README.md.
 torch>=2.0
-timm>=0.9.16          # UNI = timm ViT-L/16
-huggingface_hub
+transformers>=4.40
 safetensors
-einops
-# CONCH (optional, gated): pip install git+https://github.com/mahmoodlab/CONCH.git
 
 # Bag storage
 h5py

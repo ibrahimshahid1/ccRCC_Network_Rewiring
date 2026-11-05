@@ -1,0 +1,31 @@
+{
+  "n_patients": 510,
+  "n_tiles": 510000,
+  "dimensions": [
+    1024
+  ],
+  "tile_count_min": 1000,
+  "tile_count_max": 1000,
+  "encoders": [
+    "owkin/phikon-v2"
+  ],
+  "status_counts": {
+    "ok": 510
+  },
+  "mpp_sources": {
+    "openslide.mpp-x": 510
+  },
+  "patients_missing_provenance": 510,
+  "embedding_seconds_sum": 7280.700000000001,
+  "effective_mpp_min": 0.465,
+  "effective_mpp_max": 0.5054,
+  "manifest_sha256": "8d01f25471ea423c25fa9b46d27e1ce4b27580c6b434627e5374948e95825e17",
+  "labels_sha256": "c4d705b7295fa1704f6fcdea12a7b2ee3debc0d5fe433dff200c034dd3f4bc15",
+  "bags_dir": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/data/imports/ccrcc_outputs_2026-11-04/ccrcc_outputs/xps/data/embeddings",
+  "limitations": [
+    "Legacy extraction has no encoder commit, weights hash, or runtime record.",
+    "Thumbnail masks do not establish tile-level blur/pen QC or tumor-only sampling.",
+    "One selected DX slide per patient; this is not an all-eligible-slide run.",
+    "TCGA may overlap Phikon-v2 self-supervised pretraining; this is internal downstream CV."
+  ]
+}

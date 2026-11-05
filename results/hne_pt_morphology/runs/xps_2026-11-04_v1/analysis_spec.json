@@ -1,0 +1,22 @@
+{
+  "created_utc": "2026-11-05T15:01:17.919361+00:00",
+  "status": "retrospective continuation; not a signed or registered amendment",
+  "real_label_predictions_inspected_before_spec": false,
+  "archived_null_inspected": true,
+  "primary_label": "pt_identity_no_fbp1",
+  "label_sha256": "c4d705b7295fa1704f6fcdea12a7b2ee3debc0d5fe433dff200c034dd3f4bc15",
+  "slide_policy": "existing frozen deterministic one-slide-per-patient cohort; 510 selected slides",
+  "encoder": "owkin/phikon-v2; legacy revision unavailable",
+  "encoder_pretraining_overlap": "TCGA/CPTAC used in self-supervised pretraining; downstream internal CV only",
+  "cv": "whole original TSS sites, greedy size balancing; 5 folds x 5 repeats, seed 0; inner validation also site-disjoint",
+  "h1_gate": "lower percentile 95% site-cluster bootstrap CI of pooled OOF PT Spearman exceeds 0",
+  "bootstrap": 1000,
+  "primary_model": "abmil: PT + ABSOLUTE auxiliary head; fixed batch 8, epochs 30, patience 5; no tuning to outer outcomes",
+  "comparator": "mean embedding Ridge; StandardScaler and alpha selected in inner GroupKFold",
+  "h2": "requires H1 pass; age + sex + Fuhrman_high + stage_high + ABSOLUTE + exact-slide purity vs same + image_PT; incomplete exact-slide purity means primary H2 unavailable; available covariates and Aran H&E are exploratory sensitivities",
+  "h3": "secondary after H1; requires independent six-head run; coupling of predictions alone cannot establish cell mechanisms",
+  "bag_provenance": "legacy missing encoder/weights/runtime hashes and full tile QC; retain limitations, never retrofit claims",
+  "absolute_match": "exact selected RNA sample-type barcode; source vial matched when available; legacy sample-type-only calls retained with strict-vial sensitivity",
+  "covariates_sha256": "f043636473367e3f63e58ad18d2bb37778c5c48bd4cb7f9b73da72a82eec6542",
+  "cv_sha256": "84608488ad42d03e4330eda4ee0489df31e50d2c92d741089f72f04d390e1f06"
+}

@@ -1,0 +1,7 @@
+{
+  "delta_rho_mil_minus_ridge": 0.021903786408930703,
+  "ci_lo": -0.01252019948785555,
+  "ci_hi": 0.06515010323347896,
+  "n": 510,
+  "scope": "site bootstrap conditional on saved OOF predictions"
+}

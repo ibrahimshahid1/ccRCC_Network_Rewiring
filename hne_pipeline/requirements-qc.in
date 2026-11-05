@@ -1,0 +1,5 @@
+# The tested analysis runtime plus native slide-reading wheels used for mounted-drive QC.
+-r requirements-analysis.in
+openslide-python==1.4.7
+openslide-bin==4.0.1.2
+shapely==2.2.0

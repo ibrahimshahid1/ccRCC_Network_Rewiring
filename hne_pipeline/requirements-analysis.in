@@ -1,0 +1,14 @@
+# Verified analysis runtime: Python 3.12, macOS arm64. GPU extraction needs its own tested lock.
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.9.1
+lifelines==0.30.0
+matplotlib==3.10.9
+torch==2.15.0
+h5py==3.16.0
+pillow==13.0.0
+requests==2.34.2
+openpyxl==3.1.5
+tabulate==0.10.0
+pytest==9.2.0

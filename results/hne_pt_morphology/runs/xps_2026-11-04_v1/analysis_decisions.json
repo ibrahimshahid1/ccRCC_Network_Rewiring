@@ -1,0 +1,19 @@
+{
+  "status": "retrospective sensitivity additions after observing main OOF results",
+  "changes": [
+    {
+      "change": "Add a four-knot cubic-spline ABSOLUTE-only H1 baseline",
+      "reason": "Linear purity-only baseline does not represent the observed nonlinear RNA/purity association; same knot choice as the existing purity analysis, no tuning of the primary image model"
+    },
+    {
+      "change": "Orthonormal coordinates for the same Cox spline basis",
+      "reason": "Avoid numerical failure without changing the function space or introducing penalization"
+    },
+    {
+      "change": "Withhold nonconverged four-level-grade Cox sensitivity",
+      "reason": "G1 has zero deaths; finite unpenalized maximum likelihood is unstable"
+    }
+  ],
+  "primary_models_or_frozen_labels_changed": false,
+  "recorded_utc": "2026-11-05T15:48:30.165677+00:00"
+}

@@ -1,0 +1,805 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "R007_F000071_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F000071_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          69730.39452328453,
+          374.4457532572602
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F000422_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F000422_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          45427.726884321426,
+          4188.938596581136
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F000702_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F000702_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42746.79045695547,
+          7075.1167365336905
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F000729_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F000729_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          69559.981127491,
+          6955.500029331271
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F000785_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F000785_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32013.64132259248,
+          8384.976813421954
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F001041_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F001041_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6428.944079241519,
+          10953.084991164207
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F001203_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F001203_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74059.00110935296,
+          12757.146850538718
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F001238_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F001238_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15023.946673052562,
+          13718.980225778434
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F001348_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F001348_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31447.279492654405,
+          14716.965277059255
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F001533_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F001533_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28082.505044453363,
+          16377.925268767365
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F001571_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F001571_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          66362.48482520142,
+          16423.811364524972
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F002324_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F002324_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          66580.47378058425,
+          24127.0686129656
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F002523_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F002523_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          78351.40806599241,
+          26510.127620385367
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F002699_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F002699_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          65614.82642895635,
+          28256.5267651048
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F002866_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F002866_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          45519.453551827246,
+          30404.66537383371
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F003072_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F003072_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          62563.37169294515,
+          32200.400542215142
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F003180_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F003180_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          76497.49824829094,
+          33305.00502205968
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F003305_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F003305_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14593.882370657937,
+          35511.42574138208
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F003329_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F003329_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          38340.85909903289,
+          35703.241586349395
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F003334_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F003334_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42734.96643993166,
+          34868.374588548715
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F003340_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F003340_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          49276.9858068325,
+          35161.39783790204
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F003433_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F003433_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          48424.83776254253,
+          36587.75820736687
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F003767_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F003767_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6140.884848024776,
+          39949.499936967964
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F003787_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F003787_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25998.540283162583,
+          40628.913053090655
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F003903_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F003903_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          47995.85622752822,
+          41656.82120461615
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F003926_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F003926_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          70577.41587523794,
+          41456.55168725141
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F004160_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F004160_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          23452.808377628953,
+          43784.27775789382
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F004169_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F004169_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          32541.93319759285,
+          43706.962848828975
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F004382_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F004382_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          57209.562203765505,
+          46345.74316941405
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F004603_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F004603_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          89598.46916963258,
+          48399.0710592234
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F004810_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F004810_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          15860.698330753386,
+          51425.76243646058
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F005046_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F005046_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          62524.73628736726,
+          52621.93037506532
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F005052_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F005052_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          68476.95224068745,
+          53176.18597532884
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F005368_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F005368_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          9845.050992592985,
+          56769.17736755691
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F005403_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F005403_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          43749.88976509875,
+          57309.438200818884
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F005443_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F005443_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          83902.21295992144,
+          56986.265738148766
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F005770_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F005770_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35402.275036635416,
+          61352.14601450987
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F005795_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F005795_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          60398.47592038271,
+          60567.766387456206
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F005906_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F005906_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          77044.5578092511,
+          61673.91862771921
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F005910_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F005910_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          81157.52939141363,
+          62335.35156625884
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F005924_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F005924_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1077.2217662382568,
+          63134.7304745663
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F005973_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F005973_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          50035.166648975544,
+          63465.75798246866
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F005980_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F005980_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          56841.858793327585,
+          62728.800724636465
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F006142_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F006142_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31533.61800059029,
+          64854.25821618475
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F006488_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F006488_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          1592.9733132636793,
+          68718.58857704041
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F006972_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F006972_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14937.080402345693,
+          73591.30707888336
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F007209_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F007209_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          64131.14491438997,
+          76100.07396927281
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F007492_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F007492_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          64540.48148741244,
+          78711.68223014206
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F007885_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F007885_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          81957.89242337433,
+          82528.94635327756
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R007_F007967_point",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R007_F007967_point",
+        "purpose": "uniform_random_area_point_not_a_label"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          69913.36256506185,
+          83591.8800810811
+        ]
+      }
+    }
+  ]
+}

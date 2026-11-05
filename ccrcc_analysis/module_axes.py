@@ -2,7 +2,7 @@
 plan (concern 8).
 
 Tests how PT-identity relates to HIF / glycolysis / nutrient-stress / EMT /
-angiogenesis axes in TCGA KIRC, both unadjusted and adjusted for purity + grade
+angiogenesis axes in TCGA KIRC, both unadjusted and adjusted for immune/stromal infiltration + grade
 + stage + age + sex (partial correlation). All tests in the pre-declared family
 are BH-corrected together (see ANALYSIS_PLAN.md).
 
@@ -58,13 +58,13 @@ def main():
                            for name, genes in module_defs.items()}, index=expr.index)
     scores["fbp1"] = mod.module_score(expr, ["FBP1"])
     scores["pt_no_fbp1"] = mod.module_score(expr, [g for g in mod.PT_IDENTITY if g != "FBP1"])
-    scores["purity_proxy"] = ((scores["immune"] - scores["immune"].mean()) / scores["immune"].std()
+    scores["immune_stromal_infiltration_score"] = ((scores["immune"] - scores["immune"].mean()) / scores["immune"].std()
                               + (scores["stromal"] - scores["stromal"].mean()) / scores["stromal"].std()) / 2
     scores["metabolic_amplitude"] = scores[AMPLITUDE_AXES].apply(z).mean(axis=1)
 
     surv = pd.read_csv(ART / "survival_table.csv", index_col=0)
     cov = surv[["age", "sex_male", "grade_high", "stage_high"]].reindex(scores.index)
-    cov["purity_proxy"] = scores["purity_proxy"]
+    cov["immune_stromal_infiltration_score"] = scores["immune_stromal_infiltration_score"]
 
     pt = scores["pt_identity"]
     rows = []
@@ -72,14 +72,14 @@ def main():
         d = pd.concat([pt.rename("pt"), scores[ax].rename("ax"), cov], axis=1).dropna()
         r_u, p_u = stats.pearsonr(d["pt"], d["ax"])
         r_a, p_a = partial_corr(d["pt"].to_numpy(), d["ax"].to_numpy(),
-                                d[["age", "sex_male", "grade_high", "stage_high", "purity_proxy"]].to_numpy())
+                                d[["age", "sex_male", "grade_high", "stage_high", "immune_stromal_infiltration_score"]].to_numpy())
         d_amp = pd.concat([pt.rename("pt"), scores[ax].rename("ax"), cov,
                            scores["metabolic_amplitude"].rename("metabolic_amplitude")],
                           axis=1).dropna()
         r_amp, p_amp = partial_corr(
             d_amp["pt"].to_numpy(), d_amp["ax"].to_numpy(),
             d_amp[["age", "sex_male", "grade_high", "stage_high",
-                   "purity_proxy", "metabolic_amplitude"]].to_numpy())
+                   "immune_stromal_infiltration_score", "metabolic_amplitude"]].to_numpy())
         rows.append({"axis": ax, "r_unadj": r_u, "p_unadj": p_u,
                      "r_adj": r_a, "p_adj": p_a,
                      "r_adj_amplitude": r_amp, "p_adj_amplitude": p_amp,
@@ -95,7 +95,7 @@ def main():
            f"n = {tab['n'].iloc[0]} tumors. Family-wide BH across "
            f"{2*len(tab)} tests (concern 8). PT-identity correlation with each axis:",
            "",
-           "| axis | r (unadj) | q (unadj) | r (adj: purity+grade+stage+age+sex) | q (adj) | r (adj + metabolic amplitude) |",
+           "| axis | r (unadj) | q (unadj) | r (adj: infiltration+grade+stage+age+sex) | q (adj) | r (adj + metabolic amplitude) |",
            "|---|--:|--:|--:|--:|--:|"]
     for _, x in tab.iterrows():
         rep.append(f"| {x['axis']} | {x['r_unadj']:+.3f} | {x['q_unadj']:.1e} "
@@ -110,7 +110,7 @@ def main():
         d = pd.concat([scores["pt_no_fbp1"].rename("pt"), scores[ax].rename("ax"), cov], axis=1).dropna()
         r, _ = partial_corr(d["pt"].to_numpy(), d["ax"].to_numpy(),
                             d[["age", "sex_male", "grade_high", "stage_high",
-                               "purity_proxy"]].to_numpy())
+                               "immune_stromal_infiltration_score"]].to_numpy())
         no_fbp1.append(f"{ax} {r:+.3f}")
     present = {name: sum(g in expr.columns for g in genes)
                for name, genes in {
@@ -141,7 +141,8 @@ def main():
         f"{k} {v}/{module_lengths[k]}" for k, v in present.items()))
     rep.append(f"\n- PT-identity vs FBP1: r = {r_fbp1:+.3f} (p = {p_fbp1:.1e})")
     rep.append(f"- PT-identity vs FBP1 expected positive (FBP1 is a PT gene); the "
-               f"leave-one-out PT score (pt_no_fbp1) is used in survival to avoid tautology.")
+               f"leave-one-out PT score (pt_no_fbp1) is used for the axis correlations here. "
+               f"The survival ladder fits pt_identity (M3, M5, M7) and pt_no_fbp1 (M3b) separately.")
 
     tab.to_csv(ART / "module_axes.csv", index=False)
     (ART / "module_axes_report.md").write_text("\n".join(rep) + "\n")

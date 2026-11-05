@@ -100,17 +100,17 @@ def main():
     d = pd.DataFrame(index=expr.index)
     d["pt_identity"] = mod.module_score(expr, mod.PT_IDENTITY)
     imm, strom = mod.module_score(expr, mod.IMMUNE), mod.module_score(expr, mod.STROMAL)
-    d["purity_proxy"] = ((imm-imm.mean())/imm.std() + (strom-strom.mean())/strom.std())/2
+    d["immune_stromal_infiltration_score"] = ((imm-imm.mean())/imm.std() + (strom-strom.mean())/strom.std())/2
     d["buttner"] = but["buttner_pt_similarity"].reindex(d.index)
     for c in ["os_time", "os_event", "age", "sex_male", "grade_high", "stage_high"]:
         d[c] = surv[c].reindex(d.index)
     d = d[d["os_time"] > 0]
-    for c in ["pt_identity", "buttner", "purity_proxy"]:
+    for c in ["pt_identity", "buttner", "immune_stromal_infiltration_score"]:
         d[c] = (d[c]-d[c].mean())/d[c].std()
 
     r = stats.pearsonr(d["pt_identity"].dropna(),
                        d["buttner"].reindex(d["pt_identity"].dropna().index))
-    cov = ["age", "sex_male", "grade_high", "stage_high", "purity_proxy"]
+    cov = ["age", "sex_male", "grade_high", "stage_high", "immune_stromal_infiltration_score"]
     rep = ["# Büttner PT-similarity vs network-informed PT-identity module (TCGA KIRC)", "",
            f"n={len(d)}, events={int(d['os_event'].sum())}. "
            f"Büttner score = genome-wide Spearman similarity to normal-adjacent nephron.",

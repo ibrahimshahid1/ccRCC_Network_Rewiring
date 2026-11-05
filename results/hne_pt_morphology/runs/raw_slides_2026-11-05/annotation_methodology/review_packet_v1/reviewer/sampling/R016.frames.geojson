@@ -1,0 +1,1905 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "R016_F000095",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F000095",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "other",
+        "inclusion_probability": 0.003257328990228013
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              94094,
+              0
+            ],
+            [
+              95095,
+              0
+            ],
+            [
+              95095,
+              1001
+            ],
+            [
+              94094,
+              1001
+            ],
+            [
+              94094,
+              0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F000396",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F000396",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              62062,
+              3003
+            ],
+            [
+              63063,
+              3003
+            ],
+            [
+              63063,
+              4004
+            ],
+            [
+              62062,
+              4004
+            ],
+            [
+              62062,
+              3003
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F000713",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F000713",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46046,
+              6006
+            ],
+            [
+              47047,
+              6006
+            ],
+            [
+              47047,
+              7007
+            ],
+            [
+              46046,
+              7007
+            ],
+            [
+              46046,
+              6006
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F001119",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F001119",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "other",
+        "inclusion_probability": 0.003257328990228013
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              8008,
+              10010
+            ],
+            [
+              9009,
+              10010
+            ],
+            [
+              9009,
+              11011
+            ],
+            [
+              8008,
+              11011
+            ],
+            [
+              8008,
+              10010
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F001203",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F001203",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              92092,
+              10010
+            ],
+            [
+              93093,
+              10010
+            ],
+            [
+              93093,
+              11011
+            ],
+            [
+              92092,
+              11011
+            ],
+            [
+              92092,
+              10010
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F001351",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F001351",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "other",
+        "inclusion_probability": 0.003257328990228013
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              18018,
+              12012
+            ],
+            [
+              19019,
+              12012
+            ],
+            [
+              19019,
+              13013
+            ],
+            [
+              18018,
+              13013
+            ],
+            [
+              18018,
+              12012
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F001612",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F001612",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              57057,
+              14014
+            ],
+            [
+              58058,
+              14014
+            ],
+            [
+              58058,
+              15015
+            ],
+            [
+              57057,
+              15015
+            ],
+            [
+              57057,
+              14014
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F001982",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F001982",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              94094,
+              17017
+            ],
+            [
+              95095,
+              17017
+            ],
+            [
+              95095,
+              18018
+            ],
+            [
+              94094,
+              18018
+            ],
+            [
+              94094,
+              17017
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F002056",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F002056",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              57057,
+              18018
+            ],
+            [
+              58058,
+              18018
+            ],
+            [
+              58058,
+              19019
+            ],
+            [
+              57057,
+              19019
+            ],
+            [
+              57057,
+              18018
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F002608",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F002608",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              54054,
+              23023
+            ],
+            [
+              55055,
+              23023
+            ],
+            [
+              55055,
+              24024
+            ],
+            [
+              54054,
+              24024
+            ],
+            [
+              54054,
+              23023
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F002639",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F002639",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              85085,
+              23023
+            ],
+            [
+              86086,
+              23023
+            ],
+            [
+              86086,
+              24024
+            ],
+            [
+              85085,
+              24024
+            ],
+            [
+              85085,
+              23023
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F002748",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F002748",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              83083,
+              24024
+            ],
+            [
+              84084,
+              24024
+            ],
+            [
+              84084,
+              25025
+            ],
+            [
+              83083,
+              25025
+            ],
+            [
+              83083,
+              24024
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F003247",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F003247",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27027,
+              29029
+            ],
+            [
+              28028,
+              29029
+            ],
+            [
+              28028,
+              30030
+            ],
+            [
+              27027,
+              30030
+            ],
+            [
+              27027,
+              29029
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F003301",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F003301",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81081,
+              29029
+            ],
+            [
+              82082,
+              29029
+            ],
+            [
+              82082,
+              30030
+            ],
+            [
+              81081,
+              30030
+            ],
+            [
+              81081,
+              29029
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F003646",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F003646",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              93093,
+              32032
+            ],
+            [
+              94094,
+              32032
+            ],
+            [
+              94094,
+              33033
+            ],
+            [
+              93093,
+              33033
+            ],
+            [
+              93093,
+              32032
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F003795",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F003795",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              20020,
+              34034
+            ],
+            [
+              21021,
+              34034
+            ],
+            [
+              21021,
+              35035
+            ],
+            [
+              20020,
+              35035
+            ],
+            [
+              20020,
+              34034
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F003827",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F003827",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              52052,
+              34034
+            ],
+            [
+              53053,
+              34034
+            ],
+            [
+              53053,
+              35035
+            ],
+            [
+              52052,
+              35035
+            ],
+            [
+              52052,
+              34034
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F003946",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F003946",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              60060,
+              35035
+            ],
+            [
+              61061,
+              35035
+            ],
+            [
+              61061,
+              36036
+            ],
+            [
+              60060,
+              36036
+            ],
+            [
+              60060,
+              35035
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F004333",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F004333",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "other",
+        "inclusion_probability": 0.003257328990228013
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              3003,
+              39039
+            ],
+            [
+              4004,
+              39039
+            ],
+            [
+              4004,
+              40040
+            ],
+            [
+              3003,
+              40040
+            ],
+            [
+              3003,
+              39039
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F004467",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F004467",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              26026,
+              40040
+            ],
+            [
+              27027,
+              40040
+            ],
+            [
+              27027,
+              41041
+            ],
+            [
+              26026,
+              41041
+            ],
+            [
+              26026,
+              40040
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F004472",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F004472",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              31031,
+              40040
+            ],
+            [
+              32032,
+              40040
+            ],
+            [
+              32032,
+              41041
+            ],
+            [
+              31031,
+              41041
+            ],
+            [
+              31031,
+              40040
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F004630",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F004630",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78078,
+              41041
+            ],
+            [
+              79079,
+              41041
+            ],
+            [
+              79079,
+              42042
+            ],
+            [
+              78078,
+              42042
+            ],
+            [
+              78078,
+              41041
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F004789",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F004789",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              15015,
+              43043
+            ],
+            [
+              16016,
+              43043
+            ],
+            [
+              16016,
+              44044
+            ],
+            [
+              15015,
+              44044
+            ],
+            [
+              15015,
+              43043
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F005078",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F005078",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              82082,
+              45045
+            ],
+            [
+              83083,
+              45045
+            ],
+            [
+              83083,
+              46046
+            ],
+            [
+              82082,
+              46046
+            ],
+            [
+              82082,
+              45045
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F005220",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F005220",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "other",
+        "inclusion_probability": 0.003257328990228013
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              2002,
+              47047
+            ],
+            [
+              3003,
+              47047
+            ],
+            [
+              3003,
+              48048
+            ],
+            [
+              2002,
+              48048
+            ],
+            [
+              2002,
+              47047
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F005229",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F005229",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              11011,
+              47047
+            ],
+            [
+              12012,
+              47047
+            ],
+            [
+              12012,
+              48048
+            ],
+            [
+              11011,
+              48048
+            ],
+            [
+              11011,
+              47047
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F005417",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F005417",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88088,
+              48048
+            ],
+            [
+              89089,
+              48048
+            ],
+            [
+              89089,
+              49049
+            ],
+            [
+              88088,
+              49049
+            ],
+            [
+              88088,
+              48048
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F005467",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F005467",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27027,
+              49049
+            ],
+            [
+              28028,
+              49049
+            ],
+            [
+              28028,
+              50050
+            ],
+            [
+              27027,
+              50050
+            ],
+            [
+              27027,
+              49049
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F005529",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F005529",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              89089,
+              49049
+            ],
+            [
+              90090,
+              49049
+            ],
+            [
+              90090,
+              50050
+            ],
+            [
+              89089,
+              50050
+            ],
+            [
+              89089,
+              49049
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F006147",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F006147",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              41041,
+              55055
+            ],
+            [
+              42042,
+              55055
+            ],
+            [
+              42042,
+              56056
+            ],
+            [
+              41041,
+              56056
+            ],
+            [
+              41041,
+              55055
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F006157",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F006157",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              51051,
+              55055
+            ],
+            [
+              52052,
+              55055
+            ],
+            [
+              52052,
+              56056
+            ],
+            [
+              51051,
+              56056
+            ],
+            [
+              51051,
+              55055
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F006171",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F006171",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              65065,
+              55055
+            ],
+            [
+              66066,
+              55055
+            ],
+            [
+              66066,
+              56056
+            ],
+            [
+              65065,
+              56056
+            ],
+            [
+              65065,
+              55055
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F006198",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F006198",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              92092,
+              55055
+            ],
+            [
+              93093,
+              55055
+            ],
+            [
+              93093,
+              56056
+            ],
+            [
+              92092,
+              56056
+            ],
+            [
+              92092,
+              55055
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F006471",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F006471",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              32032,
+              58058
+            ],
+            [
+              33033,
+              58058
+            ],
+            [
+              33033,
+              59059
+            ],
+            [
+              32032,
+              59059
+            ],
+            [
+              32032,
+              58058
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F006785",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F006785",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              13013,
+              61061
+            ],
+            [
+              14014,
+              61061
+            ],
+            [
+              14014,
+              62062
+            ],
+            [
+              13013,
+              62062
+            ],
+            [
+              13013,
+              61061
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F007119",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F007119",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              14014,
+              64064
+            ],
+            [
+              15015,
+              64064
+            ],
+            [
+              15015,
+              65065
+            ],
+            [
+              14014,
+              65065
+            ],
+            [
+              14014,
+              64064
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F007186",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F007186",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81081,
+              64064
+            ],
+            [
+              82082,
+              64064
+            ],
+            [
+              82082,
+              65065
+            ],
+            [
+              81081,
+              65065
+            ],
+            [
+              81081,
+              64064
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F007193",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F007193",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              88088,
+              64064
+            ],
+            [
+              89089,
+              64064
+            ],
+            [
+              89089,
+              65065
+            ],
+            [
+              88088,
+              65065
+            ],
+            [
+              88088,
+              64064
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F007273",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F007273",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              57057,
+              65065
+            ],
+            [
+              58058,
+              65065
+            ],
+            [
+              58058,
+              66066
+            ],
+            [
+              57057,
+              66066
+            ],
+            [
+              57057,
+              65065
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F007309",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F007309",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "other",
+        "inclusion_probability": 0.003257328990228013
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              93093,
+              65065
+            ],
+            [
+              94094,
+              65065
+            ],
+            [
+              94094,
+              66066
+            ],
+            [
+              93093,
+              66066
+            ],
+            [
+              93093,
+              65065
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F007399",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F007399",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72072,
+              66066
+            ],
+            [
+              73073,
+              66066
+            ],
+            [
+              73073,
+              67067
+            ],
+            [
+              72072,
+              67067
+            ],
+            [
+              72072,
+              66066
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F007494",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F007494",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              56056,
+              67067
+            ],
+            [
+              57057,
+              67067
+            ],
+            [
+              57057,
+              68068
+            ],
+            [
+              56056,
+              68068
+            ],
+            [
+              56056,
+              67067
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F007501",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F007501",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              63063,
+              67067
+            ],
+            [
+              64064,
+              67067
+            ],
+            [
+              64064,
+              68068
+            ],
+            [
+              63063,
+              68068
+            ],
+            [
+              63063,
+              67067
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F007635",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F007635",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              86086,
+              68068
+            ],
+            [
+              87087,
+              68068
+            ],
+            [
+              87087,
+              69069
+            ],
+            [
+              86086,
+              69069
+            ],
+            [
+              86086,
+              68068
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F008264",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F008264",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              49049,
+              74074
+            ],
+            [
+              50050,
+              74074
+            ],
+            [
+              50050,
+              75075
+            ],
+            [
+              49049,
+              75075
+            ],
+            [
+              49049,
+              74074
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F008416",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F008416",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "candidate",
+        "inclusion_probability": 0.006631299734748011
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              90090,
+              75075
+            ],
+            [
+              91091,
+              75075
+            ],
+            [
+              91091,
+              76076
+            ],
+            [
+              90090,
+              76076
+            ],
+            [
+              90090,
+              75075
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F008491",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F008491",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "other",
+        "inclusion_probability": 0.003257328990228013
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              54054,
+              76076
+            ],
+            [
+              55055,
+              76076
+            ],
+            [
+              55055,
+              77077
+            ],
+            [
+              54054,
+              77077
+            ],
+            [
+              54054,
+              76076
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F008727",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F008727",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "other",
+        "inclusion_probability": 0.003257328990228013
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              68068,
+              78078
+            ],
+            [
+              69069,
+              78078
+            ],
+            [
+              69069,
+              79079
+            ],
+            [
+              68068,
+              79079
+            ],
+            [
+              68068,
+              78078
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F008829",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F008829",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "other",
+        "inclusion_probability": 0.003257328990228013
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              59059,
+              79079
+            ],
+            [
+              60060,
+              79079
+            ],
+            [
+              60060,
+              80080
+            ],
+            [
+              59059,
+              80080
+            ],
+            [
+              59059,
+              79079
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "R016_F008847",
+      "properties": {
+        "objectType": "annotation",
+        "name": "R016_F008847",
+        "purpose": "sampling_frame_not_tissue_annotation",
+        "stratum": "other",
+        "inclusion_probability": 0.003257328990228013
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77077,
+              79079
+            ],
+            [
+              78078,
+              79079
+            ],
+            [
+              78078,
+              80080
+            ],
+            [
+              77077,
+              80080
+            ],
+            [
+              77077,
+              79079
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "archive": "/Users/ibrahimshahid/Downloads/ccrcc_outputs_2026-11-04.zip",
+  "archive_sha256": "715acecedd6624d82d6ff7b53ee5ebd5295a7a126959af92925b67742fdbd032",
+  "imported_utc": "2026-11-05T14:52:55.161618+00:00",
+  "destination": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/data/imports/ccrcc_outputs_2026-11-04",
+  "n_files": 1082,
+  "uncompressed_bytes": 2139288133,
+  "full_member_receipt": "data/imports/ccrcc_outputs_2026-11-04/import_receipt.json"
+}

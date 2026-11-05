@@ -1,0 +1,13 @@
+{
+  "evidence": "Historical XPS COPIED log entries; hard drive not mounted on this Mac",
+  "pilot_slide_count": 25,
+  "pilot_slide_count_logged_existing": 4,
+  "pilot_slides_not_logged_existing": 21,
+  "pilot_bytes_not_logged_existing": 21181166374,
+  "current_disk_presence_verified": false,
+  "source_log_sha256": "9b0bd53c0f754834ece7a283ecf6a2649a708078fb7ec15c832c6e589bfc697a",
+  "initial_existing_drive_count_reported_by_archived_log": 197,
+  "individual_slides_confirmed_by_historical_copy_records": 72,
+  "sites_in_individual_historical_copy_records": 13,
+  "interpretation": "Copy records are incomplete evidence, not a full inventory. The 21 unconfirmed pilot targets may already be on the hard drive. A live filename inventory is required before scheduling downloads."
+}

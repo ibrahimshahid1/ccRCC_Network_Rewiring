@@ -1,0 +1,17 @@
+availability_group,variable,n,missing,fraction_missing
+retained,age,197,0,0.0
+retained,sex_male,197,0,0.0
+retained,grade4,197,5,0.025380710659898477
+retained,stage4,197,1,0.005076142131979695
+retained,purity_absolute,197,15,0.07614213197969544
+retained,purity_cpe,197,1,0.005076142131979695
+retained,os_time,197,0,0.0
+retained,os_event,197,0,0.0
+not_retained,age,313,4,0.012779552715654952
+not_retained,sex_male,313,4,0.012779552715654952
+not_retained,grade4,313,3,0.009584664536741214
+not_retained,stage4,313,1,0.003194888178913738
+not_retained,purity_absolute,313,16,0.051118210862619806
+not_retained,purity_cpe,313,0,0.0
+not_retained,os_time,313,4,0.012779552715654952
+not_retained,os_event,313,4,0.012779552715654952

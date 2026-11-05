@@ -151,3 +151,14 @@ cancer_texts/
 # Pipeline run snapshots (run_all.py): keep each run's metadata.json for provenance,
 # ignore the bulky per-run artifact copies (per-run logs already covered by logs/ above).
 /results/run_*/artifacts/
+
+# H&E pipeline data: slides, bags and thumbnails stay out of git
+/data/wsi/
+/data/tiles/
+/data/embeddings/
+/data/tiles
+/data/embeddings
+/data/imports/
+/data/ledgers/
+**/checkpoints/
+/data/pathology/gdc_tcga_kirc/slides_smoke8/

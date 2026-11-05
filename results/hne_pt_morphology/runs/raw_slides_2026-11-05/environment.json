@@ -1,0 +1,13 @@
+{
+  "platform": "macOS-15.8-arm64-arm-64bit",
+  "packages": {
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "h5py": "3.16.0",
+    "Pillow": "13.0.0",
+    "openslide-python": "1.4.7",
+    "openslide-bin": "4.0.1.2"
+  }
+}

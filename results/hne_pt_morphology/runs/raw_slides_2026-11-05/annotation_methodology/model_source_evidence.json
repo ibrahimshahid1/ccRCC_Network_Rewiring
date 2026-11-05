@@ -1,0 +1,70 @@
+{
+  "audit_date": "2026-11-05",
+  "no_weights_downloaded": true,
+  "method_sources": {
+    "ctm": {
+      "repository": "https://github.com/vahvero/RCC_textures_and_lymphocytes_publication_image_analysis",
+      "commit": "f01a4a8468cd11c9991588f0c6c452f0286974f3",
+      "commit_date": "2023-05-05T08:12:21Z",
+      "commit_url": "https://github.com/vahvero/RCC_textures_and_lymphocytes_publication_image_analysis/commit/f01a4a8468cd11c9991588f0c6c452f0286974f3",
+      "checkpoint": {
+        "name": "resnet18_tissue_classification.pth",
+        "bytes": 45851035,
+        "provider_md5": "4e4b17f716956dbd1ca20d1476dd1a7e",
+        "provider_record": "https://zenodo.org/records/7898308",
+        "license": "CC-BY-4.0",
+        "integrity_status": "provider metadata only; file not downloaded or independently verified"
+      }
+    },
+    "dlrcc": {
+      "repository": "https://github.com/cilcmc/dlrcc",
+      "commit": "e66da61c464aaf5d5c82f98ad18ba8c0bdf056b8",
+      "commit_date": "2021-12-07T17:17:17Z",
+      "commit_url": "https://github.com/cilcmc/dlrcc/commit/e66da61c464aaf5d5c82f98ad18ba8c0bdf056b8",
+      "public_KIRC_diagnostic_manifest": {
+        "url": "https://raw.githubusercontent.com/cilcmc/dlrcc/e66da61c464aaf5d5c82f98ad18ba8c0bdf056b8/manifest/KIRC_Diagnostic_Slide.txt",
+        "sha256": "74b14d5458caa54ee83824d9d04704e2ed37ec2a78dbf303a88119f4cf76cfb6",
+        "bytes": 77850,
+        "case_count": 498,
+        "project_overlap_count": 495,
+        "project_cases_absent": [
+          "TCGA-A3-3374",
+          "TCGA-AK-3433",
+          "TCGA-AK-3440",
+          "TCGA-AK-3447",
+          "TCGA-AK-3465",
+          "TCGA-AS-3777",
+          "TCGA-B0-4688",
+          "TCGA-B0-4696",
+          "TCGA-B0-4699",
+          "TCGA-B0-4821",
+          "TCGA-B0-5083",
+          "TCGA-B0-5117",
+          "TCGA-B2-3923",
+          "TCGA-BP-4334",
+          "TCGA-BP-4994"
+        ],
+        "checkpoint_split_assignment_available": false
+      },
+      "checkpoint": {
+        "path": "model/diagnosis_tumor_normal.h5",
+        "bytes": 95960544,
+        "git_blob_sha1": "db7ce06ef681872549aa6f46795e05e6fa9215ed",
+        "license": "Apache-2.0",
+        "integrity_status": "GitHub tree metadata only; file not downloaded or independently verified; Git blob SHA-1 includes blob header"
+      }
+    },
+    "cross_cancer": {
+      "repository": "https://github.com/tbedau/cross-cancer-segmentation",
+      "commit": "f3590049d2e3044cae913b92990178f814902e97",
+      "commit_date": "2026-10-22T13:37:10Z",
+      "commit_url": "https://github.com/tbedau/cross-cancer-segmentation/commit/f3590049d2e3044cae913b92990178f814902e97"
+    },
+    "bayesprism": {
+      "repository": "https://github.com/Danko-Lab/BayesPrism",
+      "commit": "19052052a6f30833b27e2148294459b0ba2f923e",
+      "commit_date": "2026-04-03T03:14:11Z",
+      "commit_url": "https://github.com/Danko-Lab/BayesPrism/commit/19052052a6f30833b27e2148294459b0ba2f923e"
+    }
+  }
+}

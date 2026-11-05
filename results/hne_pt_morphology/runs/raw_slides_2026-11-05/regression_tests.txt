@@ -1,0 +1,9 @@
+.....................                                                    [100%]
+=============================== warnings summary ===============================
+hne_pipeline/tests/test_contracts.py::test_survival_reduced_and_full_share_complete_cases
+hne_pipeline/tests/test_contracts.py::test_survival_reduced_and_full_share_complete_cases
+  /Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/lib/python3.12/site-packages/lifelines/fitters/coxph_fitter.py:1217: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    self._time_fit_was_called = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S") + " UTC"
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+21 passed, 2 warnings in 1.96s

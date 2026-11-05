@@ -1,0 +1,79 @@
+[
+  {
+    "model":"original-plan clinical baseline",
+    "status":"converged",
+    "n":495,
+    "events":165,
+    "HR_per_SD":0.6756815928,
+    "ci_lo":0.5747053531,
+    "ci_hi":0.7943994474,
+    "LR_p":0.0000034556,
+    "fit_error":null
+  },
+  {
+    "model":"+ ABSOLUTE purity",
+    "status":"converged",
+    "n":464,
+    "events":160,
+    "HR_per_SD":0.6541891785,
+    "ci_lo":0.5545939795,
+    "ci_hi":0.7716699011,
+    "LR_p":0.0000010148,
+    "fit_error":null
+  },
+  {
+    "model":"4-level grade and stage",
+    "status":"unavailable: Cox did not converge",
+    "n":496,
+    "events":165,
+    "HR_per_SD":null,
+    "ci_lo":null,
+    "ci_hi":null,
+    "LR_p":null,
+    "fit_error":"Newton-Raphson convergence completed successfully but norm(delta) is still high, 0.780. This may imply non-unique solutions to the maximum likelihood. Perhaps there is collinearity or complete separation in the dataset?\n"
+  },
+  {
+    "model":"stratified by site",
+    "status":"converged",
+    "n":495,
+    "events":165,
+    "HR_per_SD":0.7095728134,
+    "ci_lo":0.5955625736,
+    "ci_hi":0.8454083582,
+    "LR_p":0.0001734354,
+    "fit_error":null
+  },
+  {
+    "model":"stratified by stage",
+    "status":"converged",
+    "n":495,
+    "events":165,
+    "HR_per_SD":0.681486549,
+    "ci_lo":0.5786486179,
+    "ci_hi":0.8026009259,
+    "LR_p":0.0000065043,
+    "fit_error":null
+  },
+  {
+    "model":"stage-stratified + ABSOLUTE",
+    "status":"converged",
+    "n":464,
+    "events":160,
+    "HR_per_SD":0.6629606546,
+    "ci_lo":0.561073166,
+    "ci_hi":0.7833502941,
+    "LR_p":0.0000024872,
+    "fit_error":null
+  },
+  {
+    "model":"nonlinear ABSOLUTE",
+    "status":"converged",
+    "n":464,
+    "events":160,
+    "HR_per_SD":0.6409083335,
+    "ci_lo":0.5396418392,
+    "ci_hi":0.7611779928,
+    "LR_p":0.0000006711,
+    "fit_error":null
+  }
+]
