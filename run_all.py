@@ -46,6 +46,7 @@ STEPS = [
         ["results_tumor_normal.csv"]),
     ("aggregate",            [PY, str(ANALYSIS / "aggregate_aggressiveness.py")],
         ["silent_shifters_aggressiveness.csv"]),
+    # Legacy network-score analysis, superseded by survival_full. Kept only because survival_table.csv feeds survival_full.
     ("survival_legacy",      [PY, str(ANALYSIS / "survival_analysis.py")],
         ["survival_table.csv", "survival_report.txt", "km_overall_survival.png"]),
     ("patient_level",        [PY, str(ANALYSIS / "scrna_patient_level.py")],

@@ -17,6 +17,7 @@ import pandas as pd
 warnings.filterwarnings("ignore")
 HERE = Path(__file__).resolve().parent
 ART = HERE / "artifacts"
+OUT = ART  # replaced by --output-dir
 CPTAC = HERE.parent / "ccrcc_data" / "cptac_ccrcc"
 sys.path.insert(0, str(HERE))
 import modules as mod  # noqa: E402
@@ -111,24 +112,21 @@ def run_tcga():
     L += ["### Cluster centroids (amplitude-controlled z)", cent.round(2).to_markdown(index=True), ""]
 
     out = sc.copy(); out["pt_ac"] = Zac_df["pt"].to_numpy(); out["state_k"] = lab; out["silhouette"] = sil
-    out.to_csv(ART / "classifier_states_labels.csv")
-    np.savez(ART / "_states_tcga.npz", centroids=km.cluster_centers_, kstar=kstar,
+    out.to_csv(OUT / "classifier_states_labels.csv")
+    np.savez(OUT / "_states_tcga.npz", centroids=km.cluster_centers_, kstar=kstar,
              pac=best[kstar][0], sil=best[kstar][1], mixed=mixed)
-    (ART / "classifier_states_report.md").write_text("\n".join(L) + "\n")
+    (OUT / "classifier_states_report.md").write_text("\n".join(L) + "\n")
     print("\n".join(L)); print("[tcga phase done]")
 
 
 def run_cptac():
-    d = np.load(ART / "_states_tcga.npz")
+    d = np.load(OUT / "_states_tcga.npz")
     cent, kstar = d["centroids"], int(d["kstar"])
     pac, sil, mixed = float(d["pac"]), float(d["sil"]), float(d["mixed"])
     L = ["\n## TCGA -> CPTAC replication"]
     genes = sorted({g for a in AXES for g in ({**mod.MODULES, **mod.THERAPEUTIC}[a])} | set(mod.PT_IDENTITY))
-    allc = pd.read_csv(CPTAC / "transcriptomics.csv", nrows=0).columns
-    first = allc[0]; cols = [g for g in genes if g in allc]
-    cx = pd.read_csv(CPTAC / "transcriptomics.csv", usecols=[first] + cols, index_col=first)
-    cx = cx.drop(index=[r for r in ("Database_ID", "Patient_ID") if r in cx.index]).apply(pd.to_numeric, errors="coerce")
-    cx = cx.loc[[s for s in cx.index if not str(s).endswith(".N")]]  # tumors only (drop 75 normal-adjacent .N)
+    from cptac_io import load_omic
+    cx = load_omic("transcriptomics.csv", genes, root=CPTAC)[0]  # tumors only, log2(TPM+1)
     scc = score_matrix(cx)
     Zc_df, _ = amplitude_control(scc)
     Zc = Zc_df[AXES].to_numpy()
@@ -153,10 +151,13 @@ def run_cptac():
                  f"as primary. The reproducible structure is the PT-high (VEGF-ligand/oxidative) "
                  f"vs PT-low (myeloid/EMT) POLE, not k discrete clusters — consistent with the "
                  f"CPTAC pole check above and the prognostic 2-axis model in pt_state_classifier.py.")
-    with open(ART / "classifier_states_report.md", "a") as f:
+    with open(OUT / "classifier_states_report.md", "a") as f:
         f.write("\n".join(L) + "\n")
     print("\n".join(L)); print("[cptac phase done]")
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 2:
+        OUT = Path(sys.argv[2])
+        OUT.mkdir(parents=True, exist_ok=True)
     {"tcga": run_tcga, "cptac": run_cptac}[sys.argv[1]]()

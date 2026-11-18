@@ -53,6 +53,8 @@ def main() -> None:
                     choices=["stage", "grade", "concordant", "tumor_normal"])
     ap.add_argument("--n-perm", type=int, default=None,
                     help="override methodology N_PERM for this run")
+    ap.add_argument("--output-dir", type=Path, default=ART,
+                    help="directory for results_<contrast>.csv")
     args = ap.parse_args()
 
     if args.n_perm:
@@ -90,7 +92,8 @@ def main() -> None:
         "silent_shifter": res["call"],
     }).sort_values("rewiring_score", ascending=False).reset_index(drop=True)
 
-    dest = ART / f"results_{args.contrast}.csv"
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    dest = args.output_dir / f"results_{args.contrast}.csv"
     out.to_csv(dest, index=False)
 
     n_ss = int(res["call"].sum())

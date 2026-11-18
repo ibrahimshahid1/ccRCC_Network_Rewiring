@@ -17,6 +17,7 @@ import pandas as pd
 warnings.filterwarnings("ignore")
 HERE = Path(__file__).resolve().parent
 ART = HERE / "artifacts"
+OUT = ART  # replaced by --output-dir
 CPTAC = HERE.parent / "ccrcc_data" / "cptac_ccrcc"
 sys.path.insert(0, str(HERE))
 import modules as mod  # noqa: E402
@@ -118,11 +119,16 @@ def main():
     rep.append(f"- mean pairwise protein correlation = {C[iu].mean():+.3f} "
                f"({len(present)} proteins)")
 
-    (ART / "cptac_external_report.md").write_text("\n".join(rep) + "\n")
-    df.to_csv(ART / "cptac_external_table.csv")
+    (OUT / "cptac_external_report.md").write_text("\n".join(rep) + "\n")
+    df.to_csv(OUT / "cptac_external_table.csv")
     print("\n".join(rep))
-    print(f"\n[wrote] {ART/'cptac_external_report.md'}")
+    print(f"\n[wrote] {OUT/'cptac_external_report.md'}")
 
 
 if __name__ == "__main__":
+    import argparse
+    _parser = argparse.ArgumentParser()
+    _parser.add_argument("--output-dir", type=Path, default=ART)
+    OUT = _parser.parse_args().output_dir
+    OUT.mkdir(parents=True, exist_ok=True)
     main()

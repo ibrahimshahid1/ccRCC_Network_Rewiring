@@ -11,11 +11,10 @@ the malignant-transformation analysis with the PATIENT/DONOR as the unit:
      paired delta for the two donors (SS_2017, SS_2022) that contribute both
      malignant and normal cells.
 
-  B. Genome-wide per-gene rewiring is tested at the patient level: each gene's
-     neighborhood-change-vs-pooled-normal is computed per malignant patient (7)
-     and per normal donor (3, as a donor-variability null), compared with an
-     exact Mann-Whitney + BH. The count of patient-level-rewired genes is
-     contrasted with the inflated cell-level fraction to show calibration.
+  B. Genome-wide per-gene rewiring per malignant patient (7) and per normal donor (3).
+     No unit's own donor is in its reference (defect D01). The count stays descriptive:
+     it depends on reference size and depth, and research_review/09_statistical_remediation
+     shows that it reduces to one unit-level shift. It is not a calibrated estimate.
 
 Units (scrna_panel.npz): 7 malignant patients; 3 usable normal donors
 (SS_2014/2017/2022; SS_2007 has 3 normal cells and is dropped).
@@ -31,8 +30,11 @@ from scipy import stats
 
 HERE = Path(__file__).resolve().parent
 ART = HERE / "artifacts"
+OUT = ART  # replaced by --output-dir
 sys.path.insert(0, str(HERE.parent / "methodology_benchmark"))
+sys.path.insert(0, str(HERE / "remediation"))
 import methodology as M  # noqa: E402
+import sc_reference as SR  # noqa: E402
 
 PANEL = 800
 TOPK = 120              # skeleton neighbours for the per-gene rewiring sum
@@ -170,8 +172,8 @@ def main() -> None:
         D[~skel] = 0.0
         return D.sum(axis=1)
 
-    R_malig = np.array([rewiring_vs_pool(Cm[p]) for p in malig_units])   # 7 x G
-    R_norm = np.array([rewiring_vs_pool(Cn[d]) for d in norm_units])     # 3 x G  (null scale)
+    # Leave-self-out: the unit's own donor never contributes to its reference (D01).
+    R_malig, R_norm, _, _ = SR.rewiring_matrix(Xm_r, pm, Xn_r, pn, skel, min_cells=MIN_CELLS)
 
     pat_p = np.array([exact_mwu_greater(R_malig[:, g], R_norm[:, g])[1]
                       for g in range(len(genes))])
@@ -193,8 +195,8 @@ def main() -> None:
                f"**{int(cell_rewired.sum())}/{len(genes)}** genes 'rewired' (inflated null).")
     rep.append(f"- patient-level (7 malignant vs 3 normal donors per gene, exact MWU, BH<=0.10): "
                f"**{int(pat_rewired.sum())}/{len(genes)}** genes rewired.")
-    rep.append(f"- the patient-level fraction is the calibrated estimate; the cell-level "
-               f"fraction is overpowered by pseudo-replication (concern 6).")
+    rep.append("- the patient-level count is descriptive, not a calibrated estimate: it moves from 0 to 507 "
+               "with reference size and depth, and is 0 after removing the unit-level shift (D01).")
 
     # Which curated programs the patient-level rewired genes fall into.
     rep.append("")
@@ -211,15 +213,20 @@ def main() -> None:
                         "mean_malig_rewiring": R_malig.mean(0),
                         "mean_norm_rewiring": R_norm.mean(0)})
     out.sort_values("patient_level_q").to_csv(
-        ART / "scrna_patient_level_genes.csv", index=False)
-    pd.DataFrame(coh_rows).to_csv(ART / "scrna_patient_level_coherence.csv", index=False)
+        OUT / "scrna_patient_level_genes.csv", index=False)
+    pd.DataFrame(coh_rows).to_csv(OUT / "scrna_patient_level_coherence.csv", index=False)
 
-    (ART / "scrna_patient_level_report.md").write_text("\n".join(rep) + "\n")
+    (OUT / "scrna_patient_level_report.md").write_text("\n".join(rep) + "\n")
     print("\n".join(rep))
-    print(f"\n[wrote] {ART/'scrna_patient_level_report.md'}")
-    print(f"[wrote] {ART/'scrna_patient_level_genes.csv'}")
-    print(f"[wrote] {ART/'scrna_patient_level_coherence.csv'}")
+    print(f"\n[wrote] {OUT/'scrna_patient_level_report.md'}")
+    print(f"[wrote] {OUT/'scrna_patient_level_genes.csv'}")
+    print(f"[wrote] {OUT/'scrna_patient_level_coherence.csv'}")
 
 
 if __name__ == "__main__":
+    import argparse
+    _parser = argparse.ArgumentParser()
+    _parser.add_argument("--output-dir", type=Path, default=ART)
+    OUT = _parser.parse_args().output_dir
+    OUT.mkdir(parents=True, exist_ok=True)
     main()

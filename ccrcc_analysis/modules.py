@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 ART = HERE / "artifacts"
 TCGA = HERE.parent / "ccrcc_data" / "tcga_kirc"
 
-# ---- A-priori modules (literature-curated; frozen before TCGA outcomes) ----
+# ---- Curated modules. PT_IDENTITY came from a single-cell comparison and was tested in TCGA the same day (D03); not pre-registered ----
 PT_IDENTITY = ["LRP2", "CDHR5", "SLC22A5", "FBP1", "GATM", "GLYAT", "MIOX",
                "CUBN", "SLC34A1", "ALDOB", "PCK1"]
 PT_DIFFERENTIATION_FULL = tuple(PT_IDENTITY)

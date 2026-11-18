@@ -21,6 +21,7 @@ import pandas as pd
 warnings.filterwarnings("ignore")
 HERE = Path(__file__).resolve().parent
 ART = HERE / "artifacts"
+OUT = ART  # replaced by --output-dir
 TCGA = HERE.parent / "ccrcc_data" / "tcga_kirc"
 sys.path.insert(0, str(HERE))
 import modules as mod  # noqa: E402
@@ -33,15 +34,15 @@ from scipy import stats  # noqa: E402
 
 def spearman_to_ref(Xtum, ref):
     """Per-row Spearman correlation of tumor expression to a reference vector."""
-    rt = Xtum.argsort(1).argsort(1).astype(float)        # row ranks (ties ok at G~2e4)
-    rr = ref.argsort().argsort().astype(float)
+    rt = stats.rankdata(Xtum, axis=1)                    # average ranks; zeros tie in log2(TPM+1)
+    rr = stats.rankdata(ref)
     a = rt - rt.mean(1, keepdims=True)
     b = rr - rr.mean()
     return (a @ b) / (np.sqrt((a**2).sum(1) * (b**2).sum()) + 1e-12)
 
 
 def build_buttner():
-    cache = ART / "buttner_score.csv"
+    cache = OUT / "buttner_score.csv"
     if cache.exists():
         return pd.read_csv(cache, index_col=0)
     df = pd.read_csv(TCGA / "TCGA-KIRC.star_tpm.tsv.gz", sep="\t", index_col=0)
@@ -172,11 +173,16 @@ def main():
                f"p={ru['p']:.2g}, C={mu.concordance_index_:.3f} "
                f"(replicates Büttner: more PT-like = better survival).")
 
-    (ART / "buttner_headtohead_report.md").write_text("\n".join(rep) + "\n")
-    d.to_csv(ART / "buttner_headtohead_table.csv")
+    (OUT / "buttner_headtohead_report.md").write_text("\n".join(rep) + "\n")
+    d.to_csv(OUT / "buttner_headtohead_table.csv")
     print("\n".join(rep))
-    print(f"\n[wrote] {ART/'buttner_headtohead_report.md'}")
+    print(f"\n[wrote] {OUT/'buttner_headtohead_report.md'}")
 
 
 if __name__ == "__main__":
+    import argparse
+    _parser = argparse.ArgumentParser()
+    _parser.add_argument("--output-dir", type=Path, default=ART)
+    OUT = _parser.parse_args().output_dir
+    OUT.mkdir(parents=True, exist_ok=True)
     main()

@@ -26,6 +26,7 @@ from scipy import stats
 warnings.filterwarnings("ignore")
 HERE = Path(__file__).resolve().parent
 ART = HERE / "artifacts"
+OUT = ART  # replaced by --output-dir
 sys.path.insert(0, str(HERE))
 import modules as mod  # noqa: E402
 from lifelines import CoxPHFitter  # noqa: E402
@@ -129,11 +130,16 @@ def main():
 
     df_out = df[["pt", "vegf_ligand_hypoxia", "myeloid_inflammation", "emt", "state",
                  "os_time", "os_event"]]
-    df_out.to_csv(ART / "pt_state_table.csv")
-    (ART / "pt_state_report.md").write_text("\n".join(rep) + "\n")
+    df_out.to_csv(OUT / "pt_state_table.csv")
+    (OUT / "pt_state_report.md").write_text("\n".join(rep) + "\n")
     print("\n".join(rep))
-    print(f"\n[wrote] {ART/'pt_state_report.md'}")
+    print(f"\n[wrote] {OUT/'pt_state_report.md'}")
 
 
 if __name__ == "__main__":
+    import argparse
+    _parser = argparse.ArgumentParser()
+    _parser.add_argument("--output-dir", type=Path, default=ART)
+    OUT = _parser.parse_args().output_dir
+    OUT.mkdir(parents=True, exist_ok=True)
     main()

@@ -19,6 +19,7 @@ from scipy import stats
 warnings.filterwarnings("ignore")
 HERE = Path(__file__).resolve().parent
 ART = HERE / "artifacts"
+OUT = ART  # replaced by --output-dir
 CPTAC = HERE.parent / "ccrcc_data" / "cptac_ccrcc"
 sys.path.insert(0, str(HERE))
 import modules as mod  # noqa: E402
@@ -132,11 +133,16 @@ def main():
         r, p = pcorr(d["pt"].to_numpy(), d["ax"].to_numpy(), d[["age", "sex_male", "grade_high"]].to_numpy())
         rep.append(f"- PT vs {ax}: r={r:+.3f} (p={p:.2g}, n={len(d)})")
 
-    tab.to_csv(ART / "therapeutic_axes.csv", index=False)
-    (ART / "therapeutic_axes_report.md").write_text("\n".join(rep) + "\n")
+    tab.to_csv(OUT / "therapeutic_axes.csv", index=False)
+    (OUT / "therapeutic_axes_report.md").write_text("\n".join(rep) + "\n")
     print("\n".join(rep))
-    print(f"\n[wrote] {ART/'therapeutic_axes_report.md'}")
+    print(f"\n[wrote] {OUT/'therapeutic_axes_report.md'}")
 
 
 if __name__ == "__main__":
+    import argparse
+    _parser = argparse.ArgumentParser()
+    _parser.add_argument("--output-dir", type=Path, default=ART)
+    OUT = _parser.parse_args().output_dir
+    OUT.mkdir(parents=True, exist_ok=True)
     main()

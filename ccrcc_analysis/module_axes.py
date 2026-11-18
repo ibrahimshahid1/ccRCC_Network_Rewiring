@@ -21,6 +21,7 @@ from scipy import stats
 
 HERE = Path(__file__).resolve().parent
 ART = HERE / "artifacts"
+OUT = ART  # replaced by --output-dir
 sys.path.insert(0, str(HERE))
 import modules as mod  # noqa: E402
 
@@ -40,6 +41,28 @@ def bh(p):
     o = np.argsort(p); r = p[o] * n / (np.arange(n) + 1)
     q = np.minimum.accumulate(r[::-1])[::-1]
     out = np.empty(n); out[o] = np.clip(q, 0, 1); return out
+
+
+def infiltration_covariate(scores, axis):
+    """Adjustment covariate for one axis. The score is the mean of z(immune) and z(stromal), so residualizing
+    either component on it returns the negative of the other (defect D15). Those two axes adjust for the other
+    component alone."""
+    if axis == "immune":
+        return z(scores["stromal"])
+    if axis == "stromal":
+        return z(scores["immune"])
+    return scores["immune_stromal_infiltration_score"]
+
+
+def leave_out_amplitude(expr, module_defs, axis):
+    """Metabolic amplitude rebuilt without any gene of the tested axis (defect D15)."""
+    banned = set(module_defs[axis])
+    columns = {}
+    for name in AMPLITUDE_AXES:
+        kept = [g for g in module_defs[name] if g not in banned]
+        if kept:
+            columns[name] = z(mod.module_score(expr, kept))
+    return pd.DataFrame(columns).mean(axis=1)
 
 
 def partial_corr(a, b, Z):
@@ -80,27 +103,41 @@ def main():
             d_amp["pt"].to_numpy(), d_amp["ax"].to_numpy(),
             d_amp[["age", "sex_male", "grade_high", "stage_high",
                    "immune_stromal_infiltration_score", "metabolic_amplitude"]].to_numpy())
+        # Corrected versions: no algebraic mirror, and no gene of the tested axis in the amplitude covariate.
+        base = ["age", "sex_male", "grade_high", "stage_high"]
+        d_fix = pd.concat([pt.rename("pt"), scores[ax].rename("ax"), cov[base],
+                           infiltration_covariate(scores, ax).rename("infiltration"),
+                           leave_out_amplitude(expr, module_defs, ax).rename("amp_leave_out")], axis=1).dropna()
+        r_fix, p_fix = partial_corr(d_fix["pt"].to_numpy(), d_fix["ax"].to_numpy(), d_fix[base + ["infiltration"]].to_numpy())
+        r_fix_amp, p_fix_amp = partial_corr(d_fix["pt"].to_numpy(), d_fix["ax"].to_numpy(), d_fix[base + ["infiltration", "amp_leave_out"]].to_numpy())
         rows.append({"axis": ax, "r_unadj": r_u, "p_unadj": p_u,
                      "r_adj": r_a, "p_adj": p_a,
                      "r_adj_amplitude": r_amp, "p_adj_amplitude": p_amp,
+                     "r_adj_fixed": r_fix, "p_adj_fixed": p_fix,
+                     "r_adj_amplitude_leave_out": r_fix_amp, "p_adj_amplitude_leave_out": p_fix_amp,
                      "n": len(d)})
     tab = pd.DataFrame(rows)
     # Family-wide BH across all axis tests (unadjusted + adjusted together).
-    allp = np.concatenate([tab["p_unadj"].to_numpy(), tab["p_adj"].to_numpy()])
+    allp = np.concatenate([tab["p_unadj"].to_numpy(), tab["p_adj_fixed"].to_numpy()])
     allq = bh(allp)
     tab["q_unadj"] = allq[:len(tab)]
     tab["q_adj"] = allq[len(tab):]
+    # Gene sets overlap (glycolysis is a subset of hypoxia_glycolysis), so the BY step-up is reported as well.
+    harmonic = (1.0 / np.arange(1, allp.size + 1)).sum()
+    allq_by = np.clip(allq * harmonic, 0, 1)
+    tab["q_unadj_by"] = allq_by[:len(tab)]
+    tab["q_adj_by"] = allq_by[len(tab):]
 
     rep = ["# Aim-1: PT-identity vs differentiation-metabolism axes (TCGA KIRC)", "",
            f"n = {tab['n'].iloc[0]} tumors. Family-wide BH across "
            f"{2*len(tab)} tests (concern 8). PT-identity correlation with each axis:",
            "",
-           "| axis | r (unadj) | q (unadj) | r (adj: infiltration+grade+stage+age+sex) | q (adj) | r (adj + metabolic amplitude) |",
-           "|---|--:|--:|--:|--:|--:|"]
+           "| axis | r (unadj) | q (unadj) | r (adj: infiltration+grade+stage+age+sex, no mirror) | q (adj) | r (adj + leave-axis-out amplitude) | r (adj + self-inclusive amplitude, superseded) |",
+           "|---|--:|--:|--:|--:|--:|--:|"]
     for _, x in tab.iterrows():
         rep.append(f"| {x['axis']} | {x['r_unadj']:+.3f} | {x['q_unadj']:.1e} "
-                   f"| {x['r_adj']:+.3f} | {x['q_adj']:.1e} | "
-                   f"{x['r_adj_amplitude']:+.3f} |")
+                   f"| {x['r_adj_fixed']:+.3f} | {x['q_adj']:.1e} | "
+                   f"{x['r_adj_amplitude_leave_out']:+.3f} | {x['r_adj_amplitude']:+.3f} |")
     rep.append("")
     r_fbp1, p_fbp1 = stats.pearsonr(scores["pt_identity"].dropna(),
                                     scores["fbp1"].reindex(scores["pt_identity"].dropna().index))
@@ -126,11 +163,9 @@ def main():
                "using PT_identity_no_FBP1 gives adjusted correlations of "
                + ", ".join(no_fbp1) + ".")
     rep.append("- The old claim that PT-identity should anticorrelate with HIF/glycolysis/"
-               "angiogenesis is rejected in this bulk module-score analysis. Glycolysis is "
-               "mostly a same-sign tumor-metabolic-amplitude effect, while HIF/angiogenesis "
-               "remain modestly PT-high after amplitude control; the PT-low signal in this "
-               "family is stromal/EMT, with myeloid handled by the refined therapeutic-axis "
-               "analysis.")
+               "angiogenesis is rejected in this bulk module-score analysis. The amplitude column "
+               "above excludes the tested axis's genes; a covariate built from those genes cannot "
+               "show that an axis is an amplitude effect.")
     module_lengths = {
         "PT-identity": len(mod.PT_IDENTITY),
         "HIF-target": len(mod.HIF_TARGET),
@@ -144,11 +179,16 @@ def main():
                f"leave-one-out PT score (pt_no_fbp1) is used for the axis correlations here. "
                f"The survival ladder fits pt_identity (M3, M5, M7) and pt_no_fbp1 (M3b) separately.")
 
-    tab.to_csv(ART / "module_axes.csv", index=False)
-    (ART / "module_axes_report.md").write_text("\n".join(rep) + "\n")
+    tab.to_csv(OUT / "module_axes.csv", index=False)
+    (OUT / "module_axes_report.md").write_text("\n".join(rep) + "\n")
     print("\n".join(rep))
-    print(f"\n[wrote] {ART/'module_axes_report.md'}")
+    print(f"\n[wrote] {OUT/'module_axes_report.md'}")
 
 
 if __name__ == "__main__":
+    import argparse
+    _parser = argparse.ArgumentParser()
+    _parser.add_argument("--output-dir", type=Path, default=ART)
+    OUT = _parser.parse_args().output_dir
+    OUT.mkdir(parents=True, exist_ok=True)
     main()

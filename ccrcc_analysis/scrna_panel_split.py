@@ -3,8 +3,8 @@
 Two arguments that the single-cell findings are not artifacts of selecting genes
 by pooled variance:
 
-  1. Confirmatory module tests (glycolysis, PT-identity coordination) use a-priori
-     literature gene sets, so they are not conditional on the variance panel.
+  1. Module tests use curated gene sets, but only the members inside the variance panel.
+     They are therefore conditional on the panel (10 of 21 glycolysis genes; see D19).
   2. For the genome-wide patient-level rewired fraction, we split cells into a
      SELECTION half (choose the variable panel) and a disjoint INFERENCE half
      (test rewiring). If the fraction on held-out cells matches the naive
@@ -20,8 +20,11 @@ from scipy import stats
 
 HERE = Path(__file__).resolve().parent
 ART = HERE / "artifacts"
+OUT = ART  # replaced by --output-dir
 sys.path.insert(0, str(HERE.parent / "methodology_benchmark"))
+sys.path.insert(0, str(HERE / "remediation"))
 import methodology as M  # noqa: E402
+import sc_reference as SR  # noqa: E402
 
 GLYCOLYSIS = ["HK1", "HK2", "GPI", "PFKL", "PFKP", "ALDOA", "ALDOC", "TPI1",
               "GAPDH", "PGK1", "PGAM1", "ENO1", "PKM", "LDHA", "SLC2A1", "SLC16A3"]
@@ -42,19 +45,14 @@ def half_mask(pat, rng):
     return A
 
 
-def patient_rewired_fraction(Xn_r, Xm_r, pn, pm, gene_idx):
+def patient_rewired_fraction(Xn_r, Xm_r, pn, pm, gene_idx, reference_mode="leave_self_out"):
     """Patient-level rewired fraction over a given gene-index subset."""
     Xn_s, Xm_s = Xn_r[:, gene_idx], Xm_r[:, gene_idx]
     mu = [p for p in np.unique(pm) if (pm == p).sum() >= MIN_CELLS]
     nu = [d for d in np.unique(pn) if (pn == d).sum() >= MIN_CELLS]
-    Cpool = M.corr_matrix(Xn_s)
-    Zpool = M.fisher_z(Cpool)
     skel = M.build_skeleton(M.corr_matrix(np.vstack([Xn_s, Xm_s])), 120)
-
-    def rew(C):
-        D = np.abs(M.fisher_z(C) - Zpool); D[~skel] = 0.0; return D.sum(1)
-    Rm = np.array([rew(M.corr_matrix(Xm_s[pm == p])) for p in mu])
-    Rn = np.array([rew(M.corr_matrix(Xn_s[pn == d])) for d in nu])
+    # Own donor excluded from every unit's reference (D01). Pass reference_mode="self_inclusive" only to reproduce the old value.
+    Rm, Rn, _, _ = SR.rewiring_matrix(Xm_s, pm, Xn_s, pn, skel, malignant_mode=reference_mode, normal_mode=reference_mode, min_cells=MIN_CELLS)
     p = np.array([stats.mannwhitneyu(Rm[:, g], Rn[:, g], alternative="greater",
                   method="exact").pvalue for g in range(len(gene_idx))])
     return float((M.bh_fdr(p) <= 0.10).mean()), mu, nu
@@ -100,11 +98,11 @@ def main():
     # (1) a-priori glycolysis coordination on full data and on held-out inference half
     n0, m0, p0 = glyco_coord_mwu(Xn_r, Xm_r, pn, pm, genes_all)
     nI, mI, pI = glyco_coord_mwu(Xn_r[~An], Xm_r[~Am], pn[~An], pm[~Am], genes_all)
-    rep.append("## A-priori glycolysis coordination (selection-free by construction)")
+    rep.append("## Curated glycolysis coordination, restricted to genes inside the variance panel")
     rep.append(f"- full data:           normal {n0:.3f} -> malignant {m0:.3f}, MWU p={p0:.4f}")
     rep.append(f"- inference half only:  normal {nI:.3f} -> malignant {mI:.3f}, MWU p={pI:.4f}")
-    rep.append("- glycolysis genes are fixed a-priori, so this test never depends on "
-               "the variance panel; it replicates on held-out cells.")
+    rep.append("- the gene list is curated but this test uses only its members inside the variance panel, "
+               "so it depends on that panel; all-gene and depth-matched versions are in the D19 output.")
 
     # (2) genome-wide patient-level rewired fraction: naive vs split selection
     naive_idx = np.argsort(-Xr.var(0))[:K]
@@ -118,10 +116,15 @@ def main():
     rep.append("- a similar fraction under an honest selection/inference split indicates "
                "the panel selection is not what creates the rewiring signal (concern 5).")
 
-    (ART / "scrna_panel_split_report.md").write_text("\n".join(rep) + "\n")
+    (OUT / "scrna_panel_split_report.md").write_text("\n".join(rep) + "\n")
     print("\n".join(rep))
-    print(f"\n[wrote] {ART/'scrna_panel_split_report.md'}")
+    print(f"\n[wrote] {OUT/'scrna_panel_split_report.md'}")
 
 
 if __name__ == "__main__":
+    import argparse
+    _parser = argparse.ArgumentParser()
+    _parser.add_argument("--output-dir", type=Path, default=ART)
+    OUT = _parser.parse_args().output_dir
+    OUT.mkdir(parents=True, exist_ok=True)
     main()
