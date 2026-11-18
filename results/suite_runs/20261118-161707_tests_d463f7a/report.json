@@ -1,0 +1,109 @@
+{
+  "run_id": "20261118-161707_tests_d463f7a",
+  "started": "2026-11-18T16:17:07",
+  "version": {
+    "id": "head",
+    "label": "Current main (HEAD)",
+    "commit": "d463f7a690fe870def9b3a75df16e3281ea983b2",
+    "date": "2026-11-18"
+  },
+  "suite": {
+    "id": "tests",
+    "label": "Test suites"
+  },
+  "settings": {
+    "threads": "as recorded",
+    "rtol": 1e-09,
+    "atol": 1e-12,
+    "allow_network": false,
+    "stop_on_error": true,
+    "keep_sandbox": false,
+    "note": "",
+    "options": {},
+    "suite_options": {}
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "macOS-15.8-arm64-arm-64bit",
+    "interpreter": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+    "working_tree_head": "d463f7a690fe870def9b3a75df16e3281ea983b2"
+  },
+  "steps": [
+    {
+      "step": "remediation_tests",
+      "label": "Remediation tests (ccrcc_analysis/tests)",
+      "command": [
+        "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "ccrcc_analysis/tests"
+      ],
+      "env": {},
+      "returncode": 0,
+      "seconds": 37.4,
+      "log": "logs/01_remediation_tests.log"
+    },
+    {
+      "step": "pipeline_tests",
+      "label": "Image pipeline and root tests",
+      "command": [
+        "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "-p",
+        "no:cacheprovider",
+        "hne_pipeline/tests",
+        "tests"
+      ],
+      "env": {},
+      "returncode": 0,
+      "seconds": 3.3,
+      "log": "logs/02_pipeline_tests.log"
+    }
+  ],
+  "status": "completed",
+  "sandbox": {
+    "path": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/suite_runs/20261118-161707_tests_d463f7a/tree",
+    "cloned_entries": 53,
+    "cloned_bytes": 2273170336,
+    "linked": [
+      {
+        "path": ".venv",
+        "target": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv"
+      },
+      {
+        "path": "data/embeddings",
+        "target": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/data/imports/ccrcc_outputs_2026-11-04/ccrcc_outputs/xps/data/embeddings"
+      },
+      {
+        "path": "data/tiles",
+        "target": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/data/imports/ccrcc_outputs_2026-11-04/ccrcc_outputs/xps/data/tiles"
+      }
+    ],
+    "seconds": 1.5
+  },
+  "inputs": {
+    "checked": 0,
+    "match": 0,
+    "mismatch": [],
+    "missing": []
+  },
+  "comparison": {
+    "rtol": 1e-09,
+    "atol": 1e-12,
+    "verdict": "nothing to compare",
+    "counts": {
+      "identical": 0,
+      "untouched": 0
+    },
+    "groups": {},
+    "files": [],
+    "unexpected": []
+  },
+  "finished": "2026-11-18T16:17:49",
+  "sandbox_removed": true
+}

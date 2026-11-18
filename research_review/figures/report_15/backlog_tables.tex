@@ -1,0 +1,52 @@
+{\scriptsize\setlength{\tabcolsep}{2.6pt}
+\begin{longtable}{@{}r l L{2.95cm} L{1.3cm} L{1.0cm} L{3.75cm} L{3.95cm} L{0.95cm}@{}}
+\caption{\textbf{Analyses still to do, by rank.} Rank is information gain from the roadmap, independent of burden. Status: Ready can start now; Waiting needs a decision in \cref{tab:decisions}, a download or a person; Blocked needs hardware or access that is not available. Spec.: a dated specification written before the run. Source: \code{research_review/analysis_backlog.toml}.}\label{tab:backlog}\\
+\toprule
+Rank & ID & Analysis & Tier & Status & Claim it can change & What it needs & Waits on \\
+\midrule\endfirsthead
+\toprule
+Rank & ID & Analysis & Tier & Status & Claim it can change & What it needs & Waits on \\
+\midrule\endhead
+\bottomrule\endlastfoot
+1 & N1 & Independent encoder on TCGA and CPTAC slides & Near-term & Waiting & Image recovery may depend on the encoder having seen TCGA and CPTAC in pretraining; external recovery is untested. & UNI, or Prov-GigaPath if UNI access fails; 475.7 GB TCGA and 190 GB CPTAC slides on healthy storage; weeks on one device. & U5, U7 \\
+1 & L1 & External slides with RNA, outside encoder pretraining & Long-term & Waiting & Every image result is site-held-out within TCGA. & A data agreement for a cohort with slides and RNA that no public encoder saw. & U6 \\
+2 & I1 & Pathology review of the 38 flagged tumors and the TCGA-CW-5591 normal section & Immediate & Waiting & Flagged-tumor results, the admixture verdict's dependence on 30 flagged TCGA tumors, and the possible tumor/normal swap. & A renal pathologist, blinded to scores, flag and outcome; 41.7 GB of TCGA slides; CPTAC sections. & U3, U7 \\
+2a & I11 & Admixture rule elements on the Ricketts TCGA ccRCC list (485 tumors) & Immediate & Ready & Whether the dependence of the mixture verdict on flagged tumors holds on a source-defined population. & Existing tables in s5b\_tcga and the stage 5 element evaluator; a dated specification first. & Spec. \\
+3 & I2 & Encoder verification by re-embedding about 20 slides at revision 2ae989a9 & Immediate & Waiting & Identity of the weights behind the 510 stored bags; every plan that applies a frozen TCGA model to new slides assumes it. & Phikon-v2 weights (1,213,455,560 bytes) and about 12 GB of slides; hours on one device. & U1, U7 \\
+4 & N2 & CPTAC-3, 113 further patients with open RNA & Near-term & Waiting & External RNA estimates (0.732 on all CPTAC patients, interval includes 1) and PT versus distal specificity. & GDC STAR counts for the 113 patients (small files); a dated specification before any score is computed. & U7 \\
+5 & I3 & TPM composition retest on the Xena HiSeqV2 RSEM table & Immediate & Waiting & The global expression factor G in TCGA (random-gene mean pairwise r 0.281) is partly TPM composition. & Xena TCGA.KIRC.sampleMap/HiSeqV2, 32 MB; Parts A to D of SPEC\_2026-11-05\_S3 unchanged. & U7 \\
+6 & I4 & Diagnostic-slide composition at scale (181 of 197 planned slides remain) & Immediate & Blocked & Benign-tissue caveat on image features; 16 slides read, label not determined. & The raw slides: the external drive after you check and back it up, or downloaded copies (167 GB). & U2 \\
+7 & L2 & Prospective tissue oxygen measurement & Long-term & Waiting & No cohort here measures oxygen, so hypoxia is testable for expression only. & A clinical collaboration, ethics approval and intraoperative oxygen probes. & U8 \\
+8 & N8 & Exact comparison with published scores (Khalil and Hamdan S3, TMS) & Near-term & Waiting & The Buttner comparison is a proxy; renal gene content beyond PT is the stronger reading outside TCGA. & The published gene lists and weights. & lists \\
+9 & N3 & UTSW tissue microarrays with the frozen image PT model & Near-term & Waiting & Image findings come from one cohort; image prognosis outside TCGA. & Figshare Plus 10.25452/figshare.plus.19324118 (13.87 GB); follows I2. & U1, U7 \\
+10 & N4 & Frozen sections beside the RNA tissue & Near-term & Waiting & Whether high PT scores among low-index tumors reflect benign proximal tubules next to the RNA portion. & About 120 GDC frozen sections (about 21 GB) and the same reader as I1. & U3, U7 \\
+11 & N5 & Cell source of PT and FAO expression, single-cell and spatial & Near-term & Waiting & PT in malignant cells is not shown (rule; 6 of 7 post hoc); PT and FAO within cells. & Public single-cell and spatial ccRCC sets. & U7 \\
+12 & N6 & Exact-slide annotation and the primary H2 test & Near-term & Waiting & Primary H2 could not be performed without purity of the exact diagnostic slide. & Pathologist annotation of the selected diagnostic slides. & U3 \\
+13 & N7 & IMmotion150 public RNA table & Near-term & Waiting & Myeloid term in treated tumors. & The public RNA table, after the accession is corrected. & U7 \\
+14 & L3 & Treated cohorts, PT by treatment arm & Long-term & Waiting & No treatment-predictive evidence. & Sponsor data access (Roche, Pfizer). & U6, U7 \\
+15 & I6 & CPTAC purity tables (Clark et al. Tables S1 and S7) & Immediate & Waiting & CPTAC partial correlations and Cox models carry no purity term, including hypoxia-myeloid partial r 0.627. & The two supplementary tables, downloaded by hand; script routes returned 403 or HTML. & U7 \\
+16 & I10 & Filtered distal comparator on the 103 source-labeled CPTAC tumors & Immediate & Ready & Specificity wording on source-labeled tumors; the filtered comparator ran on all patients only. & Existing tables and s5c\_comparator.py; a dated specification first; most useful after U11. & Spec. \\
+17 & L4 & In situ cell source & Long-term & Waiting & Cellular source of the PT signal is unresolved. & Tissue, RNA in situ hybridization and a collaborating lab. & U8 \\
+18 & L5 & HIF-1 and HIF-2 staining & Long-term & Waiting & HIF isoforms are not separated by expression scores. & Tissue and immunohistochemistry. & U6, U8 \\
+19 & L6 & Functional experiments & Long-term & Waiting & Expression of FAO genes is not FAO activity. & A wet lab. & U8 \\
+- & I5 & Release and replay from a clean checkout & Immediate & Waiting & The availability statement must name a versioned release that reproduces the abstract and conclusions. & Push and tag; then `python -m analysis\_suite run` per suite from a fresh clone, ridge permutations in their own slot. & U4 \\
+\end{longtable}}
+
+{\footnotesize
+\begin{longtable}{@{}l L{10.2cm} L{4.2cm}@{}}
+\caption{\textbf{Decisions only the author can make.} Listed in the order recommended. No step of \code{analysis_suite} acts on any of them. Source: \code{research_review/analysis_backlog.toml}.}\label{tab:decisions}\\
+\toprule ID & Decision & Releases \\ \midrule\endfirsthead
+\toprule ID & Decision & Releases \\ \midrule\endhead
+\bottomrule\endlastfoot
+U11 & Name the primary CPTAC population: all 104 patients (HR 0.732) or the 97 source-labeled clear-cell patients (0.588). Recommended, written before the run: the source-labeled tumors, disclosed as post hoc. & abstract and Results order; I10 \\
+U4 & Push the 2026-11-18 commits and tag a release; decide on the 26 owner-only annotation-packet files tracked in git (D27). & I5, the availability statement \\
+U2 & Check and back up the external drive, or approve downloaded slide copies. It was not mounted on 2026-11-18. & I4 \\
+U1 & Allow the Phikon-v2 weights download (1.2 GB). & I2, N3, part of N1 and L1 \\
+U7 & Approve public-data downloads and storage; the internal disk had 32 GB free on 2026-11-18. & I3, I6, N1 to N5, N7 \\
+U3 & Engage a renal pathologist. & I1, N4, N6 \\
+U5 & Provide an institutional Hugging Face account for a gated encoder, or decide not to. & N1 \\
+U6 & Send data requests to UT Southwestern, Roche and, if needed, Pfizer, with a sponsor; correct the IMmotion150 accession first. & L1, L3, L5 \\
+U8 & Open a clinical collaboration and an ethics application. & L2, L4, L5, L6 \\
+U9 & Accept or reject the public MSigDB card route for the Buffa and Winter lists. & no analysis; if rejected those two scores drop \\
+U10 & Supply affiliation, author contributions, funding, competing interests and the ethics statement. & submission \\
+\end{longtable}}

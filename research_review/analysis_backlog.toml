@@ -1,0 +1,363 @@
+# Analyses still to do, decisions that release them, and other work before submission.
+# Source: research_review/research_roadmap.tex (ranks, designs, rules) and project_status.tex,
+# updated 2026-11-18. Printed by `python -m analysis_suite backlog` and typeset in
+# research_review/15_analysis_backlog.pdf by figures/scripts/analysis_backlog_tables.py.
+#
+# status: ready (can start now), waiting (on a decision, download or person), blocked (on hardware or access)
+
+as_of = "2026-11-18"
+
+[[analyses]]
+id = "N1"
+rank = "1"
+tier = "Near-term"
+title = "Independent encoder on TCGA and CPTAC slides"
+short = "Independent encoder, TCGA and CPTAC"
+claim = "Image recovery may depend on the encoder having seen TCGA and CPTAC in pretraining; external recovery is untested."
+needs = "UNI, or Prov-GigaPath if UNI access fails; 475.7 GB TCGA and 190 GB CPTAC slides on healthy storage; weeks on one device."
+effort = "weeks"
+waits_on = ["U5", "U7"]
+status = "waiting"
+
+[[analyses]]
+id = "L1"
+rank = "1"
+tier = "Long-term"
+title = "External slides with RNA, outside encoder pretraining"
+short = "External slides with RNA"
+claim = "Every image result is site-held-out within TCGA."
+needs = "A data agreement for a cohort with slides and RNA that no public encoder saw."
+effort = "months"
+waits_on = ["U6"]
+status = "waiting"
+
+[[analyses]]
+id = "I1"
+rank = "2"
+tier = "Immediate"
+title = "Pathology review of the 38 flagged tumors and the TCGA-CW-5591 normal section"
+short = "Pathology review, 38 flagged tumors"
+claim = "Flagged-tumor results, the admixture verdict's dependence on 30 flagged TCGA tumors, and the possible tumor/normal swap."
+needs = "A renal pathologist, blinded to scores, flag and outcome; 41.7 GB of TCGA slides; CPTAC sections."
+effort = "pathologist hours"
+waits_on = ["U3", "U7"]
+status = "waiting"
+
+[[analyses]]
+id = "I11"
+rank = "2a"
+tier = "Immediate"
+title = "Admixture rule elements on the Ricketts TCGA ccRCC list (485 tumors)"
+short = "Admixture elements on the TCGA list"
+claim = "Whether the dependence of the mixture verdict on flagged tumors holds on a source-defined population."
+needs = "Existing tables in s5b_tcga and the stage 5 element evaluator; a dated specification first."
+effort = "minutes"
+waits_on = []
+status = "ready"
+
+[[analyses]]
+id = "I2"
+rank = "3"
+tier = "Immediate"
+title = "Encoder verification by re-embedding about 20 slides at revision 2ae989a9"
+short = "Encoder verification, about 20 slides"
+claim = "Identity of the weights behind the 510 stored bags; every plan that applies a frozen TCGA model to new slides assumes it."
+needs = "Phikon-v2 weights (1,213,455,560 bytes) and about 12 GB of slides; hours on one device."
+effort = "hours"
+waits_on = ["U1", "U7"]
+status = "waiting"
+
+[[analyses]]
+id = "N2"
+rank = "4"
+tier = "Near-term"
+title = "CPTAC-3, 113 further patients with open RNA"
+short = "CPTAC-3, 113 further patients"
+claim = "External RNA estimates (0.732 on all CPTAC patients, interval includes 1) and PT versus distal specificity."
+needs = "GDC STAR counts for the 113 patients (small files); a dated specification before any score is computed."
+effort = "days"
+waits_on = ["U7"]
+status = "waiting"
+
+[[analyses]]
+id = "I3"
+rank = "5"
+tier = "Immediate"
+title = "TPM composition retest on the Xena HiSeqV2 RSEM table"
+short = "TPM composition retest on RSEM"
+claim = "The global expression factor G in TCGA (random-gene mean pairwise r 0.281) is partly TPM composition."
+needs = "Xena TCGA.KIRC.sampleMap/HiSeqV2, 32 MB; Parts A to D of SPEC_2026-11-05_S3 unchanged."
+effort = "days"
+waits_on = ["U7"]
+status = "waiting"
+
+[[analyses]]
+id = "I4"
+rank = "6"
+tier = "Immediate"
+title = "Diagnostic-slide composition at scale (181 of 197 planned slides remain)"
+short = "Slide composition at scale"
+claim = "Benign-tissue caveat on image features; 16 slides read, label not determined."
+needs = "The raw slides: the external drive after you check and back it up, or downloaded copies (167 GB)."
+effort = "days"
+waits_on = ["U2"]
+status = "blocked"
+
+[[analyses]]
+id = "L2"
+rank = "7"
+tier = "Long-term"
+title = "Prospective tissue oxygen measurement"
+short = "Prospective tissue oxygen"
+claim = "No cohort here measures oxygen, so hypoxia is testable for expression only."
+needs = "A clinical collaboration, ethics approval and intraoperative oxygen probes."
+effort = "months"
+waits_on = ["U8"]
+status = "waiting"
+
+[[analyses]]
+id = "N8"
+rank = "8"
+tier = "Near-term"
+title = "Exact comparison with published scores (Khalil and Hamdan S3, TMS)"
+short = "Exact comparison, published scores"
+claim = "The Buttner comparison is a proxy; renal gene content beyond PT is the stronger reading outside TCGA."
+needs = "The published gene lists and weights."
+effort = "days"
+waits_on = ["lists"]
+status = "waiting"
+
+[[analyses]]
+id = "N3"
+rank = "9"
+tier = "Near-term"
+title = "UTSW tissue microarrays with the frozen image PT model"
+short = "UTSW microarrays, frozen image PT"
+claim = "Image findings come from one cohort; image prognosis outside TCGA."
+needs = "Figshare Plus 10.25452/figshare.plus.19324118 (13.87 GB); follows I2."
+effort = "days"
+waits_on = ["U1", "U7"]
+status = "waiting"
+
+[[analyses]]
+id = "N4"
+rank = "10"
+tier = "Near-term"
+title = "Frozen sections beside the RNA tissue"
+short = "Frozen sections beside the RNA tissue"
+claim = "Whether high PT scores among low-index tumors reflect benign proximal tubules next to the RNA portion."
+needs = "About 120 GDC frozen sections (about 21 GB) and the same reader as I1."
+effort = "pathologist hours"
+waits_on = ["U3", "U7"]
+status = "waiting"
+
+[[analyses]]
+id = "N5"
+rank = "11"
+tier = "Near-term"
+title = "Cell source of PT and FAO expression, single-cell and spatial"
+short = "Cell source, single-cell and spatial"
+claim = "PT in malignant cells is not shown (rule; 6 of 7 post hoc); PT and FAO within cells."
+needs = "Public single-cell and spatial ccRCC sets."
+effort = "days to weeks"
+waits_on = ["U7"]
+status = "waiting"
+
+[[analyses]]
+id = "N6"
+rank = "12"
+tier = "Near-term"
+title = "Exact-slide annotation and the primary H2 test"
+short = "Exact-slide annotation and primary H2"
+claim = "Primary H2 could not be performed without purity of the exact diagnostic slide."
+needs = "Pathologist annotation of the selected diagnostic slides."
+effort = "pathologist days"
+waits_on = ["U3"]
+status = "waiting"
+
+[[analyses]]
+id = "N7"
+rank = "13"
+tier = "Near-term"
+title = "IMmotion150 public RNA table"
+short = "IMmotion150 public RNA table"
+claim = "Myeloid term in treated tumors."
+needs = "The public RNA table, after the accession is corrected."
+effort = "days"
+waits_on = ["U7"]
+status = "waiting"
+
+[[analyses]]
+id = "L3"
+rank = "14"
+tier = "Long-term"
+title = "Treated cohorts, PT by treatment arm"
+short = "Treated cohorts, PT by arm"
+claim = "No treatment-predictive evidence."
+needs = "Sponsor data access (Roche, Pfizer)."
+effort = "months"
+waits_on = ["U6", "U7"]
+status = "waiting"
+
+[[analyses]]
+id = "I6"
+rank = "15"
+tier = "Immediate"
+title = "CPTAC purity tables (Clark et al. Tables S1 and S7)"
+short = "CPTAC purity tables"
+claim = "CPTAC partial correlations and Cox models carry no purity term, including hypoxia-myeloid partial r 0.627."
+needs = "The two supplementary tables, downloaded by hand; script routes returned 403 or HTML."
+effort = "hours"
+waits_on = ["U7"]
+status = "waiting"
+
+[[analyses]]
+id = "I10"
+rank = "16"
+tier = "Immediate"
+title = "Filtered distal comparator on the 103 source-labeled CPTAC tumors"
+short = "Filtered comparator, 103 CPTAC tumors"
+claim = "Specificity wording on source-labeled tumors; the filtered comparator ran on all patients only."
+needs = "Existing tables and s5c_comparator.py; a dated specification first; most useful after U11."
+effort = "minutes"
+waits_on = []
+status = "ready"
+
+[[analyses]]
+id = "L4"
+rank = "17"
+tier = "Long-term"
+title = "In situ cell source"
+short = "In situ cell source"
+claim = "Cellular source of the PT signal is unresolved."
+needs = "Tissue, RNA in situ hybridization and a collaborating lab."
+effort = "months"
+waits_on = ["U8"]
+status = "waiting"
+
+[[analyses]]
+id = "L5"
+rank = "18"
+tier = "Long-term"
+title = "HIF-1 and HIF-2 staining"
+short = "HIF-1 and HIF-2 staining"
+claim = "HIF isoforms are not separated by expression scores."
+needs = "Tissue and immunohistochemistry."
+effort = "months"
+waits_on = ["U6", "U8"]
+status = "waiting"
+
+[[analyses]]
+id = "L6"
+rank = "19"
+tier = "Long-term"
+title = "Functional experiments"
+short = "Functional experiments"
+claim = "Expression of FAO genes is not FAO activity."
+needs = "A wet lab."
+effort = "months"
+waits_on = ["U8"]
+status = "waiting"
+
+[[analyses]]
+id = "I5"
+rank = "-"
+tier = "Immediate"
+title = "Release and replay from a clean checkout"
+short = "Release and clean-checkout replay"
+claim = "The availability statement must name a versioned release that reproduces the abstract and conclusions."
+needs = "Push and tag; then `python -m analysis_suite run` per suite from a fresh clone, ridge permutations in their own slot."
+effort = "hours"
+waits_on = ["U4"]
+status = "waiting"
+
+[[decisions]]
+id = "U11"
+decision = "Name the primary CPTAC population: all 104 patients (HR 0.732) or the 97 source-labeled clear-cell patients (0.588). Recommended, written before the run: the source-labeled tumors, disclosed as post hoc."
+releases = "abstract and Results order; I10"
+
+[[decisions]]
+id = "U4"
+decision = "Push the 2026-11-18 commits and tag a release; decide on the 26 owner-only annotation-packet files tracked in git (D27)."
+releases = "I5, the availability statement"
+
+[[decisions]]
+id = "U2"
+decision = "Check and back up the external drive, or approve downloaded slide copies. It was not mounted on 2026-11-18."
+releases = "I4"
+
+[[decisions]]
+id = "U1"
+decision = "Allow the Phikon-v2 weights download (1.2 GB)."
+releases = "I2, N3, part of N1 and L1"
+
+[[decisions]]
+id = "U7"
+decision = "Approve public-data downloads and storage; the internal disk had 32 GB free on 2026-11-18."
+releases = "I3, I6, N1 to N5, N7"
+
+[[decisions]]
+id = "U3"
+decision = "Engage a renal pathologist."
+releases = "I1, N4, N6"
+
+[[decisions]]
+id = "U5"
+decision = "Provide an institutional Hugging Face account for a gated encoder, or decide not to."
+releases = "N1"
+
+[[decisions]]
+id = "U6"
+decision = "Send data requests to UT Southwestern, Roche and, if needed, Pfizer, with a sponsor; correct the IMmotion150 accession first."
+releases = "L1, L3, L5"
+
+[[decisions]]
+id = "U8"
+decision = "Open a clinical collaboration and an ethics application."
+releases = "L2, L4, L5, L6"
+
+[[decisions]]
+id = "U9"
+decision = "Accept or reject the public MSigDB card route for the Buffa and Winter lists."
+releases = "no analysis; if rejected those two scores drop"
+
+[[decisions]]
+id = "U10"
+decision = "Supply affiliation, author contributions, funding, competing interests and the ethics statement."
+releases = "submission"
+
+[[tasks]]
+task = "Push and tag a release, then name it in the availability statement"
+status = "waiting on U4"
+
+[[tasks]]
+task = "Replay every abstract and conclusion number from a fresh clone of the release (I5)"
+status = "waiting on U4"
+
+[[tasks]]
+task = "TRIPOD+AI and REMARK checklists"
+status = "not started"
+
+[[tasks]]
+task = "Public-involvement statement, if the target journal requires one"
+status = "not started"
+
+[[tasks]]
+task = "Renumber supplementary citations at journal formatting"
+status = "not started"
+
+[[tasks]]
+task = "A human read of the manuscript and supplement; no person has reviewed them yet"
+status = "not started"
+
+[[done]]
+id = "I7"
+result = "FAO above expression-matched random sets in TCGA and CPTAC (percentiles 100.00 and 99.60); myeloid holds unconditionally, not given G."
+
+[[done]]
+id = "I8"
+result = "TCGA on the Ricketts list 0.646 (0.555-0.752), robust; CPTAC source-labeled 0.588 (0.393-0.881), sensitive and post hoc."
+
+[[done]]
+id = "I9"
+result = "Distal comparator filtered to 64 genes: weaker only in TCGA; PT not separable outside TCGA."

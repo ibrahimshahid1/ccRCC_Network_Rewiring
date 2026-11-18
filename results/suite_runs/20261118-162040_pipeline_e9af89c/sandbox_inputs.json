@@ -1,0 +1,286 @@
+{
+ "tree": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/suite_runs/20261118-162040_pipeline_e9af89c/tree",
+ "commit": "e9af89c89eceb2eb2af77cbfc9093ff9390deef9",
+ "cloned": [
+  {
+   "path": "ccrcc_analysis/artifacts/_mutcache",
+   "method": "clone",
+   "bytes": 5312
+  },
+  {
+   "path": "ccrcc_analysis/artifacts/_scrnacache",
+   "method": "clone",
+   "bytes": 116720
+  },
+  {
+   "path": "ccrcc_analysis/artifacts/_states_tcga.npz",
+   "method": "clone",
+   "bytes": 1528
+  },
+  {
+   "path": "ccrcc_analysis/artifacts/panel.npz",
+   "method": "clone",
+   "bytes": 2571940
+  },
+  {
+   "path": "ccrcc_analysis/artifacts/scrna_panel.npz",
+   "method": "clone",
+   "bytes": 13267088
+  },
+  {
+   "path": "ccrcc_data/cptac_ccrcc",
+   "method": "clone",
+   "bytes": 269339133
+  },
+  {
+   "path": "ccrcc_data/scrna",
+   "method": "clone",
+   "bytes": 242374574
+  },
+  {
+   "path": "ccrcc_data/tcga_kirc",
+   "method": "clone",
+   "bytes": 183202242
+  },
+  {
+   "path": "data/external",
+   "method": "clone",
+   "bytes": 1239272529
+  },
+  {
+   "path": "data/pathology/gdc_tcga_kirc/slides_smoke8",
+   "method": "clone",
+   "bytes": 28266496
+  },
+  {
+   "path": "methodology_benchmark/results.tsv",
+   "method": "clone",
+   "bytes": 1823
+  },
+  {
+   "path": "results/hne_pt_morphology/runs/raw_slides_2026-11-05/grandqc/clean_mean_embeddings.npz",
+   "method": "clone",
+   "bytes": 542117
+  },
+  {
+   "path": "results/hne_pt_morphology/runs/raw_slides_2026-11-05/grandqc/tile_metrics",
+   "method": "clone",
+   "bytes": 839863
+  },
+  {
+   "path": "results/hne_pt_morphology/runs/raw_slides_2026-11-05/grandqc_openslide_only/clean_mean_embeddings.npz",
+   "method": "clone",
+   "bytes": 534417
+  },
+  {
+   "path": "results/hne_pt_morphology/runs/raw_slides_2026-11-05/grandqc_openslide_only/tile_metrics",
+   "method": "clone",
+   "bytes": 828136
+  },
+  {
+   "path": "results/hne_pt_morphology/runs/raw_slides_2026-11-05/grandqc_pilot_completed/clean_mean_embeddings.npz",
+   "method": "clone",
+   "bytes": 588350
+  },
+  {
+   "path": "results/hne_pt_morphology/runs/raw_slides_2026-11-05/grandqc_pilot_completed/tile_metrics",
+   "method": "clone",
+   "bytes": 910266
+  },
+  {
+   "path": "results/hne_pt_morphology/runs/xps_2026-11-04_v1/checkpoints",
+   "method": "clone",
+   "bytes": 99361095
+  },
+  {
+   "path": "results/hne_pt_morphology/runs/xps_2026-11-04_v1/input_audit/mean_embeddings.npz",
+   "method": "clone",
+   "bytes": 1943280
+  },
+  {
+   "path": "results/remediation_2026-11-05/_cache",
+   "method": "clone",
+   "bytes": 103824835
+  },
+  {
+   "path": "results/remediation_2026-11-05/d02f_ctm_audit/run.log",
+   "method": "clone",
+   "bytes": 826
+  },
+  {
+   "path": "results/remediation_2026-11-05/d08_network/run.log",
+   "method": "clone",
+   "bytes": 8639
+  },
+  {
+   "path": "results/remediation_2026-11-05/d09_d11_mil_refits/progress.log",
+   "method": "clone",
+   "bytes": 11106
+  },
+  {
+   "path": "results/remediation_2026-11-05/d09_d11_mil_refits/run.log",
+   "method": "clone",
+   "bytes": 10688
+  },
+  {
+   "path": "results/remediation_2026-11-05/d09_d11_ridge/run.log",
+   "method": "clone",
+   "bytes": 3198
+  },
+  {
+   "path": "results/remediation_2026-11-05/d15_module_axes/run.log",
+   "method": "clone",
+   "bytes": 2037
+  },
+  {
+   "path": "results/remediation_2026-11-05/d17_regenerated/run.log",
+   "method": "clone",
+   "bytes": 5999
+  },
+  {
+   "path": "results/remediation_2026-11-05/hypoxia/a_axes/run.log",
+   "method": "clone",
+   "bytes": 21964
+  },
+  {
+   "path": "results/remediation_2026-11-05/hypoxia/c_immune/run.log",
+   "method": "clone",
+   "bytes": 15371
+  },
+  {
+   "path": "results/remediation_2026-11-05/hypoxia/d_morphology/run.log",
+   "method": "clone",
+   "bytes": 13126
+  },
+  {
+   "path": "results/remediation_2026-11-05/hypoxia/e_pseudohypoxia/run.log",
+   "method": "clone",
+   "bytes": 20029
+  },
+  {
+   "path": "results/remediation_2026-11-05/hypoxia/f_flag_labels/run.log",
+   "method": "clone",
+   "bytes": 7826
+  },
+  {
+   "path": "results/remediation_2026-11-05/hypoxia/g_survival/run.log",
+   "method": "clone",
+   "bytes": 11775
+  },
+  {
+   "path": "results/remediation_2026-11-05/hypoxia/h_tile_clusters/run.log",
+   "method": "clone",
+   "bytes": 3805
+  },
+  {
+   "path": "results/remediation_2026-11-05/hypoxia/p_post_hoc/run.log",
+   "method": "clone",
+   "bytes": 11363
+  },
+  {
+   "path": "results/remediation_2026-11-05/s2a_third_cohort/run.log",
+   "method": "clone",
+   "bytes": 8110
+  },
+  {
+   "path": "results/remediation_2026-11-05/s2b_site_heterogeneity/run.log",
+   "method": "clone",
+   "bytes": 8374
+  },
+  {
+   "path": "results/remediation_2026-11-05/s2c_module_axes/run.log",
+   "method": "clone",
+   "bytes": 11951
+  },
+  {
+   "path": "results/remediation_2026-11-05/s2d_flag_swap/run.log",
+   "method": "clone",
+   "bytes": 15336
+  },
+  {
+   "path": "results/remediation_2026-11-05/s2e_extra/run.log",
+   "method": "clone",
+   "bytes": 7740
+  },
+  {
+   "path": "results/remediation_2026-11-05/s2f_slide_texture/analysis.log",
+   "method": "clone",
+   "bytes": 4978
+  },
+  {
+   "path": "results/remediation_2026-11-05/s2f_slide_texture/run.log",
+   "method": "clone",
+   "bytes": 17241
+  },
+  {
+   "path": "results/remediation_2026-11-05/s4_adjudication/c_immune_replay.log",
+   "method": "clone",
+   "bytes": 15841
+  },
+  {
+   "path": "results/remediation_2026-11-05/s4_adjudication/p11_gate_calibration/checkpoints",
+   "method": "clone",
+   "bytes": 64268
+  },
+  {
+   "path": "results/remediation_2026-11-05/s4_adjudication/p11_gate_calibration/run.log",
+   "method": "clone",
+   "bytes": 1623
+  },
+  {
+   "path": "results/remediation_2026-11-05/s4_manifest/run.log",
+   "method": "clone",
+   "bytes": 2035
+  },
+  {
+   "path": "results/remediation_2026-11-06/independent_check/_emtab.npz",
+   "method": "clone",
+   "bytes": 18399208
+  },
+  {
+   "path": "results/remediation_2026-11-06/independent_check/_tcga_tumor_log.npz",
+   "method": "clone",
+   "bytes": 66600215
+  },
+  {
+   "path": "results/remediation_2026-11-06/s5_population_controls/s5a_run.log",
+   "method": "clone",
+   "bytes": 5293
+  },
+  {
+   "path": "results/remediation_2026-11-06/s5_population_controls/s5b_cptac_run.log",
+   "method": "clone",
+   "bytes": 27008
+  },
+  {
+   "path": "results/remediation_2026-11-06/s5_population_controls/s5b_tcga_run.log",
+   "method": "clone",
+   "bytes": 6313
+  },
+  {
+   "path": "results/remediation_2026-11-06/s5_population_controls/s5c_run.log",
+   "method": "clone",
+   "bytes": 18978
+  },
+  {
+   "path": "results/remediation_2026-11-06/s5_population_controls/s5d_run.log",
+   "method": "clone",
+   "bytes": 16328
+  }
+ ],
+ "linked": [
+  {
+   "path": ".venv",
+   "target": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv"
+  },
+  {
+   "path": "data/embeddings",
+   "target": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/data/imports/ccrcc_outputs_2026-11-04/ccrcc_outputs/xps/data/embeddings"
+  },
+  {
+   "path": "data/tiles",
+   "target": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/data/imports/ccrcc_outputs_2026-11-04/ccrcc_outputs/xps/data/tiles"
+  }
+ ],
+ "cloned_bytes": 2273170336
+}

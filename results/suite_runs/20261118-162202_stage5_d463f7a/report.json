@@ -1,0 +1,299 @@
+{
+  "run_id": "20261118-162202_stage5_d463f7a",
+  "started": "2026-11-18T16:22:02",
+  "version": {
+    "id": "head",
+    "label": "Current main (HEAD)",
+    "commit": "d463f7a690fe870def9b3a75df16e3281ea983b2",
+    "date": "2026-11-18"
+  },
+  "suite": {
+    "id": "stage5",
+    "label": "Stage 5: population controls (2026-11-06, report 14)"
+  },
+  "settings": {
+    "threads": "as recorded",
+    "rtol": 1e-09,
+    "atol": 1e-12,
+    "allow_network": false,
+    "stop_on_error": true,
+    "keep_sandbox": false,
+    "note": "",
+    "options": {},
+    "suite_options": {}
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "macOS-15.8-arm64-arm-64bit",
+    "interpreter": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+    "working_tree_head": "d463f7a690fe870def9b3a75df16e3281ea983b2"
+  },
+  "steps": [
+    {
+      "step": "s5a_reference",
+      "label": "S5-A: expression-matched random reference",
+      "command": [
+        "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+        "-I",
+        "ccrcc_analysis/remediation/s5a_reference.py"
+      ],
+      "env": {
+        "OMP_NUM_THREADS": "2"
+      },
+      "returncode": 0,
+      "seconds": 22.5,
+      "log": "logs/01_s5a_reference.log"
+    },
+    {
+      "step": "s5b_cptac",
+      "label": "S5-B: CPTAC on source-labeled clear-cell tumors",
+      "command": [
+        "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+        "-I",
+        "ccrcc_analysis/remediation/s5b_cptac.py"
+      ],
+      "env": {
+        "OMP_NUM_THREADS": "2"
+      },
+      "returncode": 0,
+      "seconds": 6.7,
+      "log": "logs/02_s5b_cptac.log"
+    },
+    {
+      "step": "s5b_tcga",
+      "label": "S5-B: TCGA on the Ricketts ccRCC list",
+      "command": [
+        "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+        "-I",
+        "ccrcc_analysis/remediation/s5b_tcga.py"
+      ],
+      "env": {
+        "OMP_NUM_THREADS": "2"
+      },
+      "returncode": 0,
+      "seconds": 2.0,
+      "log": "logs/03_s5b_tcga.log"
+    },
+    {
+      "step": "s5c_comparator",
+      "label": "S5-C: distal comparator without PT-dominant genes",
+      "command": [
+        "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+        "-I",
+        "ccrcc_analysis/remediation/s5c_comparator.py"
+      ],
+      "env": {
+        "OMP_NUM_THREADS": "2"
+      },
+      "returncode": 0,
+      "seconds": 4.4,
+      "log": "logs/04_s5c_comparator.log"
+    },
+    {
+      "step": "s5d_admixture",
+      "label": "S5-D: admixture rule elements on subsets",
+      "command": [
+        "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+        "-I",
+        "ccrcc_analysis/remediation/s5d_admixture.py"
+      ],
+      "env": {
+        "OMP_NUM_THREADS": "2"
+      },
+      "returncode": 0,
+      "seconds": 75.6,
+      "log": "logs/05_s5d_admixture.log"
+    },
+    {
+      "step": "s5_mutation_checks",
+      "label": "Stage 5 guard tests",
+      "command": [
+        "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+        "ccrcc_analysis/remediation/s5_mutation_checks.py"
+      ],
+      "env": {},
+      "returncode": 0,
+      "seconds": 20.0,
+      "log": "logs/06_s5_mutation_checks.log"
+    },
+    {
+      "step": "s5_claims",
+      "label": "Stage 5 claims into the registry",
+      "command": [
+        "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+        "-I",
+        "ccrcc_analysis/remediation/s5_claims.py"
+      ],
+      "env": {},
+      "returncode": 0,
+      "seconds": 0.4,
+      "log": "logs/07_s5_claims.log"
+    },
+    {
+      "step": "s5_write_readme",
+      "label": "Stage 5 README and output hashes",
+      "command": [
+        "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+        "-I",
+        "ccrcc_analysis/remediation/s5_write_readme.py"
+      ],
+      "env": {},
+      "returncode": 0,
+      "seconds": 0.6,
+      "log": "logs/08_s5_write_readme.log"
+    }
+  ],
+  "status": "completed",
+  "sandbox": {
+    "path": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/suite_runs/20261118-162202_stage5_d463f7a/tree",
+    "cloned_entries": 53,
+    "cloned_bytes": 2273170336,
+    "linked": [
+      {
+        "path": ".venv",
+        "target": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv"
+      },
+      {
+        "path": "data/embeddings",
+        "target": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/data/imports/ccrcc_outputs_2026-11-04/ccrcc_outputs/xps/data/embeddings"
+      },
+      {
+        "path": "data/tiles",
+        "target": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/data/imports/ccrcc_outputs_2026-11-04/ccrcc_outputs/xps/data/tiles"
+      }
+    ],
+    "seconds": 1.6
+  },
+  "inputs": {
+    "checked": 40,
+    "match": 40,
+    "mismatch": [],
+    "missing": []
+  },
+  "comparison": {
+    "rtol": 1e-09,
+    "atol": 1e-12,
+    "verdict": "reproduced",
+    "counts": {
+      "identical": 46,
+      "untouched": 7,
+      "metadata": 8
+    },
+    "groups": {
+      "research_review/claims_registry.csv": {
+        "tracked": 1,
+        "identical": 1,
+        "untouched": 0
+      },
+      "results/remediation_2026-11-06/s5_population_controls/README.md": {
+        "tracked": 1,
+        "identical": 0,
+        "untouched": 0
+      },
+      "results/remediation_2026-11-06/s5_population_controls/output_sha256.csv": {
+        "tracked": 1,
+        "identical": 0,
+        "untouched": 0
+      },
+      "results/remediation_2026-11-06/s5_population_controls/s5a_reference": {
+        "tracked": 4,
+        "identical": 3,
+        "untouched": 0
+      },
+      "results/remediation_2026-11-06/s5_population_controls/s5b_cptac": {
+        "tracked": 6,
+        "identical": 5,
+        "untouched": 0
+      },
+      "results/remediation_2026-11-06/s5_population_controls/s5b_tcga": {
+        "tracked": 7,
+        "identical": 5,
+        "untouched": 1
+      },
+      "results/remediation_2026-11-06/s5_population_controls/s5c_comparator": {
+        "tracked": 13,
+        "identical": 6,
+        "untouched": 6
+      },
+      "results/remediation_2026-11-06/s5_population_controls/s5d_admixture": {
+        "tracked": 27,
+        "identical": 26,
+        "untouched": 0
+      },
+      "results/remediation_2026-11-06/s5_population_controls/tests": {
+        "tracked": 1,
+        "identical": 0,
+        "untouched": 0
+      }
+    },
+    "files": [
+      {
+        "path": "results/remediation_2026-11-06/s5_population_controls/README.md",
+        "verdict": "metadata",
+        "detail": "dates, commits, timings or paths only",
+        "max_abs": null,
+        "max_rel": null,
+        "reference": ""
+      },
+      {
+        "path": "results/remediation_2026-11-06/s5_population_controls/output_sha256.csv",
+        "verdict": "metadata",
+        "detail": "hash list; its 7 changed rows are files that differ only in metadata or within tolerance",
+        "max_abs": 2.0,
+        "max_rel": 0.0013774104683195593,
+        "reference": ""
+      },
+      {
+        "path": "results/remediation_2026-11-06/s5_population_controls/s5a_reference/run_summary.json",
+        "verdict": "metadata",
+        "detail": "only max_rss_gb, seconds",
+        "max_abs": null,
+        "max_rel": null,
+        "reference": ""
+      },
+      {
+        "path": "results/remediation_2026-11-06/s5_population_controls/s5b_cptac/run_summary.json",
+        "verdict": "metadata",
+        "detail": "only max_rss_gb, seconds",
+        "max_abs": null,
+        "max_rel": null,
+        "reference": ""
+      },
+      {
+        "path": "results/remediation_2026-11-06/s5_population_controls/s5b_tcga/run_summary.json",
+        "verdict": "metadata",
+        "detail": "only max_rss_gb",
+        "max_abs": null,
+        "max_rel": null,
+        "reference": ""
+      },
+      {
+        "path": "results/remediation_2026-11-06/s5_population_controls/s5c_comparator/run_summary.json",
+        "verdict": "metadata",
+        "detail": "only max_rss_gb, seconds",
+        "max_abs": null,
+        "max_rel": null,
+        "reference": ""
+      },
+      {
+        "path": "results/remediation_2026-11-06/s5_population_controls/s5d_admixture/run_summary.json",
+        "verdict": "metadata",
+        "detail": "only max_rss_gb, seconds",
+        "max_abs": null,
+        "max_rel": null,
+        "reference": ""
+      },
+      {
+        "path": "results/remediation_2026-11-06/s5_population_controls/tests/mutation_results.csv",
+        "verdict": "metadata",
+        "detail": "formatting only",
+        "max_abs": null,
+        "max_rel": null,
+        "reference": ""
+      }
+    ],
+    "unexpected": []
+  },
+  "finished": "2026-11-18T16:24:17",
+  "sandbox_removed": true
+}

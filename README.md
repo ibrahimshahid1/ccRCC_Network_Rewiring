@@ -8,6 +8,37 @@ synthetic planted truth, applies it to TCGA KIRC bulk RNA-seq, explores
 malignant-versus-proximal-tubule structure in GSE159115 single-cell RNA-seq,
 and follows selected signals in CPTAC proteomic data and TCGA survival data.
 
+> **Status as of November 18, 2026:** the November 2026 review supersedes the
+> status notes below. Start with `research_review/manuscript_revised.pdf`,
+> `research_review/project_status.pdf` and `research_review/15_analysis_backlog.pdf`.
+> Two earlier README claims did not hold: the glycolysis-coordination result fell
+> from 7/7 to 1/7 patients at equal sequencing depth or with all module genes (D19), and CPTAC
+> RNA had been scored on the linear scale (D30, fixed in `ccrcc_analysis/cptac_io.py`).
+> The network-rewiring evidence is weak (benchmark sensitivity 0.143), so the work
+> now centres on a proximal-tubule (PT) expression score.
+
+## Running and reproducing the analyses
+
+`analysis_suite` runs any suite at any committed version in a sandbox (a shared git
+clone under `results/suite_runs/`, with ignored inputs cloned copy-on-write) and
+compares the new outputs file by file with the ones committed at that version.
+Nothing recorded is overwritten.
+
+```bash
+.venv/bin/python -m analysis_suite                 # menus: version, suite, steps, options, tolerance
+.venv/bin/python -m analysis_suite versions --all  # curated versions and every commit
+.venv/bin/python -m analysis_suite list -s stage5  # steps, flags, blocked steps, last run time
+.venv/bin/python -m analysis_suite run -s stage5 --steps s5b_cptac
+.venv/bin/python -m analysis_suite run -v original-2026-11-05 -s pipeline --steps cptac_external
+.venv/bin/python -m analysis_suite run -s stage1 --steps mil_refits --set mil_refits.stages=repro --set mil_refits.threads=2
+.venv/bin/python -m analysis_suite runs            # past runs and verdicts
+.venv/bin/python -m analysis_suite backlog         # analyses still to do and the decisions they wait on
+```
+
+Suites: `pipeline` (run_all.py, read from the chosen version), `stage1` to `stage5`
+(the November remediation), `image` (H&E MIL on the stored embeddings), `writeups`
+and `tests`. The registry is `analysis_suite/suites.toml`.
+
 > **Status as of June 26, 2026:** remediation pass complete. The ten known
 > violations below have been addressed (see `METHODS_DECISIONS.md`,
 > `ANALYSIS_PLAN.md`, `PROVENANCE.md`). Single-cell inference is now patient-level

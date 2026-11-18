@@ -1,0 +1,13 @@
+\begin{table}[tbp]\centering\scriptsize\setlength{\tabcolsep}{3pt}
+\caption{\textbf{Sandbox replays run on 18 November 2026.} Each row is one run of \code{python -m analysis_suite run}: a shared clone checked out at the version, with ignored inputs cloned from the working tree, compared file by file with the outputs committed at that version. Identical: rewritten with the same bytes. Metadata: only dates, commit lines, timings, memory or paths differ. Tolerance: every number within rtol $10^{-9}$, atol $10^{-12}$. Differs: a value, line or shape changed, or a file was deleted. Seconds: total step time. Source: \code{results/suite_runs/*/report.json}.}\label{tab:replays}
+\begin{tabularx}{\linewidth}{L{2.7cm} l Y r r r r L{2.2cm} r}
+\toprule Version & Suite & Steps & Identical & Metadata & Tolerance & Differs & Verdict & Seconds \\
+\midrule
+d463f7a & tests & pytest, remediation and image pipeline & 0 & 0 & 0 & 0 & all tests passed & 41 \\
+e9af89c (original-2026-11-05) & pipeline & module\_axes, cptac\_external & 4 & 0 & 0 & 0 & reproduced & 15 \\
+d463f7a & pipeline & module\_axes, cptac\_external & 0 & 0 & 0 & 4 & not reproduced & 21 \\
+d463f7a & stage5 & 8 steps & 46 & 8 & 0 & 0 & reproduced & 132 \\
+d463f7a & stage2 & 11 steps & 46 & 8 & 0 & 2 & not reproduced & 300 \\
+\bottomrule
+\end{tabularx}
+\end{table}

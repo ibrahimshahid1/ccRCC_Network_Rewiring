@@ -1,0 +1,1040 @@
+# Analysis suites for `python -m analysis_suite`.
+#
+# Every run happens in a sandbox: a shared git clone checked out at the chosen version under
+# results/suite_runs/<run id>/tree, with the git-ignored inputs (expression tables, caches,
+# embeddings) cloned or linked from this working tree. Outputs are compared with the copies
+# committed at that version, so nothing recorded is ever overwritten.
+#
+# Step fields
+#   id, label        identifiers shown by `list`; ids are unique within a suite
+#   script | module  script path, or a module for `python -m`; `argv` gives a full command
+#   args             extra arguments; {out_root} and {run_dir} are substituted
+#   out              output paths, relative to the suite's out_root unless they start with "/"
+#   env              environment for the step, merged over the suite env; env = {} drops the suite's
+#                    thread settings, for steps that were recorded without them
+#   flags            long, network, needs_r, needs_latex, writes_registry
+#   options          { name, arg, type = int|choice|multi|flag|text, default, ... }
+#   blocked          reason the step cannot run from a sandbox; it is listed but never run
+#   requires         paths that must exist at the version (default: the script)
+
+schema = 1
+python = ".venv/bin/python"
+
+[sandbox]
+# Ignored paths under these roots are cloned (APFS copy-on-write, so no extra disk) into the sandbox.
+clone = [
+  "ccrcc_data",
+  "data/external",
+  "data/pathology",
+  "ccrcc_analysis/artifacts",
+  "results/remediation_2026-11-05",
+  "results/remediation_2026-11-06",
+  "results/hne_pt_morphology",
+  "methodology_benchmark",
+]
+# Large read-only inputs and the interpreter are linked, not copied.
+link = [".venv", "data/embeddings", "data/tiles"]
+skip = ["__pycache__", ".DS_Store", "*.svs", "*.pyc", ".pytest_cache"]
+
+# ---------------------------------------------------------------------------------------------
+# Versions. `versions --all` also lists every commit on the current branch.
+# ---------------------------------------------------------------------------------------------
+
+[[versions]]
+id = "head"
+ref = "HEAD"
+label = "Current main (HEAD)"
+summary = "Latest commit. Contains the remediated pipeline, stages 1 to 5 and the write-ups."
+
+[[versions]]
+id = "remediated-2026-11-18"
+ref = "d463f7a"
+label = "Remediated suite as first committed (2026-11-18)"
+summary = "Stage 1 to 5 code, outputs and write-ups from 5 and 6 November 2026, committed on 18 November."
+
+[[versions]]
+id = "original-2026-11-05"
+ref = "e9af89c"
+label = "Original pipeline before remediation (2026-11-05)"
+summary = "H&E pipeline commit. CPTAC RNA is scored on the linear scale (defect D30) and the remediation code does not exist yet."
+
+[[versions]]
+id = "july-2026-07-17"
+ref = "01bd9a6"
+label = "July remediation (2026-07-17)"
+summary = "Earlier remediation pass: patient-level single-cell inference, per-assay TOST margin, first CPTAC replication."
+
+# ---------------------------------------------------------------------------------------------
+# Original pipeline. Steps are read from run_all.py at the chosen version and run in one call.
+# ---------------------------------------------------------------------------------------------
+
+[[suites]]
+id = "pipeline"
+kind = "run_all"
+label = "Original analysis pipeline (run_all.py)"
+summary = "Network contrasts, survival, CPTAC external check, module axes and the benchmark. Writes ccrcc_analysis/artifacts inside the sandbox. At HEAD the committed artifacts are still the pre-fix outputs, so CPTAC-based steps are expected to differ there (D30); the corrected reruns are stage 1, d30_rerun."
+out = ["/ccrcc_analysis/artifacts", "/methodology_benchmark/results"]
+options = [
+  { name = "with_prep", arg = "--with-prep", type = "flag", default = false, label = "Also rebuild panel.npz and samples.csv from the raw TPM table" },
+]
+
+[suites.step_labels]
+prep = "Rebuild panel.npz and samples.csv from raw TCGA TPM"
+contrast_grade = "Network rewiring contrast: grade"
+contrast_stage = "Network rewiring contrast: stage"
+contrast_concordant = "Network rewiring contrast: concordant grade and stage"
+contrast_tumor_normal = "Network rewiring contrast: tumor versus normal"
+aggregate = "Aggregate silent shifters by aggressiveness"
+survival_legacy = "Legacy network-score survival (feeds survival_full)"
+patient_level = "Single-cell patient-level coherence"
+panel_split = "Single-cell panel split"
+module_axes = "Module axes"
+survival_full = "Survival models, PT and modules"
+cptac_external = "CPTAC external check"
+buttner = "Buttner head-to-head"
+therapeutic_axes = "Therapeutic axes"
+pt_state_classifier = "PT state classifier"
+published_alignment = "Published signature alignment"
+ligand_receptor = "PT-myeloid ligand-receptor pairs"
+benchmark = "Methodology benchmark"
+
+# ---------------------------------------------------------------------------------------------
+# Stage 1: defect remediation, 2026-11-05 (report 09). Order from s4_manifest/run_order.csv.
+# ---------------------------------------------------------------------------------------------
+
+[[suites]]
+id = "stage1"
+label = "Stage 1: defect remediation (2026-11-05, report 09)"
+summary = "Fixes and reruns for defects D01 to D30: nephron index, admixture verdict, H2, CPTAC scale, ridge and MIL nulls, PT definitions, network evidence."
+out_root = "results/remediation_2026-11-05"
+
+[[suites.steps]]
+id = "d01_leave_self_out"
+label = "Single-cell rewiring count with a leave-self-out reference (D01)"
+script = "ccrcc_analysis/remediation/d01_leave_self_out.py"
+out = ["d01_scrna_reference"]
+
+[[suites.steps]]
+id = "d02_sc_tables"
+label = "Donor by cell-type pseudobulk tables, GSE159115"
+script = "ccrcc_analysis/remediation/d02_sc_tables.py"
+out = ["d02_scrna_tables"]
+
+[[suites.steps]]
+id = "d02a_select_nephron_genes"
+label = "Non-PT nephron index: gene selection"
+script = "ccrcc_analysis/remediation/d02a_select_nephron_genes.py"
+out = ["d02a_nephron_index"]
+
+[[suites.steps]]
+id = "d02a_validate_index"
+label = "Non-PT nephron index: validity gates"
+script = "ccrcc_analysis/remediation/d02a_validate_index.py"
+out = ["d02a_nephron_index"]
+
+[[suites.steps]]
+id = "d02a_conditional"
+label = "Non-PT nephron index: conditional PT models"
+script = "ccrcc_analysis/remediation/d02a_conditional.py"
+out = ["d02a_nephron_index"]
+
+[[suites.steps]]
+id = "d02c_scrna_pt"
+label = "PT genes in malignant cells, single cell"
+script = "ccrcc_analysis/remediation/d02c_scrna_pt.py"
+out = ["d02c_scrna_pt"]
+
+[[suites.steps]]
+id = "d02b_fetch_gdc"
+label = "Fetch GDC slide metadata (public API)"
+script = "ccrcc_analysis/remediation/d02b_fetch_gdc.py"
+python_flags = ["-I"]
+args = ["{out_root}/d02b_gdc_slides_raw"]
+out = ["d02b_gdc_slides_raw"]
+flags = ["network"]
+
+[[suites.steps]]
+id = "d02b_slide_records"
+label = "Frozen-section composition matched to RNA portions"
+script = "ccrcc_analysis/remediation/d02b_slide_records.py"
+python_flags = ["-I"]
+args = ["{out_root}/d02b_gdc_slides_raw/gdc_cases_response.json"]
+out = ["d02b_slide_records"]
+
+[[suites.steps]]
+id = "d02e_nnls"
+label = "NNLS deconvolution without PT genes"
+script = "ccrcc_analysis/remediation/d02e_nnls.py"
+out = ["d02e_nnls"]
+
+[[suites.steps]]
+id = "d02f_ctm_audit"
+label = "Renal texture model on packet slides (7 of 25 have local pixels)"
+module = "hne_pipeline.automated_renal_audit"
+requires = ["hne_pipeline/automated_renal_audit.py"]
+args = ["--checkpoint", "data/external/renal_texture_models/resnet18_tissue_classification.pth", "--output", "{out_root}/d02f_ctm_audit/run", "--batch-size", "32"]
+out = ["d02f_ctm_audit/run"]
+flags = ["long"]
+options = [
+  { name = "device", arg = "--device", type = "choice", choices = ["cpu", "mps"], default = "cpu", label = "Torch device" },
+]
+
+[[suites.steps]]
+id = "d02f_ctm_summary"
+label = "Texture audit summary"
+script = "ccrcc_analysis/remediation/d02f_ctm_summary.py"
+out = ["d02f_ctm_audit"]
+
+[[suites.steps]]
+id = "d02_decision"
+label = "Admixture decision table (pre-specified rule)"
+script = "ccrcc_analysis/remediation/d02_decision.py"
+out = ["d02_verdict"]
+
+[[suites.steps]]
+id = "d04_h2_nested"
+label = "H2 with RNA PT in the model, delta C"
+script = "ccrcc_analysis/remediation/d04_h2_nested.py"
+env = { OMP_NUM_THREADS = "2" }
+out = ["d04_h2_nested"]
+
+[[suites.steps]]
+id = "d04_site_cluster_dc"
+label = "Site-clustered delta C"
+script = "ccrcc_analysis/remediation/d04_site_cluster_dc.py"
+env = { OMP_NUM_THREADS = "2" }
+out = ["d04_h2_nested"]
+
+[[suites.steps]]
+id = "d10_unconditional_h2"
+label = "Unconditional H2"
+script = "ccrcc_analysis/remediation/d10_unconditional_h2.py"
+env = { OMP_NUM_THREADS = "2" }
+out = ["d04_h2_nested"]
+flags = ["long"]
+options = [
+  { name = "workers", arg = "--workers", type = "int", default = 3, min = 1, max = 16, label = "Worker processes" },
+]
+
+[[suites.steps]]
+id = "d02_index_sensitivity"
+label = "Admixture verdict: index sensitivity"
+script = "ccrcc_analysis/remediation/d02_index_sensitivity.py"
+out = ["d02_verdict"]
+
+[[suites.steps]]
+id = "d02_flag_summary"
+label = "Flagged tumor summary"
+script = "ccrcc_analysis/remediation/d02_flag_summary.py"
+out = ["d02_verdict"]
+
+[[suites.steps]]
+id = "d07_cptac"
+label = "CPTAC penalized Cox and RNA scale (D07, D30)"
+script = "ccrcc_analysis/remediation/d07_cptac.py"
+out = ["d07_cptac"]
+
+[[suites.steps]]
+id = "d15_module_axes"
+label = "Module axes, corrected amplitude (D15)"
+script = "ccrcc_analysis/module_axes.py"
+args = ["--output-dir", "{out_root}/d15_module_axes"]
+out = ["d15_module_axes"]
+
+[[suites.steps]]
+id = "d30_cptac_external"
+label = "CPTAC external check on log2 TPM (D30)"
+script = "ccrcc_analysis/cptac_external.py"
+args = ["--output-dir", "{out_root}/d30_rerun/cptac_external"]
+out = ["d30_rerun/cptac_external"]
+
+[[suites.steps]]
+id = "d30_therapeutic_axes"
+label = "Therapeutic axes on log2 TPM (D30)"
+script = "ccrcc_analysis/therapeutic_axes.py"
+args = ["--output-dir", "{out_root}/d30_rerun/therapeutic_axes"]
+out = ["d30_rerun/therapeutic_axes"]
+
+[[suites.steps]]
+id = "d30_published_alignment"
+label = "Published signature alignment on log2 TPM (D30)"
+script = "ccrcc_analysis/published_signature_alignment.py"
+args = ["--output-dir", "{out_root}/d30_rerun/published_alignment"]
+out = ["d30_rerun/published_alignment"]
+
+[[suites.steps]]
+id = "d17_pt_state"
+label = "PT state classifier, regenerated (D17)"
+script = "ccrcc_analysis/pt_state_classifier.py"
+args = ["--output-dir", "{out_root}/d17_regenerated/pt_state"]
+out = ["d17_regenerated/pt_state"]
+
+[[suites.steps]]
+id = "d17_classifier_tcga"
+label = "Classifier states, TCGA (D17)"
+script = "ccrcc_analysis/classifier_states.py"
+args = ["tcga", "{out_root}/d17_regenerated/classifier_states"]
+out = ["d17_regenerated/classifier_states"]
+
+[[suites.steps]]
+id = "d17_classifier_cptac"
+label = "Classifier states, CPTAC (D17)"
+script = "ccrcc_analysis/classifier_states.py"
+args = ["cptac", "{out_root}/d17_regenerated/classifier_states"]
+out = ["d17_regenerated/classifier_states"]
+
+[[suites.steps]]
+id = "d01_patient_level_rerun"
+label = "Single-cell patient level, patched code"
+script = "ccrcc_analysis/scrna_patient_level.py"
+args = ["--output-dir", "{out_root}/d01_scrna_reference/rerun_patched_code"]
+out = ["d01_scrna_reference/rerun_patched_code"]
+
+[[suites.steps]]
+id = "d01_panel_split_rerun"
+label = "Single-cell panel split, patched code"
+script = "ccrcc_analysis/scrna_panel_split.py"
+args = ["--output-dir", "{out_root}/d01_scrna_reference/rerun_patched_code"]
+out = ["d01_scrna_reference/rerun_patched_code"]
+
+[[suites.steps]]
+id = "d09_d11_ridge"
+label = "Ridge permutation null, leave-one-site-out and site bootstrap (D09, D11)"
+script = "ccrcc_analysis/remediation/d09_d11_ridge.py"
+env = { OMP_NUM_THREADS = "1" }
+out = ["d09_d11_ridge"]
+flags = ["long"]
+options = [
+  { name = "workers", arg = "--workers", type = "int", default = 4, min = 1, max = 16, label = "Worker processes" },
+]
+
+[[suites.steps]]
+id = "mil_refits"
+label = "MIL refits with the executed training source"
+script = "ccrcc_analysis/remediation/mil_refits.py"
+out = ["d09_d11_mil_refits"]
+flags = ["long"]
+options = [
+  { name = "threads", arg = "--threads", type = "int", default = 4, min = 1, max = 16, label = "Torch threads" },
+  { name = "stages", arg = "--stages", type = "multi", choices = ["repro", "seeds", "loso", "perm", "heads"], default = ["repro", "seeds", "loso", "perm", "heads"], label = "Refit stages" },
+]
+
+[[suites.steps]]
+id = "mil_summary"
+label = "MIL refit summary"
+script = "ccrcc_analysis/remediation/mil_summary.py"
+out = ["d09_d11_mil_refits"]
+
+[[suites.steps]]
+id = "d12_coupling"
+label = "Coupling of image predictors with negative-control pairs"
+script = "ccrcc_analysis/remediation/d12_coupling.py"
+env = { OMP_NUM_THREADS = "2" }
+out = ["d12_coupling"]
+
+[[suites.steps]]
+id = "d14_pt_definitions"
+label = "PT score definition sensitivity"
+script = "ccrcc_analysis/remediation/d14_pt_definitions.py"
+python_flags = ["-I"]
+env = { OMP_NUM_THREADS = "2" }
+out = ["d14_pt_definitions"]
+
+[[suites.steps]]
+id = "d14_random_sets"
+label = "PT score against random 10-gene sets"
+script = "ccrcc_analysis/remediation/d14_random_sets.py"
+python_flags = ["-I"]
+env = { OMP_NUM_THREADS = "2" }
+out = ["d14_pt_definitions"]
+
+[[suites.steps]]
+id = "d18_buttner"
+label = "Buttner head-to-head, tie-aware"
+script = "ccrcc_analysis/remediation/d18_buttner.py"
+env = { OMP_NUM_THREADS = "2" }
+out = ["d18_buttner"]
+
+[[suites.steps]]
+id = "d19_d20_d16"
+label = "Module coordination, purity models, two-axis Cox (D16, D19, D20)"
+script = "ccrcc_analysis/remediation/d19_d20_d16.py"
+env = { OMP_NUM_THREADS = "2" }
+out = ["d19_module_coordination", "d20_purity_models", "d16_two_axis"]
+
+[[suites.steps]]
+id = "d08_network"
+label = "Network evidence: benchmark, recount, stability (D08)"
+script = "ccrcc_analysis/remediation/d08_network.py"
+env = { OMP_NUM_THREADS = "2" }
+out = ["d08_network"]
+
+[[suites.steps]]
+id = "misc_verification"
+label = "Documentation and hygiene checks, TOST margin sensitivity"
+script = "ccrcc_analysis/remediation/misc_verification.py"
+env = { OMP_NUM_THREADS = "2" }
+out = ["misc_verification"]
+
+[[suites.steps]]
+id = "d23_manifest"
+label = "Run manifest for run_all.py coverage"
+script = "ccrcc_analysis/remediation/d23_manifest.py"
+out = ["d23_run_manifest"]
+
+[[suites.steps]]
+id = "d22_mutation_checks"
+label = "Stage 1 guard tests (pass on fix, fail on injected bug)"
+script = "ccrcc_analysis/remediation/d22_mutation_checks.py"
+out = ["d22_tests"]
+
+[[suites.steps]]
+id = "contrast_grade_rerun"
+label = "Network contrast rerun at HEAD: grade"
+script = "ccrcc_analysis/analyze_contrast.py"
+args = ["grade", "--output-dir", "{out_root}/d08_network/contrasts_rerun_head"]
+out = ["d08_network/contrasts_rerun_head"]
+
+[[suites.steps]]
+id = "contrast_stage_rerun"
+label = "Network contrast rerun at HEAD: stage"
+script = "ccrcc_analysis/analyze_contrast.py"
+args = ["stage", "--output-dir", "{out_root}/d08_network/contrasts_rerun_head"]
+out = ["d08_network/contrasts_rerun_head"]
+
+[[suites.steps]]
+id = "contrast_concordant_rerun"
+label = "Network contrast rerun at HEAD: concordant"
+script = "ccrcc_analysis/analyze_contrast.py"
+args = ["concordant", "--output-dir", "{out_root}/d08_network/contrasts_rerun_head"]
+out = ["d08_network/contrasts_rerun_head"]
+
+[[suites.steps]]
+id = "contrast_tumor_normal_rerun"
+label = "Network contrast rerun at HEAD: tumor versus normal"
+script = "ccrcc_analysis/analyze_contrast.py"
+args = ["tumor_normal", "--output-dir", "{out_root}/d08_network/contrasts_rerun_head"]
+out = ["d08_network/contrasts_rerun_head"]
+
+[[suites.steps]]
+id = "write_rerun_readmes"
+label = "Provenance READMEs for the D30 reruns"
+script = "ccrcc_analysis/remediation/write_rerun_readmes.py"
+out = ["d30_rerun"]
+
+[[suites.steps]]
+id = "build_claims"
+label = "Rebuild the claims registry"
+script = "ccrcc_analysis/remediation/build_claims.py"
+out = ["/research_review/claims_registry.csv"]
+flags = ["writes_registry"]
+
+[[suites.steps]]
+id = "check_report_numbers"
+label = "Check report 09 numbers against the registry"
+script = "ccrcc_analysis/remediation/check_report_numbers.py"
+args = ["research_review/09_statistical_remediation.tex"]
+out = []
+
+# ---------------------------------------------------------------------------------------------
+# Stage 2: missing analyses, 2026-11-05 (report 10).
+# ---------------------------------------------------------------------------------------------
+
+[[suites]]
+id = "stage2"
+label = "Stage 2: third cohort, sites, module axes, flags (2026-11-05, report 10)"
+summary = "E-MTAB-1980 replication, site heterogeneity, PT with module axes, flagged-tumor sensitivity and slide texture."
+out_root = "results/remediation_2026-11-05"
+python_flags = ["-I"]
+env = { OMP_NUM_THREADS = "2" }
+
+[[suites.steps]]
+id = "fetch_public_table"
+label = "Public table downloads (one call per receipt row)"
+script = "ccrcc_analysis/remediation/fetch_public_table.py"
+out = []
+flags = ["network"]
+blocked = "Takes one URL per call; the receipts in data/external are verified by stage 4 s4f_manifest instead."
+
+[[suites.steps]]
+id = "s2_triage"
+label = "Stage 2 triage table"
+script = "ccrcc_analysis/remediation/s2_triage.py"
+env = {}
+out = ["s2_triage"]
+
+[[suites.steps]]
+id = "s2a_third_cohort"
+label = "Third cohort (E-MTAB-1980) PT survival"
+script = "ccrcc_analysis/remediation/s2a_third_cohort.py"
+out = ["s2a_third_cohort"]
+
+[[suites.steps]]
+id = "s2a_r_crosscheck"
+label = "R cross-check of the third cohort"
+argv = ["Rscript", "ccrcc_analysis/remediation/s2a_r_crosscheck.R"]
+requires = ["ccrcc_analysis/remediation/s2a_r_crosscheck.R"]
+out = ["s2a_third_cohort"]
+flags = ["needs_r"]
+
+[[suites.steps]]
+id = "s2b_site_heterogeneity"
+label = "Site heterogeneity of image recovery and PT HR"
+script = "ccrcc_analysis/remediation/s2b_site_heterogeneity.py"
+out = ["s2b_site_heterogeneity"]
+
+[[suites.steps]]
+id = "s2b_post_hoc"
+label = "Site heterogeneity, post hoc"
+script = "ccrcc_analysis/remediation/s2b_post_hoc.py"
+out = ["s2b_site_heterogeneity"]
+
+[[suites.steps]]
+id = "s2c_module_axes"
+label = "PT with module axes, intervals and multiplicity"
+script = "ccrcc_analysis/remediation/s2c_module_axes.py"
+out = ["s2c_module_axes"]
+
+[[suites.steps]]
+id = "s2d_flag_swap"
+label = "Flagged tumors and the TCGA-CW-5591 swap"
+script = "ccrcc_analysis/remediation/s2d_flag_swap.py"
+out = ["s2d_flag_swap"]
+
+[[suites.steps]]
+id = "s2e_extra"
+label = "Runnable triage items"
+script = "ccrcc_analysis/remediation/s2e_extra.py"
+out = ["s2e_extra"]
+
+[[suites.steps]]
+id = "s2f_slide_texture"
+label = "Renal texture classes on raw slides"
+script = "ccrcc_analysis/remediation/s2f_slide_texture.py"
+out = ["s2f_slide_texture"]
+flags = ["long"]
+blocked = "Reads raw slides from the external drive, which stays unread until you clear it (roadmap I4)."
+
+[[suites.steps]]
+id = "s2f_analysis"
+label = "Slide texture analysis from saved checkpoints"
+script = "ccrcc_analysis/remediation/s2f_analysis.py"
+out = ["s2f_slide_texture"]
+
+[[suites.steps]]
+id = "s2_mutation_checks"
+label = "Stage 2 guard tests"
+script = "ccrcc_analysis/remediation/s2_mutation_checks.py"
+python_flags = []
+env = {}
+out = ["s2_tests"]
+
+[[suites.steps]]
+id = "build_claims"
+label = "Rebuild the claims registry"
+script = "ccrcc_analysis/remediation/build_claims.py"
+python_flags = []
+env = {}
+out = ["/research_review/claims_registry.csv"]
+flags = ["writes_registry"]
+
+# ---------------------------------------------------------------------------------------------
+# Stage 3: hypoxia, 2026-11-05 (reports 11 and 12).
+# ---------------------------------------------------------------------------------------------
+
+[[suites]]
+id = "stage3"
+label = "Stage 3: hypoxia (2026-11-05, reports 11 and 12)"
+summary = "Hypoxia scores against PT, immune limb, image limb, pseudohypoxia, survival and the feasibility verdict, per SPEC_2026-11-05_S3."
+out_root = "results/remediation_2026-11-05"
+python_flags = ["-I"]
+env = { OMP_NUM_THREADS = "2" }
+
+[[suites.steps]]
+id = "s3_gene_sets"
+label = "Hypoxia gene sets"
+script = "ccrcc_analysis/remediation/s3_gene_sets.py"
+out = ["hypoxia/gene_sets.json", "hypoxia/gene_set_overlap.csv"]
+
+[[suites.steps]]
+id = "s3_fetch_cbio"
+label = "Fetch cBioPortal tables"
+script = "ccrcc_analysis/remediation/s3_fetch_cbio.py"
+out = []
+flags = ["network"]
+
+[[suites.steps]]
+id = "s3a_axes"
+label = "Parts A and B: separability gate, calibration"
+script = "ccrcc_analysis/remediation/s3a_axes.py"
+out = ["hypoxia/a_axes"]
+
+[[suites.steps]]
+id = "s3b_immune"
+label = "Part C: immune limb"
+script = "ccrcc_analysis/remediation/s3b_immune.py"
+out = ["hypoxia/c_immune"]
+flags = ["long"]
+
+[[suites.steps]]
+id = "s3c_morphology"
+label = "Part D: image limb"
+script = "ccrcc_analysis/remediation/s3c_morphology.py"
+out = ["hypoxia/d_morphology"]
+flags = ["long"]
+
+[[suites.steps]]
+id = "s3d_pseudohypoxia"
+label = "Parts E and F: pseudohypoxia (exploratory)"
+script = "ccrcc_analysis/remediation/s3d_pseudohypoxia.py"
+out = ["hypoxia/e_pseudohypoxia"]
+
+[[suites.steps]]
+id = "s3e_survival"
+label = "Part G: survival"
+script = "ccrcc_analysis/remediation/s3e_survival.py"
+env = { OMP_NUM_THREADS = "1" }
+out = ["hypoxia/g_survival"]
+flags = ["long"]
+options = [
+  { name = "workers", arg = "--workers", type = "int", default = 4, min = 1, max = 16, label = "Worker processes" },
+]
+
+[[suites.steps]]
+id = "s3f_flag_labels"
+label = "Labels without flagged tumors"
+script = "ccrcc_analysis/remediation/s3f_flag_labels.py"
+out = ["hypoxia/f_flag_labels"]
+flags = ["long"]
+
+[[suites.steps]]
+id = "s3p_post_hoc"
+label = "Post hoc P1 to P8"
+script = "ccrcc_analysis/remediation/s3p_post_hoc.py"
+out = ["hypoxia/p_post_hoc"]
+
+[[suites.steps]]
+id = "s3q_post_hoc2"
+label = "Post hoc, second amendment"
+script = "ccrcc_analysis/remediation/s3q_post_hoc2.py"
+out = ["hypoxia/p_post_hoc"]
+
+[[suites.steps]]
+id = "s3h_tile_clusters"
+label = "Tile-cluster shares"
+script = "ccrcc_analysis/remediation/s3h_tile_clusters.py"
+out = ["hypoxia/h_tile_clusters"]
+
+[[suites.steps]]
+id = "s3_crosscheck"
+label = "Hypoxia cross-check"
+script = "ccrcc_analysis/remediation/s3_crosscheck.py"
+out = ["hypoxia/crosscheck.json"]
+
+[[suites.steps]]
+id = "s3_power_plan"
+label = "Power plan"
+script = "ccrcc_analysis/remediation/s3_power_plan.py"
+out = ["hypoxia/power_plan.csv", "hypoxia/power_curve.csv"]
+
+[[suites.steps]]
+id = "s3g_decide"
+label = "Hypoxia feasibility verdict"
+script = "ccrcc_analysis/remediation/s3g_decide.py"
+out = ["hypoxia/verdict.json", "hypoxia/README.md"]
+
+[[suites.steps]]
+id = "s3_mutation_checks"
+label = "Stage 3 guard tests"
+script = "ccrcc_analysis/remediation/s3_mutation_checks.py"
+python_flags = []
+env = {}
+out = ["hypoxia/tests"]
+
+[[suites.steps]]
+id = "build_claims"
+label = "Rebuild the claims registry"
+script = "ccrcc_analysis/remediation/build_claims.py"
+python_flags = []
+env = {}
+out = ["/research_review/claims_registry.csv"]
+flags = ["writes_registry"]
+
+# ---------------------------------------------------------------------------------------------
+# Stage 4: adjudication and manifest, 2026-11-05 (report 13).
+# ---------------------------------------------------------------------------------------------
+
+[[suites]]
+id = "stage4"
+label = "Stage 4: adjudication and reproducibility manifest (2026-11-05, report 13)"
+summary = "Meta-analysis recomputation, immune replay, sensitivities, gate calibration, qualified verdict and the manifest."
+out_root = "results/remediation_2026-11-05"
+python_flags = ["-I"]
+env = { OMP_NUM_THREADS = "2" }
+
+[[suites.steps]]
+id = "independent_check"
+label = "Independent check of stages 2 and 3 (ic_*.py)"
+script = "results/remediation_2026-11-05/independent_check/code/ic_core.py"
+out = ["independent_check"]
+blocked = "Its scripts read intermediate files from a session scratch folder by absolute path, so they cannot run in a sandbox."
+
+[[suites.steps]]
+id = "s4a_meta_recompute"
+label = "Recompute meta-analyses from saved per-site effects"
+script = "ccrcc_analysis/remediation/s4a_meta_recompute.py"
+out = ["s4_adjudication"]
+
+[[suites.steps]]
+id = "s4b_replay_immune"
+label = "Replay of the immune analysis"
+script = "ccrcc_analysis/remediation/s4b_replay_immune.py"
+out = ["s4_adjudication/c_immune_replay"]
+flags = ["long"]
+
+[[suites.steps]]
+id = "s4d_sensitivities"
+label = "Sensitivities"
+script = "ccrcc_analysis/remediation/s4d_sensitivities.py"
+out = ["s4_adjudication"]
+
+[[suites.steps]]
+id = "s4c_gate_calibration"
+label = "Separability gate calibration (P11)"
+script = "ccrcc_analysis/remediation/s4c_gate_calibration.py"
+env = { OMP_NUM_THREADS = "1" }
+out = ["s4_adjudication/p11_gate_calibration"]
+flags = ["long"]
+options = [
+  { name = "workers", arg = "--workers", type = "int", default = 4, min = 1, max = 16, label = "Worker processes" },
+]
+
+[[suites.steps]]
+id = "s4e_verdict_qualified"
+label = "Qualified hypoxia verdict"
+script = "ccrcc_analysis/remediation/s4e_verdict_qualified.py"
+out = ["s4_adjudication", "hypoxia/verdict_qualified.json"]
+
+[[suites.steps]]
+id = "s4_mutation_checks"
+label = "Stage 4 guard tests"
+script = "ccrcc_analysis/remediation/s4_mutation_checks.py"
+python_flags = []
+env = {}
+out = ["s4_adjudication/tests"]
+
+[[suites.steps]]
+id = "s4f_manifest"
+label = "Reproducibility manifest (hashes of inputs, code and outputs)"
+script = "ccrcc_analysis/remediation/s4f_manifest.py"
+env = {}
+out = ["s4_manifest"]
+options = [
+  { name = "skip_large", arg = "--skip-large", type = "flag", default = false, label = "Skip hashing slide copies and GrandQC masks" },
+]
+
+[[suites.steps]]
+id = "build_claims"
+label = "Rebuild the claims registry"
+script = "ccrcc_analysis/remediation/build_claims.py"
+python_flags = []
+env = {}
+out = ["/research_review/claims_registry.csv"]
+flags = ["writes_registry"]
+
+# ---------------------------------------------------------------------------------------------
+# Stage 5: population controls, 2026-11-06 (report 14). Commands from its README.
+# ---------------------------------------------------------------------------------------------
+
+[[suites]]
+id = "stage5"
+label = "Stage 5: population controls (2026-11-06, report 14)"
+summary = "Expression-matched reference for FAO and myeloid, source-labeled ccRCC populations, comparator without PT-dominant genes, admixture elements on subsets."
+out_root = "results/remediation_2026-11-06/s5_population_controls"
+python_flags = ["-I"]
+env = { OMP_NUM_THREADS = "2" }
+
+[[suites.steps]]
+id = "s5a_reference"
+label = "S5-A: expression-matched random reference"
+script = "ccrcc_analysis/remediation/s5a_reference.py"
+out = ["s5a_reference"]
+flags = ["long"]
+
+[[suites.steps]]
+id = "s5b_cptac"
+label = "S5-B: CPTAC on source-labeled clear-cell tumors"
+script = "ccrcc_analysis/remediation/s5b_cptac.py"
+out = ["s5b_cptac"]
+
+[[suites.steps]]
+id = "s5b_tcga_fetch"
+label = "S5-B: retrieve the Ricketts TCGA ccRCC list"
+script = "ccrcc_analysis/remediation/s5b_tcga_fetch.py"
+out = []
+flags = ["network"]
+blocked = "Takes a route, output name and URL per attempt; every attempt is logged in s5b_tcga/retrieval_log.csv."
+
+[[suites.steps]]
+id = "s5b_tcga"
+label = "S5-B: TCGA on the Ricketts ccRCC list"
+script = "ccrcc_analysis/remediation/s5b_tcga.py"
+out = ["s5b_tcga"]
+
+[[suites.steps]]
+id = "s5c_comparator"
+label = "S5-C: distal comparator without PT-dominant genes"
+script = "ccrcc_analysis/remediation/s5c_comparator.py"
+out = ["s5c_comparator"]
+
+[[suites.steps]]
+id = "s5d_admixture"
+label = "S5-D: admixture rule elements on subsets"
+script = "ccrcc_analysis/remediation/s5d_admixture.py"
+out = ["s5d_admixture"]
+
+[[suites.steps]]
+id = "s5_mutation_checks"
+label = "Stage 5 guard tests"
+script = "ccrcc_analysis/remediation/s5_mutation_checks.py"
+python_flags = []
+env = {}
+out = ["tests"]
+
+[[suites.steps]]
+id = "s5_claims"
+label = "Stage 5 claims into the registry"
+script = "ccrcc_analysis/remediation/s5_claims.py"
+env = {}
+out = ["/research_review/claims_registry.csv"]
+flags = ["writes_registry"]
+
+[[suites.steps]]
+id = "s5_write_readme"
+label = "Stage 5 README and output hashes"
+script = "ccrcc_analysis/remediation/s5_write_readme.py"
+env = {}
+out = ["README.md", "output_sha256.csv"]
+
+[[suites.steps]]
+id = "independent_check_s5"
+label = "Independent check of stage 5 (ic*.py)"
+script = "results/remediation_2026-11-06/independent_check/ic_common.py"
+out = ["/results/remediation_2026-11-06/independent_check"]
+blocked = "Its scripts import from this repository by absolute path, so in a sandbox they would read and write the working tree."
+
+# ---------------------------------------------------------------------------------------------
+# Image pipeline: H&E MIL on the stored embeddings (hne_pipeline/README.md).
+# ---------------------------------------------------------------------------------------------
+
+[[suites]]
+id = "image"
+label = "Image pipeline: H&E MIL on stored embeddings (hne_pipeline)"
+summary = "Prepares a new run directory, trains attention MIL and ridge heads with whole-site folds, evaluates H1 to H3 and renders the run. Compared file by file with runs/xps_2026-11-04_v1. Uses the 510 stored Phikon-v2 bags; no slides are read."
+out_root = "results/hne_pt_morphology/runs/suite_rerun"
+compare_to = { "results/hne_pt_morphology/runs/suite_rerun" = "results/hne_pt_morphology/runs/xps_2026-11-04_v1" }
+env = { CCRCC_COVARIATES_CSV = "{out_root}/analysis_covariates.csv" }
+
+[[suites.steps]]
+id = "prepare_run"
+label = "Prepare a run directory (covariates, folds, input audit)"
+script = "hne_pipeline/prepare_run.py"
+args = ["--run-dir", "{out_root}"]
+out = [""]
+
+[[suites.steps]]
+id = "train_abmil_perm0"
+label = "Attention MIL, permuted-label null (seed 0)"
+script = "hne_pipeline/train_mil.py"
+args = ["--model", "abmil", "--permute", "0", "--run-dir", "{out_root}"]
+out = [""]
+flags = ["long"]
+
+[[suites.steps]]
+id = "train_abmil"
+label = "Attention MIL, PT target"
+script = "hne_pipeline/train_mil.py"
+args = ["--model", "abmil", "--run-dir", "{out_root}"]
+out = [""]
+flags = ["long"]
+
+[[suites.steps]]
+id = "train_ridge"
+label = "Mean-pooled ridge, PT target"
+script = "hne_pipeline/train_mil.py"
+args = ["--model", "ridge", "--run-dir", "{out_root}", "--mean-cache", "{out_root}/input_audit/mean_embeddings.npz"]
+out = [""]
+
+[[suites.steps]]
+id = "train_abmil_multi"
+label = "Attention MIL, six heads (run only after H1 passes)"
+script = "hne_pipeline/train_mil.py"
+args = ["--model", "abmil-multi", "--run-dir", "{out_root}"]
+out = [""]
+flags = ["long"]
+
+[[suites.steps]]
+id = "evaluate"
+label = "Evaluate H1 to H3"
+script = "hne_pipeline/evaluate.py"
+args = ["--run-dir", "{out_root}"]
+out = [""]
+
+[[suites.steps]]
+id = "purity_analysis"
+label = "RNA purity relationships"
+script = "ccrcc_analysis/purity_analysis.py"
+args = ["--output", "{out_root}/rna_analysis"]
+out = ["rna_analysis"]
+
+[[suites.steps]]
+id = "render_run"
+label = "Render the run report"
+script = "hne_pipeline/render_run.py"
+args = ["--run-dir", "{out_root}"]
+out = [""]
+
+# ---------------------------------------------------------------------------------------------
+# Write-ups: figure and table scripts, then the LaTeX builds.
+# ---------------------------------------------------------------------------------------------
+
+[[suites]]
+id = "writeups"
+label = "Write-ups: figures, tables and PDFs (research_review)"
+summary = "Regenerates figures and tables from committed outputs and compiles the PDFs. Figures and PDFs embed timestamps, so they are reported as binary; tables and text are compared."
+out_root = "research_review"
+python_flags = ["-I"]
+
+[[suites.steps]]
+id = "manuscript_revised_figures"
+label = "Revised manuscript figures"
+script = "research_review/figures/scripts/manuscript_revised_figures.py"
+out = ["figures/manuscript_revised"]
+
+[[suites.steps]]
+id = "supplementary_figures"
+label = "Supplement figures"
+script = "research_review/figures/scripts/supplementary_figures.py"
+out = ["figures/supplementary"]
+
+[[suites.steps]]
+id = "supplementary_tables"
+label = "Supplement tables"
+script = "research_review/figures/scripts/supplementary_tables.py"
+out = ["figures/supplementary"]
+
+[[suites.steps]]
+id = "scientific_assessment_figures"
+label = "Scientific assessment figures"
+script = "research_review/figures/scripts/scientific_assessment_figures.py"
+out = ["figures/scientific_assessment"]
+
+[[suites.steps]]
+id = "research_roadmap_figures"
+label = "Research roadmap figures"
+script = "research_review/figures/scripts/research_roadmap_figures.py"
+out = ["figures/research_roadmap"]
+
+[[suites.steps]]
+id = "project_status_figures"
+label = "Project status figures"
+script = "research_review/figures/scripts/project_status_figures.py"
+out = ["figures/project_status"]
+
+[[suites.steps]]
+id = "report_14_figures"
+label = "Report 14 figures"
+script = "research_review/figures/scripts/report_14_figures.py"
+out = ["figures/report_14"]
+
+[[suites.steps]]
+id = "report_14_tables"
+label = "Report 14 tables"
+script = "research_review/figures/scripts/report_14_tables.py"
+out = ["figures/report_14"]
+
+[[suites.steps]]
+id = "report_01_04_figures"
+label = "Report 01 to 04 figures"
+script = "research_review/figures/scripts/fig_report_01.py"
+out = ["figures/report_01"]
+blocked = "These scripts write to this repository by absolute path, so they cannot run in a sandbox."
+
+[[suites.steps]]
+id = "journal_manuscript_revised"
+label = "Compile manuscript_revised.pdf"
+argv = ["bash", "research_review/build_journal.sh", "manuscript_revised"]
+requires = ["research_review/manuscript_revised.tex"]
+out = ["manuscript_revised.pdf"]
+flags = ["needs_latex"]
+
+[[suites.steps]]
+id = "journal_supplementary_methods"
+label = "Compile supplementary_methods.pdf"
+argv = ["bash", "research_review/build_journal.sh", "supplementary_methods"]
+requires = ["research_review/supplementary_methods.tex"]
+out = ["supplementary_methods.pdf"]
+flags = ["needs_latex"]
+
+[[suites.steps]]
+id = "journal_project_status"
+label = "Compile project_status.pdf"
+argv = ["bash", "research_review/build_journal.sh", "project_status"]
+requires = ["research_review/project_status.tex"]
+out = ["project_status.pdf"]
+flags = ["needs_latex"]
+
+[[suites.steps]]
+id = "journal_scientific_assessment"
+label = "Compile scientific_assessment.pdf"
+argv = ["bash", "research_review/build_journal.sh", "scientific_assessment"]
+requires = ["research_review/scientific_assessment.tex"]
+out = ["scientific_assessment.pdf"]
+flags = ["needs_latex"]
+
+[[suites.steps]]
+id = "journal_research_roadmap"
+label = "Compile research_roadmap.pdf"
+argv = ["bash", "research_review/build_journal.sh", "research_roadmap"]
+requires = ["research_review/research_roadmap.tex"]
+out = ["research_roadmap.pdf"]
+flags = ["needs_latex"]
+
+[[suites.steps]]
+id = "reports"
+label = "Compile reports 01 to 15"
+argv = ["bash", "research_review/build_reports.sh"]
+requires = ["research_review/build_reports.sh"]
+out = [""]
+flags = ["needs_latex", "long"]
+
+# ---------------------------------------------------------------------------------------------
+# Tests.
+# ---------------------------------------------------------------------------------------------
+
+[[suites]]
+id = "tests"
+label = "Test suites"
+summary = "pytest on the remediation code, the image pipeline and this tool. Outputs nothing; a step passes when its tests pass."
+out_root = ""
+
+[[suites.steps]]
+id = "remediation_tests"
+label = "Remediation tests (ccrcc_analysis/tests)"
+argv = ["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "ccrcc_analysis/tests"]
+requires = ["ccrcc_analysis/tests"]
+out = []
+
+[[suites.steps]]
+id = "pipeline_tests"
+label = "Image pipeline and root tests"
+argv = ["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "hne_pipeline/tests", "tests"]
+requires = ["hne_pipeline/tests"]
+out = []
+
+[[suites.steps]]
+id = "suite_tests"
+label = "Tests for this tool (analysis_suite/tests)"
+argv = ["{python}", "-m", "pytest", "-q", "-p", "no:cacheprovider", "analysis_suite/tests"]
+requires = ["analysis_suite/tests"]
+out = []

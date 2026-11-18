@@ -1,0 +1,136 @@
+{
+  "run_id": "20261118-162057_pipeline_d463f7a",
+  "started": "2026-11-18T16:20:57",
+  "version": {
+    "id": "head",
+    "label": "Current main (HEAD)",
+    "commit": "d463f7a690fe870def9b3a75df16e3281ea983b2",
+    "date": "2026-11-18"
+  },
+  "suite": {
+    "id": "pipeline",
+    "label": "Original analysis pipeline (run_all.py)"
+  },
+  "settings": {
+    "threads": "as recorded",
+    "rtol": 1e-09,
+    "atol": 1e-12,
+    "allow_network": false,
+    "stop_on_error": true,
+    "keep_sandbox": false,
+    "note": "",
+    "options": {},
+    "suite_options": {}
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "macOS-15.8-arm64-arm-64bit",
+    "interpreter": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+    "working_tree_head": "d463f7a690fe870def9b3a75df16e3281ea983b2"
+  },
+  "steps": [
+    {
+      "step": "run_all",
+      "label": "module_axes, cptac_external",
+      "command": [
+        "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+        "run_all.py",
+        "--steps",
+        "module_axes,cptac_external",
+        "--note",
+        "analysis_suite head"
+      ],
+      "env": {},
+      "returncode": 0,
+      "seconds": 20.7,
+      "log": "logs/01_run_all.log"
+    }
+  ],
+  "status": "completed",
+  "sandbox": {
+    "path": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/suite_runs/20261118-162057_pipeline_d463f7a/tree",
+    "cloned_entries": 53,
+    "cloned_bytes": 2273170336,
+    "linked": [
+      {
+        "path": ".venv",
+        "target": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv"
+      },
+      {
+        "path": "data/embeddings",
+        "target": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/data/imports/ccrcc_outputs_2026-11-04/ccrcc_outputs/xps/data/embeddings"
+      },
+      {
+        "path": "data/tiles",
+        "target": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/data/imports/ccrcc_outputs_2026-11-04/ccrcc_outputs/xps/data/tiles"
+      }
+    ],
+    "seconds": 1.5
+  },
+  "inputs": {
+    "checked": 0,
+    "match": 0,
+    "mismatch": [],
+    "missing": []
+  },
+  "run_all_metadata": "run_all_metadata.json",
+  "comparison": {
+    "rtol": 1e-09,
+    "atol": 1e-12,
+    "verdict": "not reproduced",
+    "counts": {
+      "identical": 0,
+      "untouched": 47,
+      "differs": 4
+    },
+    "groups": {
+      "ccrcc_analysis/artifacts": {
+        "tracked": 49,
+        "identical": 0,
+        "untouched": 45
+      },
+      "methodology_benchmark/results": {
+        "tracked": 2,
+        "identical": 0,
+        "untouched": 2
+      }
+    },
+    "files": [
+      {
+        "path": "ccrcc_analysis/artifacts/cptac_external_report.md",
+        "verdict": "differs",
+        "detail": "-- univariate: HR 0.633 [0.391,1.024] p=0.0625  C=0.667  (n=105, events=21) | -- +age/sex/grade/stage: HR 0.586 [0.347,0.990] p=0.0457  C=0.794  (n=104, events=21, PH p=0.079) | +- univariate: HR 0.740 [0.525,1.045] p=0.0871  C=0.669  (n=105, events=21) | +- +age/sex/grade/stage: HR 0.732 [0.496,1.080] p=0.116  C=0.775  (n=104, events=21, PH p=0.249)",
+        "max_abs": null,
+        "max_rel": null,
+        "reference": ""
+      },
+      {
+        "path": "ccrcc_analysis/artifacts/cptac_external_table.csv",
+        "verdict": "differs",
+        "detail": "row 1 pt_rna: 0.3710086911339843 -> 0.5238118709556852; row 1 pt_rna_no_fbp1: 0.46516054778129307 -> 0.5987441370217569; row 1 hifgly_rna: -0.03597799321804661 -> -0.4136535879462081; row 2 pt_rna: 0.9004736074710022 -> 0.8715413850740366; row 2 pt_rna_no_fbp1: 0.9509702676843375 -> 0.8603356402186361",
+        "max_abs": 0.3776755947281615,
+        "max_rel": 0.9130238579660882,
+        "reference": ""
+      },
+      {
+        "path": "ccrcc_analysis/artifacts/module_axes.csv",
+        "verdict": "differs",
+        "detail": "header changed: ['axis', 'r_unadj', 'p_unadj', 'r_adj', 'p_adj', 'r_adj_amplitude'] -> ['axis', 'r_unadj', 'p_unadj', 'r_adj', 'p_adj', 'r_adj_amplitude']",
+        "max_abs": null,
+        "max_rel": null,
+        "reference": ""
+      },
+      {
+        "path": "ccrcc_analysis/artifacts/module_axes_report.md",
+        "verdict": "differs",
+        "detail": "-| axis | r (unadj) | q (unadj) | r (adj: infiltration+grade+stage+age+sex) | q (adj) | r (adj + met | -|---|--:|--:|--:|--:|--:| | -| hif_target | +0.478 | 1.0e-29 | +0.473 | 1.8e-29 | +0.162 | | -| glycolysis | +0.427 | 7.8e-24 | +0.412 | 3.2e-22 | -0.049 |",
+        "max_abs": null,
+        "max_rel": null,
+        "reference": ""
+      }
+    ],
+    "unexpected": []
+  },
+  "finished": "2026-11-18T16:21:19",
+  "sandbox_removed": true
+}

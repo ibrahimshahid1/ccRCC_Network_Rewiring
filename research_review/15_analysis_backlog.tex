@@ -1,0 +1,86 @@
+% Report 15: analysis backlog and versioned replay. Tables and figure from
+% research_review/figures/scripts/analysis_backlog_tables.py, which reads analysis_backlog.toml.
+% Build with: research_review/build_reports.sh 15_analysis_backlog
+\documentclass[11pt]{article}
+\usepackage{ccrccreport}
+\addbibresource{08_verified_references.bib}
+\addbibresource{08b_opus_f_references.bib}
+
+\reportnumber{15}
+\reportshorttitle{Analysis backlog}
+\reporttitle{Twenty-two analyses remain, two can start now and eleven wait on one approval of public-data downloads, and a sandboxed runner reproduces the committed outputs of the original and remediated pipelines}
+\reportauthors{Ibrahim Shahid}
+\reportpreparedby{Coordinator session (Claude Opus)}
+\reportdate{18 November 2026}
+\reportcommit{d463f7a, with the runner committed after it}
+\reportkeywords{clear-cell renal cell carcinoma; proximal tubule; research planning; reproducibility; version control; computational pathology}
+
+\begin{document}
+\makereporttitle
+
+\begin{abstract}
+A ten-gene proximal-tubule (PT) expression score is associated with longer survival in TCGA-KIRC (HR, 0.637; 95\% CI, 0.551--0.736; 483 patients, 164 deaths), with imprecise external estimates and an admixture verdict of mixture, and the work still open was spread across a roadmap, a status report and fifteen analysis reports. Until 18 November 2026 none of the remediation was committed, so no version of the code could be tied to its outputs. We committed the code, outputs and write-ups, compiled every open analysis, decision and task into one machine-readable list, and built a command-line runner that executes any suite at any commit in a detached sandbox and compares each output with the copy committed at that version. Of 22 analyses still to do, 8 are immediate, 8 near-term and 6 long-term; 2 can start now (I11 and I10, each after a dated specification), 1 is blocked on the external drive, and 19 wait on a decision, a download or a person. Eleven wait on approval of public-data downloads (U7), 5 of them on nothing else. In sandbox replays the original pipeline at e9af89c rewrote its CPTAC and module-axes outputs byte-for-byte, the same steps at the current version differed in 4 files as the D15 and D30 corrections predict, the stage 5 suite reproduced its committed outputs, and a stage 2 replay reproduced every rewritten data output and found one amendment edited after its README recorded its hash. The list and the runner make the next steps and every earlier result reproducible from the repository alone.
+\end{abstract}
+
+\section{Introduction}
+This project tests whether a ten-gene PT expression score carries prognostic information in clear-cell renal cell carcinoma (ccRCC) and whether H\&E morphology recovers it. In TCGA-KIRC \autocite{tcga2013ccrcc} the score is associated with longer survival, and attention-based multiple-instance learning recovers it from slides with Spearman 0.479 under site-held-out cross-validation. External RNA estimates are directionally consistent and imprecise in CPTAC \autocite{clark2019} (HR, 0.732; 95\% CI, 0.496--1.080) and E-MTAB-1980 \autocite{sato2013} (HR, 0.670; 95\% CI, 0.436--1.029), the pre-specified admixture rule returned mixture, and no image result has been tested outside TCGA.
+
+Reports 09 to 14 and the research roadmap specify what would change these claims, but the open items were distributed across those documents, and the decisions that release them were listed separately in the project status report. The repository also held every remediation analysis as an uncommitted working tree on top of commit e9af89c, so the code that produced a given output could be identified only by the file hashes in report 13. To address these gaps, we compiled one list of the remaining analyses, decisions and tasks, committed the work in three commits, and wrote a runner that reproduces any suite at any committed version without touching recorded results.
+
+\section{Methods}
+\subsection{Sources and statuses}
+Items, ranks, designs and decision rules come unchanged from the research roadmap, which ranks by information gain independent of burden. Items I7, I8 and I9 were completed at stage 5 and are listed as done. Each remaining item was given one status as of 18 November 2026: ready if it needs only existing local tables and a dated specification, blocked if it needs hardware or access that is unavailable (the external drive was not mounted that day), and waiting otherwise. The list is \code{research_review/analysis_backlog.toml}; \code{python -m analysis_suite backlog} prints it, and \code{figures/scripts/analysis_backlog_tables.py} typesets the tables and figure here.
+
+\subsection{Version control}
+The working tree was committed on branch \code{main} in three commits: code and tests (\code{58aa324}: the CPTAC scale fix, \code{--output-dir} options, the stage 1 to 5 scripts and 138 tests), outputs (\code{eec9bfa}: 958 files, 51.0 MB, including small \code{.npz} and \code{.npy} data products read by later stages) and write-ups (\code{d463f7a}: 422 files). Caches of the full expression tables (25 to 79 MB each) stay ignored and are rebuilt from \code{ccrcc_data/}. Before committing, 216 tests passed. Nothing was pushed.
+
+\subsection{Replay in a sandbox}
+\code{analysis_suite} reads a registry of 9 suites and 120 steps (\code{analysis_suite/suites.toml}): the original pipeline, whose steps are read from \code{run_all.py} at the chosen version; stages 1 to 5 in the order of \code{s4_manifest/run_order.csv} and the stage 5 README, with each recorded interpreter flag and thread setting; the image pipeline on the stored embeddings; the write-ups; and the test suites. A run makes a shared git clone, checked out at the chosen commit, under \code{results/suite_runs/}, clones the git-ignored inputs into it with APFS copy-on-write, and links the embedding bags and tile coordinates read-only. Scripts resolve paths from their own location, so every write lands in the sandbox. Before the first step, every input whose SHA-256 is recorded in an output README is hashed as the sandbox sees it.
+
+After the run, every file git reports as changed is classified against the committed copy: identical; metadata, if only dates, commit lines, timings, memory figures or sandbox paths differ; tolerance, if every number agrees within relative $10^{-9}$ and absolute $10^{-12}$ and all text agrees; differs, for any other change; and binary, for images and PDFs whose pixels or bytes changed. Tracked outputs that the run did not rewrite are counted separately, so an unchanged file is not mistaken for a reproduced one. A run is reproduced if nothing differs or is missing. Steps that download, read the external drive or import from this repository by absolute path are listed but cannot be selected: the two independent checks, the raw-slide texture step and the report 01 to 04 figure scripts.
+
+\section{Results}
+\subsection{What remains}
+Twenty-two analyses remain (\cref{tab:backlog}). By tier, 8 are immediate, 8 near-term and 6 long-term. By status, 2 are ready, 19 are waiting and 1 is blocked. The two ready items are the admixture rule elements on the Ricketts list of 485 TCGA tumors \autocite{ricketts2018} (I11) and the filtered distal comparator on the 103 source-labeled CPTAC tumors (I10). Each needs minutes on existing tables and a dated specification first, and I10 is most useful after the primary CPTAC population is named. Slide composition at scale (I4) is blocked, with 181 of 197 planned slides unread, until the external drive is checked and backed up or copies are downloaded.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.96\linewidth]{report_15/fig_decisions.pdf}
+\caption{\textbf{What each analysis waits on.} Rows are the 22 remaining analyses in roadmap rank order; a large dot marks a decision, download or specification the analysis waits on. U1 to U8: decisions in \cref{tab:decisions}. Spec.: a dated specification written before the run. Lists: the published gene lists and weights. Status at right as defined in Methods. The bottom row counts the analyses that wait on each column. Source: \code{research_review/analysis_backlog.toml}; script \code{figures/scripts/analysis_backlog_tables.py}.}\label{fig:decisions}
+\end{figure}
+
+\begin{keyfinding}
+Approval of public-data downloads and storage (U7) is the decision the most work waits on: 11 of the 22 analyses need it, 5 of them nothing else, and it is needed by both analyses that would test image findings on public slides outside TCGA (N1 and N3).
+\end{keyfinding}
+
+The decisions are in \cref{tab:decisions}, and \cref{fig:decisions} shows which analyses wait on each. After U7, a clinical collaboration (U8) is needed by 4 analyses, all long-term, and a renal pathologist (U3) and data requests with a sponsor (U6) by 3 each. The encoder weights download (U1) is needed by encoder verification and by the UTSW microarray test, which assumes it. Naming the primary CPTAC population (U11) holds back no analysis, but it fixes the order of the abstract and Results and decides how I10 is read.
+
+\input{figures/report_15/backlog_tables.tex}
+
+\subsection{Replay of committed results}
+The runner reproduced the original pipeline's outputs at its own version (\cref{tab:replays}). At e9af89c, the module-axes and CPTAC external steps of \code{run_all.py} rewrote 4 tracked outputs, all byte-identical to the committed copies, including the CPTAC estimate of HR 0.586 on the linear RNA scale. At the current version the same two steps changed the same 4 files: the CPTAC table and report now score RNA on $\log_2$(TPM+1), and the module-axes table carries the corrected amplitude columns. This is the expected effect of the D30 and D15 corrections, and the committed artifacts at the current version are still the 4 November outputs, with corrected reruns kept separately in \code{d30_rerun} and \code{d15_module_axes}.
+
+\input{figures/report_15/replay_table.tex}
+
+The stage 5 suite reproduced its committed outputs. All 8 runnable steps completed, and 40 of 40 inputs recorded in its READMEs matched their SHA-256 before the run. Of the 61 tracked files in its outputs, 46 were rewritten byte-identical, including the claims registry of 13,368 rows, and 8 differed only in metadata: the README date, peak memory and run times in five run summaries, pytest timings in the guard-test table, and the output hash list, whose 7 changed rows are those files. The other 7 were not rewritten by these steps. No value differed. Inside a sandbox at \code{d463f7a}, 138 remediation tests and 78 image-pipeline and root tests passed.
+
+The stage 2 suite reproduced every data output it rewrote, and the comparison found one provenance error. All 11 runnable steps completed, including the R cross-check of the third cohort. Of 86 tracked files in its outputs, 46 were rewritten byte-identical and 8 differed only in metadata, 7 of them READMEs that gained the code SHA-256 section added to the README writer at stage 4. Two files differed. The claims registry had 13,368 rows instead of 13,690, because \code{build_claims.py} rebuilds it from stages 1 to 4 and the 322 stage 5 rows are added later by \code{s5_claims.py}; a replay of stage 2 alone is expected to drop them. Of 41 recorded inputs, 40 matched. The exception is the slide-texture amendment, \code{AMENDMENT_2026-11-05_S2F_volume_lost.md}, which was edited about a minute after its README recorded its hash on 5 November. The edit changes no output, but the hash in that README no longer identifies the amendment it cites.
+
+\subsection{Other work before submission}
+Six tasks remain besides the analyses (\cref{tab:tasks}). Two wait on pushing and tagging a release: the availability statement must name it, and every number in the abstract and conclusions should be replayed from a fresh clone of it (I5), which the runner now does per suite. The TRIPOD+AI and REMARK checklists, a public-involvement statement if the journal requires one and renumbered supplementary citations are not started, and no person has yet read the manuscript or supplement.
+
+\input{figures/report_15/tasks_table.tex}
+
+\section{Discussion}
+The open work is dominated by access, not analysis. Only two items can run today, both narrow post hoc readings on existing tables, while every item that could move the image claims beyond TCGA needs slides, weights or a data agreement. The roadmap ranks external evaluation outside encoder pretraining first because the encoder probably saw TCGA and CPTAC in pretraining \autocite{filiot2024phikonv2}, so the order in which decisions are made sets the order in which claims can change. U7 is the cheapest decision to make, and more items wait on it than on any other.
+
+Committing the working tree closes the gap that report 13 could only document: each output is now tied to a commit, and the runner can rebuild it at that commit. A replay checks that code and inputs still produce the committed files; it does not check that the analysis is correct, which the independent checks and guard tests address. Ignored inputs are cloned from the current working tree, so a replay of an old version uses today's copies of the expression tables, and only inputs whose hashes are recorded in an output README are checked. The original pipeline's outputs record no input hashes. Figures and PDFs embed timestamps and are reported as binary, the two independent checks cannot be replayed in a sandbox because they read files by absolute path, and steps that read the external drive stay blocked until it is cleared.
+
+\section{Conclusions}
+Twenty-two analyses remain, ranked as in the roadmap; I11 and I10 can start after a dated specification, and half of the rest wait on approval of public-data downloads. The remediation is committed, and the runner reproduces committed outputs at the original and current versions, so every result in the manuscript can now be tied to a commit and rerun from it.
+
+\section{Data and code availability}
+List: \code{research_review/analysis_backlog.toml}. Runner: \code{analysis_suite/} (\code{python -m analysis_suite}; registry \code{suites.toml}; tests \code{analysis_suite/tests/}). Replay reports: \code{results/suite_runs/*/report.md}. Commits \code{58aa324}, \code{eec9bfa} and \code{d463f7a} on \code{main}, not pushed.
+
+\printbibliography
+\end{document}

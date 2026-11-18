@@ -1,0 +1,368 @@
+{
+  "run_id": "20261118-163038_stage2_d463f7a",
+  "started": "2026-11-18T16:30:38",
+  "version": {
+    "id": "head",
+    "label": "Current main (HEAD)",
+    "commit": "d463f7a690fe870def9b3a75df16e3281ea983b2",
+    "date": "2026-11-18"
+  },
+  "suite": {
+    "id": "stage2",
+    "label": "Stage 2: third cohort, sites, module axes, flags (2026-11-05, report 10)"
+  },
+  "settings": {
+    "threads": "as recorded",
+    "rtol": 1e-09,
+    "atol": 1e-12,
+    "allow_network": false,
+    "stop_on_error": true,
+    "keep_sandbox": false,
+    "note": "",
+    "options": {},
+    "suite_options": {}
+  },
+  "environment": {
+    "python": "3.12.14",
+    "platform": "macOS-15.8-arm64-arm-64bit",
+    "interpreter": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+    "working_tree_head": "d463f7a690fe870def9b3a75df16e3281ea983b2"
+  },
+  "steps": [
+    {
+      "step": "s2_triage",
+      "label": "Stage 2 triage table",
+      "command": [
+        "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+        "-I",
+        "ccrcc_analysis/remediation/s2_triage.py"
+      ],
+      "env": {},
+      "returncode": 0,
+      "seconds": 0.9,
+      "log": "logs/01_s2_triage.log"
+    },
+    {
+      "step": "s2a_third_cohort",
+      "label": "Third cohort (E-MTAB-1980) PT survival",
+      "command": [
+        "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+        "-I",
+        "ccrcc_analysis/remediation/s2a_third_cohort.py"
+      ],
+      "env": {
+        "OMP_NUM_THREADS": "2"
+      },
+      "returncode": 0,
+      "seconds": 33.0,
+      "log": "logs/02_s2a_third_cohort.log"
+    },
+    {
+      "step": "s2a_r_crosscheck",
+      "label": "R cross-check of the third cohort",
+      "command": [
+        "Rscript",
+        "ccrcc_analysis/remediation/s2a_r_crosscheck.R"
+      ],
+      "env": {
+        "OMP_NUM_THREADS": "2"
+      },
+      "returncode": 0,
+      "seconds": 0.5,
+      "log": "logs/03_s2a_r_crosscheck.log"
+    },
+    {
+      "step": "s2b_site_heterogeneity",
+      "label": "Site heterogeneity of image recovery and PT HR",
+      "command": [
+        "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+        "-I",
+        "ccrcc_analysis/remediation/s2b_site_heterogeneity.py"
+      ],
+      "env": {
+        "OMP_NUM_THREADS": "2"
+      },
+      "returncode": 0,
+      "seconds": 4.2,
+      "log": "logs/04_s2b_site_heterogeneity.log"
+    },
+    {
+      "step": "s2b_post_hoc",
+      "label": "Site heterogeneity, post hoc",
+      "command": [
+        "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+        "-I",
+        "ccrcc_analysis/remediation/s2b_post_hoc.py"
+      ],
+      "env": {
+        "OMP_NUM_THREADS": "2"
+      },
+      "returncode": 0,
+      "seconds": 0.6,
+      "log": "logs/05_s2b_post_hoc.log"
+    },
+    {
+      "step": "s2c_module_axes",
+      "label": "PT with module axes, intervals and multiplicity",
+      "command": [
+        "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+        "-I",
+        "ccrcc_analysis/remediation/s2c_module_axes.py"
+      ],
+      "env": {
+        "OMP_NUM_THREADS": "2"
+      },
+      "returncode": 0,
+      "seconds": 27.4,
+      "log": "logs/06_s2c_module_axes.log"
+    },
+    {
+      "step": "s2d_flag_swap",
+      "label": "Flagged tumors and the TCGA-CW-5591 swap",
+      "command": [
+        "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+        "-I",
+        "ccrcc_analysis/remediation/s2d_flag_swap.py"
+      ],
+      "env": {
+        "OMP_NUM_THREADS": "2"
+      },
+      "returncode": 0,
+      "seconds": 175.3,
+      "log": "logs/07_s2d_flag_swap.log"
+    },
+    {
+      "step": "s2e_extra",
+      "label": "Runnable triage items",
+      "command": [
+        "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+        "-I",
+        "ccrcc_analysis/remediation/s2e_extra.py"
+      ],
+      "env": {
+        "OMP_NUM_THREADS": "2"
+      },
+      "returncode": 0,
+      "seconds": 40.3,
+      "log": "logs/08_s2e_extra.log"
+    },
+    {
+      "step": "s2f_analysis",
+      "label": "Slide texture analysis from saved checkpoints",
+      "command": [
+        "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+        "-I",
+        "ccrcc_analysis/remediation/s2f_analysis.py"
+      ],
+      "env": {
+        "OMP_NUM_THREADS": "2"
+      },
+      "returncode": 0,
+      "seconds": 4.5,
+      "log": "logs/09_s2f_analysis.log"
+    },
+    {
+      "step": "s2_mutation_checks",
+      "label": "Stage 2 guard tests",
+      "command": [
+        "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+        "ccrcc_analysis/remediation/s2_mutation_checks.py"
+      ],
+      "env": {},
+      "returncode": 0,
+      "seconds": 12.4,
+      "log": "logs/10_s2_mutation_checks.log"
+    },
+    {
+      "step": "build_claims",
+      "label": "Rebuild the claims registry",
+      "command": [
+        "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv/bin/python",
+        "ccrcc_analysis/remediation/build_claims.py"
+      ],
+      "env": {},
+      "returncode": 0,
+      "seconds": 1.4,
+      "log": "logs/11_build_claims.log"
+    }
+  ],
+  "status": "completed",
+  "sandbox": {
+    "path": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/suite_runs/20261118-163038_stage2_d463f7a/tree",
+    "cloned_entries": 53,
+    "cloned_bytes": 2273170336,
+    "linked": [
+      {
+        "path": ".venv",
+        "target": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/.venv"
+      },
+      {
+        "path": "data/embeddings",
+        "target": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/data/imports/ccrcc_outputs_2026-11-04/ccrcc_outputs/xps/data/embeddings"
+      },
+      {
+        "path": "data/tiles",
+        "target": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/data/imports/ccrcc_outputs_2026-11-04/ccrcc_outputs/xps/data/tiles"
+      }
+    ],
+    "seconds": 1.6
+  },
+  "inputs": {
+    "checked": 41,
+    "match": 40,
+    "mismatch": [
+      {
+        "input": "results/remediation_2026-11-05/s2f_slide_texture/AMENDMENT_2026-11-05_S2F_volume_lost.md",
+        "recorded": "646b89783f347132c2bb438e8afc4bc2e7f697b27419a4e6aec29300e7d8d24e",
+        "readme": "results/remediation_2026-11-05/s2f_slide_texture/README.md",
+        "actual": "4e0d93311372b18b61cba5ea69f78af0fc029d91d080681e3df6e0ba077071c9",
+        "source": "commit",
+        "status": "mismatch"
+      }
+    ],
+    "missing": []
+  },
+  "comparison": {
+    "rtol": 1e-09,
+    "atol": 1e-12,
+    "verdict": "not reproduced",
+    "counts": {
+      "identical": 46,
+      "untouched": 30,
+      "differs": 2,
+      "metadata": 8
+    },
+    "groups": {
+      "research_review/claims_registry.csv": {
+        "tracked": 1,
+        "identical": 0,
+        "untouched": 0
+      },
+      "results/remediation_2026-11-05/s2_tests": {
+        "tracked": 2,
+        "identical": 0,
+        "untouched": 0
+      },
+      "results/remediation_2026-11-05/s2_triage": {
+        "tracked": 3,
+        "identical": 2,
+        "untouched": 0
+      },
+      "results/remediation_2026-11-05/s2a_third_cohort": {
+        "tracked": 23,
+        "identical": 19,
+        "untouched": 3
+      },
+      "results/remediation_2026-11-05/s2b_site_heterogeneity": {
+        "tracked": 10,
+        "identical": 7,
+        "untouched": 2
+      },
+      "results/remediation_2026-11-05/s2c_module_axes": {
+        "tracked": 6,
+        "identical": 4,
+        "untouched": 1
+      },
+      "results/remediation_2026-11-05/s2d_flag_swap": {
+        "tracked": 5,
+        "identical": 3,
+        "untouched": 1
+      },
+      "results/remediation_2026-11-05/s2e_extra": {
+        "tracked": 10,
+        "identical": 8,
+        "untouched": 1
+      },
+      "results/remediation_2026-11-05/s2f_slide_texture": {
+        "tracked": 26,
+        "identical": 3,
+        "untouched": 22
+      }
+    },
+    "files": [
+      {
+        "path": "research_review/claims_registry.csv",
+        "verdict": "differs",
+        "detail": "13690 rows before, 13368 now",
+        "max_abs": null,
+        "max_rel": null,
+        "reference": ""
+      },
+      {
+        "path": "results/remediation_2026-11-05/s2f_slide_texture/README.md",
+        "verdict": "differs",
+        "detail": "-- `results/remediation_2026-11-05/s2f_slide_texture/AMENDMENT_2026-11-05_S2F_volume_lost.md`: 646b8 | +- `results/remediation_2026-11-05/s2f_slide_texture/AMENDMENT_2026-11-05_S2F_volume_lost.md`: 4e0d9 | + | +## Code SHA-256",
+        "max_abs": null,
+        "max_rel": null,
+        "reference": ""
+      },
+      {
+        "path": "results/remediation_2026-11-05/s2_tests/README.md",
+        "verdict": "metadata",
+        "detail": "code SHA-256 section added or changed; inputs and results unchanged",
+        "max_abs": null,
+        "max_rel": null,
+        "reference": ""
+      },
+      {
+        "path": "results/remediation_2026-11-05/s2_tests/mutation_results.csv",
+        "verdict": "metadata",
+        "detail": "number formatting, dates or timings only",
+        "max_abs": null,
+        "max_rel": null,
+        "reference": ""
+      },
+      {
+        "path": "results/remediation_2026-11-05/s2_triage/README.md",
+        "verdict": "metadata",
+        "detail": "code SHA-256 section added or changed; inputs and results unchanged",
+        "max_abs": null,
+        "max_rel": null,
+        "reference": ""
+      },
+      {
+        "path": "results/remediation_2026-11-05/s2a_third_cohort/README.md",
+        "verdict": "metadata",
+        "detail": "code SHA-256 section added or changed; inputs and results unchanged",
+        "max_abs": null,
+        "max_rel": null,
+        "reference": ""
+      },
+      {
+        "path": "results/remediation_2026-11-05/s2b_site_heterogeneity/README.md",
+        "verdict": "metadata",
+        "detail": "code SHA-256 section added or changed; inputs and results unchanged",
+        "max_abs": null,
+        "max_rel": null,
+        "reference": ""
+      },
+      {
+        "path": "results/remediation_2026-11-05/s2c_module_axes/README.md",
+        "verdict": "metadata",
+        "detail": "code SHA-256 section added or changed; inputs and results unchanged",
+        "max_abs": null,
+        "max_rel": null,
+        "reference": ""
+      },
+      {
+        "path": "results/remediation_2026-11-05/s2d_flag_swap/README.md",
+        "verdict": "metadata",
+        "detail": "code SHA-256 section added or changed; inputs and results unchanged",
+        "max_abs": null,
+        "max_rel": null,
+        "reference": ""
+      },
+      {
+        "path": "results/remediation_2026-11-05/s2e_extra/README.md",
+        "verdict": "metadata",
+        "detail": "code SHA-256 section added or changed; inputs and results unchanged",
+        "max_abs": null,
+        "max_rel": null,
+        "reference": ""
+      }
+    ],
+    "unexpected": []
+  },
+  "finished": "2026-11-18T16:35:41",
+  "sandbox_removed": true
+}

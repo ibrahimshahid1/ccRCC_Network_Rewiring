@@ -172,3 +172,7 @@ results/remediation_2026-11-06/independent_check/_*.npz
 # LaTeX build directories for the research review
 research_review/.build/
 research_review/.build_journal/
+
+# analysis_suite sandboxes and hash cache; run reports and logs stay trackable
+/results/suite_runs/*/tree/
+/results/suite_runs/hash_cache.json

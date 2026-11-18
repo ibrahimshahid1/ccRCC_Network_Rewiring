@@ -1,0 +1,104 @@
+{
+  "run_id": "run_2026-11-18_162041",
+  "initiated_at": "2026-11-18T16:20:41",
+  "parameters": {
+    "steps": "module_axes,cptac_external",
+    "with_prep": false,
+    "seed": 0,
+    "note": "analysis_suite original-2026-11-05"
+  },
+  "selected_steps": [
+    "module_axes",
+    "cptac_external"
+  ],
+  "git_commit": "e9af89c89eceb2eb2af77cbfc9093ff9390deef9",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "macOS-15.8-arm64-arm-64bit"
+  },
+  "methodology_knobs": {
+    "STATISTIC": "edge_sum",
+    "SKELETON": "pooled",
+    "TOPK": 120,
+    "N_PERM": 150,
+    "EMBED_DIM": 16,
+    "USE_FISHER_Z": true,
+    "CENTER_WITHIN_CONDITION": false,
+    "COMPOSITION_ADJUST": "pca",
+    "N_COMPONENTS_REMOVED": 3,
+    "BMIND_SHRINKAGE": 1.0,
+    "FDR_ALPHA": 0.1,
+    "EQUIV_MARGIN": 0.3,
+    "EQUIV_MARGIN_MODE": "standardized",
+    "EQUIV_SESOI": 0.3,
+    "EQUIV_ALPHA": 0.05,
+    "EQUIV_MULTIPLICITY": "none"
+  },
+  "inputs": {
+    "tcga_tpm": {
+      "exists": true,
+      "bytes": 178315217,
+      "mtime": "2026-05-23T11:35:03",
+      "sha256": "skipped(>5MB)"
+    },
+    "tcga_clinical": {
+      "exists": true,
+      "bytes": 156680,
+      "mtime": "2026-05-23T11:35:04",
+      "sha256": "0ad39ca22e50264cdcd8f2b6fc386f44eefd0c3e4794fea5799587e96689271b"
+    },
+    "cptac_rna": {
+      "exists": true,
+      "bytes": 139168427,
+      "mtime": "2026-05-24T10:42:53",
+      "sha256": "skipped(>5MB)"
+    },
+    "cptac_protein": {
+      "exists": true,
+      "bytes": 37268269,
+      "mtime": "2026-05-24T10:42:54",
+      "sha256": "skipped(>5MB)"
+    },
+    "cptac_clinical": {
+      "exists": true,
+      "bytes": 178573,
+      "mtime": "2026-05-24T10:43:07",
+      "sha256": "461396070aba05f6996e376510e5148103ef142a3a1fb37f4cc0b45c99819b8f"
+    },
+    "scrna_panel": {
+      "exists": true,
+      "bytes": 13267088,
+      "mtime": "2026-05-24T11:01:40",
+      "sha256": "skipped(>5MB)"
+    },
+    "samples": {
+      "exists": true,
+      "bytes": 30781,
+      "mtime": "2026-11-18T16:20:40",
+      "sha256": "71df92896995971efe900a8389060291f638b57691ecad5e1e60adbf6cfdaa90"
+    }
+  },
+  "steps": [
+    {
+      "name": "module_axes",
+      "status": "ok",
+      "seconds": 0.6,
+      "outputs": [
+        "module_axes_report.md",
+        "module_axes.csv"
+      ],
+      "log": "logs/module_axes.log"
+    },
+    {
+      "name": "cptac_external",
+      "status": "ok",
+      "seconds": 13.7,
+      "outputs": [
+        "cptac_external_report.md",
+        "cptac_external_table.csv"
+      ],
+      "log": "logs/cptac_external.log"
+    }
+  ],
+  "finished_at": "2026-11-18T16:20:56"
+}
