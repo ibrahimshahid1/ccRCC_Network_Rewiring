@@ -1,0 +1,160 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ccrccreport}[2026/11/05 Shared style for the ccRCC research review reports]
+
+% ---- Type and page ---------------------------------------------------------
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[english]{babel}
+\RequirePackage{amsmath}
+\RequirePackage{newtxtext,newtxmath}
+\RequirePackage[scaled=0.90]{helvet}
+\RequirePackage[varqu,varl]{inconsolata}
+\RequirePackage[letterpaper,top=1in,bottom=1in,left=1.05in,right=1.05in,headheight=14pt]{geometry}
+\RequirePackage{microtype}
+\RequirePackage{csquotes}
+\RequirePackage{setspace}
+\setstretch{1.08}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\emergencystretch=1.5em
+
+% ---- Colour tokens (colour-blind safe, used for meaning, not decoration) ----
+\RequirePackage[table,dvipsnames]{xcolor}
+\definecolor{rrink}{HTML}{1F2933}
+\definecolor{rraccent}{HTML}{1B4F72}
+\definecolor{rrmuted}{HTML}{52606D}
+\definecolor{rrrule}{HTML}{CBD2D9}
+\definecolor{rrpanel}{HTML}{F3F6F9}
+\definecolor{rrgood}{HTML}{1A7F5A}
+\definecolor{rrinfo}{HTML}{2166AC}
+\definecolor{rrwarn}{HTML}{B35806}
+\definecolor{rrbad}{HTML}{B2182B}
+\definecolor{rrneutral}{HTML}{616E7C}
+
+% ---- Tables, figures, captions ---------------------------------------------
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{longtable}
+\RequirePackage{multirow}
+\RequirePackage{makecell}
+\RequirePackage{threeparttable}
+\RequirePackage{siunitx}
+\sisetup{detect-all,group-minimum-digits=4,separate-uncertainty=true}
+\RequirePackage[labelfont={bf,sf},labelsep=period,font=small,skip=6pt]{caption}
+\RequirePackage{subcaption}
+\RequirePackage{float}
+\RequirePackage{enumitem}
+\setlist{nosep,leftmargin=1.5em,topsep=0.25em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.5pt}
+\graphicspath{{figures/}}
+
+% ---- Diagrams ---------------------------------------------------------------
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc,backgrounds}
+
+% ---- Headings ---------------------------------------------------------------
+\RequirePackage[sf,bf,compact]{titlesec}
+\titleformat{\section}{\sffamily\bfseries\large\color{rraccent}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\sffamily\bfseries\normalsize\color{rrink}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\sffamily\itshape\normalsize\color{rrink}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.3em}{0.45em}
+\titlespacing*{\subsection}{0pt}{0.95em}{0.3em}
+\titlespacing*{\subsubsection}{0pt}{0.75em}{0.2em}
+
+% ---- Bibliography -----------------------------------------------------------
+\RequirePackage[backend=biber,style=numeric-comp,sorting=none,maxbibnames=6,minbibnames=3,
+  giveninits=true,doi=true,isbn=false,url=true,eprint=true]{biblatex}
+% The verified_via provenance recorded in the .bib note field stays in the file
+% and is not printed in the reference list.
+\DeclareSourcemap{\maps[datatype=bibtex]{\map{\step[fieldset=note,null]}}}
+\renewcommand*{\bibfont}{\small}
+
+% ---- Links and code paths ---------------------------------------------------
+\RequirePackage{url}
+\def\UrlFont{\ttfamily\small}
+\def\UrlBreaks{\do\/\do-\do_\do.\do=}
+\Urlmuskip=0mu plus 1mu
+\DeclareUrlCommand\rr@codeinner{\def\UrlFont{\ttfamily\small}}
+% Robust so that file paths with underscores work in captions, table cells and headings.
+\DeclareRobustCommand{\code}{\rr@codeinner}
+\RequirePackage[colorlinks=true,linkcolor=rraccent,citecolor=rraccent,urlcolor=rraccent,
+  pdfusetitle,bookmarksnumbered=true]{hyperref}
+\pdfstringdefDisableCommands{\def\code#1{#1}}
+\RequirePackage[capitalise,noabbrev]{cleveref}
+\Crefname{table}{Table}{Tables}
+\Crefname{figure}{Figure}{Figures}
+
+% ---- Callouts ---------------------------------------------------------------
+\RequirePackage[most]{tcolorbox}
+\newtcolorbox{keyfinding}[1][Key finding]{breakable,enhanced,colback=rrpanel,colframe=rrpanel,
+  borderline west={2.2pt}{0pt}{rraccent},sharp corners,boxrule=0pt,left=9pt,right=8pt,top=5pt,bottom=5pt,
+  before upper={\textsf{\small\bfseries\color{rraccent}#1.}\ },before skip=0.8em,after skip=0.8em}
+\newtcolorbox{provenancebox}{breakable,enhanced,colback=white,colframe=rrrule,sharp corners,boxrule=0.4pt,
+  left=7pt,right=7pt,top=4pt,bottom=4pt,fontupper=\small,before skip=0.7em,after skip=0.7em}
+
+% ---- Status and severity badges ---------------------------------------------
+\newcommand{\rrbadge}[2]{\mbox{\colorbox{#1}{\textcolor{white}{\sffamily\scriptsize\bfseries\strut #2}}}}
+\newcommand{\stValidated}{\rrbadge{rrgood}{VALIDATED}}
+\newcommand{\stUnverified}{\rrbadge{rrinfo}{COMPLETED\_UNVERIFIED}}
+\newcommand{\stPartial}{\rrbadge{rrwarn}{PARTIAL}}
+\newcommand{\stPlanned}{\rrbadge{rrneutral}{PLANNED}}
+\newcommand{\stBlocked}{\rrbadge{rrneutral}{BLOCKED}}
+\newcommand{\stSuperseded}{\rrbadge{rrneutral}{SUPERSEDED}}
+\newcommand{\stInvalid}{\rrbadge{rrbad}{INVALID}}
+\newcommand{\sevCritical}{\rrbadge{rrbad}{CRITICAL}}
+\newcommand{\sevHigh}{\rrbadge{rrwarn}{HIGH}}
+\newcommand{\sevMedium}{\rrbadge{rrinfo}{MEDIUM}}
+\newcommand{\sevLow}{\rrbadge{rrneutral}{LOW}}
+
+% ---- Title block -------------------------------------------------------------
+\newcommand{\rr@number}{}\newcommand{\rr@short}{}\newcommand{\rr@series}{ccRCC research review}
+\newcommand{\rr@title}{}\newcommand{\rr@authors}{Ibrahim Shahid}\newcommand{\rr@prep}{}
+\newcommand{\rr@date}{}\newcommand{\rr@commit}{}\newcommand{\rr@keywords}{}
+\newcommand{\reportnumber}[1]{\renewcommand{\rr@number}{#1}}
+\newcommand{\reportshorttitle}[1]{\renewcommand{\rr@short}{#1}}
+\newcommand{\reportseries}[1]{\renewcommand{\rr@series}{#1}}
+\newcommand{\reporttitle}[1]{\renewcommand{\rr@title}{#1}}
+\newcommand{\reportauthors}[1]{\renewcommand{\rr@authors}{#1}}
+\newcommand{\reportpreparedby}[1]{\renewcommand{\rr@prep}{#1}}
+\newcommand{\reportdate}[1]{\renewcommand{\rr@date}{#1}}
+\newcommand{\reportcommit}[1]{\renewcommand{\rr@commit}{#1}}
+\newcommand{\reportkeywords}[1]{\renewcommand{\rr@keywords}{#1}}
+
+\RequirePackage{fancyhdr}
+\RequirePackage{lastpage}
+\newcommand{\makereporttitle}{%
+  \hypersetup{pdftitle={\rr@title},pdfauthor={\rr@authors}}%
+  \pagestyle{fancy}\fancyhf{}%
+  \renewcommand{\headrulewidth}{0.4pt}\renewcommand{\headrule}{\color{rrrule}\hrule height 0.4pt}%
+  \fancyhead[L]{\sffamily\scriptsize\color{rrmuted}\rr@short}%
+  \fancyhead[R]{\sffamily\scriptsize\color{rrmuted}\rr@series\ifx\rr@number\empty\else\ \textbullet\ Report \rr@number\fi}%
+  \fancyfoot[C]{\sffamily\scriptsize\color{rrmuted}Page \thepage\ of \pageref*{LastPage}}%
+  \fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrule}{}%
+    \fancyfoot[C]{\sffamily\scriptsize\color{rrmuted}Page \thepage\ of \pageref*{LastPage}}}%
+  \thispagestyle{plain}%
+  \suppressfloats[t]%
+  \begingroup\raggedright
+  {\sffamily\scriptsize\bfseries\color{rraccent}\MakeUppercase{\rr@series}\ifx\rr@number\empty\else\ \textbullet\ \MakeUppercase{Report \rr@number}\fi\par}%
+  \vspace{0.5em}%
+  {\sffamily\bfseries\LARGE\color{rrink}\setstretch{1.05}\rr@title\par}%
+  \vspace{0.65em}%
+  {\normalsize\rr@authors\par}%
+  \vspace{0.2em}%
+  {\footnotesize\color{rrmuted}\rr@date\ifx\rr@commit\empty\else\ \textbullet\ Repository state: \texttt{\rr@commit}\fi\par
+   \ifx\rr@prep\empty\else Prepared by: \rr@prep\par\fi}%
+  \endgroup
+  \vspace{0.4em}\noindent{\color{rrrule}\rule{\linewidth}{0.4pt}}\vspace{0.1em}%
+}
+\renewenvironment{abstract}{%
+  \begin{tcolorbox}[enhanced,breakable,colback=rrpanel,colframe=rrpanel,sharp corners,boxrule=0pt,
+    left=10pt,right=10pt,top=7pt,bottom=7pt,before skip=0.5em,after skip=0.7em]%
+  {\sffamily\small\bfseries\color{rraccent}Abstract\par}\vspace{0.25em}\small
+}{%
+  \ifx\rr@keywords\empty\else\par\vspace{0.45em}{\footnotesize\textsf{\textbf{Keywords:}} \rr@keywords\par}\fi
+  \end{tcolorbox}%
+}

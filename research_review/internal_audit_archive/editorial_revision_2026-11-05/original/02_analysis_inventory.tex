@@ -1,0 +1,424 @@
+\documentclass[11pt]{article}
+\usepackage{ccrccreport}
+\addbibresource{08_verified_references.bib}
+\newlist{entry}{description}{1}
+\setlist[entry]{style=unboxed,font=\sffamily\bfseries\small,leftmargin=0pt,labelsep=0.4em,itemsep=1pt,topsep=2pt}
+
+\reportnumber{02}
+\reportshorttitle{Analysis inventory}
+\reporttitle{Analysis inventory at commit e9af89c: of 31 entries, 9 reproduce from saved outputs, 12 are completed but unverified, and 6 are superseded or invalid}
+\reportauthors{Ibrahim Shahid}
+\reportpreparedby{\texttt{sonnet\_a} (Claude Sonnet 5.5)}
+\reportdate{5 November 2026}
+\reportcommit{e9af89c}
+\reportkeywords{analysis inventory; implementation status; scientific validity; clear-cell renal cell carcinoma; proximal-tubule score; H\&E}
+
+\begin{document}
+\makereporttitle
+
+\begin{abstract}
+The ccRCC network-rewiring repository contains 30 numbered analyses (31 entries, with 7 split into 7a and 7b) spread over a synthetic benchmark, bulk and single-cell network analyses, bulk proximal-tubule (PT) modules with survival, an H\&E morphology study, and planning documents. This inventory records for each entry the question, dataset, preprocessing, method, unit of analysis, outputs, verification, reported findings, limitations, an implementation status from a fixed vocabulary, and a separate judgment of scientific validity. At HEAD \code{e9af89c}, 9 entries are \textsc{validated} (headline numbers reproduced from saved outputs or by re-running), 12 are \textsc{completed\_unverified}, 1 is partial, 4 are superseded, 2 are invalid, 1 is blocked, 1 is planned and 1 (a theory note) has no status. Four entries are suitable for the main text of a manuscript (the TCGA PT survival ladder, the CPTAC direction replication, the frozen RNA labels as a target definition, and the H1 image recovery with Spearman 0.4789), each with caveats. The primary H2 test and the treated-cohort interaction cannot run with the data in the repository. This is a dated audit record; statistical adjudication appears in report 09.
+\end{abstract}
+
+\section{Introduction}
+Clear-cell renal cell carcinoma (ccRCC) has been characterised at the genomic, transcriptomic and proteomic level in the TCGA and CPTAC cohorts \cite{tcga2013ccrcc,clark2019}, and its tumor cells have been compared with normal proximal-tubule cells at single-cell resolution \cite{young2018,zhang2021pnas}. A transcriptome-based score of similarity to proximal tubule predicts survival \cite{buttner2015}, and tumor purity can be estimated from DNA and expression data \cite{aran2015}. The repository audited here builds on these resources with a network-rewiring methodology, several bulk and single-cell analyses, and a pipeline that predicts a bulk RNA PT score from H\&E tile embeddings of a frozen foundation model \cite{filiot2024phikonv2}.
+
+The analyses accumulated over several months, and the documents describing them do not always agree with the outputs on disk. A single list of what was run, how, with which result, and what that result can support did not exist.
+
+\begin{provenancebox}
+\textbf{Status of this report.} This is a dated audit record as of 5 November 2026 at HEAD \code{e9af89c}. Statistical adjudication of the defects cited here (identifiers D01 to D29, listed in report 03) is carried out separately and appears in \code{research_review/09_statistical_remediation.pdf}. Where the later report and this one differ, the later report is the current statement.
+\end{provenancebox}
+
+The aim is to provide one entry per analysis with two separated judgments: whether the analysis was implemented and verified, and whether its result can support a scientific claim. Repository state and pipeline classification are in report 01, the defects in report 03 and the narrative in report 04.
+
+\section{Methods}
+\subsection{Entry fields and status vocabulary}
+Every entry has the fields required by the master prompt (Section II.B): question, dataset, input and preprocessing, method, statistical model and unit, outputs, verification, figures and tables, reported findings, dependencies, limitations, status and scientific validity, and intended publication use. Not every field is needed for every entry, and fields are omitted where there is nothing to report.
+
+Implementation status uses a fixed vocabulary. \stValidated{} means that headline numbers were reproduced from saved outputs or by re-running. \stUnverified{} means that outputs exist and were produced by the code, but were not reproduced. \stPartial{}, \stPlanned{}, \stBlocked{}, \stSuperseded{} and \stInvalid{} have their usual meaning. Implementation status never implies scientific validity; validity is a separate free-text judgment about what the result can support.
+
+\subsection{Conventions}
+Paths are repo-relative. D-numbers refer to report 03. ``A/'' abbreviates \code{ccrcc_analysis/artifacts/}, ``XPS'' abbreviates \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/}, and ``RAW'' abbreviates \code{results/hne_pt_morphology/runs/raw_slides_2026-11-05/}. Where a number was read from a report rather than recomputed, the entry says ``read'' or ``not rerun''.
+
+\subsection{Procedure}
+Each analysis was located from the scripts, \code{run_all.py}, the artifact files and the documents. Verification was one of three kinds: re-running the code (for example the benchmark, 22 s), recomputing a headline value from a saved table (for example Cox hazard ratios and the H1 Spearman), or reading the value from the saved report. The kind used is stated in each entry's Verification field. Domain grouping in the matrix figure was assigned by the auditor and is shown in the section headings.
+
+\section{Results}
+\subsection{Overview}
+The index in \cref{tab:index} lists all 31 entries. \Cref{fig:matrix} cross-tabulates them by domain and implementation status. The 9 validated entries are concentrated in the bulk PT survival ladder, the CPTAC replication, the frozen labels, and the H\&E recovery, hypothesis and coupling analyses (entries 1, 7a, 12, 13, 19, 21, 22, 23, 27). Entry 22 is counted as validated for its exploratory models; its primary H2 form is blocked. Entry 26 carries two statuses, partial for tooling and blocked for results, and is counted as partial.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{report_02/analyses_by_status_domain.pdf}
+  \caption{\textbf{Inventory entries by domain and implementation status.} All 31 entries of \code{research_review/02_analysis_inventory.md} (index table). Cell values are counts of entries; the small numbers beneath are the entry numbers of this report. Entry 22 (primary H2 blocked) is counted as validated; entry 26 (partial tooling, blocked results) is counted as partial. Script: \code{figures/scripts/fig_report_02.py}.}
+  \label{fig:matrix}
+\end{figure}
+
+{\small
+\begin{longtable}{L{0.04\linewidth} L{0.23\linewidth} L{0.22\linewidth} L{0.18\linewidth} L{0.15\linewidth}}
+  \caption{\textbf{Index of analyses.} Status badge is the implementation status; the validity column is a short form of the separate judgment given in each entry.}\label{tab:index}\\
+  \toprule \# & Analysis & Status & Scientific validity (short) & Publication use \\ \midrule
+  \endfirsthead
+  \toprule \# & Analysis & Status & Scientific validity (short) & Publication use \\ \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  1 & Synthetic rewiring benchmark and detector & \stValidated & development-only; sensitivity 0.14 & methods supplement only \\
+  2 & TCGA aggressiveness contrasts and recurrence & \stUnverified & composition-dominated; stale README & negative result only \\
+  3 & Driver-mutation rewiring & \stSuperseded & legacy method state & no \\
+  4 & Legacy network-score survival & \stSuperseded & null & no \\
+  5 & Legacy CPTAC cross-omic validation & \stSuperseded & null; old gene set & no \\
+  6 & Cell-level single-cell rewiring & \stInvalid & pseudoreplicated & no \\
+  7a & Patient-level module coordination (single cell) & \stValidated & descriptive, 7 vs 3 & supplementary, hedged \\
+  7b & Patient-level per-gene rewiring and panel split & \stInvalid & reference bias (D01) & no \\
+  8 & Coordination-before-level timing & \stUnverified & inconclusive negative & supplementary negative \\
+  9 & Tumor-to-myeloid ligand-receptor & \stUnverified & hypothesis-generating, n=7 & no \\
+  10 & \code{bulk_module_test.py} (original PT/HIF bulk test) & \stSuperseded & uncorrected, not run by runner & no \\
+  11 & Aim-1 module axes (\code{module_axes.py}) & \stUnverified & tautology and self-adjustment (D15) & descriptive after fixes \\
+  12 & TCGA PT survival ladder and LIONESS head-to-head & \stValidated & solid association; not pre-specified; admixture open & main (hedged) \\
+  13 & CPTAC external replication & \stValidated & direction only; 21 events & main (hedged) \\
+  14 & Buttner head-to-head & \stUnverified\newline(stale) & uninterpretable (D18) & no \\
+  15 & Therapeutic axes (IMmotion mapping) & \stUnverified & descriptive correlations & supplementary \\
+  16 & Four-state PT classifier and \code{classifier_states} & \stUnverified\newline(stale) & not a 2x2 (D16) & no \\
+  17 & PT vs published IMmotion/JAVELIN signatures & \stUnverified & descriptive & supplementary \\
+  18 & RNA PT vs published purity & \stUnverified & documents non-linear weak link; not admixture & supplementary \\
+  19 & Frozen H\&E RNA labels & \stValidated & definition fixed; interpretation D02/D14 & main (as target definition) \\
+  20 & XPS embedding extraction (Phikon-v2) & \stUnverified & provenance missing (D05) & method, with caveat \\
+  21 & H1 image recovery of RNA PT (MIL, ridge, null, baselines) & \stValidated & internal, site-held-out & main (hedged) \\
+  22 & H2 exploratory image prognosis & \stValidated\newline(exploratory); primary H2 \stBlocked & not PT-specific (D04) & exploratory only \\
+  23 & H3 coupling and disagreement & \stValidated & shared-trunk artifact (D12) & no \\
+  24 & GrandQC artifact sensitivity (76 cases) & \stUnverified & inconclusive, small subset & supplementary \\
+  25 & Retained-cohort availability analysis & \stUnverified & descriptive & no \\
+  26 & Exact-slide purity: CTM/annotation/review packet & \stPartial / \stBlocked & no human labels exist & no \\
+  27 & RNA ceiling for H2 & \stValidated & sound as comparator & supplementary \\
+  28 & Information-bound note & n/a (theory) & correct as theory, not a data result & discussion \\
+  29 & Treated-cohort interaction (IMmotion/JAVELIN) & \stBlocked & no data & future \\
+  30 & Extensions E1 to E9 & \stPlanned & n/a & future \\
+\end{longtable}}
+
+\subsection{Synthetic benchmark and bulk network analyses}
+
+\subsubsection*{1. Synthetic rewiring benchmark and detector \stValidated}
+\begin{entry}
+\item[Question.] Can an edge-sum differential co-expression statistic with TOST equivalence recover planted ``silent shifters'' under DE and composition confounding?
+\item[Dataset.] Simulated pseudobulk from 4 compartments, 600 genes, n=50/100/150 per bin, 3 seeds each (\code{methodology_benchmark/simulate.py}).
+\item[Input and preprocessing.] None; reference matrix with noise 0.35 for methods that use it.
+\item[Method.] Pooled top-120 skeleton, Fisher-z edge differences, 150-permutation pooled standardized null, BH q $\le$ 0.10, PCA k=3 residualization, TOST margin 0.30 SD (\code{methodology.py}; knobs lines 8 to 24).
+\item[Model and unit.] Permutation test with pooled null; BH. Simulated samples; genes are the tested units.
+\item[Outputs.] \code{methodology_benchmark/results/benchmark_results.csv}, \code{n_sweep.png}; \code{results.tsv} is local-only (gitignored, present).
+\item[Verification.] \code{benchmark.evaluate()} re-run at HEAD in 22 s: score 0.4730, AUROC 0.8035, sensitivity 0.1426, null FPR 0.0166, DE-FCR 0.0028, comp-FCR 0.0102; all gates pass.
+\item[Reported findings.] README says score 0.5684, sensitivity 0.3333, null 0.0230 (stale; matches the final row of \code{results.tsv}); PROVENANCE says 0.017/0.003/0.010 (matches HEAD).
+\item[Dependencies.] numpy, scipy.
+\item[Limitations.] Fixed development seeds inspected repeatedly; no untouched test set; sensitivity 14\% at HEAD.
+\item[Validity.] A development harness; shows false-call control, not discovery power. \textit{Publication:} methods supplement.
+\end{entry}
+
+\subsubsection*{2. TCGA aggressiveness contrasts and recurrence \stUnverified}
+\begin{entry}
+\item[Question.] Which genes change co-expression neighbourhood between G1/2 and G3/4, stage I/II and III/IV, concordant extremes, and tumor vs normal, with equivalent mean expression?
+\item[Dataset.] UCSC Xena TCGA-KIRC STAR TPM, 533 tumors (one per patient), 72 adjacent normal; top-1200 variable genes.
+\item[Preprocessing.] \code{prep_ccrcc.py} (log2 TPM, mean $\ge$ 1, top 1200 by variance, \code{dedup_tumor_keep}).
+\item[Method and model.] \code{analyze_contrast.py} with the methodology knobs above; \code{aggregate_aggressiveness.py} builds the recurrence table.
+\item[Unit.] Tumors (patient = sample after deduplication); labels permuted without covariates or site.
+\item[Outputs.] A/\code{results_grade.csv}, \code{results_stage.csv}, \code{results_concordant.csv}, \code{results_tumor_normal.csv}, \code{silent_shifters_aggressiveness.csv}, \code{samples.csv}, \code{panel.npz}.
+\item[Verification.] Counts read from CSV (not rerun): rewired/silent grade 204/72, stage 170/57, concordant 190/36, tumor-normal 1096/62; recurrence in 3 contrasts: CYBB, CD163, FPR3, USH1C, ALPK2, BIRC7, NXPH4 (7 genes). The README table does not match.
+\item[Figures and tables.] CSVs only.
+\item[Reported findings.] README (stale numbers); silent shifters recurring in three contrasts.
+\item[Dependencies.] \code{methodology.py}, prep outputs.
+\item[Limitations.] PCA k=3 is not a composition model; recurring genes include myeloid markers (D08); detector sensitivity 0.14.
+\item[Validity.] No demonstrated biological network signal. \textit{Publication:} negative result.
+\end{entry}
+
+\subsubsection*{3. Driver-mutation rewiring (VHL, PBRM1, BAP1, SETD2) \stSuperseded}
+\begin{entry}
+\item[Question.] Does rewiring distinguish driver status?
+\item[Dataset.] TCGA-KIRC somatic mutation table (nonsilent calls), 40 to 174 mutants per driver.
+\item[Method.] \code{analyze_mutation_contrast.py}, \code{mutation_specificity.py} (40 vs 40 subsamples, 3 seeds).
+\item[Outputs.] A/\code{legacy/results_mut_*.csv}, \code{mutation_specificity.csv}, \code{mutation_rewiring_summary.csv}, A/\code{driver_mutation_findings.txt} (2026-05-23).
+\item[Verification.] Counts read from legacy CSVs: VHL 0/0, PBRM1 123/2, BAP1 0/0, SETD2 0/0 rewired/silent. \code{driver_mutation_findings.txt} (older state) says VHL 588/217; the README says the cached state is not synchronized.
+\item[Limitations.] No copy-number or methylation (VHL status misclassified, D24); older method state; not in \code{run_all.py}.
+\item[Validity.] Not assessable. \textit{Publication:} no.
+\end{entry}
+
+\subsubsection*{4. Legacy network-score survival \stSuperseded}
+\begin{entry}
+\item[Question.] Does a frozen 60-gene silent-shifter network score predict overall survival (OS)?
+\item[Dataset.] TCGA-KIRC, 529 patients, 173 events.
+\item[Method.] \code{survival_analysis.py} (KM, Cox, LR, OOB C-index bootstrap).
+\item[Outputs.] A/\code{survival_report.txt}, \code{survival_table.csv}, \code{km_overall_survival.png} (2026-06-26).
+\item[Verification.] Read from report: univariate HR 1.073 [0.952, 1.209], p=0.248; adjusted HR 1.250, p=0.0016; OOB gain +0.0036 [-0.0152, +0.0135]; log-rank p=9e-5 for a median split of the same score.
+\item[Limitations.] Median-split significance against the univariate null shows the sign/suppression pattern the README mentions; the 60-gene set is from the older method.
+\item[Validity.] Null; still run by \code{run_all.py}. \textit{Publication:} negative only.
+\end{entry}
+
+\subsubsection*{5. Legacy CPTAC cross-omic validation of silent shifters \stSuperseded}
+\begin{entry}
+\item[Files.] \code{cptac_validate.py}, \code{cptac_pt_validate.py}; outputs in A/\code{legacy/}.
+\item[Question and result.] Enrichment of the 60 legacy silent shifters among grade-differential proteins and phosphosites: none (README). PT protein module coherence +0.395, grade association p=0.337.
+\item[Validity.] Old gene set; zero-fill of missing z-scores in coherence. \textit{Publication:} no.
+\end{entry}
+
+\subsection{Single-cell analyses}
+
+\subsubsection*{6. Cell-level pooled single-cell rewiring \stInvalid}
+\begin{entry}
+\item[Files.] \code{analyze_scrna.py}, \code{scrna_neighborhood.py}; outputs in A/\code{legacy/scrna_*}.
+\item[Question.] Malignant vs normal PT rewiring in GSE159115 (9,139 malignant cells, 7 patients; 1,941 normal PT cells).
+\item[Reported.] 363/800 silent shifters; 798/800 rewired.
+\item[Limitation.] Cells permuted as independent units; tumor/normal confounded with donor (the README states this).
+\item[Validity.] Invalid as inference (documented by the authors). \textit{Publication:} no.
+\end{entry}
+
+\subsubsection*{7a. Patient-level single-cell module coordination \stValidated}
+\begin{entry}
+\item[Question.] Is within-module mean $|r|$ higher in malignant patients than in normal donors?
+\item[Dataset.] GSE159115 saved panel (\code{scrna_panel.npz}): 7 malignant patients (192 to 3,443 cells), 3 normal PT donors (553 to 719 cells; SS\_2017 and SS\_2022 also contribute malignant cells), top-800 variance panel, technical covariates residualized.
+\item[Method.] \code{scrna_patient_level.py} section A: module coherence per unit; exact one-sided Mann-Whitney; within-donor deltas.
+\item[Model and unit.] Patient or donor is the unit; 7 vs 3, exact p floor 0.0083.
+\item[Outputs.] A/\code{scrna_patient_level_report.md}, \code{scrna_patient_level_coherence.csv}, \code{scrna_panel_split_report.md}.
+\item[Verification.] Recomputed glycolysis (normal 0.082 vs malignant 0.236; 7/7; p=0.0083) and PT\_identity (0.153 vs 0.196; 1/7; p=0.192) exactly; matched 190-cell subsampling gives glycolysis p $\approx$ 0.0125, so not a cell-count effect. Hypoxia\_HIF p=0.092 and OXPHOS p=0.133 were not reproduced individually.
+\item[Findings.] Glycolysis coordination gain in 7/7 tumors; PT-identity coordination not supported.
+\item[Limitations.] Three donors, shared donors in both groups, depth differences, 10 of 21 glycolysis genes in the variance panel; no multiplicity correction across four modules (D19).
+\item[Validity.] Descriptive module-level difference for these individuals. \textit{Publication:} supplementary with hedging.
+\end{entry}
+
+\subsubsection*{7b. Patient-level per-gene rewiring and panel split \stInvalid}
+\begin{entry}
+\item[Files.] Same file, section B; \code{scrna_panel_split.py}.
+\item[Reported.] 491/800 ``calibrated'' rewired genes; panel split 0.601 vs 0.527.
+\item[Verification.] Reproduced 491/800; with a leave-self-out normal reference, 0/800 (D01).
+\item[Validity.] Invalid (reference bias). \textit{Publication:} no.
+\end{entry}
+
+\subsubsection*{8. Coordination-before-level timing \stUnverified}
+\begin{entry}
+\item[Question.] Along the PT to malignant axis, does glycolytic coordination shift before mean level?
+\item[Method.] \code{scrna_coordination_timing.py}: 26 windows of 800 cells (step 400) on a PT clock from 9 PT genes disjoint from 12 glycolysis genes; within-window and clock permutations; patient bootstrap.
+\item[Outputs.] A/\code{scrna_coordination_timing_report.md}, \code{.png}; copy in \code{results/coordination_timing_2026-07-01/} with LaTeX.
+\item[Reported.] Delta -0.056, Area +0.073, Null-B p=0.203, bootstrap CI for Area [-0.267, +0.325], percentile 46 versus random sets; the artifact itself judges the result as not supported.
+\item[Verification.] Report read; not re-run.
+\item[Validity.] Honest negative; inconclusive at n=11 units. \textit{Publication:} supplementary negative.
+\end{entry}
+
+\subsubsection*{9. Tumor-to-myeloid ligand-receptor analysis \stUnverified}
+\begin{entry}
+\item[Question.] Do PT-low malignant cells show greater ligand-receptor potential toward macrophages?
+\item[Dataset.] GSE159115; 7 patients ($\ge$ 100 tumor and $\ge$ 30 macrophage cells); 43 of 44 candidate pairs measured, 26 with $\ge$ 5\% detection.
+\item[Method.] \code{ligand_receptor_pt_myeloid.py}, \code{lr_pairs.py}; patient-level correlation of malignant PT score with LR score; exact permutation of seven patient scores.
+\item[Outputs.] A/\code{ligand_receptor_pt_myeloid_*} (2026-07-01); archived run \code{results/run_2026-07-01_184250/} (single step, git hash null).
+\item[Reported.] Top LGALS9-CD44 r=-0.942, q=0.085 among 26; macrophage fraction r=-0.484 with PT.
+\item[Limitations.] n=7; ligand LGALS9 detected in 7\% of cells; q 0.085 after 26 pairs is the only pair under 0.1.
+\item[Validity.] Hypothesis-generating. Also provides malignant-cell PT scores for 7 patients (-0.525 to +0.250), the only tumor-intrinsic PT evidence in the repository. \textit{Publication:} no.
+\end{entry}
+
+\subsection{Bulk PT modules and survival}
+
+\subsubsection*{10. \code{bulk_module_test.py}, the first bulk PT/HIF test \stSuperseded}
+\begin{entry}
+\item[Question.] Are the single-cell modules associated with grade, stage, drivers and OS in TCGA?
+\item[Output.] A/\code{bulk_module_report.md}, \code{bulk_module_scores.csv} (2026-06-26).
+\item[Reported.] PT-identity HR 0.64 after clinical and purity proxy (p=1e-8); hypoxia\_glycolysis HR 0.81 (counter to the literature); VHL mutants have higher PT.
+\item[Limitations.] Residualize-then-test, no multiplicity correction despite the plan, in-sample C only, no PH test; not in \code{run_all.py}.
+\item[Status.] Superseded by entries 11 and 12. This is the file where the PT result first appeared (commit \code{a220317}, 2026-05-24). \textit{Publication:} no.
+\end{entry}
+
+\subsubsection*{11. Aim-1 module axes \stUnverified}
+\begin{entry}
+\item[Question.] How does PT identity co-vary with HIF, glycolysis, mTOR stress, EMT, angiogenesis, immune and stromal axes?
+\item[Dataset.] TCGA-KIRC, n=518 tumors with complete covariates.
+\item[Method.] \code{module_axes.py}: Pearson and partial correlations (age, sex, grade, stage, infiltration score), a metabolic-amplitude covariate, BH over 16 tests.
+\item[Output.] A/\code{module_axes_report.md}, \code{module_axes.csv} (regenerated 2026-11-05 10:14).
+\item[Findings (report).] PT with hif\_target +0.473, glycolysis +0.412, angiogenesis +0.474, emt -0.229 (adjusted); immune +0.311 and stromal -0.311 (tautology).
+\item[Verification.] Not recomputed.
+\item[Limitations.] D15.
+\item[Validity.] Correlations are descriptive; the amplitude conclusion is not established. \textit{Publication:} descriptive.
+\end{entry}
+
+\subsubsection*{12. TCGA PT survival ladder and network head-to-head \stValidated}
+\begin{entry}
+\item[Question.] The plan's primary: is PT differentiation prognostic for OS beyond clinical covariates and purity, and does a per-patient LIONESS coordination score add anything?
+\item[Dataset.] TCGA-KIRC; 529 patients (173 events); complete-case cohorts of 483 (164 events) with ABSOLUTE.
+\item[Input and preprocessing.] \code{modules.build_tcga_cache}, ABSOLUTE via \code{purity.py}, \code{survival_table.csv}.
+\item[Method and model.] Unpenalized Cox, HR per SD; matched LR tests; OOB bootstrap C-index (300); Schoenfeld PH; stage-stratified sensitivity (\code{survival_full.py}).
+\item[Outputs.] A/\code{survival_full_report.md}, \code{survival_full_table.csv}; copy in XPS/\code{rna_analysis/}.
+\item[Verification.] Recomputed M3 (no-FBP1) HR 0.637 [0.551, 0.736], n=483, 164 events, C 0.751; M3b 0.635; M5 PT 0.637 [0.492, 0.825]; HR without purity 0.648 (n=518). OOB gain, the stratified model and the LIONESS rows were read from the report: pt\_coord adjusted HR 1.229 alone, 0.870 [0.718, 1.055] with PT mean; gain +0.0001 [-0.0133, +0.0079].
+\item[Findings.] PT differentiation is protective; network coordination adds nothing.
+\item[Limitations.] Not pre-specified (D03); stage and purity violate PH (D20); admixture alternative (D02); M5 FBP1 collinear.
+\item[Validity.] Robust association in one cohort; interpretation open. \textit{Publication:} main result with hedging.
+\end{entry}
+
+\subsubsection*{13. CPTAC external replication \stValidated}
+\begin{entry}
+\item[Dataset.] CPTAC ccRCC discovery, 110 tumors, 21 deaths; 75 \code{.N} normal-adjacent samples excluded.
+\item[Method.] \code{cptac_external.py} with \code{cptac_io.py}; Cox univariate and adjusted (age, sex, grade\_high, stage\_high), PH test.
+\item[Outputs.] A/\code{cptac_external_report.md}, \code{cptac_external_table.csv}.
+\item[Verification.] Recomputed no-FBP1 RNA adjusted HR 0.586 [0.347, 0.990] p=0.0457 (n=104, 21 events); full PT 0.577; protein 0.683 [0.397, 1.173] p=0.167; univariate p $\approx$ 0.07.
+\item[Limitations.] D07.
+\item[Validity.] Direction replicates; precision low. \textit{Publication:} main (as a replication of direction).
+\end{entry}
+
+\subsubsection*{14. Buttner head-to-head \stUnverified\ (stale)}
+\begin{entry}
+\item[Method.] \code{buttner_headtohead.py}: reconstruct a PT-similarity score (Spearman to the mean adjacent-normal profile), nested Cox, OOB gain.
+\item[Output.] A/\code{buttner_headtohead_*}, \code{buttner_score.csv} (2026-06-28, stale).
+\item[Reported.] Buttner HR 0.625; PT module added over Buttner +0.0041 [-0.0206, +0.0176].
+\item[Limitations.] D18; stale. \textit{Publication:} no.
+\end{entry}
+
+\subsubsection*{15. Therapeutic axes (IMmotion mapping) \stUnverified}
+\begin{entry}
+\item[Method.] \code{therapeutic_axes.py}: PT-no-FBP1 partial correlation with 12 axes; family BH; CPTAC replication of key axes.
+\item[Output.] A/\code{therapeutic_axes_report.md}, \code{.csv} (regenerated 2026-11-05).
+\item[Findings.] PT with FAO +0.72, hif\_target +0.485, myeloid -0.20; CPTAC myeloid r -0.321 (p 6.7e-4), vegf\_ligand\_hypoxia +0.190 (p 0.048); endothelial and T-effector not replicated.
+\item[Limitations.] Overlapping gene sets (VEGFA, DDIT4 and others), composition (D02).
+\item[Validity.] Descriptive. \textit{Publication:} supplementary.
+\end{entry}
+
+\subsubsection*{16. Four-state PT classifier and \code{classifier_states} \stUnverified\ (stale)}
+\begin{entry}
+\item[Files.] \code{pt_state_classifier.py}, \code{classifier_states.py}; outputs 2026-06-28 and 07-01.
+\item[Reported.] States PThi\_VEGFhi 169, PTlo\_MYELOIDhi 161, PTlo\_MYELOIDlo 104, PThi\_VEGFlo 95; Cox HRs vs PThi\_VEGFlo.
+\item[Limitations.] D16; stale; no multiplicity correction. \textit{Publication:} no.
+\end{entry}
+
+\subsubsection*{17. PT vs published IMmotion/JAVELIN signatures \stUnverified}
+\begin{entry}
+\item[Method.] \code{published_signature_alignment.py}.
+\item[Output.] A/\code{published_alignment_report.md} (regenerated 2026-11-05).
+\item[Findings.] PT vs IMmotion myeloid r -0.353 (p=1.7e-4, n=109) in CPTAC. \textit{Publication:} supplementary.
+\end{entry}
+
+\subsubsection*{18. RNA PT vs published purity (ABSOLUTE, CPE) \stUnverified}
+\begin{entry}
+\item[Method.] \code{purity.py}, \code{purity_analysis.py}, writing to XPS/\code{rna_analysis/}.
+\item[Findings (report).] PT-ABSOLUTE linear R$^2$ 0.0043 (n=498), spline CV R$^2$ 0.071; CPE 0.012 and 0.103; ABSOLUTE-CPE r=0.820; full vs no-FBP1 r=0.9966.
+\item[Verification.] Recomputed ABSOLUTE missingness (35 patients with lower PT) and the Cox HR; other values read.
+\item[Validity.] Shows that these purity estimates do not capture the PT axis; does not measure benign PT. \textit{Publication:} supplementary.
+\end{entry}
+
+\subsection{H\&E morphology study}
+
+\subsubsection*{19. Frozen H\&E RNA labels \stValidated}
+\begin{entry}
+\item[Question.] Define fixed RNA targets before image modeling.
+\item[Data.] TCGA-KIRC 533 patients; \code{ccrcc_analysis/freeze_hne_labels.py} (now a read-only verifier), \code{results/hne_pt_morphology/pt_morphology_labels.csv}, \code{label_definitions.json}.
+\item[Method.] Mean of gene-wise z-scored log2 TPM (\code{modules.module_score}).
+\item[Verification.] Recomputed PT no-FBP1, FAO, EMT and myeloid exactly (max diff 0.0); SHA-256 beginning \code{c4d705b7} equals the code constant; created 2026-07-02, images arrived 2026-11-04.
+\item[Findings.] PT\textasciitilde FAO r=0.725; PT\textasciitilde myeloid -0.132; PT\textasciitilde EMT -0.016; hif\_target\textasciitilde vegf\_ligand\_hypoxia 0.961.
+\item[Limitations.] D02, D14, D24, D25. \textit{Publication:} yes as a target definition, with the D02 caveat.
+\end{entry}
+
+\subsubsection*{20. XPS embedding extraction \stUnverified}
+\begin{entry}
+\item[Question.] Tile embeddings for 510 selected TCGA-KIRC DX slides with frozen Phikon-v2.
+\item[Dataset.] Manifest \code{results/hne_pt_morphology/gdc_slide_manifest.csv} (510 patients; 509 DX1, one DX2).
+\item[Method.] Random 1000 thumbnail-mask tiles of 448 px level-0 (resized to 224 at about 0.5 microns per pixel), CLS token, fp16 on GPU.
+\item[Outputs.] \code{data/embeddings/*.h5} (ignored), \code{input_audit/embedding_audit.json}, \code{bag_inventory.csv}, \code{mean_embeddings.npz}.
+\item[Verification.] Structural audit by the repository (510,000 finite 1024-d vectors; unique coordinates; MPP in range, 0.465 to 0.505 effective); one bag and the audit JSON were read; the ZIP hash was checked by the coordinator.
+\item[Limitations.] D05, D21; no tumor selection; no pen or blur QC.
+\item[Validity.] Usable, provenance incomplete. \textit{Publication:} with limitations stated.
+\end{entry}
+
+\subsubsection*{21. H1 image recovery of the RNA PT score \stValidated}
+\begin{entry}
+\item[Question.] Do frozen-encoder tile bags predict the RNA PT no-FBP1 score under site-held-out CV?
+\item[Dataset.] 510 patients, 18 TSS sites, one slide per patient.
+\item[Method.] Gated attention MIL with PT and ABSOLUTE auxiliary heads (hidden 256, attention 128, dropout 0.25, lr 1e-4, 30 epochs with patience 5, 500 tiles per bag, 4 test draws) vs mean-pool ridge; 5 folds $\times$ 5 repeats of whole sites; inner validation holds out sites (\code{train_mil.py}, \code{cv.py}).
+\item[Model and unit.] Patient (= slide); site clusters in the bootstrap.
+\item[Outputs.] XPS/\code{oof_abmil.csv}, \code{fold_predictions_*.csv}, \code{h1_recovery.csv}, \code{h1_baselines.csv}, \code{ridge_recovery.csv}, \code{null_recovery.csv}, \code{cv_assignments.csv}, \code{fold_balance.csv}, \code{h1_overview.png}.
+\item[Verification.] Reproduced Spearman 0.4789 (CI 0.4103 to 0.5390), R$^2$ 0.2408 exactly; per-repeat 0.445 to 0.481; ridge 0.457; MIL minus ridge +0.022 [-0.013, +0.065] (report). Baselines read from the report (grade $\rho$ 0.104, stage 0.177, site -0.149, ABSOLUTE 0.043, ABSOLUTE spline 0.246, grade+stage+site+purity 0.277); partial $\rho$ after linear covariate removal 0.467 (auditor's computation).
+\item[Findings.] The PT score is recoverable from H\&E tile means across held-out sites; attention adds little over pooled ridge.
+\item[Limitations.] D05, D06, D09, D10, D11; benign PT fraction is not excluded as the learned signal (D02).
+\item[Validity.] Internal recoverability; no external validation. \textit{Publication:} main, hedged.
+\end{entry}
+
+\subsubsection*{22. H2 image prognosis (exploratory) and primary H2 \stValidated\ (exploratory); primary \stBlocked}
+\begin{entry}
+\item[Question.] Does the OOF image PT score add prognostic information beyond age, sex, grade, stage and purity?
+\item[Method.] Nested unpenalized Cox, LR test, OOB delta C (500), PH tests, seven sensitivities (\code{evaluate.py::h2_beat_grade}, \code{h2_sensitivities}).
+\item[Outputs.] XPS/\code{h2_exploratory.*}, \code{h2_sensitivities.*}.
+\item[Verification.] Reproduced image HR 0.654 (n=464, 160 events); RNA HR 0.637; joint model image 0.793 (p 0.0185), RNA PT 0.713; LR for image beyond RNA PT p=0.0196. Delta C +0.0199 (-0.0218, 0.0447) read from the report.
+\item[Primary H2.] With exact-slide purity: not run, blocked (no validated slide purity).
+\item[Limitations.] D04.
+\item[Validity.] Association yes; PT-specificity no. \textit{Publication:} exploratory only.
+\end{entry}
+
+\subsubsection*{23. H3 coupling and disagreement \stValidated}
+\begin{entry}
+\item[Method.] Six-head MIL (\texttt{--model abmil-multi}), Pearson couplings of OOF heads vs RNA; disagreement residual versus grade and stage.
+\item[Outputs.] XPS/\code{h3_coupling.*}, \code{h3_head_recovery.*}, \code{disagreement_cases.csv}.
+\item[Verification.] Recomputed PT\textasciitilde FAO RNA 0.7195, image 0.9163; PT\textasciitilde myeloid -0.111 vs -0.152; PT\textasciitilde EMT -0.009 vs +0.140; per-head $\rho$ PT 0.487, EMT 0.419, FAO 0.313, myeloid 0.129.
+\item[Limitations.] D12.
+\item[Validity.] No support for coupling reproduction. \textit{Publication:} no.
+\end{entry}
+
+\subsubsection*{24. GrandQC artifact sensitivity \stUnverified}
+\begin{entry}
+\item[Question.] Do GrandQC-flagged artifact tiles change ridge PT recovery?
+\item[Dataset.] 76 geometry-validated patients with raw slides and GrandQC masks (15 sites).
+\item[Method.] \code{artifact_sensitivity.py}; paired ridge on original vs filtered means, same site folds.
+\item[Outputs.] RAW/\code{artifact_sensitivity_pilot_completed/}, \code{grandqc_pilot_completed/}.
+\item[Reported.] $\rho$ 0.455 vs 0.450; difference -0.005 [-0.025, +0.019]; 65,942 of 76,000 vectors retained.
+\item[Verification.] Read only.
+\item[Limitations.] n=76, selected by file availability; masks do not identify benign tissue.
+\item[Validity.] Inconclusive. \textit{Publication:} supplementary.
+\end{entry}
+
+\subsubsection*{25. Retained-cohort availability analysis \stUnverified}
+\begin{entry}
+\item[File.] \code{retained_cohort_analysis.py}; output RAW/\code{cohort_analysis/}. Reports that 197 of 510 slides are on the drive with size matched, and a site total-variation distance of 0.154. \textit{Publication:} no.
+\end{entry}
+
+\subsubsection*{26. Exact-slide purity: CTM, DLRCC, annotation packet, pathology review queue \stPartial\ (tooling); \stBlocked\ (results)}
+\begin{entry}
+\item[Goal.] Obtain slide-level tumor, benign and PT fractions for the primary H2.
+\item[Files.] \code{renal_texture_model.py}, \code{automated_renal_audit.py}, \code{slide_annotations.py}, \code{annotation_sampling.py}, \code{prepare_annotation_packet.py}, \code{prepare_pathology_review.py}; documents under RAW/\code{annotation_methodology/}; queue XPS/\code{pathology_review_queue.csv}.
+\item[Verification.] Reviewer annotation GeoJSON: 25 files, 0 features; \code{pathology_review_queue.csv} slide\_purity empty, \code{not_reviewed}; no model weights downloaded (\code{model_source_audit.md}). CTM's released annotation source contains 499 of 510 project patients (per the audit's range-request metadata; not re-fetched).
+\item[Status.] Partial for tooling, blocked for results (needs human review or a validated segmentation). \textit{Publication:} no results to publish.
+\end{entry}
+
+\subsubsection*{27. RNA ceiling for H2 \stValidated}
+\begin{entry}
+\item[Method.] \texttt{evaluate.py --rna-ceiling}, writing \code{results/hne_pt_morphology/rna_ceiling_report.md}.
+\item[Verification.] Same Cox as entry 12 on the 510-slide cohort; HR 0.637 and related values reproduced on n=464.
+\item[Validity.] Sound as a comparator. \textit{Publication:} comparator.
+\end{entry}
+
+\subsection{Theory, access and planning}
+
+\subsubsection*{28. Information-bound note (not an analysis)}
+\begin{entry}
+\item[File.] \code{writeup/network_information_bound.tex}. Argues, via the data-processing inequality, that network statistics derived from X cannot carry more information about Y than X, and that module scores are linear functionals of X.
+\item[Validity.] Correct as a population-level statement; irrelevant to finite-sample efficiency, as the note itself says. Empirical support: PT coordination adds nothing (entry 12).
+\end{entry}
+
+\subsubsection*{29. Treated-cohort interaction (IMmotion151/150, JAVELIN) \stBlocked}
+\begin{entry}
+\item[Files.] \code{IMMOTION_DATA_ACCESS.md}, \code{immotion_access_email.md}.
+\item[Status.] Blocked: controlled access; no data in the repository; the request is a draft.
+\end{entry}
+
+\subsubsection*{30. Extensions E1 to E9 \stPlanned}
+\begin{entry}
+\item[File.] \code{RESEARCH_EXTENSIONS.md} (planning, 2026-06-28). E1 amplitude control (not completed; \code{module_axes} and \code{pt_state} use a self-inclusive covariate), E2 composition and intrinsic deconvolution (not implemented), E3 state stability (not run), E4 FAO sub-study (not run), E5 treatment mapping (partly entries 15 and 17), E6 treated cohort (entry 29), others planning.
+\end{entry}
+
+\subsection{What the hypoxia-centred question can draw on}
+This section was written for the agent assigned to a hypoxia-centred hypothesis. Data present: TCGA-KIRC RNA (533), CPTAC RNA, protein and phospho (110 tumors and 75 normals), frozen labels \code{hif_target} and \code{vegf_ligand_hypoxia} (r=0.961), OOF image predictions for six heads (hif\_target $\rho$ 0.27, vegf\_ligand\_hypoxia 0.34), ABSOLUTE and CPE purity, TCGA grade, stage and survival, somatic mutations (nonsilent calls), and GSE159115 single cell. Data absent: VHL copy number or methylation, HIF-1 vs HIF-2 isoform-specific signatures, immune deconvolution, spatial data, exact-slide composition, and any treated cohort. Published hypoxia metagenes exist for sensitivity checks \cite{winter2007,buffa2010}.
+
+\section{Discussion}
+Of the 31 entries, 9 were reproduced from saved outputs, and 12 are completed with outputs not reproduced by the auditor. The remaining 10 are superseded (4), invalid (2), partial (1), blocked (1), planned (1) or not an analysis (1). The four entries recommended for the main text of a manuscript are 12, 13, 19 and 21. Each carries a caveat: the PT Cox result was not pre-specified (D03) and cannot separate differentiation from benign admixture (D02); the CPTAC replication rests on 21 events (D07); the frozen labels define the target but not its biology; and the H1 recovery is internal to TCGA with site-held-out CV (D05, D06).
+
+The two invalid entries (6 and 7b) fail for design reasons, pseudoreplication and a self-inclusive reference, not for implementation reasons, which illustrates why the implementation status and the validity judgment are recorded separately. The entry with the largest gap between implementation and validity is 23: the H3 coupling was reproduced numerically but reflects a shared network trunk (D12).
+
+\subsection{Limitations}
+Verification effort differs between entries: entries marked \stUnverified{} were read, not re-run. The domain grouping in \cref{fig:matrix} is an auditor's assignment and affects the counts per row, not the status counts. Entry 22 and entry 26 each carry a second status that the matrix does not show. Validity judgments are the auditor's and were not independently reviewed; adjudication appears in report 09.
+
+\section{Conclusions}
+The inventory lists 31 entries, with 9 reproduced from saved outputs and 4 recommended for the main text with stated caveats. The primary H2 and the treated-cohort interaction cannot be run with the data in the repository. The hypoxia-centred question can use the data listed above and lacks VHL copy number, isoform-specific signatures, deconvolution and spatial data.
+
+\section*{Data and code availability}
+The source of each entry is named in its Outputs field and lies in the repository at commit \code{e9af89c}. The matrix in \cref{fig:matrix} was generated by \code{research_review/figures/scripts/fig_report_02.py} using \code{.venv/bin/python} and stored as \code{research_review/figures/report_02/analyses_by_status_domain.pdf}; its input is the index of \code{research_review/02_analysis_inventory.md}. Recomputation scripts were kept in the session scratchpad and are not part of the repository.
+
+\printbibliography
+\end{document}

@@ -1,0 +1,632 @@
+% Report 13: reproducibility manifest. Assembled from research_review/figures/scripts/report_13_template.tex by report_13_tables.py.
+% Build with: research_review/build_reports.sh 13_reproducibility_manifest
+\documentclass[11pt]{article}
+\usepackage{ccrccreport}
+\addbibresource{08_verified_references.bib}
+\addbibresource{08b_opus_f_references.bib}
+
+\reportnumber{13}
+\reportshorttitle{Reproducibility manifest}
+\reporttitle{The remediation analyses can be rebuilt from hashed inputs and an uncommitted working tree, while every image result rests on stored embeddings whose encoder weights cannot be verified}
+\reportauthors{Ibrahim Shahid}
+\reportpreparedby{\texttt{opus\_f} (Claude Opus), stage 4}
+\reportdate{5 November 2026}
+\reportcommit{e9af89c plus uncommitted working tree; nothing was committed}
+\reportkeywords{clear-cell renal cell carcinoma; reproducibility; provenance; computational pathology; Phikon-v2; negative controls}
+
+\begin{document}
+\makereporttitle
+
+\begin{abstract}
+The analyses behind this project combine public RNA and protein tables, 510 stored whole-slide embedding bags and four stages of statistical remediation, and they have not been committed to version control. We recorded what a reader needs to rebuild them: repository state, environment, every input with a hash, every download with its source, each analysis with command, seed, input hashes, output path and run order, and the executed attention-based multiple-instance learning (MIL) source. HEAD is e9af89c, with 13 tracked files modified and 6 untracked paths. We hashed 186 source files and 1066 output files. All 48 of 48 receipted downloads matched their SHA-256 today. A refit of one saved MIL fold from the executed source reproduced its predictions with a maximum absolute difference of 0.0, and a replay of the immune analysis agreed in all 40 of 40 columns. An independent recomputation matched 18 of 27 comparisons exactly at the reported precision and the others within resampling or definition. It found 12 issues, of which we corrected 5 in code, wording or the registry and documented 7 as limitations. Flooring the Hartung-Knapp multiplier widened the within-site MIL interval to 0.474 to 0.638 and the pooled PT hazard ratio interval to 0.495 to 0.876, and the Q-based I squared changed one sensitivity label from high to moderate. Three things cannot be reproduced now: the encoder revision of the stored embeddings, because the extraction call pinned no revision and the bags record none; diagnostic-slide composition beyond 16 slides, because the external drive left the system; and anything needing controlled data or a human reviewer. Image results are therefore conditional on hashed embeddings of unverified origin.
+\end{abstract}
+
+\section{Introduction}
+Clear-cell renal cell carcinoma (ccRCC) has public multi-omic cohorts, including TCGA-KIRC \autocite{tcga2013ccrcc}, CPTAC-3 \autocite{clark2019} and E-MTAB-1980 \autocite{sato2013}, and a single-cell atlas with patient-level annotation \autocite{zhang2021pnas}, so a retrospective analysis can be rebuilt by anyone with the tables. Whole-slide work is harder to rebuild, because slides are large, extraction runs on specific hardware, and a pretrained encoder such as Phikon-v2 \autocite{filiot2024phikonv2} is itself a versioned input. Results also depend on the order in which analyses were specified and run, since a threshold set after a result was read means something different from one set before.
+
+This project was audited, corrected and extended in four stages on 5 November 2026, with an independent recomputation between the third and the fourth. Reports 09 to 12 state the findings. Despite the dated specifications in those stages, no single document had listed the state of the repository, the inputs, the commands and their order, or said which results can be rebuilt and which cannot. To address this gap, this report gives that record and adjudicates the independent check.
+
+\section{Methods}
+\subsection{Inventory}
+\code{ccrcc_analysis/remediation/s4f_manifest.py} walks the working tree and writes the manifest to \code{results/remediation_2026-11-05/s4_manifest/}. It computes the SHA-256 of each source file and each output and figure file, and for each input directory a digest over the sorted lines of relative path and file SHA-256. It parses the command, seed, date and input hashes from every output README, recomputes the hash of every file named in a download receipt and compares it with the receipt, and lists every output directory whose named script was modified after its newest output, using a snapshot of source hashes taken before any edit in stage 4. Nothing outside that directory is written.
+
+\subsection{Verification}
+Four procedures were used. \emph{Replay} reran a script unchanged with its output redirected and compared every column. \emph{Recomputation} rebuilt saved meta-analyses from saved per-site effects and required agreement within $10^{-9}$ or the script stops. \emph{Exact refit} repeated one saved MIL fold with its seed. \emph{Independent check}: another agent wrote its own code from raw inputs, importing nothing from \code{ccrcc_analysis/remediation/}, and listed 27 comparisons and 12 issues (\code{research_review/opus_f_stage23_check.md}, \code{independent_check/comparisons.csv}).
+
+\subsection{Adjudication of the independent check}
+Each issue was verified against the code and the outputs, then fixed, rejected with a reason, or documented. A dated specification, \code{s4_adjudication/SPEC_2026-11-05_S4.md}, was written before any new result and fixes the reading of each post hoc analysis in advance. It changes no threshold of any earlier specification. Where a corrected estimator changes the label of a dated rule, the new label is the result. Superseded values stay in the claims registry with status superseded. Every reported decimal in reports 09 to 13 was compared with the registry by \code{check_report_numbers.py}.
+
+\subsection{Limits on this work}
+No commit, push, branch, stash or reset was made. Existing runs, frozen labels and original outputs were not overwritten. Jobs were capped at 4 workers under about 27 GB of swap, no MIL process ran in stage 4, and new data in stage 4 total under 100 MB. Paths produced by another tool (\code{research_review/publication/}, \code{research_review/internal_audit_archive/}, \code{research_review/manuscript_draft.tex}, \code{tmp/}) and \code{research_review/ccRCC_PT_histology_manuscript.tex} were read and not edited, and their contents are not verified by this report.
+
+\section{Results}
+\subsection{Repository state: nothing is committed}
+The branch is \code{main} at HEAD \code{e9af89c89eceb2eb2af77cbfc9093ff9390deef9} (``Implementation of H\&E Image Pipeline''). Every analysis in reports 09 to 13 runs on the uncommitted working tree: 13 tracked files in \code{ccrcc_analysis/} and \code{run_all.py} are modified, and \code{ccrcc_analysis/remediation/}, \code{ccrcc_analysis/tests/}, \code{research_review/}, \code{results/remediation_2026-11-05/}, \code{results/manuscript_2026-11-05/} and \code{results/hne_pt_morphology/runs/permutation_null_2026-11-05/} are untracked. A checkout of HEAD does not contain these analyses, and it contains the CPTAC linear-scale defect. The last two paths were not written by this role. Git history therefore cannot tie outputs to code, and \code{s4_manifest/code_hashes.csv} does that instead, as a hash of each file at the close of stage 4. READMEs written before stage 4 record input hashes and not code hashes (0 of them have one). \code{common.write_readme} now records the hash of the running script.
+
+Of the output directories with a named script, only \code{hypoxia/c_immune} had a script newer than its last output, by 10.3 minutes. The replay of that script agreed in all 40 of 40 columns with a largest absolute difference of 0.0, with identical labels, so those outputs are tied to it. This comparison covers named scripts and not the library modules they import. \Cref{tab:changed} lists what stage 4 changed.
+
+\begin{table}[tbp]
+\centering\scriptsize
+\caption{\textbf{Source files changed or added in stage 4.} First 16 characters of SHA-256 after the change. Hashes of all source files before and after stage 4: \code{s4_adjudication/code_snapshot_before_stage4.csv}, \code{s4_manifest/code_hashes.csv}.}\label{tab:changed}
+\begin{tabularx}{\linewidth}{Y l l}
+\toprule
+File & State & SHA-256 \\
+\midrule
+\code{ccrcc_analysis/remediation/build_claims.py} & changed & \code{3328cd20a94bf070} \\
+\code{ccrcc_analysis/remediation/common.py} & changed & \code{cf2e9b177b316ee2} \\
+\code{ccrcc_analysis/remediation/meta_re.py} & changed & \code{5fabe1e0b15694ad} \\
+\code{ccrcc_analysis/remediation/s3_common.py} & changed & \code{c3479fb0496c5b6f} \\
+\code{ccrcc_analysis/tests/conftest.py} & changed & \code{d9c8d7533035dab9} \\
+\code{ccrcc_analysis/tests/test_stage3.py} & changed & \code{88e6e27c33ada273} \\
+\code{research_review/figures/scripts/report_10_sites.py} & changed & \code{11bc6dc6cada3afe} \\
+\code{research_review/figures/scripts/report_10_tables.py} & changed & \code{a1e909b3622c6246} \\
+\code{research_review/figures/scripts/report_10_template.tex} & changed & \code{b55fb67cfdeb21c1} \\
+\code{research_review/figures/scripts/report_10_third_cohort.py} & changed & \code{1ff563e933d9d0b7} \\
+\code{research_review/figures/scripts/report_11_tables.py} & changed & \code{9702e5c85d79553f} \\
+\code{research_review/figures/scripts/report_11_template.tex} & changed & \code{0ee70e08efcaffc3} \\
+\code{ccrcc_analysis/remediation/s4_mutation_checks.py} & new & \code{cc216a6c6dcfbc84} \\
+\code{ccrcc_analysis/remediation/s4a_meta_recompute.py} & new & \code{5deda87ed7c7a674} \\
+\code{ccrcc_analysis/remediation/s4b_replay_immune.py} & new & \code{ee5b7e1f83d82286} \\
+\code{ccrcc_analysis/remediation/s4c_gate_calibration.py} & new & \code{6a024d02a3529d1b} \\
+\code{ccrcc_analysis/remediation/s4d_sensitivities.py} & new & \code{2c639f097422edb4} \\
+\code{ccrcc_analysis/remediation/s4e_verdict_qualified.py} & new & \code{25e540923b85cedc} \\
+\code{ccrcc_analysis/remediation/s4f_manifest.py} & new & \code{d002f40c0e228132} \\
+\code{ccrcc_analysis/tests/test_stage4.py} & new & \code{4e102a945d692267} \\
+\code{research_review/figures/scripts/report_13_figures.py} & new & \code{f005d80a3862a7a3} \\
+\code{research_review/figures/scripts/report_13_tables.py} & new & \code{4f247bec09ed31a3} \\
+\code{research_review/figures/scripts/report_13_template.tex} & new & \code{9989881e768e9347} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Environment and versions}
+All stage 1 to 4 analyses ran on one Apple machine with the versions in \cref{tab:env}. The saved image run records the same Python and packages, MIL on CPU with 4 threads (\code{xps_2026-11-04_v1/environment.json}), and its lock check lists no discrepancies. Tiling and embedding ran earlier on a separate machine, an XPS 15, and were not rerun here.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{\textbf{Environment.} One local machine, \code{.venv/bin/python}. Not installed: scanpy, anndata, gseapy, seaborn, metafor, timm, transformers. The full freeze is \code{s4_manifest/environment_freeze.txt}. Source: \code{s4_manifest/environment.json}.}\label{tab:env}
+\begin{tabularx}{\linewidth}{L{6.2cm} Y}
+\toprule
+Component & Version \\
+\midrule
+Python & \code{3.12.14} \\
+Platform & \code{macOS-15.8-arm64-arm-64bit} \\
+Machine & \code{Apple} \code{M3} \code{Pro,} \code{11} \code{cores,} \code{18} \code{GB} \\
+R (cross-check of the third cohort) & \code{4.6.1} \\
+pdfTeX, biber, latexmk & \code{TeX} \code{Live} \code{2026,} \code{biber} \code{2.22,} \code{latexmk} \code{4.87} \\
+numpy & \code{2.2.6} \\
+scipy & \code{1.15.3} \\
+pandas & \code{2.3.3} \\
+scikit-learn & \code{1.9.1} \\
+statsmodels & \code{0.15.0} \\
+lifelines & \code{0.30.0} \\
+h5py & \code{3.16.0} \\
+matplotlib & \code{3.10.9} \\
+torch & \code{2.15.0} \\
+openslide-python & \code{1.4.7} \\
+pytest & \code{9.2.0} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Input datasets and downloads}
+Inputs total 19.419 GB by apparent size (\cref{tab:inputs}). The embeddings came from an archive of 1,275,692,023 bytes whose SHA-256, \code{715acecedd6624d82d6ff7b53ee5ebd5295a7a126959af92925b67742fdbd032}, is recorded in \code{xps_2026-11-04_v1/import_summary.json}. Version numbers were not recorded when the TCGA and CPTAC tables were first obtained, so the hashes are their version. Receipted downloads were all public tables under the 200 MB limit (\cref{tab:downloads}): 48 files in 15 directories, 0.081 GB in total, the largest 53.073 MB, sent with a generic client name and parsed as tables. Separately, \code{d02b_gdc_slides_raw/} holds the response to the GDC biospecimen query, and the coordinator's disclosed earlier probe of those fields was not saved as a data product. No gene list was typed from memory.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.5cm}r>{\raggedleft\arraybackslash}p{0.9cm}>{\raggedright\arraybackslash}p{2.3cm}}
+\caption{\textbf{Input datasets.} Digest: SHA-256 over the sorted lines of relative path and file SHA-256, first 12 characters here; the full value is in \code{s4_manifest/input_inventory.csv}. Size is apparent size; the slide copies are hard-linked between two cache directories, so \code{du} reports about half. Receipted downloads are in \cref{tab:downloads}.}\label{tab:inputs}\\
+\toprule
+Dataset & Version & Source & Files & GB & Digest \\
+\midrule\endfirsthead
+\toprule
+Dataset & Version & Source & Files & GB & Digest \\
+\midrule\endhead
+TCGA-KIRC STAR TPM, clinical matrix, GDC clinical, WXS somatic calls, GENCODE probe map (\code{ccrcc_data/tcga_kirc}) & No release number recorded locally; file hashes define the version & UCSC Xena GDC hub, per PROVENANCE.md & 5 & 0.183 & \code{feef57649481} \\
+CPTAC-3 ccRCC transcriptomics, proteomics, phosphoproteomics, clinical (\code{ccrcc_data/cptac_ccrcc}) & Clark et al. 2019 tables; file hashes define the version & Local tables from earlier project work; source recorded in PROVENANCE.md & 4 & 0.269 & \code{8a3fa657a8f8} \\
+GSE159115 raw matrices and annotations (\code{ccrcc_data/scrna/GSE159115}) & GEO series GSE159115 & NCBI GEO & 19 & 0.242 & \code{e786a9cf966a} \\
+510 Phikon-v2 embedding bags, 1000 tiles by 1024 dimensions (\code{data/embeddings/}) & Extraction on the XPS 15, 2026-11-04; encoder revision not recorded & data/imports archive, SHA-256 in import\_summary.json & 511 & 2.100 & \code{2e87b12ae92e} \\
+Tile coordinates (\code{data/tiles/}) & Same run & data/imports archive & 510 & 0.036 & \code{356ab7d80d6e} \\
+Raw SVS working copies (\code{data/processed/raw_slides_2026-11-05}) & GDC file ids in gdc\_slide\_manifest.csv & NCI GDC, open access & 491 & 15.325 & \code{a098a9925612} \\
+Frozen labels and slide manifest (\code{results/hne_pt_morphology/pt_morphology_labels.csv}) & Frozen at 2026-11-04, not overwritten & This repository & 1 & 0.000 & \code{c4d705b7295f} \\
+GDC slide manifest (\code{results/hne_pt_morphology/gdc_slide_manifest.csv}) & Same run & NCI GDC & 1 & 0.000 & \code{8d01f25471ea} \\
+Saved MIL and ridge predictions and fold assignments (\code{results/hne_pt_morphology/runs/xps_2026-11-04_v1}) & Run xps\_2026-11-04\_v1 & XPS 15 archive, imported 2026-11-05 & 144 & 0.104 & \code{d56a2bd5e25f} \\
+ABSOLUTE master calls and Aran 2015 CPE (\code{data/external/purity}) & Files with provenance JSON & See provenance files beside the tables & 6 & 0.002 & \code{54894613d947} \\
+Renal tissue ResNet-18 checkpoint (\code{data/external/renal_texture_models}) & Receipt JSON beside the file & See the receipt & 2 & 0.046 & \code{a63c7ed4db75} \\
+GrandQC KIRC masks (\code{data/external/grandqc}) & Zenodo record 14041578 & Zenodo & 534 & 1.110 & \code{09613a5cd5c6} \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{4.0cm}rrl}
+\caption{\textbf{Downloads made in this work.} Each directory under \code{data/external/} holds \code{RECEIPT.csv} with the URL, SHA-256, byte count, HTTP status and UTC time of each file; retrievals on the evening of 5 November local time carry a UTC date of 6 November. Verified: files whose SHA-256 matches its receipt when recomputed for this report. Source: \code{s4_manifest/download_receipts.csv}.}\label{tab:downloads}\\
+\toprule
+Directory & Host & Files & Bytes & Verified \\
+\midrule\endfirsthead
+\toprule
+Directory & Host & Files & Bytes & Verified \\
+\midrule\endhead
+\code{a_mexp_2183_2026-11-05} & \code{ftp.ebi.ac.uk} & 1 & 7261766 & 1 of 1 \\
+\code{a_mexp_2183_comments_2026-11-05} & \code{ftp.ebi.ac.uk} & 1 & 5853381 & 1 of 1 \\
+\code{cbioportal_hypoxia_2026-11-05} & \code{www.cbioportal.org} & 15 & 2855112 & 15 of 15 \\
+\code{ccrcc_utokyo_2013_cbioportal_2026-11-05} & \code{www.cbioportal.org} & 3 & 885204 & 3 of 3 \\
+\code{clark2019_supp_2026-11-05} & \code{www.ebi.ac.uk} & 1 & 190 & 1 of 1 \\
+\code{emtab1980_2026-11-05} & \code{ftp.ebi.ac.uk} & 3 & 53136709 & 3 of 3 \\
+\code{enrichr_hallmark_2026-11-05} & \code{maayanlab.cloud} & 1 & 44235 & 1 of 1 \\
+\code{msigdb_cards_2026-11-05} & \code{www.gsea-msigdb.org} & 3 & 286298 & 3 of 3 \\
+\code{primary_texts_2026-11-05} & \code{www.ebi.ac.uk} & 11 & 1272347 & 11 of 11 \\
+\code{sato2013_supp1_2026-11-05} & \code{static-content.springer.com} & 1 & 37487 & 1 of 1 \\
+\code{taylor2018_aneuploidy_2026-11-05} & \code{api.gdc.cancer.gov} & 1 & 1079849 & 1 of 1 \\
+\code{tcga_cdr_2026-11-05} & \code{api.gdc.cancer.gov} & 1 & 2945129 & 1 of 1 \\
+\code{thorsson2018_panimmune_2026-11-05} & \code{api.gdc.cancer.gov} & 3 & 4478118 & 3 of 3 \\
+\code{vuong2026_supp_2026-11-05} & \code{pmc.ncbi.nlm.nih.gov} & 2 & 2114 & 2 of 2 \\
+\code{xena_kirc_gistic_2026-11-05} & \code{tcga-xena-hub.s3.us-east-1.amazonaws.com} & 1 & 565692 & 1 of 1 \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{Analyses, dependencies and run order}
+The run order has 81 steps: 43 in stage 1, 13 in stage 2, 16 in stage 3, 8 in stage 4, and the independent check (\cref{fig:dependency}, \cref{tab:run}). \Cref{tab:hashes} gives the 213 input hashes recorded by 50 READMEs. The order matters in three places. In stage 1 the nephron index precedes the admixture verdict and everything conditioned on it. In stage 3 the specification and the gene sets precede every score, and the verdict is applied last. Amendments were written after the outputs they respond to and before the outputs they govern, and file times agree with that order, although file times cannot show what was read before writing, so that part rests on the statements in the specifications.
+
+Most scripts write to a fixed output directory, so rerunning one in place overwrites its original output. To rebuild anything, work in a copy of the repository, as \cref{sec:rebuild} states.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/report_13/fig_dependency.pdf}
+\caption{\textbf{Dependency graph and run order.} Schematic, with no data plotted beyond step counts. Boxes are groups of inputs, tables, analyses and documents, and arrows mean that the later group reads the earlier one. Step counts come from \code{s4_manifest/run_order.csv}, and the steps themselves are in \cref{tab:run}.}\label{fig:dependency}
+\end{figure}
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{r l >{\raggedright\arraybackslash}p{7.1cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{1.8cm}}
+\caption{\textbf{Run order with command, seed and output directory.} Commands run from the repository root with \code{.venv/bin/python}. Output paths are under \code{results/remediation_2026-11-05/}, except \code{data/external} and the registry \code{research_review/claims_registry.csv}. Seed is as recorded in the output README; several steps also derive per-task seeds from it, as the scripts show. Steps sharing an output directory share its README, whose input hashes are in \cref{tab:hashes}. Source: \code{s4_manifest/run_order.csv}.}\label{tab:run}\\
+\toprule
+\# & Stage & Command & Output & Seed \\
+\midrule\endfirsthead
+\toprule
+\# & Stage & Command & Output & Seed \\
+\midrule\endhead
+1 & 1 & \code{ccrcc_analysis/remediation/d01_leave_self_out.py} & \code{d01_scrna_reference} & 20261105 \\
+2 & 1 & \code{ccrcc_analysis/remediation/d02_sc_tables.py} & \code{d02_scrna_tables} & none (deterministic) \\
+3 & 1 & \code{ccrcc_analysis/remediation/d02a_select_nephron_genes.py} & \code{d02a_nephron_index} & 20261105 \\
+4 & 1 & \code{ccrcc_analysis/remediation/d02a_validate_index.py} & \code{d02a_nephron_index} & 20261105 \\
+5 & 1 & \code{ccrcc_analysis/remediation/d02a_conditional.py} & \code{d02a_nephron_index} & 20261105 \\
+6 & 1 & \code{ccrcc_analysis/remediation/d02c_scrna_pt.py} & \code{d02c_scrna_pt} & 20261105 \\
+7 & 1 & \code{ccrcc_analysis/remediation/d02b_fetch_gdc.py} \code{results/remediation_2026-11-05/d02b_gdc_slides_raw} & \code{d02b_gdc_slides_raw} & none \\
+8 & 1 & \code{ccrcc_analysis/remediation/d02b_slide_records.py} \code{results/remediation_2026-11-05/d02b_gdc_slides_raw/gdc_cases_response.json} & \code{d02b_slide_records} & 20261105 \\
+9 & 1 & \code{ccrcc_analysis/remediation/d02e_nnls.py} & \code{d02e_nnls} & none (deterministic) \\
+10 & 1 & \code{-m} \code{hne_pipeline.automated_renal_audit} \code{--checkpoint} \code{data/external/renal_texture_models/resnet18_tissue_classification.pth} \code{--output} \code{results/remediation_2026-11-05/d02f_ctm_audit/run} \code{--device} \code{cpu} \code{--batch-size} \code{32} & \code{d02f_ctm_audit} & none \\
+11 & 1 & \code{ccrcc_analysis/remediation/d02f_ctm_summary.py} & \code{d02f_ctm_audit} & none \\
+12 & 1 & \code{ccrcc_analysis/remediation/d02_decision.py} & \code{d02_verdict} & 20261105 \\
+13 & 1 & \code{ccrcc_analysis/remediation/d04_h2_nested.py} & \code{d04_h2_nested} & 20261105 \\
+14 & 1 & \code{ccrcc_analysis/remediation/d04_site_cluster_dc.py} & \code{d04_h2_nested} & 20261105 \\
+15 & 1 & \code{ccrcc_analysis/remediation/d10_unconditional_h2.py} \code{--workers} \code{3} & \code{d04_h2_nested} & 20261105 \\
+16 & 1 & \code{ccrcc_analysis/remediation/d02_index_sensitivity.py} & \code{d02_verdict} & 20261105 \\
+17 & 1 & \code{ccrcc_analysis/remediation/d02_flag_summary.py} & \code{d02_verdict} & 20261105 \\
+18 & 1 & \code{ccrcc_analysis/remediation/d07_cptac.py} & \code{d07_cptac} & 20261105 \\
+19 & 1 & \code{ccrcc_analysis/module_axes.py} \code{--output-dir} \code{results/remediation_2026-11-05/d15_module_axes} & \code{d15_module_axes} & none (deterministic) \\
+20 & 1 & \code{ccrcc_analysis/cptac_external.py} \code{--output-dir} \code{results/remediation_2026-11-05/d30_rerun/cptac_external} & \code{d30_rerun} & none (deterministic) \\
+21 & 1 & \code{ccrcc_analysis/therapeutic_axes.py} \code{--output-dir} \code{results/remediation_2026-11-05/d30_rerun/therapeutic_axes} & \code{d30_rerun} & none (deterministic) \\
+22 & 1 & \code{ccrcc_analysis/published_signature_alignment.py} \code{--output-dir} \code{results/remediation_2026-11-05/d30_rerun/published_alignment} & \code{d30_rerun} & none (deterministic) \\
+23 & 1 & \code{ccrcc_analysis/pt_state_classifier.py} \code{--output-dir} \code{results/remediation_2026-11-05/d17_regenerated/pt_state} & \code{d17_regenerated} & per task, see script \\
+24 & 1 & \code{ccrcc_analysis/classifier_states.py} \code{tcga} \code{results/remediation_2026-11-05/d17_regenerated/classifier_states} & \code{d17_regenerated} & per task, see script \\
+25 & 1 & \code{ccrcc_analysis/classifier_states.py} \code{cptac} \code{results/remediation_2026-11-05/d17_regenerated/classifier_states} & \code{d17_regenerated} & per task, see script \\
+26 & 1 & \code{ccrcc_analysis/scrna_patient_level.py} \code{--output-dir} \code{results/remediation_2026-11-05/d01_scrna_reference/rerun_patched_code} & \code{d01_scrna_reference} & 20261105 \\
+27 & 1 & \code{ccrcc_analysis/scrna_panel_split.py} \code{--output-dir} \code{results/remediation_2026-11-05/d01_scrna_reference/rerun_patched_code} & \code{d01_scrna_reference} & 20261105 \\
+28 & 1 & \code{ccrcc_analysis/remediation/d09_d11_ridge.py} \code{--workers} \code{4} & \code{d09_d11_ridge} & 20261105 \\
+29 & 1 & \code{ccrcc_analysis/remediation/mil_refits.py} \code{--threads} \code{4} & \code{d09_d11_mil_refits} & per task, see script \\
+30 & 1 & \code{ccrcc_analysis/remediation/mil_summary.py} & \code{d09_d11_mil_refits} & per task, see script \\
+31 & 1 & \code{ccrcc_analysis/remediation/d12_coupling.py} & \code{d12_coupling} & 20261105 \\
+32 & 1 & \code{ccrcc_analysis/remediation/d14_pt_definitions.py} & \code{d14_pt_definitions} & 20261105 \\
+33 & 1 & \code{ccrcc_analysis/remediation/d14_random_sets.py} & \code{d14_pt_definitions} & 20261105 \\
+34 & 1 & \code{ccrcc_analysis/remediation/d18_buttner.py} & \code{d18_buttner} & 20261105 \\
+35 & 1 & \code{ccrcc_analysis/remediation/d19_d20_d16.py} & \code{d19_module_coordination} & 20261105 \\
+36 & 1 & \code{ccrcc_analysis/remediation/d08_network.py} & \code{d08_network} & 20261105 \\
+37 & 1 & \code{ccrcc_analysis/remediation/misc_verification.py} & \code{misc_verification} & 20261105 \\
+38 & 1 & \code{ccrcc_analysis/remediation/d23_manifest.py} & \code{d23_run_manifest} & none \\
+39 & 1 & \code{ccrcc_analysis/remediation/d22_mutation_checks.py} & \code{d22_tests} & tests use fixed seeds \\
+40 & 1 & \code{ccrcc_analysis/analyze_contrast.py} \code{(grade,stage,concordant,tumor_normal)} \code{--output-dir} \code{results/remediation_2026-11-05/d08_network/contrasts_rerun_head} & \code{d08_network} & 20261105 \\
+41 & 1 & \code{ccrcc_analysis/remediation/write_rerun_readmes.py} & \code{d30_rerun} & none (deterministic) \\
+42 & 1 & \code{ccrcc_analysis/remediation/build_claims.py} & \code{registry} &  \\
+43 & 1 & \code{ccrcc_analysis/remediation/check_report_numbers.py} \code{research_review/09_statistical_remediation.tex} & \code{standard} \code{output} &  \\
+44 & 2 & \code{ccrcc_analysis/remediation/fetch_public_table.py,} \code{one} \code{call} \code{per} \code{receipt} \code{row} & \code{data/external} &  \\
+45 & 2 & \code{ccrcc_analysis/remediation/s2_triage.py} & \code{s2_triage} & none (deterministic) \\
+46 & 2 & \code{ccrcc_analysis/remediation/s2a_third_cohort.py} & \code{s2a_third_cohort} & 20261105 \\
+47 & 2 & \code{Rscript} \code{ccrcc_analysis/remediation/s2a_r_crosscheck.R} & \code{s2a_third_cohort} & 20261105 \\
+48 & 2 & \code{ccrcc_analysis/remediation/s2b_site_heterogeneity.py} & \code{s2b_site_heterogeneity} & 20261105 \\
+49 & 2 & \code{ccrcc_analysis/remediation/s2b_post_hoc.py} & \code{s2b_site_heterogeneity} & 20261105 \\
+50 & 2 & \code{ccrcc_analysis/remediation/s2c_module_axes.py} & \code{s2c_module_axes} & 20261105 \\
+51 & 2 & \code{ccrcc_analysis/remediation/s2d_flag_swap.py} & \code{s2d_flag_swap} & 20261105 \\
+52 & 2 & \code{ccrcc_analysis/remediation/s2e_extra.py} & \code{s2e_extra} & 20261105 \\
+53 & 2 & \code{ccrcc_analysis/remediation/s2f_slide_texture.py} \code{--device} \code{mps,} \code{needs} \code{/Volumes/DATA} & \code{s2f_slide_texture} & 20261105 \\
+54 & 2 & \code{ccrcc_analysis/remediation/s2f_analysis.py} & \code{s2f_slide_texture} & 20261105 \\
+55 & 2 & \code{ccrcc_analysis/remediation/s2_mutation_checks.py} & \code{s2_tests} & tests use fixed seeds \\
+56 & 2 & \code{ccrcc_analysis/remediation/build_claims.py} & \code{registry} &  \\
+57 & 3 & \code{ccrcc_analysis/remediation/s3_gene_sets.py} & \code{hypoxia} & 20261105 \\
+58 & 3 & \code{ccrcc_analysis/remediation/s3_fetch_cbio.py} & \code{data/external} &  \\
+59 & 3 & \code{ccrcc_analysis/remediation/s3a_axes.py} & \code{hypoxia/a_axes} & 20261105 \\
+60 & 3 & \code{ccrcc_analysis/remediation/s3b_immune.py} & \code{hypoxia/c_immune} & 20261105 \\
+61 & 3 & \code{ccrcc_analysis/remediation/s3c_morphology.py} & \code{hypoxia/d_morphology} & 20261105 \\
+62 & 3 & \code{ccrcc_analysis/remediation/s3d_pseudohypoxia.py} & \code{hypoxia/e_pseudohypoxia} & 20261105 \\
+63 & 3 & \code{ccrcc_analysis/remediation/s3e_survival.py} \code{--workers} \code{4} & \code{hypoxia/g_survival} & 20261105 \\
+64 & 3 & \code{ccrcc_analysis/remediation/s3f_flag_labels.py} & \code{hypoxia/f_flag_labels} & 20261105 \\
+65 & 3 & \code{ccrcc_analysis/remediation/s3p_post_hoc.py} & \code{hypoxia/p_post_hoc} & 20261105 \\
+66 & 3 & \code{ccrcc_analysis/remediation/s3q_post_hoc2.py} & \code{hypoxia/p_post_hoc} & 20261105 \\
+67 & 3 & \code{ccrcc_analysis/remediation/s3h_tile_clusters.py} & \code{hypoxia/h_tile_clusters} & 20261105 \\
+68 & 3 & \code{ccrcc_analysis/remediation/s3_crosscheck.py} & \code{hypoxia} & 20261105 \\
+69 & 3 & \code{ccrcc_analysis/remediation/s3_power_plan.py} & \code{hypoxia} & 20261105 \\
+70 & 3 & \code{ccrcc_analysis/remediation/s3g_decide.py} & \code{hypoxia} & 20261105 \\
+71 & 3 & \code{ccrcc_analysis/remediation/s3_mutation_checks.py} & \code{hypoxia/tests} & tests use fixed seeds \\
+72 & 3 & \code{ccrcc_analysis/remediation/build_claims.py} & \code{registry} &  \\
+73 & check & \code{results/remediation_2026-11-05/independent_check/code/,} \code{scripts} \code{ic_*.py} & \code{independent_check} &  \\
+74 & 4 & \code{ccrcc_analysis/remediation/s4a_meta_recompute.py} & \code{s4_adjudication} & 20261105 \\
+75 & 4 & \code{ccrcc_analysis/remediation/s4b_replay_immune.py} & \code{s4_adjudication/c_immune_replay} & 20261105 \\
+76 & 4 & \code{ccrcc_analysis/remediation/s4d_sensitivities.py} & \code{s4_adjudication} & 20261105 \\
+77 & 4 & \code{ccrcc_analysis/remediation/s4c_gate_calibration.py} \code{--workers} \code{4} & \code{s4_adjudication/p11_gate_calibration} & 20261105 \\
+78 & 4 & \code{ccrcc_analysis/remediation/s4e_verdict_qualified.py} & \code{s4_adjudication} & 20261105 \\
+79 & 4 & \code{ccrcc_analysis/remediation/s4_mutation_checks.py} & \code{s4_adjudication/tests} & tests use fixed seeds \\
+80 & 4 & \code{ccrcc_analysis/remediation/s4f_manifest.py} & \code{s4_manifest} &  \\
+81 & 4 & \code{ccrcc_analysis/remediation/build_claims.py} & \code{registry} &  \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\begingroup\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{8.7cm}l}
+\caption{\textbf{Input hashes per output directory, as recorded by each README at run time.} First 16 characters of SHA-256; full values in \code{s4_manifest/analysis_inputs.csv}. Directory entries are listed in \cref{tab:inputs}.}\label{tab:hashes}\\
+\toprule
+Output directory & Input & SHA-256 \\
+\midrule\endfirsthead
+\toprule
+Output directory & Input & SHA-256 \\
+\midrule\endhead
+\code{d01_scrna_reference} & \code{ccrcc_analysis/artifacts/scrna_panel.npz} & \code{2360f61d85437942} \\
+\code{d01_scrna_reference} & \code{ccrcc_analysis/artifacts/scrna_patient_level_genes.csv} & \code{d43018d558f1bd7f} \\
+\code{d02_scrna_tables} & \code{ccrcc_data/scrna/GSE159115/GSE159115_normal_anno.csv.gz} & \code{09f5d35478503c5c} \\
+\code{d02_scrna_tables} & \code{ccrcc_data/scrna/GSE159115/GSE159115_ccRCC_anno.csv.gz} & \code{98a60cc1be5631f3} \\
+\code{d02_scrna_tables} & \code{ccrcc_data/scrna/GSE159115/GSE159115_RAW.tar} & \code{4908b0e046fc2a06} \\
+\code{d02_verdict} & \code{results/remediation_2026-11-05/d02a_nephron_index/d02a_conditional_results.csv} & \code{14b980091b764968} \\
+\code{d02_verdict} & \code{results/remediation_2026-11-05/d02a_nephron_index/index_gates.csv} & \code{1db8136556704b94} \\
+\code{d02_verdict} & \code{results/remediation_2026-11-05/d02c_scrna_pt/pt_gene_summary.csv} & \code{db95c94899257f3b} \\
+\code{d02a_nephron_index} & \code{results/remediation_2026-11-05/d02a_nephron_index/frozen_nephron_genes.json} & \code{3bd106cae29be42b} \\
+\code{d02a_nephron_index} & \code{results/remediation_2026-11-05/d02a_nephron_index/SPEC_2026-11-05_D02.md} & \code{ee816f9c463b5a35} \\
+\code{d02a_nephron_index} & \code{results/remediation_2026-11-05/d02a_nephron_index/AMENDMENT_2026-11-05_D02.md} & \code{2a713ec8131d43fa} \\
+\code{d02a_nephron_index} & \code{results/remediation_2026-11-05/d02_scrna_tables/pseudobulk_cp10k.npz} & \code{399d44dafff240b3} \\
+\code{d02a_nephron_index} & \code{ccrcc_analysis/artifacts/samples.csv} & \code{71df92896995971e} \\
+\code{d02a_nephron_index} & \code{ccrcc_analysis/artifacts/survival_full_table.csv} & \code{a31106d49cfc6c3e} \\
+\code{d02a_nephron_index} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/oof_abmil.csv} & \code{0e16abae653676bd} \\
+\code{d02a_nephron_index} & \code{results/hne_pt_morphology/pt_morphology_labels.csv} & \code{c4d705b7295fa170} \\
+\code{d02a_nephron_index} & \code{ccrcc_data/cptac_ccrcc/transcriptomics.csv} & \code{aa4ddbb08a40ef69} \\
+\code{d02a_nephron_index} & \code{ccrcc_data/cptac_ccrcc/clinical.csv} & \code{461396070aba05f6} \\
+\code{d02b_gdc_slides_raw} & \code{results/remediation_2026-11-05/d02b_gdc_slides_raw/gdc_cases_response.json} & \code{8bed4ab61437a2e2} \\
+\code{d02b_gdc_slides_raw} & \code{results/remediation_2026-11-05/d02b_gdc_slides_raw/gdc_query_receipt.json} & \code{01a23d4c5c30e657} \\
+\code{d02b_slide_records} & \code{results/remediation_2026-11-05/d02b_gdc_slides_raw/gdc_cases_response.json} & \code{8bed4ab61437a2e2} \\
+\code{d02b_slide_records} & \code{results/remediation_2026-11-05/d02a_nephron_index/tumor_table_TCGA.csv} & \code{15a9c9481a8e1163} \\
+\code{d02b_slide_records} & \code{ccrcc_analysis/artifacts/samples.csv} & \code{71df92896995971e} \\
+\code{d02c_scrna_pt} & \code{results/remediation_2026-11-05/d02_scrna_tables/pseudobulk_cp10k.npz} & \code{399d44dafff240b3} \\
+\code{d02c_scrna_pt} & \code{results/remediation_2026-11-05/d02_scrna_tables/pseudobulk_meta.csv} & \code{c06dd5094dd2a8bd} \\
+\code{d02e_nnls} & \code{results/remediation_2026-11-05/d02_scrna_tables/pseudobulk_cp10k.npz} & \code{399d44dafff240b3} \\
+\code{d02e_nnls} & \code{results/remediation_2026-11-05/d02_scrna_tables/pseudobulk_meta.csv} & \code{c06dd5094dd2a8bd} \\
+\code{d02f_ctm_audit} & \code{data/external/renal_texture_models/resnet18_tissue_classification.pth} & \code{9ceb694d4b053300} \\
+\code{d02f_ctm_audit} & \code{results/remediation_2026-11-05/d02f_ctm_audit/run/slide_summary.csv} & \code{12b18f927b1a3777} \\
+\code{d04_h2_nested} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/oof_abmil.csv} & \code{0e16abae653676bd} \\
+\code{d04_h2_nested} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/oof_ridge.csv} & \code{1eba32eae760b708} \\
+\code{d04_h2_nested} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/cv_assignments.csv} & \code{84608488ad42d03e} \\
+\code{d04_h2_nested} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/input_audit/mean_embeddings.npz} & \code{8fe981a397a764b2} \\
+\code{d04_h2_nested} & \code{results/remediation_2026-11-05/d02b_slide_records/patient_slide_table.csv} & \code{53ae31f7f49dc929} \\
+\code{d07_cptac} & \code{ccrcc_data/cptac_ccrcc/transcriptomics.csv} & \code{aa4ddbb08a40ef69} \\
+\code{d07_cptac} & \code{ccrcc_data/cptac_ccrcc/proteomics.csv} & \code{4c28d674c072126b} \\
+\code{d07_cptac} & \code{ccrcc_data/cptac_ccrcc/clinical.csv} & \code{461396070aba05f6} \\
+\code{d07_cptac} & \code{results/remediation_2026-11-05/d02a_nephron_index/tumor_table_CPTAC.csv} & \code{c490a7e8373c7353} \\
+\code{d08_network} & \code{ccrcc_analysis/artifacts/results_grade.csv} & \code{daab1c41af23834e} \\
+\code{d08_network} & \code{ccrcc_analysis/artifacts/results_stage.csv} & \code{2102946cc433d827} \\
+\code{d08_network} & \code{ccrcc_analysis/artifacts/results_concordant.csv} & \code{97706bcf55f739c8} \\
+\code{d08_network} & \code{ccrcc_analysis/artifacts/results_tumor_normal.csv} & \code{7e9fb0147ba53f68} \\
+\code{d08_network} & \code{ccrcc_analysis/artifacts/silent_shifters_aggressiveness.csv} & \code{7a887f084df245a7} \\
+\code{d08_network} & \code{ccrcc_analysis/artifacts/panel.npz} & \code{049b3b5ccccd4e44} \\
+\code{d08_network} & \code{results/remediation_2026-11-05/d02_scrna_tables/pseudobulk_cp10k.npz} & \code{399d44dafff240b3} \\
+\code{d08_network} & \code{results/remediation_2026-11-05/d02_scrna_tables/pseudobulk_meta.csv} & \code{c06dd5094dd2a8bd} \\
+\code{d09_d11_mil_refits} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/provenance/executed_train_mil.py} & \code{d9120f0b7cf1e3ee} \\
+\code{d09_d11_mil_refits} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/cv_assignments.csv} & \code{84608488ad42d03e} \\
+\code{d09_d11_mil_refits} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/fold_predictions_abmil.csv} & \code{d8b25584022dff7e} \\
+\code{d09_d11_mil_refits} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/oof_abmil.csv} & \code{0e16abae653676bd} \\
+\code{d09_d11_ridge} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/input_audit/mean_embeddings.npz} & \code{8fe981a397a764b2} \\
+\code{d09_d11_ridge} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/cv_assignments.csv} & \code{84608488ad42d03e} \\
+\code{d09_d11_ridge} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/oof_ridge.csv} & \code{1eba32eae760b708} \\
+\code{d12_coupling} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/input_audit/mean_embeddings.npz} & \code{8fe981a397a764b2} \\
+\code{d12_coupling} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/cv_assignments.csv} & \code{84608488ad42d03e} \\
+\code{d12_coupling} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/oof_abmil-multi.csv} & \code{ba67cf68063ef360} \\
+\code{d12_coupling} & \code{results/hne_pt_morphology/pt_morphology_labels.csv} & \code{c4d705b7295fa170} \\
+\code{d14_pt_definitions} & \code{results/remediation_2026-11-05/d14_pt_definitions/raw_enrichr/PanglaoDB_Augmented_2021.txt} & \code{aa104e6a0c2b826f} \\
+\code{d14_pt_definitions} & \code{results/remediation_2026-11-05/d14_pt_definitions/raw_enrichr/Azimuth_Cell_Types_2021.txt} & \code{d7651132c3551bdf} \\
+\code{d14_pt_definitions} & \code{results/remediation_2026-11-05/d02_scrna_tables/pseudobulk_cp10k.npz} & \code{399d44dafff240b3} \\
+\code{d14_pt_definitions} & \code{results/remediation_2026-11-05/d02_scrna_tables/pseudobulk_meta.csv} & \code{c06dd5094dd2a8bd} \\
+\code{d14_pt_definitions} & \code{ccrcc_analysis/artifacts/survival_full_table.csv} & \code{a31106d49cfc6c3e} \\
+\code{d15_module_axes} & \code{ccrcc_analysis/artifacts/tcga_module_expr.csv} & \code{90b3854d374a1558} \\
+\code{d15_module_axes} & \code{ccrcc_analysis/artifacts/survival_table.csv} & \code{cad8fc8e9d21666c} \\
+\code{d15_module_axes} & \code{ccrcc_analysis/module_axes.py} & \code{c7d5cc7bd24054b5} \\
+\code{d16_two_axis} & \code{ccrcc_analysis/artifacts/survival_full_table.csv} & \code{a31106d49cfc6c3e} \\
+\code{d16_two_axis} & \code{results/hne_pt_morphology/pt_morphology_labels.csv} & \code{c4d705b7295fa170} \\
+\code{d17_regenerated} & \code{ccrcc_analysis/artifacts/tcga_module_expr.csv} & \code{90b3854d374a1558} \\
+\code{d17_regenerated} & \code{ccrcc_analysis/artifacts/survival_table.csv} & \code{cad8fc8e9d21666c} \\
+\code{d17_regenerated} & \code{ccrcc_data/cptac_ccrcc/transcriptomics.csv} & \code{aa4ddbb08a40ef69} \\
+\code{d18_buttner} & \code{ccrcc_analysis/artifacts/buttner_score.csv} & \code{106e6e18b5df8cf3} \\
+\code{d18_buttner} & \code{ccrcc_analysis/artifacts/survival_full_table.csv} & \code{a31106d49cfc6c3e} \\
+\code{d18_buttner} & \code{ccrcc_data/tcga_kirc/TCGA-KIRC.star_tpm.tsv.gz} & \code{70ab9bb0faa27cc7} \\
+\code{d19_module_coordination} & \code{ccrcc_data/scrna/GSE159115/GSE159115_RAW.tar} & \code{4908b0e046fc2a06} \\
+\code{d19_module_coordination} & \code{ccrcc_analysis/artifacts/scrna_panel.npz} & \code{2360f61d85437942} \\
+\code{d20_purity_models} & \code{ccrcc_analysis/artifacts/survival_full_table.csv} & \code{a31106d49cfc6c3e} \\
+\code{d20_purity_models} & \code{results/hne_pt_morphology/pt_morphology_labels.csv} & \code{c4d705b7295fa170} \\
+\code{d22_tests} & \code{ccrcc_analysis/tests/test_remediation.py} & \code{306cad7c8f5fbccf} \\
+\code{d22_tests} & \code{ccrcc_analysis/tests/conftest.py} & \code{4dcf614f5432ad09} \\
+\code{d23_run_manifest} & \code{run_all.py} & \code{5bb45143d878f67f} \\
+\code{d30_rerun} & \code{ccrcc_data/cptac_ccrcc/transcriptomics.csv} & \code{aa4ddbb08a40ef69} \\
+\code{d30_rerun} & \code{ccrcc_data/cptac_ccrcc/proteomics.csv} & \code{4c28d674c072126b} \\
+\code{d30_rerun} & \code{ccrcc_data/cptac_ccrcc/clinical.csv} & \code{461396070aba05f6} \\
+\code{d30_rerun} & \code{ccrcc_analysis/cptac_io.py} & \code{71355c44023009fe} \\
+\code{hypoxia} & \code{results/remediation_2026-11-05/hypoxia/SPEC_2026-11-05_S3.md} & \code{4f318f0f25d9ecc5} \\
+\code{hypoxia} & \code{results/remediation_2026-11-05/hypoxia/gene_sets.json} & \code{9cb496fe0f97b91b} \\
+\code{hypoxia} & \code{results/remediation_2026-11-05/hypoxia/AMENDMENT_2026-11-05_S3_post_hoc.md} & \code{34b96d1d6cabdf7f} \\
+\code{hypoxia/a_axes} & \code{results/remediation_2026-11-05/hypoxia/SPEC_2026-11-05_S3.md} & \code{4f318f0f25d9ecc5} \\
+\code{hypoxia/a_axes} & \code{results/remediation_2026-11-05/hypoxia/gene_sets.json} & \code{9cb496fe0f97b91b} \\
+\code{hypoxia/a_axes} & \code{ccrcc_analysis/artifacts/survival_full_table.csv} & \code{a31106d49cfc6c3e} \\
+\code{hypoxia/a_axes} & \code{results/remediation_2026-11-05/d02a_nephron_index/tumor_table_TCGA.csv} & \code{86814429672c3444} \\
+\code{hypoxia/a_axes} & \code{results/remediation_2026-11-05/d02a_nephron_index/tumor_table_CPTAC.csv} & \code{c490a7e8373c7353} \\
+\code{hypoxia/a_axes} & \code{results/remediation_2026-11-05/s2a_third_cohort/emtab1980_patient_table.csv} & \code{7784013df5ea6845} \\
+\code{hypoxia/c_immune} & \code{results/remediation_2026-11-05/hypoxia/SPEC_2026-11-05_S3.md} & \code{4f318f0f25d9ecc5} \\
+\code{hypoxia/c_immune} & \code{results/remediation_2026-11-05/hypoxia/gene_sets.json} & \code{9cb496fe0f97b91b} \\
+\code{hypoxia/c_immune} & \code{ccrcc_analysis/artifacts/survival_full_table.csv} & \code{a31106d49cfc6c3e} \\
+\code{hypoxia/c_immune} & \code{data/external/thorsson2018_panimmune_2026-11-05/TCGA_all_leuk_estimate.masked.20170107.tsv} & \code{5a8268caedbf8dc9} \\
+\code{hypoxia/c_immune} & \code{data/external/thorsson2018_panimmune_2026-11-05/TCGA.Kallisto.fullIDs.cibersort.relative.tsv} & \code{8bf3d2cb511d272e} \\
+\code{hypoxia/d_morphology} & \code{results/remediation_2026-11-05/hypoxia/SPEC_2026-11-05_S3.md} & \code{4f318f0f25d9ecc5} \\
+\code{hypoxia/d_morphology} & \code{results/remediation_2026-11-05/hypoxia/gene_sets.json} & \code{9cb496fe0f97b91b} \\
+\code{hypoxia/d_morphology} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/input_audit/mean_embeddings.npz} & \code{8fe981a397a764b2} \\
+\code{hypoxia/d_morphology} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/cv_assignments.csv} & \code{84608488ad42d03e} \\
+\code{hypoxia/d_morphology} & \code{ccrcc_analysis/artifacts/survival_full_table.csv} & \code{a31106d49cfc6c3e} \\
+\code{hypoxia/e_pseudohypoxia} & \code{results/remediation_2026-11-05/hypoxia/SPEC_2026-11-05_S3.md} & \code{4f318f0f25d9ecc5} \\
+\code{hypoxia/e_pseudohypoxia} & \code{results/remediation_2026-11-05/hypoxia/gene_sets.json} & \code{9cb496fe0f97b91b} \\
+\code{hypoxia/e_pseudohypoxia} & \code{ccrcc_data/tcga_kirc/TCGA-KIRC.somaticmutation_wxs.tsv.gz} & \code{1601b654c216baea} \\
+\code{hypoxia/e_pseudohypoxia} & \code{data/external/taylor2018_aneuploidy_2026-11-05/PANCAN_ArmCallsAndAneuploidyScore_092817.txt} & \code{c8a7f3dd059a5dc3} \\
+\code{hypoxia/e_pseudohypoxia} & \code{data/external/xena_kirc_gistic_2026-11-05/TCGA.KIRC.Gistic2_all_thresholded.by_genes.gz} & \code{a46c024d9d63d9cd} \\
+\code{hypoxia/e_pseudohypoxia} & \code{data/external/cbioportal_hypoxia_2026-11-05/cptac_mutations.json} & \code{96a9600def876c5a} \\
+\code{hypoxia/e_pseudohypoxia} & \code{data/external/cbioportal_hypoxia_2026-11-05/cptac_cna.json} & \code{3918842c1390cbbb} \\
+\code{hypoxia/e_pseudohypoxia} & \code{data/external/cbioportal_hypoxia_2026-11-05/utokyo_mutations.json} & \code{351b097740588485} \\
+\code{hypoxia/e_pseudohypoxia} & \code{results/remediation_2026-11-05/d02b_slide_records/patient_slide_table.csv} & \code{53ae31f7f49dc929} \\
+\code{hypoxia/e_pseudohypoxia} & \code{ccrcc_data/cptac_ccrcc/proteomics.csv} & \code{4c28d674c072126b} \\
+\code{hypoxia/e_pseudohypoxia} & \code{ccrcc_data/cptac_ccrcc/clinical.csv} & \code{461396070aba05f6} \\
+\code{hypoxia/f_flag_labels} & \code{results/remediation_2026-11-05/hypoxia/SPEC_2026-11-05_S3.md} & \code{4f318f0f25d9ecc5} \\
+\code{hypoxia/f_flag_labels} & \code{results/remediation_2026-11-05/hypoxia/gene_sets.json} & \code{9cb496fe0f97b91b} \\
+\code{hypoxia/f_flag_labels} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/input_audit/mean_embeddings.npz} & \code{8fe981a397a764b2} \\
+\code{hypoxia/f_flag_labels} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/cv_assignments.csv} & \code{84608488ad42d03e} \\
+\code{hypoxia/f_flag_labels} & \code{ccrcc_analysis/artifacts/survival_full_table.csv} & \code{a31106d49cfc6c3e} \\
+\code{hypoxia/g_survival} & \code{results/remediation_2026-11-05/hypoxia/SPEC_2026-11-05_S3.md} & \code{4f318f0f25d9ecc5} \\
+\code{hypoxia/g_survival} & \code{results/remediation_2026-11-05/hypoxia/gene_sets.json} & \code{9cb496fe0f97b91b} \\
+\code{hypoxia/g_survival} & \code{ccrcc_analysis/artifacts/survival_full_table.csv} & \code{a31106d49cfc6c3e} \\
+\code{hypoxia/g_survival} & \code{ccrcc_analysis/artifacts/samples.csv} & \code{71df92896995971e} \\
+\code{hypoxia/g_survival} & \code{results/remediation_2026-11-05/s2a_third_cohort/emtab1980_patient_table.csv} & \code{7784013df5ea6845} \\
+\code{hypoxia/h_tile_clusters} & \code{results/remediation_2026-11-05/hypoxia/SPEC_2026-11-05_S3.md} & \code{4f318f0f25d9ecc5} \\
+\code{hypoxia/h_tile_clusters} & \code{results/remediation_2026-11-05/hypoxia/gene_sets.json} & \code{9cb496fe0f97b91b} \\
+\code{hypoxia/h_tile_clusters} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/cv_assignments.csv} & \code{84608488ad42d03e} \\
+\code{hypoxia/p_post_hoc} & \code{results/remediation_2026-11-05/hypoxia/AMENDMENT_2026-11-05_S3_post_hoc.md} & \code{34b96d1d6cabdf7f} \\
+\code{hypoxia/p_post_hoc} & \code{results/remediation_2026-11-05/hypoxia/SPEC_2026-11-05_S3.md} & \code{4f318f0f25d9ecc5} \\
+\code{hypoxia/p_post_hoc} & \code{results/remediation_2026-11-05/hypoxia/gene_sets.json} & \code{9cb496fe0f97b91b} \\
+\code{hypoxia/p_post_hoc} & \code{data/external/enrichr_hallmark_2026-11-05/MSigDB_Hallmark_2020.txt} & \code{4275592957a15876} \\
+\code{hypoxia/p_post_hoc} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/input_audit/mean_embeddings.npz} & \code{8fe981a397a764b2} \\
+\code{hypoxia/p_post_hoc} & \code{results/remediation_2026-11-05/d02_scrna_tables/pseudobulk_cp10k.npz} & \code{399d44dafff240b3} \\
+\code{hypoxia/tests} & \code{ccrcc_analysis/tests/test_stage3.py} & \code{c858a884d0ada774} \\
+\code{misc_verification} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/input_audit/embedding_audit.json} & \code{42d8b4b7cca381b5} \\
+\code{misc_verification} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/input_audit/mean_embeddings.npz} & \code{8fe981a397a764b2} \\
+\code{misc_verification} & \code{data/embeddings/embedding_log.tsv} & \code{270d204ac4114237} \\
+\code{misc_verification} & \code{ccrcc_analysis/artifacts/panel.npz} & \code{049b3b5ccccd4e44} \\
+\code{s2_tests} & \code{ccrcc_analysis/tests/test_stage2.py} & \code{d49205bbd9c3a4ac} \\
+\code{s2_triage} & \code{research_review/02_analysis_inventory.md} & \code{af80ae5d435050f1} \\
+\code{s2_triage} & \code{RESEARCH_EXTENSIONS.md} & \code{bf7957f78fc8a8c6} \\
+\code{s2a_third_cohort} & \code{data/external/emtab1980_2026-11-05/ccRCC_exp_log_quantile_normalized.txt} & \code{fc55279b2f8210e4} \\
+\code{s2a_third_cohort} & \code{data/external/a_mexp_2183_comments_2026-11-05/A-MEXP-2183_comments.txt} & \code{53ebeec0067aa1ba} \\
+\code{s2a_third_cohort} & \code{data/external/a_mexp_2183_2026-11-05/A-MEXP-2183.adf.txt} & \code{d1e490431494ea07} \\
+\code{s2a_third_cohort} & \code{data/external/ccrcc_utokyo_2013_cbioportal_2026-11-05/clinical_patient.json} & \code{989ec11a931be70d} \\
+\code{s2a_third_cohort} & \code{data/external/ccrcc_utokyo_2013_cbioportal_2026-11-05/clinical_sample.json} & \code{3ff58da59b5901d2} \\
+\code{s2a_third_cohort} & \code{data/external/sato2013_supp1_2026-11-05/sato2013_supplementary_table1.xlsx} & \code{95e2acd59821b08f} \\
+\code{s2a_third_cohort} & \code{results/remediation_2026-11-05/d14_pt_definitions/raw_enrichr/PanglaoDB_Augmented_2021.txt} & \code{aa104e6a0c2b826f} \\
+\code{s2a_third_cohort} & \code{ccrcc_analysis/artifacts/survival_full_table.csv} & \code{a31106d49cfc6c3e} \\
+\code{s2a_third_cohort} & \code{ccrcc_data/cptac_ccrcc/clinical.csv} & \code{461396070aba05f6} \\
+\code{s2a_third_cohort} & \code{results/remediation_2026-11-05/s2a_third_cohort/SPEC_2026-11-05_S2A.md} & \code{2efacb550398fc98} \\
+\code{s2b_site_heterogeneity} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/oof_abmil.csv} & \code{0e16abae653676bd} \\
+\code{s2b_site_heterogeneity} & \code{results/remediation_2026-11-05/d09_d11_ridge/fast_ridge_oof.csv} & \code{8f744de4394e8364} \\
+\code{s2b_site_heterogeneity} & \code{results/remediation_2026-11-05/d09_d11_ridge/leave_one_site_out.csv} & \code{b7a7103e92566efe} \\
+\code{s2b_site_heterogeneity} & \code{results/remediation_2026-11-05/d09_d11_mil_refits/leave_one_site_out_mil.csv} & \code{6af36ce251800d57} \\
+\code{s2b_site_heterogeneity} & \code{ccrcc_analysis/artifacts/survival_full_table.csv} & \code{a31106d49cfc6c3e} \\
+\code{s2b_site_heterogeneity} & \code{results/remediation_2026-11-05/s2b_site_heterogeneity/SPEC_2026-11-05_S2B.md} & \code{eff1c02f6166c403} \\
+\code{s2c_module_axes} & \code{ccrcc_analysis/artifacts/survival_full_table.csv} & \code{a31106d49cfc6c3e} \\
+\code{s2c_module_axes} & \code{ccrcc_data/cptac_ccrcc/clinical.csv} & \code{461396070aba05f6} \\
+\code{s2c_module_axes} & \code{ccrcc_data/cptac_ccrcc/transcriptomics.csv} & \code{aa4ddbb08a40ef69} \\
+\code{s2c_module_axes} & \code{ccrcc_data/tcga_kirc/TCGA-KIRC.star_tpm.tsv.gz} & \code{70ab9bb0faa27cc7} \\
+\code{s2c_module_axes} & \code{results/remediation_2026-11-05/s2c_module_axes/SPEC_2026-11-05_S2C.md} & \code{a11d094f6ea9a4da} \\
+\code{s2d_flag_swap} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/oof_abmil.csv} & \code{0e16abae653676bd} \\
+\code{s2d_flag_swap} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/cv_assignments.csv} & \code{84608488ad42d03e} \\
+\code{s2d_flag_swap} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/input_audit/mean_embeddings.npz} & \code{8fe981a397a764b2} \\
+\code{s2d_flag_swap} & \code{results/remediation_2026-11-05/d04_h2_nested/ridge_image_predictors_oof.csv} & \code{4f2ccdcd004ee63d} \\
+\code{s2d_flag_swap} & \code{results/remediation_2026-11-05/d09_d11_ridge/fast_ridge_oof.csv} & \code{8f744de4394e8364} \\
+\code{s2d_flag_swap} & \code{ccrcc_analysis/artifacts/survival_full_table.csv} & \code{a31106d49cfc6c3e} \\
+\code{s2d_flag_swap} & \code{results/remediation_2026-11-05/d02a_nephron_index/tumor_table_TCGA.csv} & \code{86814429672c3444} \\
+\code{s2d_flag_swap} & \code{results/remediation_2026-11-05/d02a_nephron_index/tumor_table_CPTAC.csv} & \code{c490a7e8373c7353} \\
+\code{s2d_flag_swap} & \code{ccrcc_data/tcga_kirc/TCGA-KIRC.somaticmutation_wxs.tsv.gz} & \code{1601b654c216baea} \\
+\code{s2d_flag_swap} & \code{results/remediation_2026-11-05/s2d_flag_swap/SPEC_2026-11-05_S2D.md} & \code{299eccb3cddd7e14} \\
+\code{s2e_extra} & \code{ccrcc_data/cptac_ccrcc/proteomics.csv} & \code{4c28d674c072126b} \\
+\code{s2e_extra} & \code{ccrcc_data/cptac_ccrcc/transcriptomics.csv} & \code{aa4ddbb08a40ef69} \\
+\code{s2e_extra} & \code{ccrcc_data/cptac_ccrcc/clinical.csv} & \code{461396070aba05f6} \\
+\code{s2e_extra} & \code{ccrcc_analysis/artifacts/survival_full_table.csv} & \code{a31106d49cfc6c3e} \\
+\code{s2e_extra} & \code{ccrcc_analysis/artifacts/samples.csv} & \code{71df92896995971e} \\
+\code{s2e_extra} & \code{data/external/tcga_cdr_2026-11-05/TCGA-CDR-SupplementalTableS1.xlsx} & \code{ea594c0fbb673147} \\
+\code{s2e_extra} & \code{ccrcc_data/scrna/GSE159115/GSE159115_ccRCC_anno.csv.gz} & \code{98a60cc1be5631f3} \\
+\code{s2e_extra} & \code{results/remediation_2026-11-05/s2a_third_cohort/emtab1980_patient_table.csv} & \code{7784013df5ea6845} \\
+\code{s2e_extra} & \code{results/remediation_2026-11-05/s2e_extra/SPEC_2026-11-05_S2E.md} & \code{e51e4d42e0a0ab22} \\
+\code{s2f_slide_texture} & \code{results/hne_pt_morphology/runs/raw_slides_2026-11-05/available_slide_plan.csv} & \code{cca4bcfe87b41cad} \\
+\code{s2f_slide_texture} & \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/oof_abmil.csv} & \code{0e16abae653676bd} \\
+\code{s2f_slide_texture} & \code{results/remediation_2026-11-05/d09_d11_ridge/fast_ridge_oof.csv} & \code{8f744de4394e8364} \\
+\code{s2f_slide_texture} & \code{results/remediation_2026-11-05/d02a_nephron_index/tumor_table_TCGA.csv} & \code{86814429672c3444} \\
+\code{s2f_slide_texture} & \code{results/remediation_2026-11-05/d02b_slide_records/patient_slide_table.csv} & \code{53ae31f7f49dc929} \\
+\code{s2f_slide_texture} & \code{data/external/renal_texture_models/resnet18_tissue_classification.pth} & \code{9ceb694d4b053300} \\
+\code{s2f_slide_texture} & \code{results/remediation_2026-11-05/s2f_slide_texture/SPEC_2026-11-05_S2F.md} & \code{9562ebcdcee51727} \\
+\code{s2f_slide_texture} & \code{results/remediation_2026-11-05/s2f_slide_texture/AMENDMENT_2026-11-05_S2F_device.md} & \code{0f1fa3f3154ad71f} \\
+\code{s2f_slide_texture} & \code{results/remediation_2026-11-05/s2f_slide_texture/AMENDMENT_2026-11-05_S2F_drive.md} & \code{2a8d5e22f40be8cf} \\
+\code{s2f_slide_texture} & \code{results/remediation_2026-11-05/s2f_slide_texture/AMENDMENT_2026-11-05_S2F_volume_lost.md} & \code{646b89783f347132} \\
+\code{s4_adjudication} & \code{results/remediation_2026-11-05/s4_adjudication/SPEC_2026-11-05_S4.md} & \code{2a4d614257f6d5b9} \\
+\code{s4_adjudication} & \code{results/remediation_2026-11-05/hypoxia/verdict.json} & \code{3638df1aaeaeca8a} \\
+\code{s4_adjudication} & \code{results/remediation_2026-11-05/s2b_site_heterogeneity/meta_results.csv} & \code{60d95ded20f0f7fd} \\
+\code{s4_adjudication} & \code{results/remediation_2026-11-05/s2b_site_heterogeneity/site_hr_lp.csv} & \code{227ab95560392d93} \\
+\code{s4_adjudication} & \code{results/remediation_2026-11-05/s2b_site_heterogeneity/site_hr_full_covariates.csv} & \code{91b8c18f30e3fb1b} \\
+\code{s4_adjudication} & \code{results/remediation_2026-11-05/s2a_third_cohort/survival_estimates.csv} & \code{867e99b83c93d569} \\
+\code{s4_adjudication} & \code{results/remediation_2026-11-05/hypoxia/SPEC_2026-11-05_S3.md} & \code{4f318f0f25d9ecc5} \\
+\code{s4_adjudication} & \code{results/remediation_2026-11-05/hypoxia/gene_sets.json} & \code{9cb496fe0f97b91b} \\
+\code{s4_adjudication} & \code{results/remediation_2026-11-05/hypoxia/a_axes/gate_scores.csv} & \code{a34bfd0c67762194} \\
+\code{s4_adjudication} & \code{results/remediation_2026-11-05/hypoxia/g_survival/survival_scores.csv} & \code{0fd250b416ad1b3f} \\
+\code{s4_adjudication/c_immune_replay} & \code{results/remediation_2026-11-05/hypoxia/SPEC_2026-11-05_S3.md} & \code{4f318f0f25d9ecc5} \\
+\code{s4_adjudication/c_immune_replay} & \code{results/remediation_2026-11-05/hypoxia/gene_sets.json} & \code{9cb496fe0f97b91b} \\
+\code{s4_adjudication/c_immune_replay} & \code{ccrcc_analysis/artifacts/survival_full_table.csv} & \code{a31106d49cfc6c3e} \\
+\code{s4_adjudication/c_immune_replay} & \code{data/external/thorsson2018_panimmune_2026-11-05/TCGA_all_leuk_estimate.masked.20170107.tsv} & \code{5a8268caedbf8dc9} \\
+\code{s4_adjudication/c_immune_replay} & \code{data/external/thorsson2018_panimmune_2026-11-05/TCGA.Kallisto.fullIDs.cibersort.relative.tsv} & \code{8bf3d2cb511d272e} \\
+\code{s4_adjudication/p11_gate_calibration} & \code{results/remediation_2026-11-05/s4_adjudication/SPEC_2026-11-05_S4.md} & \code{2a4d614257f6d5b9} \\
+\code{s4_adjudication/p11_gate_calibration} & \code{results/remediation_2026-11-05/hypoxia/SPEC_2026-11-05_S3.md} & \code{4f318f0f25d9ecc5} \\
+\code{s4_adjudication/p11_gate_calibration} & \code{results/remediation_2026-11-05/hypoxia/gene_sets.json} & \code{9cb496fe0f97b91b} \\
+\code{s4_adjudication/p11_gate_calibration} & \code{data/external/enrichr_hallmark_2026-11-05/MSigDB_Hallmark_2020.txt} & \code{4275592957a15876} \\
+\code{s4_adjudication/p11_gate_calibration} & \code{results/remediation_2026-11-05/hypoxia/c_immune/sets_TCGA_hallmark_hypoxia_RP.npz} & \code{969f7270491e1054} \\
+\code{s4_adjudication/p11_gate_calibration} & \code{results/remediation_2026-11-05/hypoxia/c_immune/sets_CPTAC_hallmark_hypoxia_RP.npz} & \code{26f5d9eb00a29c23} \\
+\code{s4_adjudication/tests} & \code{ccrcc_analysis/tests/test_stage4.py} & \code{4e102a945d692267} \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{The executed MIL source and how it was verified}
+\code{hne_pipeline/train_mil.py} at the close of stage 3 is not the source that produced the saved MIL predictions: its SHA-256 begins c0789ceb, and the executed source begins d9120f0b. The executed file was reconstructed by reversing later changes that touched only integrity checks and metadata, and it is kept at \code{xps_2026-11-04_v1/provenance/executed_train_mil.py}. Its SHA-256 (\code{d9120f0b7cf1e3ee28848c421741d8fea5e624d7c63a6fb5595b35201a0f0276}) matched the source digest recorded in each completed run: \code{oof_abmil}, \code{oof_abmil-multi}, \code{oof_abmil_perm0} and \code{oof_ridge} (\code{provenance/training_source_receipt.json}). \code{ccrcc_analysis/remediation/mil_refits.py} imports that file. Refitting saved fold 0 with its seed reproduced the saved predictions with a maximum absolute difference of 0.0 and a mean absolute difference of 0.0 (\code{d09_d11_mil_refits/repro_check.json}), on the same machine and thread count. MIL refits therefore use the executed code, and the verification covers one fold. Fit-level CSV files act as checkpoints; model weights were not saved.
+
+\subsection{The independent check and its adjudication}
+The independent recomputation agreed with the reported values. Of 27 comparisons, 18 matched exactly at the reported precision, 4 matched in the point estimate with an interval or definition that differed, 3 were close because of a different random draw or decile convention, 1 matched within rounding, and 1 passed as documented. Leakage was not found in the morphology pipeline, whole-site folds held, and the labels of all seven morphology scores followed the written rule when reapplied. \Cref{tab:adjudication} gives each issue with our decision.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{l>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{7.4cm}l}
+\caption{\textbf{Adjudication of the independent check of stages 2 and 3.} Decision: fixed, or documented with a qualifier. No issue was rejected outright, and two descriptions were corrected. Post hoc analyses are P11 to P14 of \code{SPEC_2026-11-05_S4.md}. Source: \code{research_review/opus_f_stage23_check.md}, \code{results/remediation_2026-11-05/s4_adjudication/}.}\label{tab:adjudication}\\
+\toprule
+ID & Issue, as verified & Action and effect & Decision \\
+\midrule\endfirsthead
+\toprule
+ID & Issue, as verified & Action and effect & Decision \\
+\midrule\endhead
+D1 & I squared used the REML tau squared, while the rule cites the Q-based value \autocite{higgins2003inconsistency} & \code{meta_re.i_squared_q} added. Rule applied to it: the covariates-free site HR goes from 0.859, high, to 0.716, moderate; its Firth version from 0.826 to 0.689, also moderate. Primary labels stay low (MIL 0, ridge 0.032, HR 0.116). & Fixed \\
+D2 & Hartung-Knapp multiplier not floored, so intervals were narrower than Wald when q was below 1 & Floor added, as recommended for few studies of varying precision \autocite{rover2015hksj}. MIL 0.500 to 0.618 becomes 0.474 to 0.638; pooled PT 0.586 to 0.740 becomes 0.495 to 0.876; pooled distal 0.532 to 0.879 becomes 0.495 to 0.945; post hoc without CZ, 0.482 to 0.906 becomes 0.435 to 1.004 and now includes 1. No rule label changed, since prediction intervals do not use this multiplier (\cref{fig:floor}). & Fixed \\
+D3 & \code{survival_direction_replicated} and \code{specific_beyond_RP} are true for Hallmark while the TCGA HR is 1.013 (0.864, 1.189) & Confirmed. The specific flag is true because TCGA Hallmark lies below random scores (median 1.054). The flags remain the rule's output. \code{verdict_qualified.json} and report 11 state that neither supports a prognostic term. & Documented \\
+D4 & SUPPORTED reads R-P percentiles, and EXCLUDED treats an excess limit below 0.10 as negligible & Confirmed, with one correction: SUPPORTED does not depend on the upper limit of 0.107, because that branch never reads the excess. The excess of 0.066 ($-$0.045 to 0.107) is below the margin at its point estimate. Label stands; it is EXCLUDED without 28 flagged tumors. Qualifier added. & Documented \\
+D5 & Immune SUPPORTED is not specific to hypoxia, and the JSON did not say so & Confirmed, with one correction. Within 0.02 below Hypoxia in TCGA are IL-2/STAT5 (0.488), complement (0.481) and cholesterol homeostasis (0.481); apoptosis (0.473) lies just outside. The sets above differ by cohort. Qualifier added. & Documented \\
+D6 & Hallmark was declared primary after narrow HIF sets were seen inside random sets & Cannot be undone. P12 measures it: FEASIBLE\_NOW for 3 of 7 scores, one of them negative on both limbs, and PARTIALLY\_TESTABLE for 4, with HIF targets among them. & Documented \\
+D7 & Gate thresholds are slack & Partly confirmed. ``Cannot fail'' is too strong: 12 of 50 Hallmark sets failed, so the reading fixed in advance is that the gate selects among curated sets. But 38 of 50 passed, and 100.0 and 97.0 percent of R-P sets met A1, A2, A3 and A5, so only A4 separates Hallmark from random genes. & Documented \\
+D8 & Report 11 attached the TCGA null mean of 0.038 to CPTAC & Sentence corrected. No number changed. & Fixed \\
+D9 & \code{s3b_immune.py} is 10.3 minutes newer than its outputs, and no code hash exists & Replay tied the outputs: 40 of 40 columns, largest difference 0.0, labels identical. Code hashes now recorded. & Fixed \\
+D10 & Two percentiles for PT with HIF targets circulate & Different baselines: 93.85 and 94.35 from sets matched on size only, and 85.15 and 70.60 also matched on expression. The former are marked superseded and reports 10 and 11 say so. & Fixed \\
+D11 & \code{buffa_metagene} is the 50-gene card plus ALDOA & P13: scores correlate at 0.9986 or higher, but T2 moves from 0.232 to 0.255 and the E-MTAB-1980 partial r from 0.067 to 0.081, so the reading fixed in advance is material. Disclosed; no R-P sets rebuilt. & Documented \\
+D12 & PT stayed linear at P 0.0117 against the limit of 0.01 & P14: with a spline for PT the Hallmark interaction is 0.857 (0.735 to 0.999), q 0.085. The specified reading of no interaction stands. & Documented \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/report_13/fig_floor.pdf}
+\caption{\textbf{Intervals changed by flooring the Hartung-Knapp multiplier.} REML rows where the multiplier was below 1, in TCGA sites and across TCGA, CPTAC and E-MTAB-1980. Points: estimate, unchanged. Orange: interval as first reported. Blue: interval with the multiplier floored at 1, on the same degrees of freedom. Source: \code{s4_adjudication/meta_recomputed.csv}, \code{pooled_recomputed.csv}.}\label{fig:floor}
+\end{figure}
+
+Three further corrections came from this stage. The all-patient ridge null mean is $-$0.05748, so report 09 now gives $-$0.057 and not $-$0.058. \code{s3_common.matched_pt} reported a tolerance of 0.05 for gate reference sets that had all been found at 0.03, because of a test on a fixed count of 500; the drawn sets do not depend on the line that was fixed, so only the \code{RP_tolerance} column in \code{gate_scores.csv} and \code{curated_gate_rows.csv} is misleading, and both stay as written. The first recomputation of the site meta-analysis stopped at its tolerance, because saved values differed by about $10^{-9}$. The cause was the CSV parser, which changes the last bit of a float and moves the REML search. Reading each table as the original script did gave a difference of 0.0, so the tolerance was not changed.
+
+\subsection{What can and cannot be reproduced}
+\Cref{tab:repro} sets this out. Image results are conditional on the stored bags in two ways. The extraction called \code{AutoModel.from_pretrained(C.ENCODER_MODEL[C.ENCODER])} with no revision, all 510 bags lack revision and weight metadata (\code{misc_verification/d05_d06_provenance.json}), and \code{hne_pipeline/config.py} has since been pinned to revision \code{2ae989a9c40cffaa27f0a6cb29cc94d1d6f9a5fd} for future runs, which does not show what was used. Downstream results can be rebuilt exactly from the bags, whose digest is in \cref{tab:inputs}. The encoder's pretraining corpus also includes TCGA-KIRC imagery \autocite{filiot2024phikonv2}, which is a separate limit on independence and is unaffected by provenance.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{\textbf{What can and cannot be reproduced.} Scope of each statement and the reason.}\label{tab:repro}
+\begin{tabularx}{\linewidth}{L{4.2cm} L{1.9cm} Y}
+\toprule
+Item & Status & Why \\
+\midrule
+Part C immune analysis & Replayed & All 40 columns identical to the saved outputs, with the same seeds and code \\
+Stage 2 meta-analyses & Recomputed & Saved limits reproduced with a difference of 0.0 from saved per-site effects \\
+One MIL fold & Refit & Executed source and seed; predictions identical \\
+Headline stage 2 and 3 values & Independently recomputed & Separate code from raw inputs; \code{independent_check/comparisons.csv} \\
+All other stage 1 to 3 outputs & Rerunnable, not replayed & Fixed seeds and hashed inputs, deterministic on this machine as far as tested. Not rerun in stage 4. Thread count and device may change the last digits. \\
+Permutation nulls, R-PC sets, excess intervals, Part E, Part F, tile clusters, cell-source splits, Firth models, frozen TCGA transport & Not independently confirmed & The independent check did not reach them; values rest on my code and its tests \\
+Registry & Rebuilt from outputs & \code{build_claims.py} regenerates every row; no earlier value changed in this stage \\
+510 embedding bags & Not reproducible now & Encoder revision unrecorded; weights exceed the download limit; XPS extraction not repeated \\
+Saved MIL predictions & Reproducible given the bags & Executed source is kept; exact refit verified on one fold \\
+Slide composition (CTM) & Partial & 16 slides done; the drive left the system; analysis is written and resumable if slides are readable \\
+Public downloads & Stored copies only & Web resources can change; the receipted bytes are the version used \\
+Reports 01 to 08, manuscripts, \code{publication/}, \code{tmp/} & Not covered & Written by other roles or another tool; contents unverified here. Impacts are listed for the integration stage. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Hard limits and blockers}
+The operating limits were one local machine with 18 GB of RAM and 11 cores, jobs capped at 8 workers and later 4, one MIL process at a time, new data under 2 GB in total and under 1 GB per later stage, no download over 200 MB, no cloud job, no paid service, and no user email sent to any service. \Cref{tab:blockers} lists what these and other conditions blocked. None of the blocked items was executed.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.3cm}}
+\caption{\textbf{Blocked items and exact blockers.}}\label{tab:blockers}\\
+\toprule
+Item & Exact blocker & What would unblock it \\
+\midrule\endfirsthead
+\toprule
+Item & Exact blocker & What would unblock it \\
+\midrule\endhead
+Encoder identity of the 510 bags & Weights of about 1.2 GB exceed the 200 MB download limit; revision unrecorded in the bags & User allows the download; re-embed about 20 slides at the pinned revision and compare per-tile cosine \\
+Image cohort outside encoder pretraining & None is local; each slide file commonly exceeds 200 MB; CPTAC H\&E is in the corpus & A new cohort, or an encoder pretrained without TCGA \\
+Primary H2 with exact-slide purity & No validated slide purity; reviewer GeoJSON holds 0 features in 25 files & Renal pathologist annotation of the review packet \\
+Diagnostic-slide composition at scale & \code{/Volumes/DATA} left the system during a read after 9 slides and was not remounted & A readable copy of the slides; \code{s2f_slide_texture.py} resumes \\
+Review of 30 TCGA and 8 CPTAC flagged tumors, and TCGA-CW-5591 & No pathologist has seen them & Pathology review; 28 of the 30 TCGA tumors are in the image cohort, and CW-5591 is not \\
+Treated cohorts for a predictive test (IMmotion151, JAVELIN) & Controlled access; an application is out of scope; a treatment interaction needs randomized arms & Approved access request \\
+CPTAC tumor purity & cell.com returned 403; PMC article files a 1817-byte HTML page; Europe PMC a 190-byte zip with an empty file & Local copy of the Clark 2019 supplement \\
+MSigDB files & Download redirects to a login, and no email may be sent & Used Enrichr and public cards instead; the user could download under their own account \\
+Vuong 2026 Table S5 & 1817-byte HTML page and a 297-byte XML error & Local copy of the supplement \\
+Full text of Raval 2005, Gordan 2007, Hu 2003 & Retrievable record holds the abstract only & Library access \\
+TCGA RNA plate as a covariate & Local barcodes stop at the 16-character sample field & Full aliquot barcodes from GDC metadata \\
+Tissue oxygen & No oxygen, pimonidazole or tracer measure in any cohort; label fixed in advance & A prospective cohort (report 12, module M6) \\
+HIF-1 against HIF-2 activity & HIF1A protein in 4 of 110 and EPAS1 in 26 of 110; the E-MTAB-1980 IHC field is positive in all 101 & Targeted proteomics or IHC scoring (report 12) \\
+BayesPrism or other deconvolution & Not installed, by instruction; NNLS failed its gate (benign PT Spearman 0.739) & A dated specification and an install \\
+Committing this work & User decision; agents may not commit & User review of the working tree \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{How to rebuild every report and figure}\label{sec:rebuild}
+Work in a copy of the repository with \code{data/} and \code{ccrcc_data/} in place, because scripts write to fixed directories. Create the environment from \code{s4_manifest/environment_freeze.txt}. Run \cref{tab:run} in order. Then run \code{.venv/bin/python} \code{ccrcc_analysis/remediation/build_claims.py} and the commands in \cref{tab:rebuild}. Each report builds with \code{research_review/build_reports.sh} \code{STEM}, which prints \code{OK} with \code{undefined=0} and \code{missing_bib=0}. Tests run with explicit paths, because plain \code{pytest} from the root collects a file that exits at import: \code{.venv/bin/python} \code{-m} \code{pytest} \code{-q} \code{tests} \code{hne_pipeline/tests} \code{ccrcc_analysis/tests}. The last run printed \code{191} \code{passed,} \code{7} \code{warnings} \code{in} \code{38.33s}. Reports 10, 11 and 13 are assembled from templates, so edit \code{research_review/figures/scripts/report_NN_template.tex} and not the assembled file. Stages 2, 3 and 4 carry mutation checks that show each guard test fails when its bug is reintroduced (\code{s2_tests}, \code{hypoxia/tests}, \code{s4_adjudication/tests}; in stage 4, 6 of 6).
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{\textbf{Rebuilding figures and reports.} Scripts are in \code{research_review/figures/scripts/}; run them with \code{.venv/bin/python} before the build. Number check: \code{.venv/bin/python} \code{-I} \code{ccrcc_analysis/remediation/check_report_numbers.py} \code{research_review/STEM.tex}.}\label{tab:rebuild}
+\begin{tabularx}{\linewidth}{L{3.9cm} Y}
+\toprule
+Report & Figure and table scripts \\
+\midrule
+01 to 04 & \code{fig_report_01.py}, \code{fig_report_02.py}, \code{fig_report_03.py}, \code{fig_report_04.py} \\
+05 to 07 & \code{fig_05_literature.py}, \code{fig_06_novelty.py}, \code{fig_07_phikon.py} \\
+09 & \code{report_09_d01_d19.py}, \code{report_09_d02.py}, \code{report_09_d04_d07.py}, \code{report_09_null_d12.py}, \code{report_09_tables.py} \\
+10 & \code{report_10_third_cohort.py}, \code{report_10_sites.py}, \code{report_10_axes.py}, \code{report_10_flag.py}, \code{report_10_extra.py}, \code{report_10_texture.py}, then \code{report_10_tables.py} \\
+11 & \code{report_11_figures.py}, then \code{report_11_tables.py} \\
+12 & \code{report_12_figures.py} \\
+13 & \code{s4f_manifest.py} in \code{ccrcc_analysis/remediation/}, \code{report_13_figures.py}, then \code{report_13_tables.py} \\
+Manuscripts & \code{manuscript_figures.py}, \code{check_manuscript_numbers.py}; \code{manuscript_draft.tex} uses \code{publication/journalstyle.sty} and is compiled from \code{research_review/} with pdflatex and biber, not \code{build_reports.sh} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Discussion}
+The record supports rebuilding every statistical result from hashed tables and stored embeddings, with commands and seeds, in a stated order. It does not support rebuilding the embeddings themselves. The independent recomputation matched the headline results, and what it found was mostly in how results were labelled and read. Its corrections widened a few intervals and moved one sensitivity label, and they changed no primary label and no verdict.
+
+Two issues are structural and will recur if the manuscript is written from labels alone. Labels from a written rule can read more strongly than their numbers, as FEASIBLE\_NOW, SUPPORTED and direction replicated all do here. The qualifiers belong beside the rule's output, and we kept the rule's output as written. Provenance also depends on the discipline of the run, because file times and README hashes cannot show what an author had read. Dated specifications and hash checks in code reduce that risk and do not remove it.
+
+\subsection{Limitations}
+Nothing is committed, so the code hashes here are the only tie between code and outputs, and they would not survive a careless edit of the working tree. The replay covers one directory and the exact refit one fold. Stage 1 to 3 READMEs have no code hashes, and the late-script check reads named scripts only. Determinism was shown on this machine and thread count. The specification statements about what had been seen before writing cannot be checked from file times. This report does not verify the documents produced by other roles or tools, the permutation null run in \code{results/hne_pt_morphology/runs/}, or the contents of \code{results/manuscript_2026-11-05/}. Dataset versions for TCGA and CPTAC are defined by hash, since no release number was recorded when they were first obtained.
+
+\section{Conclusions}
+Every statistical result can be rebuilt from hashed inputs in a stated order, and the checks that were run agreed. Image results rest on stored embeddings of unverified encoder revision and internal to TCGA. The user's decisions on committing the working tree, allowing an encoder download, and obtaining pathology review would remove the largest remaining limits.
+
+\section{Data and code availability}
+Manifest: \code{results/remediation_2026-11-05/s4_manifest/} (\code{code_hashes.csv}, \code{input_inventory.csv}, \code{download_receipts.csv}, \code{output_inventory.csv}, \code{analysis_manifest.csv}, \code{analysis_inputs.csv}, \code{run_order.csv}, \code{script_after_output.csv}, \code{environment.json}, \code{environment_freeze.txt}, \code{manifest_numbers.csv}). Adjudication: \code{results/remediation_2026-11-05/s4_adjudication/}, with its specification, \code{verdict_qualified.json}, \code{meta_recomputed.csv}, \code{loo_recomputed.csv}, \code{pooled_recomputed.csv}, \code{labels_recomputed.json}, \code{c_immune_replay_summary.json}, \code{p11_gate_calibration/}, \code{p12_rule_per_score.csv}, \code{p13_buffa_without_aldoa.csv} and \code{p14_interaction_spline_pt.csv}. Code: \code{ccrcc_analysis/remediation/s4a_meta_recompute.py} to \code{s4f_manifest.py}, \code{s4_mutation_checks.py}, with tests in \code{ccrcc_analysis/tests/test_stage4.py}. Claims: \code{research_review/claims_registry.csv}. Public data sources are in \cref{tab:downloads}, and access conditions of the source repositories apply. Nothing here has been deposited or released, and no archival identifier exists.
+
+\printbibliography
+\end{document}

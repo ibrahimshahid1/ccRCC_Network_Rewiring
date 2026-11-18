@@ -1,0 +1,3073 @@
+{
+  "version": "6.9",
+  "hitCount": 1,
+  "request": {
+    "queryString": "DOI:\"10.1038/nature12222\"",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 25,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "23792563",
+        "source": "MED",
+        "pmid": "23792563",
+        "pmcid": "PMC3771322",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC3771322"
+          ]
+        },
+        "doi": "10.1038/nature12222",
+        "title": "Comprehensive molecular characterization of clear cell renal cell carcinoma.",
+        "authorString": "Cancer Genome Atlas Research Network.",
+        "authorList": {
+          "author": [
+            {
+              "collectiveName": "Cancer Genome Atlas Research Network"
+            }
+          ]
+        },
+        "investigatorList": {
+          "investigator": [
+            {
+              "fullName": "Creighton CJ",
+              "lastName": "Creighton",
+              "firstName": "Chad J",
+              "initials": "CJ"
+            },
+            {
+              "fullName": "Morgan M",
+              "lastName": "Morgan",
+              "firstName": "Margaret",
+              "initials": "M"
+            },
+            {
+              "fullName": "Gunaratne PH",
+              "lastName": "Gunaratne",
+              "firstName": "Preethi H",
+              "initials": "PH"
+            },
+            {
+              "fullName": "Wheeler DA",
+              "lastName": "Wheeler",
+              "firstName": "David A",
+              "initials": "DA"
+            },
+            {
+              "fullName": "Gibbs RA",
+              "lastName": "Gibbs",
+              "firstName": "Richard A",
+              "initials": "RA"
+            },
+            {
+              "fullName": "Robertson A",
+              "lastName": "Robertson",
+              "firstName": "A  Gordon",
+              "initials": "A"
+            },
+            {
+              "fullName": "Chu A",
+              "lastName": "Chu",
+              "firstName": "Andy",
+              "initials": "A"
+            },
+            {
+              "fullName": "Beroukhim R",
+              "lastName": "Beroukhim",
+              "firstName": "Rameen",
+              "initials": "R"
+            },
+            {
+              "fullName": "Cibulskis K",
+              "lastName": "Cibulskis",
+              "firstName": "Kristian",
+              "initials": "K"
+            },
+            {
+              "fullName": "Signoretti S",
+              "lastName": "Signoretti",
+              "firstName": "Sabina",
+              "initials": "S"
+            },
+            {
+              "fullName": "Vandin F",
+              "lastName": "Vandin",
+              "firstName": "Fabio",
+              "initials": "F"
+            },
+            {
+              "fullName": "Wu HT",
+              "lastName": "Wu",
+              "firstName": "Hsin-Ta",
+              "initials": "HT"
+            },
+            {
+              "fullName": "Raphael BJ",
+              "lastName": "Raphael",
+              "firstName": "Benjamin J",
+              "initials": "BJ"
+            },
+            {
+              "fullName": "Verhaak RG",
+              "lastName": "Verhaak",
+              "firstName": "Roel G  W",
+              "initials": "RG"
+            },
+            {
+              "fullName": "Tamboli P",
+              "lastName": "Tamboli",
+              "firstName": "Pheroze",
+              "initials": "P"
+            },
+            {
+              "fullName": "Torres-Garcia W",
+              "lastName": "Torres-Garcia",
+              "firstName": "Wandaliz",
+              "initials": "W"
+            },
+            {
+              "fullName": "Akbani R",
+              "lastName": "Akbani",
+              "firstName": "Rehan",
+              "initials": "R"
+            },
+            {
+              "fullName": "Weinstein JN",
+              "lastName": "Weinstein",
+              "firstName": "John N",
+              "initials": "JN"
+            },
+            {
+              "fullName": "Reuter V",
+              "lastName": "Reuter",
+              "firstName": "Victor",
+              "initials": "V"
+            },
+            {
+              "fullName": "Hsieh JJ",
+              "lastName": "Hsieh",
+              "firstName": "James J",
+              "initials": "JJ"
+            },
+            {
+              "fullName": "Brannon A",
+              "lastName": "Brannon",
+              "firstName": "A  Rose",
+              "initials": "A"
+            },
+            {
+              "fullName": "Hakimi A",
+              "lastName": "Hakimi",
+              "firstName": "A  Ari",
+              "initials": "A"
+            },
+            {
+              "fullName": "Jacobsen A",
+              "lastName": "Jacobsen",
+              "firstName": "Anders",
+              "initials": "A"
+            },
+            {
+              "fullName": "Ciriello G",
+              "lastName": "Ciriello",
+              "firstName": "Giovanni",
+              "initials": "G"
+            },
+            {
+              "fullName": "Reva B",
+              "lastName": "Reva",
+              "firstName": "Boris",
+              "initials": "B"
+            },
+            {
+              "fullName": "Ricketts CJ",
+              "lastName": "Ricketts",
+              "firstName": "Christopher J",
+              "initials": "CJ"
+            },
+            {
+              "fullName": "Linehan W",
+              "lastName": "Linehan",
+              "firstName": "W  Marston",
+              "initials": "W"
+            },
+            {
+              "fullName": "Stuart JM",
+              "lastName": "Stuart",
+              "firstName": "Joshua M",
+              "initials": "JM"
+            },
+            {
+              "fullName": "Rathmell W",
+              "lastName": "Rathmell",
+              "firstName": "W  Kimryn",
+              "initials": "W"
+            },
+            {
+              "fullName": "Shen H",
+              "lastName": "Shen",
+              "firstName": "Hui",
+              "initials": "H"
+            },
+            {
+              "fullName": "Laird PW",
+              "lastName": "Laird",
+              "firstName": "Peter W",
+              "initials": "PW"
+            },
+            {
+              "fullName": "Muzny D",
+              "lastName": "Muzny",
+              "firstName": "Donna",
+              "initials": "D"
+            },
+            {
+              "fullName": "Davis C",
+              "lastName": "Davis",
+              "firstName": "Caleb",
+              "initials": "C",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-5125-0494"
+              }
+            },
+            {
+              "fullName": "Morgan M",
+              "lastName": "Morgan",
+              "firstName": "Margaret",
+              "initials": "M"
+            },
+            {
+              "fullName": "Xi L",
+              "lastName": "Xi",
+              "firstName": "Liu",
+              "initials": "L"
+            },
+            {
+              "fullName": "Chang K",
+              "lastName": "Chang",
+              "firstName": "Kyle",
+              "initials": "K",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5295-9676"
+              }
+            },
+            {
+              "fullName": "Kakkar N",
+              "lastName": "Kakkar",
+              "firstName": "Nipun",
+              "initials": "N"
+            },
+            {
+              "fullName": "Trevi\u00f1o LR",
+              "lastName": "Trevi\u00f1o",
+              "firstName": "Lisa R",
+              "initials": "LR"
+            },
+            {
+              "fullName": "Benton S",
+              "lastName": "Benton",
+              "firstName": "Susan",
+              "initials": "S"
+            },
+            {
+              "fullName": "Reid JG",
+              "lastName": "Reid",
+              "firstName": "Jeffrey G",
+              "initials": "JG",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-8645-4713"
+              }
+            },
+            {
+              "fullName": "Morton D",
+              "lastName": "Morton",
+              "firstName": "Donna",
+              "initials": "D"
+            },
+            {
+              "fullName": "Doddapaneni H",
+              "lastName": "Doddapaneni",
+              "firstName": "Harsha",
+              "initials": "H",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-2433-633X"
+              }
+            },
+            {
+              "fullName": "Han Y",
+              "lastName": "Han",
+              "firstName": "Yi",
+              "initials": "Y"
+            },
+            {
+              "fullName": "Lewis L",
+              "lastName": "Lewis",
+              "firstName": "Lora",
+              "initials": "L"
+            },
+            {
+              "fullName": "Dinh H",
+              "lastName": "Dinh",
+              "firstName": "Huyen",
+              "initials": "H"
+            },
+            {
+              "fullName": "Kovar C",
+              "lastName": "Kovar",
+              "firstName": "Christie",
+              "initials": "C"
+            },
+            {
+              "fullName": "Zhu Y",
+              "lastName": "Zhu",
+              "firstName": "Yiming",
+              "initials": "Y"
+            },
+            {
+              "fullName": "Santibanez J",
+              "lastName": "Santibanez",
+              "firstName": "Jireh",
+              "initials": "J"
+            },
+            {
+              "fullName": "Wang M",
+              "lastName": "Wang",
+              "firstName": "Min",
+              "initials": "M"
+            },
+            {
+              "fullName": "Hale W",
+              "lastName": "Hale",
+              "firstName": "Walker",
+              "initials": "W"
+            },
+            {
+              "fullName": "Kalra D",
+              "lastName": "Kalra",
+              "firstName": "Divya",
+              "initials": "D",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5254-4067"
+              }
+            },
+            {
+              "fullName": "Creighton CJ",
+              "lastName": "Creighton",
+              "firstName": "Chad J",
+              "initials": "CJ"
+            },
+            {
+              "fullName": "Wheeler DA",
+              "lastName": "Wheeler",
+              "firstName": "David A",
+              "initials": "DA"
+            },
+            {
+              "fullName": "Gibbs RA",
+              "lastName": "Gibbs",
+              "firstName": "Richard A",
+              "initials": "RA"
+            },
+            {
+              "fullName": "Getz G",
+              "lastName": "Getz",
+              "firstName": "Gad",
+              "initials": "G"
+            },
+            {
+              "fullName": "Cibulskis K",
+              "lastName": "Cibulskis",
+              "firstName": "Kristian",
+              "initials": "K"
+            },
+            {
+              "fullName": "Lawrence MS",
+              "lastName": "Lawrence",
+              "firstName": "Michael S",
+              "initials": "MS"
+            },
+            {
+              "fullName": "Sougnez C",
+              "lastName": "Sougnez",
+              "firstName": "Carrie",
+              "initials": "C"
+            },
+            {
+              "fullName": "Carter SL",
+              "lastName": "Carter",
+              "firstName": "Scott L",
+              "initials": "SL"
+            },
+            {
+              "fullName": "Sivachenko A",
+              "lastName": "Sivachenko",
+              "firstName": "Andrey",
+              "initials": "A"
+            },
+            {
+              "fullName": "Lichtenstein L",
+              "lastName": "Lichtenstein",
+              "firstName": "Lee",
+              "initials": "L"
+            },
+            {
+              "fullName": "Stewart C",
+              "lastName": "Stewart",
+              "firstName": "Chip",
+              "initials": "C"
+            },
+            {
+              "fullName": "Voet D",
+              "lastName": "Voet",
+              "firstName": "Doug",
+              "initials": "D"
+            },
+            {
+              "fullName": "Fisher S",
+              "lastName": "Fisher",
+              "firstName": "Sheila",
+              "initials": "S"
+            },
+            {
+              "fullName": "Gabriel SB",
+              "lastName": "Gabriel",
+              "firstName": "Stacey B",
+              "initials": "SB"
+            },
+            {
+              "fullName": "Lander E",
+              "lastName": "Lander",
+              "firstName": "Eric",
+              "initials": "E"
+            },
+            {
+              "fullName": "Beroukhim R",
+              "lastName": "Beroukhim",
+              "firstName": "Rameen",
+              "initials": "R"
+            },
+            {
+              "fullName": "Schumacher SE",
+              "lastName": "Schumacher",
+              "firstName": "Steve E",
+              "initials": "SE"
+            },
+            {
+              "fullName": "Tabak B",
+              "lastName": "Tabak",
+              "firstName": "Barbara",
+              "initials": "B"
+            },
+            {
+              "fullName": "Saksena G",
+              "lastName": "Saksena",
+              "firstName": "Gordon",
+              "initials": "G"
+            },
+            {
+              "fullName": "Onofrio RC",
+              "lastName": "Onofrio",
+              "firstName": "Robert C",
+              "initials": "RC"
+            },
+            {
+              "fullName": "Carter SL",
+              "lastName": "Carter",
+              "firstName": "Scott L",
+              "initials": "SL"
+            },
+            {
+              "fullName": "Cherniack AD",
+              "lastName": "Cherniack",
+              "firstName": "Andrew D",
+              "initials": "AD"
+            },
+            {
+              "fullName": "Gentry J",
+              "lastName": "Gentry",
+              "firstName": "Jeff",
+              "initials": "J"
+            },
+            {
+              "fullName": "Ardlie K",
+              "lastName": "Ardlie",
+              "firstName": "Kristin",
+              "initials": "K"
+            },
+            {
+              "fullName": "Sougnez C",
+              "lastName": "Sougnez",
+              "firstName": "Carrie",
+              "initials": "C"
+            },
+            {
+              "fullName": "Getz G",
+              "lastName": "Getz",
+              "firstName": "Gad",
+              "initials": "G"
+            },
+            {
+              "fullName": "Gabriel SB",
+              "lastName": "Gabriel",
+              "firstName": "Stacey B",
+              "initials": "SB"
+            },
+            {
+              "fullName": "Meyerson M",
+              "lastName": "Meyerson",
+              "firstName": "Matthew",
+              "initials": "M",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9133-8108"
+              }
+            },
+            {
+              "fullName": "Robertson A",
+              "lastName": "Robertson",
+              "firstName": "A  Gordon",
+              "initials": "A"
+            },
+            {
+              "fullName": "Chu A",
+              "lastName": "Chu",
+              "firstName": "Andy",
+              "initials": "A"
+            },
+            {
+              "fullName": "Chun HJ",
+              "lastName": "Chun",
+              "firstName": "Hye-Jung E",
+              "initials": "HJ"
+            },
+            {
+              "fullName": "Mungall AJ",
+              "lastName": "Mungall",
+              "firstName": "Andrew J",
+              "initials": "AJ",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-0905-2742"
+              }
+            },
+            {
+              "fullName": "Sipahimalani P",
+              "lastName": "Sipahimalani",
+              "firstName": "Payal",
+              "initials": "P"
+            },
+            {
+              "fullName": "Stoll D",
+              "lastName": "Stoll",
+              "firstName": "Dominik",
+              "initials": "D",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-0701-4301"
+              }
+            },
+            {
+              "fullName": "Ally A",
+              "lastName": "Ally",
+              "firstName": "Adrian",
+              "initials": "A"
+            },
+            {
+              "fullName": "Balasundaram M",
+              "lastName": "Balasundaram",
+              "firstName": "Miruna",
+              "initials": "M"
+            },
+            {
+              "fullName": "Butterfield YS",
+              "lastName": "Butterfield",
+              "firstName": "Yaron S  N",
+              "initials": "YS"
+            },
+            {
+              "fullName": "Carlsen R",
+              "lastName": "Carlsen",
+              "firstName": "Rebecca",
+              "initials": "R"
+            },
+            {
+              "fullName": "Carter C",
+              "lastName": "Carter",
+              "firstName": "Candace",
+              "initials": "C"
+            },
+            {
+              "fullName": "Chuah E",
+              "lastName": "Chuah",
+              "firstName": "Eric",
+              "initials": "E"
+            },
+            {
+              "fullName": "Coope RJ",
+              "lastName": "Coope",
+              "firstName": "Robin J  N",
+              "initials": "RJ"
+            },
+            {
+              "fullName": "Dhalla N",
+              "lastName": "Dhalla",
+              "firstName": "Noreen",
+              "initials": "N"
+            },
+            {
+              "fullName": "Gorski S",
+              "lastName": "Gorski",
+              "firstName": "Sharon",
+              "initials": "S",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-3821-8289"
+              }
+            },
+            {
+              "fullName": "Guin R",
+              "lastName": "Guin",
+              "firstName": "Ranabir",
+              "initials": "R"
+            },
+            {
+              "fullName": "Hirst C",
+              "lastName": "Hirst",
+              "firstName": "Carrie",
+              "initials": "C"
+            },
+            {
+              "fullName": "Hirst M",
+              "lastName": "Hirst",
+              "firstName": "Martin",
+              "initials": "M"
+            },
+            {
+              "fullName": "Holt RA",
+              "lastName": "Holt",
+              "firstName": "Robert A",
+              "initials": "RA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-7259-1247"
+              }
+            },
+            {
+              "fullName": "Lebovitz C",
+              "lastName": "Lebovitz",
+              "firstName": "Chandra",
+              "initials": "C"
+            },
+            {
+              "fullName": "Lee D",
+              "lastName": "Lee",
+              "firstName": "Darlene",
+              "initials": "D"
+            },
+            {
+              "fullName": "Li HI",
+              "lastName": "Li",
+              "firstName": "Haiyan I",
+              "initials": "HI"
+            },
+            {
+              "fullName": "Mayo M",
+              "lastName": "Mayo",
+              "firstName": "Michael",
+              "initials": "M"
+            },
+            {
+              "fullName": "Moore RA",
+              "lastName": "Moore",
+              "firstName": "Richard A",
+              "initials": "RA"
+            },
+            {
+              "fullName": "Pleasance E",
+              "lastName": "Pleasance",
+              "firstName": "Erin",
+              "initials": "E"
+            },
+            {
+              "fullName": "Plettner P",
+              "lastName": "Plettner",
+              "firstName": "Patrick",
+              "initials": "P"
+            },
+            {
+              "fullName": "Schein JE",
+              "lastName": "Schein",
+              "firstName": "Jacqueline E",
+              "initials": "JE"
+            },
+            {
+              "fullName": "Shafiei A",
+              "lastName": "Shafiei",
+              "firstName": "Arash",
+              "initials": "A"
+            },
+            {
+              "fullName": "Slobodan JR",
+              "lastName": "Slobodan",
+              "firstName": "Jared R",
+              "initials": "JR"
+            },
+            {
+              "fullName": "Tam A",
+              "lastName": "Tam",
+              "firstName": "Angela",
+              "initials": "A"
+            },
+            {
+              "fullName": "Thiessen N",
+              "lastName": "Thiessen",
+              "firstName": "Nina",
+              "initials": "N"
+            },
+            {
+              "fullName": "Varhol RJ",
+              "lastName": "Varhol",
+              "firstName": "Richard J",
+              "initials": "RJ"
+            },
+            {
+              "fullName": "Wye N",
+              "lastName": "Wye",
+              "firstName": "Natasja",
+              "initials": "N"
+            },
+            {
+              "fullName": "Zhao Y",
+              "lastName": "Zhao",
+              "firstName": "Yongjun",
+              "initials": "Y"
+            },
+            {
+              "fullName": "Birol I",
+              "lastName": "Birol",
+              "firstName": "Inanc",
+              "initials": "I",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-0950-7839"
+              }
+            },
+            {
+              "fullName": "Jones SJ",
+              "lastName": "Jones",
+              "firstName": "Steven J  M",
+              "initials": "SJ"
+            },
+            {
+              "fullName": "Marra MA",
+              "lastName": "Marra",
+              "firstName": "Marco A",
+              "initials": "MA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-7146-7175"
+              }
+            },
+            {
+              "fullName": "Auman JT",
+              "lastName": "Auman",
+              "firstName": "J Todd",
+              "initials": "JT",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9328-8829"
+              }
+            },
+            {
+              "fullName": "Tan D",
+              "lastName": "Tan",
+              "firstName": "Donghui",
+              "initials": "D"
+            },
+            {
+              "fullName": "Jones CD",
+              "lastName": "Jones",
+              "firstName": "Corbin D",
+              "initials": "CD"
+            },
+            {
+              "fullName": "Hoadley KA",
+              "lastName": "Hoadley",
+              "firstName": "Katherine A",
+              "initials": "KA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-1216-477X"
+              }
+            },
+            {
+              "fullName": "Mieczkowski PA",
+              "lastName": "Mieczkowski",
+              "firstName": "Piotr A",
+              "initials": "PA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-2418-0096"
+              }
+            },
+            {
+              "fullName": "Mose LE",
+              "lastName": "Mose",
+              "firstName": "Lisle E",
+              "initials": "LE"
+            },
+            {
+              "fullName": "Jefferys SR",
+              "lastName": "Jefferys",
+              "firstName": "Stuart R",
+              "initials": "SR"
+            },
+            {
+              "fullName": "Topal MD",
+              "lastName": "Topal",
+              "firstName": "Michael D",
+              "initials": "MD"
+            },
+            {
+              "fullName": "Liquori C",
+              "lastName": "Liquori",
+              "firstName": "Christina",
+              "initials": "C"
+            },
+            {
+              "fullName": "Turman YJ",
+              "lastName": "Turman",
+              "firstName": "Yidi J",
+              "initials": "YJ"
+            },
+            {
+              "fullName": "Shi Y",
+              "lastName": "Shi",
+              "firstName": "Yan",
+              "initials": "Y"
+            },
+            {
+              "fullName": "Waring S",
+              "lastName": "Waring",
+              "firstName": "Scot",
+              "initials": "S"
+            },
+            {
+              "fullName": "Buda E",
+              "lastName": "Buda",
+              "firstName": "Elizabeth",
+              "initials": "E"
+            },
+            {
+              "fullName": "Walsh J",
+              "lastName": "Walsh",
+              "firstName": "Jesse",
+              "initials": "J"
+            },
+            {
+              "fullName": "Wu J",
+              "lastName": "Wu",
+              "firstName": "Junyuan",
+              "initials": "J"
+            },
+            {
+              "fullName": "Bodenheimer T",
+              "lastName": "Bodenheimer",
+              "firstName": "Tom",
+              "initials": "T"
+            },
+            {
+              "fullName": "Hoyle AP",
+              "lastName": "Hoyle",
+              "firstName": "Alan P",
+              "initials": "AP"
+            },
+            {
+              "fullName": "Simons JV",
+              "lastName": "Simons",
+              "firstName": "Janae V",
+              "initials": "JV"
+            },
+            {
+              "fullName": "Soloway MG",
+              "lastName": "Soloway",
+              "firstName": "Mathew G",
+              "initials": "MG"
+            },
+            {
+              "fullName": "Balu S",
+              "lastName": "Balu",
+              "firstName": "Saianand",
+              "initials": "S"
+            },
+            {
+              "fullName": "Parker JS",
+              "lastName": "Parker",
+              "firstName": "Joel S",
+              "initials": "JS"
+            },
+            {
+              "fullName": "Hayes D",
+              "lastName": "Hayes",
+              "firstName": "D  Neil",
+              "initials": "D"
+            },
+            {
+              "fullName": "Perou CM",
+              "lastName": "Perou",
+              "firstName": "Charles M",
+              "initials": "CM",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-9827-2247"
+              }
+            },
+            {
+              "fullName": "Kucherlapati R",
+              "lastName": "Kucherlapati",
+              "firstName": "Raju",
+              "initials": "R"
+            },
+            {
+              "fullName": "Park P",
+              "lastName": "Park",
+              "firstName": "Peter",
+              "initials": "P"
+            },
+            {
+              "fullName": "Shen H",
+              "lastName": "Shen",
+              "firstName": "Hui",
+              "initials": "H"
+            },
+            {
+              "fullName": "Triche T Jr",
+              "lastName": "Triche",
+              "firstName": "Timothy",
+              "initials": "T",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5665-946X"
+              }
+            },
+            {
+              "fullName": "Weisenberger DJ",
+              "lastName": "Weisenberger",
+              "firstName": "Daniel J",
+              "initials": "DJ"
+            },
+            {
+              "fullName": "Lai PH",
+              "lastName": "Lai",
+              "firstName": "Phillip H",
+              "initials": "PH"
+            },
+            {
+              "fullName": "Bootwalla MS",
+              "lastName": "Bootwalla",
+              "firstName": "Moiz S",
+              "initials": "MS"
+            },
+            {
+              "fullName": "Maglinte DT",
+              "lastName": "Maglinte",
+              "firstName": "Dennis T",
+              "initials": "DT"
+            },
+            {
+              "fullName": "Mahurkar S",
+              "lastName": "Mahurkar",
+              "firstName": "Swapna",
+              "initials": "S"
+            },
+            {
+              "fullName": "Berman BP",
+              "lastName": "Berman",
+              "firstName": "Benjamin P",
+              "initials": "BP",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-2099-9005"
+              }
+            },
+            {
+              "fullName": "Van Den Berg DJ",
+              "lastName": "Van Den Berg",
+              "firstName": "David J",
+              "initials": "DJ"
+            },
+            {
+              "fullName": "Cope L",
+              "lastName": "Cope",
+              "firstName": "Leslie",
+              "initials": "L"
+            },
+            {
+              "fullName": "Baylin SB",
+              "lastName": "Baylin",
+              "firstName": "Stephen B",
+              "initials": "SB"
+            },
+            {
+              "fullName": "Laird PW",
+              "lastName": "Laird",
+              "firstName": "Peter W",
+              "initials": "PW"
+            },
+            {
+              "fullName": "Creighton CJ",
+              "lastName": "Creighton",
+              "firstName": "Chad J",
+              "initials": "CJ"
+            },
+            {
+              "fullName": "Wheeler DA",
+              "lastName": "Wheeler",
+              "firstName": "David A",
+              "initials": "DA"
+            },
+            {
+              "fullName": "Getz G",
+              "lastName": "Getz",
+              "firstName": "Gad",
+              "initials": "G"
+            },
+            {
+              "fullName": "Noble MS",
+              "lastName": "Noble",
+              "firstName": "Michael S",
+              "initials": "MS"
+            },
+            {
+              "fullName": "DiCara D",
+              "lastName": "DiCara",
+              "firstName": "Daniel",
+              "initials": "D"
+            },
+            {
+              "fullName": "Zhang H",
+              "lastName": "Zhang",
+              "firstName": "Hailei",
+              "initials": "H"
+            },
+            {
+              "fullName": "Cho J",
+              "lastName": "Cho",
+              "firstName": "Juok",
+              "initials": "J"
+            },
+            {
+              "fullName": "Heiman DI",
+              "lastName": "Heiman",
+              "firstName": "David I",
+              "initials": "DI",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-7895-4259"
+              }
+            },
+            {
+              "fullName": "Gehlenborg N",
+              "lastName": "Gehlenborg",
+              "firstName": "Nils",
+              "initials": "N",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-0327-8297"
+              }
+            },
+            {
+              "fullName": "Voet D",
+              "lastName": "Voet",
+              "firstName": "Doug",
+              "initials": "D"
+            },
+            {
+              "fullName": "Mallard W",
+              "lastName": "Mallard",
+              "firstName": "William",
+              "initials": "W"
+            },
+            {
+              "fullName": "Lin P",
+              "lastName": "Lin",
+              "firstName": "Pei",
+              "initials": "P"
+            },
+            {
+              "fullName": "Frazer S",
+              "lastName": "Frazer",
+              "firstName": "Scott",
+              "initials": "S"
+            },
+            {
+              "fullName": "Stojanov P",
+              "lastName": "Stojanov",
+              "firstName": "Petar",
+              "initials": "P"
+            },
+            {
+              "fullName": "Liu Y",
+              "lastName": "Liu",
+              "firstName": "Yingchun",
+              "initials": "Y"
+            },
+            {
+              "fullName": "Zhou L",
+              "lastName": "Zhou",
+              "firstName": "Lihua",
+              "initials": "L"
+            },
+            {
+              "fullName": "Kim J",
+              "lastName": "Kim",
+              "firstName": "Jaegil",
+              "initials": "J"
+            },
+            {
+              "fullName": "Lawrence MS",
+              "lastName": "Lawrence",
+              "firstName": "Michael S",
+              "initials": "MS"
+            },
+            {
+              "fullName": "Chin L",
+              "lastName": "Chin",
+              "firstName": "Lynda",
+              "initials": "L"
+            },
+            {
+              "fullName": "Vandin F",
+              "lastName": "Vandin",
+              "firstName": "Fabio",
+              "initials": "F"
+            },
+            {
+              "fullName": "Wu HT",
+              "lastName": "Wu",
+              "firstName": "Hsin-Ta",
+              "initials": "HT"
+            },
+            {
+              "fullName": "Raphael BJ",
+              "lastName": "Raphael",
+              "firstName": "Benjamin J",
+              "initials": "BJ"
+            },
+            {
+              "fullName": "Benz C",
+              "lastName": "Benz",
+              "firstName": "Christopher",
+              "initials": "C"
+            },
+            {
+              "fullName": "Yau C",
+              "lastName": "Yau",
+              "firstName": "Christina",
+              "initials": "C"
+            },
+            {
+              "fullName": "Reynolds SM",
+              "lastName": "Reynolds",
+              "firstName": "Sheila M",
+              "initials": "SM"
+            },
+            {
+              "fullName": "Shmulevich I",
+              "lastName": "Shmulevich",
+              "firstName": "Ilya",
+              "initials": "I"
+            },
+            {
+              "fullName": "Verhaak RG",
+              "lastName": "Verhaak",
+              "firstName": "Roel G W",
+              "initials": "RG"
+            },
+            {
+              "fullName": "Torres-Garcia W",
+              "lastName": "Torres-Garcia",
+              "firstName": "Wandaliz",
+              "initials": "W"
+            },
+            {
+              "fullName": "Vegesna R",
+              "lastName": "Vegesna",
+              "firstName": "Rahul",
+              "initials": "R"
+            },
+            {
+              "fullName": "Kim H",
+              "lastName": "Kim",
+              "firstName": "Hoon",
+              "initials": "H"
+            },
+            {
+              "fullName": "Zhang W",
+              "lastName": "Zhang",
+              "firstName": "Wei",
+              "initials": "W"
+            },
+            {
+              "fullName": "Cogdell D",
+              "lastName": "Cogdell",
+              "firstName": "David",
+              "initials": "D"
+            },
+            {
+              "fullName": "Jonasch E",
+              "lastName": "Jonasch",
+              "firstName": "Eric",
+              "initials": "E"
+            },
+            {
+              "fullName": "Ding Z",
+              "lastName": "Ding",
+              "firstName": "Zhiyong",
+              "initials": "Z"
+            },
+            {
+              "fullName": "Lu Y",
+              "lastName": "Lu",
+              "firstName": "Yiling",
+              "initials": "Y"
+            },
+            {
+              "fullName": "Akbani R",
+              "lastName": "Akbani",
+              "firstName": "Rehan",
+              "initials": "R"
+            },
+            {
+              "fullName": "Zhang N",
+              "lastName": "Zhang",
+              "firstName": "Nianxiang",
+              "initials": "N"
+            },
+            {
+              "fullName": "Unruh AK",
+              "lastName": "Unruh",
+              "firstName": "Anna K",
+              "initials": "AK"
+            },
+            {
+              "fullName": "Casasent TD",
+              "lastName": "Casasent",
+              "firstName": "Tod D",
+              "initials": "TD",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-7857-179X"
+              }
+            },
+            {
+              "fullName": "Wakefield C",
+              "lastName": "Wakefield",
+              "firstName": "Chris",
+              "initials": "C"
+            },
+            {
+              "fullName": "Tsavachidou D",
+              "lastName": "Tsavachidou",
+              "firstName": "Dimitra",
+              "initials": "D"
+            },
+            {
+              "fullName": "Chin L",
+              "lastName": "Chin",
+              "firstName": "Lynda",
+              "initials": "L"
+            },
+            {
+              "fullName": "Mills GB",
+              "lastName": "Mills",
+              "firstName": "Gordon B",
+              "initials": "GB"
+            },
+            {
+              "fullName": "Weinstein JN",
+              "lastName": "Weinstein",
+              "firstName": "John N",
+              "initials": "JN"
+            },
+            {
+              "fullName": "Jacobsen A",
+              "lastName": "Jacobsen",
+              "firstName": "Anders",
+              "initials": "A"
+            },
+            {
+              "fullName": "Brannon R",
+              "lastName": "Brannon",
+              "firstName": "Rose",
+              "initials": "R"
+            },
+            {
+              "fullName": "Ciriello G",
+              "lastName": "Ciriello",
+              "firstName": "Giovanni",
+              "initials": "G"
+            },
+            {
+              "fullName": "Schultz N",
+              "lastName": "Schultz",
+              "firstName": "Nikolaus",
+              "initials": "N",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-0131-4904"
+              }
+            },
+            {
+              "fullName": "Hakimi A",
+              "lastName": "Hakimi",
+              "firstName": "A  Ari",
+              "initials": "A"
+            },
+            {
+              "fullName": "Reva B",
+              "lastName": "Reva",
+              "firstName": "Boris",
+              "initials": "B"
+            },
+            {
+              "fullName": "Antipin Y",
+              "lastName": "Antipin",
+              "firstName": "Yevgeniy",
+              "initials": "Y"
+            },
+            {
+              "fullName": "Gao J",
+              "lastName": "Gao",
+              "firstName": "Jianjiong",
+              "initials": "J",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-5739-1781"
+              }
+            },
+            {
+              "fullName": "Cerami E",
+              "lastName": "Cerami",
+              "firstName": "Ethan",
+              "initials": "E"
+            },
+            {
+              "fullName": "Gross B",
+              "lastName": "Gross",
+              "firstName": "Benjamin",
+              "initials": "B"
+            },
+            {
+              "fullName": "Aksoy BA",
+              "lastName": "Aksoy",
+              "firstName": "B Arman",
+              "initials": "BA"
+            },
+            {
+              "fullName": "Sinha R",
+              "lastName": "Sinha",
+              "firstName": "Rileen",
+              "initials": "R",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5497-5055"
+              }
+            },
+            {
+              "fullName": "Weinhold N",
+              "lastName": "Weinhold",
+              "firstName": "Nils",
+              "initials": "N"
+            },
+            {
+              "fullName": "Sumer S",
+              "lastName": "Sumer",
+              "firstName": "S  Onur",
+              "initials": "S"
+            },
+            {
+              "fullName": "Taylor BS",
+              "lastName": "Taylor",
+              "firstName": "Barry S",
+              "initials": "BS"
+            },
+            {
+              "fullName": "Shen R",
+              "lastName": "Shen",
+              "firstName": "Ronglai",
+              "initials": "R"
+            },
+            {
+              "fullName": "Ostrovnaya I",
+              "lastName": "Ostrovnaya",
+              "firstName": "Irina",
+              "initials": "I"
+            },
+            {
+              "fullName": "Hsieh JJ",
+              "lastName": "Hsieh",
+              "firstName": "James J",
+              "initials": "JJ"
+            },
+            {
+              "fullName": "Berger MF",
+              "lastName": "Berger",
+              "firstName": "Michael F",
+              "initials": "MF"
+            },
+            {
+              "fullName": "Ladanyi M",
+              "lastName": "Ladanyi",
+              "firstName": "Marc",
+              "initials": "M"
+            },
+            {
+              "fullName": "Sander C",
+              "lastName": "Sander",
+              "firstName": "Chris",
+              "initials": "C"
+            },
+            {
+              "fullName": "Fei SS",
+              "lastName": "Fei",
+              "firstName": "Suzanne S",
+              "initials": "SS",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9688-2890"
+              }
+            },
+            {
+              "fullName": "Stout A",
+              "lastName": "Stout",
+              "firstName": "Andrew",
+              "initials": "A",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-9470-1032"
+              }
+            },
+            {
+              "fullName": "Spellman PT",
+              "lastName": "Spellman",
+              "firstName": "Paul T",
+              "initials": "PT"
+            },
+            {
+              "fullName": "Rubin DL",
+              "lastName": "Rubin",
+              "firstName": "Daniel L",
+              "initials": "DL"
+            },
+            {
+              "fullName": "Liu TT",
+              "lastName": "Liu",
+              "firstName": "Tiffany T",
+              "initials": "TT"
+            },
+            {
+              "fullName": "Stuart JM",
+              "lastName": "Stuart",
+              "firstName": "Joshua M",
+              "initials": "JM"
+            },
+            {
+              "fullName": "Ng S",
+              "lastName": "Ng",
+              "firstName": "Sam",
+              "initials": "S"
+            },
+            {
+              "fullName": "Paull EO",
+              "lastName": "Paull",
+              "firstName": "Evan O",
+              "initials": "EO"
+            },
+            {
+              "fullName": "Carlin D",
+              "lastName": "Carlin",
+              "firstName": "Daniel",
+              "initials": "D"
+            },
+            {
+              "fullName": "Goldstein T",
+              "lastName": "Goldstein",
+              "firstName": "Theodore",
+              "initials": "T"
+            },
+            {
+              "fullName": "Waltman P",
+              "lastName": "Waltman",
+              "firstName": "Peter",
+              "initials": "P"
+            },
+            {
+              "fullName": "Ellrott K",
+              "lastName": "Ellrott",
+              "firstName": "Kyle",
+              "initials": "K"
+            },
+            {
+              "fullName": "Zhu J",
+              "lastName": "Zhu",
+              "firstName": "Jing",
+              "initials": "J"
+            },
+            {
+              "fullName": "Haussler D",
+              "lastName": "Haussler",
+              "firstName": "David",
+              "initials": "D"
+            },
+            {
+              "fullName": "Gunaratne PH",
+              "lastName": "Gunaratne",
+              "firstName": "Preethi H",
+              "initials": "PH"
+            },
+            {
+              "fullName": "Xiao W",
+              "lastName": "Xiao",
+              "firstName": "Weimin",
+              "initials": "W"
+            },
+            {
+              "fullName": "Shelton C",
+              "lastName": "Shelton",
+              "firstName": "Candace",
+              "initials": "C"
+            },
+            {
+              "fullName": "Gardner J",
+              "lastName": "Gardner",
+              "firstName": "Johanna",
+              "initials": "J"
+            },
+            {
+              "fullName": "Penny R",
+              "lastName": "Penny",
+              "firstName": "Robert",
+              "initials": "R"
+            },
+            {
+              "fullName": "Sherman M",
+              "lastName": "Sherman",
+              "firstName": "Mark",
+              "initials": "M"
+            },
+            {
+              "fullName": "Mallery D",
+              "lastName": "Mallery",
+              "firstName": "David",
+              "initials": "D"
+            },
+            {
+              "fullName": "Morris S",
+              "lastName": "Morris",
+              "firstName": "Scott",
+              "initials": "S"
+            },
+            {
+              "fullName": "Paulauskis J",
+              "lastName": "Paulauskis",
+              "firstName": "Joseph",
+              "initials": "J"
+            },
+            {
+              "fullName": "Burnett K",
+              "lastName": "Burnett",
+              "firstName": "Ken",
+              "initials": "K"
+            },
+            {
+              "fullName": "Shelton T",
+              "lastName": "Shelton",
+              "firstName": "Troy",
+              "initials": "T"
+            },
+            {
+              "fullName": "Signoretti S",
+              "lastName": "Signoretti",
+              "firstName": "Sabina",
+              "initials": "S"
+            },
+            {
+              "fullName": "Kaelin WG",
+              "lastName": "Kaelin",
+              "firstName": "William G",
+              "initials": "WG"
+            },
+            {
+              "fullName": "Choueiri T",
+              "lastName": "Choueiri",
+              "firstName": "Toni",
+              "initials": "T",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9201-3217"
+              }
+            },
+            {
+              "fullName": "Atkins MB",
+              "lastName": "Atkins",
+              "firstName": "Michael B",
+              "initials": "MB"
+            },
+            {
+              "fullName": "Penny R",
+              "lastName": "Penny",
+              "firstName": "Robert",
+              "initials": "R"
+            },
+            {
+              "fullName": "Burnett K",
+              "lastName": "Burnett",
+              "firstName": "Ken",
+              "initials": "K"
+            },
+            {
+              "fullName": "Mallery D",
+              "lastName": "Mallery",
+              "firstName": "David",
+              "initials": "D"
+            },
+            {
+              "fullName": "Curley E",
+              "lastName": "Curley",
+              "firstName": "Erin",
+              "initials": "E"
+            },
+            {
+              "fullName": "Tickoo S",
+              "lastName": "Tickoo",
+              "firstName": "Satish",
+              "initials": "S"
+            },
+            {
+              "fullName": "Reuter V",
+              "lastName": "Reuter",
+              "firstName": "Victor",
+              "initials": "V"
+            },
+            {
+              "fullName": "Rathmell W",
+              "lastName": "Rathmell",
+              "firstName": "W  Kimryn",
+              "initials": "W"
+            },
+            {
+              "fullName": "Thorne L",
+              "lastName": "Thorne",
+              "firstName": "Leigh",
+              "initials": "L"
+            },
+            {
+              "fullName": "Boice L",
+              "lastName": "Boice",
+              "firstName": "Lori",
+              "initials": "L"
+            },
+            {
+              "fullName": "Huang M",
+              "lastName": "Huang",
+              "firstName": "Mei",
+              "initials": "M"
+            },
+            {
+              "fullName": "Fisher JC",
+              "lastName": "Fisher",
+              "firstName": "Jennifer C",
+              "initials": "JC"
+            },
+            {
+              "fullName": "Linehan WM",
+              "lastName": "Linehan",
+              "firstName": "W Marston",
+              "initials": "WM"
+            },
+            {
+              "fullName": "Vocke CD",
+              "lastName": "Vocke",
+              "firstName": "Cathy D",
+              "initials": "CD"
+            },
+            {
+              "fullName": "Peterson J",
+              "lastName": "Peterson",
+              "firstName": "James",
+              "initials": "J"
+            },
+            {
+              "fullName": "Worrell R",
+              "lastName": "Worrell",
+              "firstName": "Robert",
+              "initials": "R"
+            },
+            {
+              "fullName": "Merino MJ",
+              "lastName": "Merino",
+              "firstName": "Maria J",
+              "initials": "MJ"
+            },
+            {
+              "fullName": "Schmidt LS",
+              "lastName": "Schmidt",
+              "firstName": "Laura S",
+              "initials": "LS"
+            },
+            {
+              "fullName": "Tamboli P",
+              "lastName": "Tamboli",
+              "firstName": "Pheroze",
+              "initials": "P"
+            },
+            {
+              "fullName": "Czerniak BA",
+              "lastName": "Czerniak",
+              "firstName": "Bogdan A",
+              "initials": "BA"
+            },
+            {
+              "fullName": "Aldape KD",
+              "lastName": "Aldape",
+              "firstName": "Kenneth D",
+              "initials": "KD"
+            },
+            {
+              "fullName": "Wood CG",
+              "lastName": "Wood",
+              "firstName": "Christopher G",
+              "initials": "CG"
+            },
+            {
+              "fullName": "Boyd J",
+              "lastName": "Boyd",
+              "firstName": "Jeff",
+              "initials": "J"
+            },
+            {
+              "fullName": "Weaver J",
+              "lastName": "Weaver",
+              "firstName": "JoEllen",
+              "initials": "J"
+            },
+            {
+              "fullName": "Iacocca MV",
+              "lastName": "Iacocca",
+              "firstName": "Mary V",
+              "initials": "MV"
+            },
+            {
+              "fullName": "Petrelli N",
+              "lastName": "Petrelli",
+              "firstName": "Nicholas",
+              "initials": "N"
+            },
+            {
+              "fullName": "Witkin G",
+              "lastName": "Witkin",
+              "firstName": "Gary",
+              "initials": "G"
+            },
+            {
+              "fullName": "Brown J",
+              "lastName": "Brown",
+              "firstName": "Jennifer",
+              "initials": "J"
+            },
+            {
+              "fullName": "Czerwinski C",
+              "lastName": "Czerwinski",
+              "firstName": "Christine",
+              "initials": "C"
+            },
+            {
+              "fullName": "Huelsenbeck-Dill L",
+              "lastName": "Huelsenbeck-Dill",
+              "firstName": "Lori",
+              "initials": "L"
+            },
+            {
+              "fullName": "Rabeno B",
+              "lastName": "Rabeno",
+              "firstName": "Brenda",
+              "initials": "B"
+            },
+            {
+              "fullName": "Myers J",
+              "lastName": "Myers",
+              "firstName": "Jerome",
+              "initials": "J"
+            },
+            {
+              "fullName": "Morrison C",
+              "lastName": "Morrison",
+              "firstName": "Carl",
+              "initials": "C"
+            },
+            {
+              "fullName": "Bergsten J",
+              "lastName": "Bergsten",
+              "firstName": "Julie",
+              "initials": "J"
+            },
+            {
+              "fullName": "Eckman J",
+              "lastName": "Eckman",
+              "firstName": "John",
+              "initials": "J"
+            },
+            {
+              "fullName": "Harr J",
+              "lastName": "Harr",
+              "firstName": "Jodi",
+              "initials": "J"
+            },
+            {
+              "fullName": "Smith C",
+              "lastName": "Smith",
+              "firstName": "Christine",
+              "initials": "C"
+            },
+            {
+              "fullName": "Tucker K",
+              "lastName": "Tucker",
+              "firstName": "Kelinda",
+              "initials": "K"
+            },
+            {
+              "fullName": "Zach LA",
+              "lastName": "Zach",
+              "firstName": "Leigh Anne",
+              "initials": "LA"
+            },
+            {
+              "fullName": "Bshara W",
+              "lastName": "Bshara",
+              "firstName": "Wiam",
+              "initials": "W"
+            },
+            {
+              "fullName": "Gaudioso C",
+              "lastName": "Gaudioso",
+              "firstName": "Carmelo",
+              "initials": "C"
+            },
+            {
+              "fullName": "Morrison C",
+              "lastName": "Morrison",
+              "firstName": "Carl",
+              "initials": "C"
+            },
+            {
+              "fullName": "Dhir R",
+              "lastName": "Dhir",
+              "firstName": "Rajiv",
+              "initials": "R"
+            },
+            {
+              "fullName": "Maranchie J",
+              "lastName": "Maranchie",
+              "firstName": "Jodi",
+              "initials": "J",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-8534-9468"
+              }
+            },
+            {
+              "fullName": "Nelson J",
+              "lastName": "Nelson",
+              "firstName": "Joel",
+              "initials": "J"
+            },
+            {
+              "fullName": "Parwani A",
+              "lastName": "Parwani",
+              "firstName": "Anil",
+              "initials": "A",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-7616-1666"
+              }
+            },
+            {
+              "fullName": "Parwani A",
+              "lastName": "Parwani",
+              "firstName": "Anil",
+              "initials": "A",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0009-0007-7224-6682"
+              }
+            },
+            {
+              "fullName": "Potapova O",
+              "lastName": "Potapova",
+              "firstName": "Olga",
+              "initials": "O"
+            },
+            {
+              "fullName": "Fedosenko K",
+              "lastName": "Fedosenko",
+              "firstName": "Konstantin",
+              "initials": "K"
+            },
+            {
+              "fullName": "Cheville JC",
+              "lastName": "Cheville",
+              "firstName": "John C",
+              "initials": "JC"
+            },
+            {
+              "fullName": "Thompson RH",
+              "lastName": "Thompson",
+              "firstName": "R Houston",
+              "initials": "RH"
+            },
+            {
+              "fullName": "Signoretti S",
+              "lastName": "Signoretti",
+              "firstName": "Sabina",
+              "initials": "S"
+            },
+            {
+              "fullName": "Kaelin WG",
+              "lastName": "Kaelin",
+              "firstName": "William G",
+              "initials": "WG"
+            },
+            {
+              "fullName": "Atkins MB",
+              "lastName": "Atkins",
+              "firstName": "Michael B",
+              "initials": "MB"
+            },
+            {
+              "fullName": "Tickoo S",
+              "lastName": "Tickoo",
+              "firstName": "Satish",
+              "initials": "S"
+            },
+            {
+              "fullName": "Reuter V",
+              "lastName": "Reuter",
+              "firstName": "Victor",
+              "initials": "V"
+            },
+            {
+              "fullName": "Linehan WM",
+              "lastName": "Linehan",
+              "firstName": "W Marston",
+              "initials": "WM"
+            },
+            {
+              "fullName": "Vocke CD",
+              "lastName": "Vocke",
+              "firstName": "Cathy D",
+              "initials": "CD"
+            },
+            {
+              "fullName": "Peterson J",
+              "lastName": "Peterson",
+              "firstName": "James",
+              "initials": "J"
+            },
+            {
+              "fullName": "Merino MJ",
+              "lastName": "Merino",
+              "firstName": "Maria J",
+              "initials": "MJ"
+            },
+            {
+              "fullName": "Schmidt LS",
+              "lastName": "Schmidt",
+              "firstName": "Laura S",
+              "initials": "LS"
+            },
+            {
+              "fullName": "Tamboli P",
+              "lastName": "Tamboli",
+              "firstName": "Pheroze",
+              "initials": "P"
+            },
+            {
+              "fullName": "Mosquera JM",
+              "lastName": "Mosquera",
+              "firstName": "Juan M",
+              "initials": "JM"
+            },
+            {
+              "fullName": "Rubin MA",
+              "lastName": "Rubin",
+              "firstName": "Mark A",
+              "initials": "MA"
+            },
+            {
+              "fullName": "Blute ML",
+              "lastName": "Blute",
+              "firstName": "Michael L",
+              "initials": "ML"
+            },
+            {
+              "fullName": "Rathmell W",
+              "lastName": "Rathmell",
+              "firstName": "W  Kimryn",
+              "initials": "W"
+            },
+            {
+              "fullName": "Pihl T",
+              "lastName": "Pihl",
+              "firstName": "Todd",
+              "initials": "T"
+            },
+            {
+              "fullName": "Jensen M",
+              "lastName": "Jensen",
+              "firstName": "Mark",
+              "initials": "M",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5215-101X"
+              }
+            },
+            {
+              "fullName": "Sfeir R",
+              "lastName": "Sfeir",
+              "firstName": "Robert",
+              "initials": "R"
+            },
+            {
+              "fullName": "Kahn A",
+              "lastName": "Kahn",
+              "firstName": "Ari",
+              "initials": "A"
+            },
+            {
+              "fullName": "Chu A",
+              "lastName": "Chu",
+              "firstName": "Anna",
+              "initials": "A"
+            },
+            {
+              "fullName": "Kothiyal P",
+              "lastName": "Kothiyal",
+              "firstName": "Prachi",
+              "initials": "P",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-5457-3029"
+              }
+            },
+            {
+              "fullName": "Snyder E",
+              "lastName": "Snyder",
+              "firstName": "Eric",
+              "initials": "E"
+            },
+            {
+              "fullName": "Pontius J",
+              "lastName": "Pontius",
+              "firstName": "Joan",
+              "initials": "J"
+            },
+            {
+              "fullName": "Ayala B",
+              "lastName": "Ayala",
+              "firstName": "Brenda",
+              "initials": "B"
+            },
+            {
+              "fullName": "Backus M",
+              "lastName": "Backus",
+              "firstName": "Mark",
+              "initials": "M"
+            },
+            {
+              "fullName": "Walton J",
+              "lastName": "Walton",
+              "firstName": "Jessica",
+              "initials": "J"
+            },
+            {
+              "fullName": "Baboud J",
+              "lastName": "Baboud",
+              "firstName": "Julien",
+              "initials": "J"
+            },
+            {
+              "fullName": "Berton D",
+              "lastName": "Berton",
+              "firstName": "Dominique",
+              "initials": "D"
+            },
+            {
+              "fullName": "Nicholls M",
+              "lastName": "Nicholls",
+              "firstName": "Matthew",
+              "initials": "M"
+            },
+            {
+              "fullName": "Srinivasan D",
+              "lastName": "Srinivasan",
+              "firstName": "Deepak",
+              "initials": "D"
+            },
+            {
+              "fullName": "Raman R",
+              "lastName": "Raman",
+              "firstName": "Rohini",
+              "initials": "R"
+            },
+            {
+              "fullName": "Girshik S",
+              "lastName": "Girshik",
+              "firstName": "Stanley",
+              "initials": "S"
+            },
+            {
+              "fullName": "Kigonya P",
+              "lastName": "Kigonya",
+              "firstName": "Peter",
+              "initials": "P"
+            },
+            {
+              "fullName": "Alonso S",
+              "lastName": "Alonso",
+              "firstName": "Shelley",
+              "initials": "S"
+            },
+            {
+              "fullName": "Sanbhadti R",
+              "lastName": "Sanbhadti",
+              "firstName": "Rashmi",
+              "initials": "R"
+            },
+            {
+              "fullName": "Barletta S",
+              "lastName": "Barletta",
+              "firstName": "Sean",
+              "initials": "S"
+            },
+            {
+              "fullName": "Pot D",
+              "lastName": "Pot",
+              "firstName": "David",
+              "initials": "D",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-1480-9826"
+              }
+            },
+            {
+              "fullName": "Sheth M",
+              "lastName": "Sheth",
+              "firstName": "Margi",
+              "initials": "M"
+            },
+            {
+              "fullName": "Demchok JA",
+              "lastName": "Demchok",
+              "firstName": "John A",
+              "initials": "JA"
+            },
+            {
+              "fullName": "Davidsen T",
+              "lastName": "Davidsen",
+              "firstName": "Tanja",
+              "initials": "T"
+            },
+            {
+              "fullName": "Wang Z",
+              "lastName": "Wang",
+              "firstName": "Zhining",
+              "initials": "Z"
+            },
+            {
+              "fullName": "Yang L",
+              "lastName": "Yang",
+              "firstName": "Liming",
+              "initials": "L"
+            },
+            {
+              "fullName": "Tarnuzzer RW",
+              "lastName": "Tarnuzzer",
+              "firstName": "Roy W",
+              "initials": "RW",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-3725-4173"
+              }
+            },
+            {
+              "fullName": "Zhang J",
+              "lastName": "Zhang",
+              "firstName": "Jiashan",
+              "initials": "J"
+            },
+            {
+              "fullName": "Eley G",
+              "lastName": "Eley",
+              "firstName": "Greg",
+              "initials": "G"
+            },
+            {
+              "fullName": "Ferguson ML",
+              "lastName": "Ferguson",
+              "firstName": "Martin L",
+              "initials": "ML"
+            },
+            {
+              "fullName": "Mills Shaw KR",
+              "lastName": "Mills Shaw",
+              "firstName": "Kenna R",
+              "initials": "KR"
+            },
+            {
+              "fullName": "Guyer MS",
+              "lastName": "Guyer",
+              "firstName": "Mark S",
+              "initials": "MS"
+            },
+            {
+              "fullName": "Ozenberger BA",
+              "lastName": "Ozenberger",
+              "firstName": "Bradley A",
+              "initials": "BA"
+            },
+            {
+              "fullName": "Sofia HJ",
+              "lastName": "Sofia",
+              "firstName": "Heidi J",
+              "initials": "HJ"
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5215-101X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5254-4067"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5295-9676"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5497-5055"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5665-946X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6303-3609"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6847-4980"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-7146-7175"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-7895-4259"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-8645-4713"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-9401-6908"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-9470-1032"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-9827-2247"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-0131-4904"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-0905-2742"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-1216-477X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-1480-9826"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-2099-9005"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-2171-565X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-2433-633X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-3725-4173"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-3821-8289"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-4984-0225"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-5125-0494"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-5457-3029"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-5739-1781"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-7259-1247"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-7616-1666"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-7857-179X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-8321-9950"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-8534-9468"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-8805-389X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9133-8108"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9201-3217"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9328-8829"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9688-2890"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-0327-8297"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-0701-4301"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-0950-7839"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-1343-1582"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2021-8683"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2418-0096"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-3394-2208"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-4244-6126"
+            },
+            {
+              "type": "ORCID",
+              "value": "0009-0007-7224-6682"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": [
+            "supporting_data",
+            "related_data",
+            "wikipedia"
+          ]
+        },
+        "journalInfo": {
+          "issue": "7456",
+          "volume": "499",
+          "journalIssueId": 2054147,
+          "dateOfPublication": "2013 Jul",
+          "monthOfPublication": 7,
+          "yearOfPublication": 2013,
+          "journal": {
+            "medlineAbbreviation": "Nature",
+            "title": "Nature",
+            "essn": "1476-4687",
+            "issn": "0028-0836",
+            "isoabbreviation": "Nature",
+            "nlmid": "0410462"
+          },
+          "printPublicationDate": "2013-07-01"
+        },
+        "pubYear": "2013",
+        "pageInfo": "43-49",
+        "abstractText": "Genetic changes underlying clear cell renal cell carcinoma (ccRCC) include alterations in genes controlling cellular oxygen sensing (for example, VHL) and the maintenance of chromatin states (for example, PBRM1). We surveyed more than 400 tumours using different genomic platforms and identified 19 significantly mutated genes. The PI(3)K/AKT pathway was recurrently mutated, suggesting this pathway as a potential therapeutic target. Widespread DNA hypomethylation was associated with mutation of the H3K36 methyltransferase SETD2, and integrative analysis suggested that mutations involving the SWI/SNF chromatin remodelling complex (PBRM1, ARID1A, SMARCA4) could have far-reaching effects on other pathways. Aggressive cancers demonstrated evidence of a metabolic shift, involving downregulation of genes involved in the TCA cycle, decreased AMPK and PTEN protein levels, upregulation of the pentose phosphate pathway and the glutamine transporter genes, increased acetyl-CoA carboxylase protein, and altered promoter methylation of miR-21 (also known as MIR21) and GRB10. Remodelling cellular metabolism thus constitutes a recurrent pattern in ccRCC that correlates with tumour stage and severity and offers new views on the opportunities for disease treatment.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print-Electronic",
+        "pubTypeList": {
+          "pubType": [
+            "research-article",
+            "Journal Article"
+          ]
+        },
+        "grantsList": {
+          "grant": [
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA143843",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA143866",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA143883",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "P30 CA008748",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA143799",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA143840",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA143848",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA144025",
+              "orderIn": 0
+            },
+            {
+              "agency": "NHGRI NIH HHS",
+              "acronym": "HG",
+              "grantId": "U54 HG003079",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "R01 CA068490",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "T32 CA071341",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "T32 CA082088",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA143845",
+              "orderIn": 0
+            },
+            {
+              "agency": "NHGRI NIH HHS",
+              "acronym": "HG",
+              "grantId": "R01 HG005690",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "K24 CA172355",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA143858",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA143882",
+              "orderIn": 0
+            },
+            {
+              "agency": "NHGRI NIH HHS",
+              "acronym": "HG",
+              "grantId": "U54 HG003067",
+              "orderIn": 0
+            },
+            {
+              "agency": "NHGRI NIH HHS",
+              "acronym": "HG",
+              "grantId": "U54 HG003273",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "P30 CA016672",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA143835",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA143867",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCATS NIH HHS",
+              "acronym": "TR",
+              "grantId": "UL1 TR000005",
+              "orderIn": 0
+            }
+          ]
+        },
+        "meshHeadingList": {
+          "meshHeading": [
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Chromatin",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "ME",
+                    "qualifierName": "metabolism"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Humans"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Carcinoma, Renal Cell",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "CL",
+                    "qualifierName": "classification"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "ME",
+                    "qualifierName": "metabolism"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "PA",
+                    "qualifierName": "pathology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Acetyl-CoA Carboxylase",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "ME",
+                    "qualifierName": "metabolism"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Histone-Lysine N-Methyltransferase",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "ME",
+                    "qualifierName": "metabolism"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "MicroRNAs",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "RNA, Neoplasm",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "AN",
+                    "qualifierName": "analysis"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Survival Analysis"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Gene Expression Profiling"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "DNA Mutational Analysis"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Genomics"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Signal Transduction",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Chromatin Assembly and Disassembly",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "DNA Methylation",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Epigenesis, Genetic",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Gene Expression Regulation, Neoplastic"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Citric Acid Cycle",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Mutation"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Genome, Human",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Pentose Phosphate Pathway",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Proto-Oncogene Proteins c-akt",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "ME",
+                    "qualifierName": "metabolism"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "PTEN Phosphohydrolase",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "ME",
+                    "qualifierName": "metabolism"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "GRB10 Adaptor Protein",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Metabolic Networks and Pathways",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "AMP-Activated Protein Kinases",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "ME",
+                    "qualifierName": "metabolism"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Phosphatidylinositol 3-Kinases",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "ME",
+                    "qualifierName": "metabolism"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "chemicalList": {
+          "chemical": [
+            {
+              "name": "GRB10 protein, human",
+              "registryNumber": "0"
+            },
+            {
+              "name": "RNA, Neoplasm",
+              "registryNumber": "0"
+            },
+            {
+              "name": "Chromatin",
+              "registryNumber": "0"
+            },
+            {
+              "name": "Acetyl-CoA Carboxylase",
+              "registryNumber": "EC 6.4.1.2"
+            },
+            {
+              "name": "Histone-Lysine N-Methyltransferase",
+              "registryNumber": "EC 2.1.1.43"
+            },
+            {
+              "name": "MicroRNAs",
+              "registryNumber": "0"
+            },
+            {
+              "name": "PTEN Phosphohydrolase",
+              "registryNumber": "EC 3.1.3.67"
+            },
+            {
+              "name": "GRB10 Adaptor Protein",
+              "registryNumber": "151441-47-3"
+            },
+            {
+              "name": "AMP-activated protein kinases",
+              "registryNumber": "EC 2.7.11.31"
+            },
+            {
+              "name": "MIRN21 microRNA, human",
+              "registryNumber": "0"
+            },
+            {
+              "name": "Proto-Oncogene Proteins c-akt",
+              "registryNumber": "EC 2.7.11.1"
+            },
+            {
+              "name": "Phosphatidylinositol 3-Kinases",
+              "registryNumber": "EC 2.7.1.-"
+            },
+            {
+              "name": "PTEN protein, human",
+              "registryNumber": "EC 3.1.3.67"
+            },
+            {
+              "name": "SETD2 protein, human",
+              "registryNumber": "EC 2.1.1.43"
+            }
+          ]
+        },
+        "subsetList": {
+          "subset": [
+            {
+              "code": "IM",
+              "name": "Index Medicus"
+            }
+          ]
+        },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1038/nature12222"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "html",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC3771322"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "pdf",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC3771322?pdf=render"
+            }
+          ]
+        },
+        "commentCorrectionList": {
+          "commentCorrection": [
+            {
+              "source": "MED",
+              "id": "23835579",
+              "reference": "Nat Rev Urol. 2013 Sep;10(9):489. doi: 10.1038/nrurol.2013.151.",
+              "type": "Comment in",
+              "orderIn": 1
+            },
+            {
+              "source": "MED",
+              "id": "23836316",
+              "reference": "Nat Rev Clin Oncol. 2013 Sep;10(9):485. doi: 10.1038/nrclinonc.2013.122.",
+              "type": "Comment in",
+              "orderIn": 2
+            }
+          ]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 2954,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "Y",
+        "dbCrossReferenceList": {
+          "dbName": [
+            "OMIM",
+            "UNIPROT"
+          ]
+        },
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "Y",
+        "hasLabsLinks": "Y",
+        "hasData": "Y",
+        "license": "cc by-nc-sa",
+        "authMan": "Y",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "Y",
+        "manuscriptId": "NIHMS472502",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCompletion": "2013-07-30",
+        "dateOfCreation": "2013-06-25",
+        "dateOfRevision": "2026-11-02",
+        "electronicPublicationDate": "2013-06-23",
+        "firstPublicationDate": "2013-06-23",
+        "firstIndexDate": "2013-06-26",
+        "fullTextReceivedDate": "2025-02-05",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}

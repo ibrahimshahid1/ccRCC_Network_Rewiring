@@ -1,0 +1,351 @@
+% Report 09: statistical adjudication and remediation of the 29 audited defects.
+% Build with: research_review/build_reports.sh 09_statistical_remediation
+\documentclass[11pt]{article}
+\usepackage{ccrccreport}
+\addbibresource{08_verified_references.bib}
+\addbibresource{08b_opus_f_references.bib}
+
+\reportnumber{09}
+\reportshorttitle{Statistical remediation and the benign-admixture question}
+\reporttitle{Benign admixture does not account for bulk proximal-tubule variation in clear-cell renal cell carcinoma (pre-specified verdict: mixture): adjudication of 29 statistical defects}
+\reportauthors{Ibrahim Shahid}
+\reportpreparedby{\texttt{opus\_f} (Claude Opus), stage 1}
+\reportdate{5 November 2026}
+\reportcommit{e9af89c plus uncommitted working tree}
+\reportkeywords{clear-cell renal cell carcinoma; proximal tubule; tumor purity; deconvolution; permutation null; survival analysis; computational pathology}
+
+\begin{document}
+\makereporttitle
+
+\begin{abstract}
+A ten-gene proximal-tubule (PT) score is the central variable of this repository: hazard ratio (HR) 0.637 per SD in TCGA-KIRC (n=483, 164 deaths) and Spearman 0.479 recovery from H\&E under site-held-out cross-validation. An audit listed 29 defects, led by the possibility that the score measures benign kidney in the specimen and not tumor cells. All 29 were tested with independent code. A non-PT nephron index, selected from GSE159115 alone and frozen before a dated decision rule was applied, separated adjacent normals from tumors (AUC 0.989 in TCGA, 0.999 in CPTAC) and detected 0.5 percent in-silico admixture, yet tracked tumor PT score at Spearman -0.039 (95\% CI -0.125 to 0.050, n=533) and +0.038 (-0.156 to 0.216, n=110). Adjustment for it moved the TCGA HR from 0.637 to 0.626. Malignant cells expressed 8 of 10 PT genes above a same-sample ambient level, and the gene-wise malignant-to-benign ratio predicted the bulk tumor-to-cortex ratio (Spearman 0.96 and 0.92 across the 10 genes). The pre-specified verdict is a mixture, because one bound missed narrowly and a subset rule fired; numerically, the variation is mostly tumor-intrinsic with a benign-admixed minority of about 5 to 11 percent of specimens. Remediation also found that every CPTAC RNA module had been scored on a linear scale. On the TCGA definition the CPTAC HR is 0.732 (0.496 to 1.080), so the repository's p value of 0.046 does not hold. The patient-level count of rewired genes ranges from 0 to 507 of 800 with reference design and reduces to one unit-level shift, and the 7/7 glycolysis coordination gain falls to 1/7 under depth matching. The image score adds delta C +0.004 (-0.016 to 0.017) beyond RNA PT. H1 stands against a full-pipeline empirical null (p=0.0001), with a wider unconditional interval (ridge, 0.25 to 0.54).
+\end{abstract}
+
+\section{Introduction}
+Clear-cell renal cell carcinoma (ccRCC) arises from proximal tubule epithelium, and adult renal tumor transcriptomes match a proximal convoluted tubule subtype at single-cell resolution \autocite{young2018}. Bulk similarity to the proximal tubule tracks survival in TCGA-KIRC \autocite{buttner2015}, and a recent continuous score of retained tubular identity gives an HR of 0.595 per SD with replication in CPTAC-3 \autocite{khalil2026tms}. The TCGA and CPTAC molecular studies describe grade-dependent loss of oxidative and renal metabolic expression \autocite{tcga2013ccrcc,clark2019,wettersten2015}.
+
+A bulk PT score has a known ambiguity. Benign kidney is rich in PT transcripts, so a high value can mean that tumor cells retain PT expression, that the RNA aliquot contained benign tissue, or both. Generic purity estimators measure tumor DNA fraction and immune and stromal content \autocite{aran2015,yoshihara2013,rhee2018}, and none separates benign nephron from malignant PT-like cells. The literature review for this project found no ccRCC-specific analysis of benign nephron admixture in TCGA-KIRC. Every PT claim in this repository depends on the answer: the survival association, PT-to-FAO coupling, the PT-to-myeloid association, and recovery of the score from diagnostic H\&E with a frozen Phikon-v2 encoder \autocite{filiot2024phikonv2}.
+
+To address this gap, a dated specification was written for a non-PT nephron negative control, pathologist slide records, single-cell PT expression, a linear mixing bound, and deconvolution, and each of the 29 audited defects was independently verified and corrected where the correction could be run locally. This report gives the verdict on benign admixture, the before and after values for every defect, and the statements elsewhere in the repository that are now wrong. The audit report was treated as a claim to be tested, including its list of items checked and found sound.
+
+\section{Methods}
+\subsection{Data and observational units}
+TCGA-KIRC STAR TPM has 533 primary tumors (one per patient) and 72 adjacent normals. The CPTAC ccRCC file has 110 tumors and 75 adjacent normals, with 21 deaths. GSE159115 \autocite{zhang2021pnas} has annotated cells from 7 ccRCC patients and 5 normal kidney specimens; 3 donors have at least 100 PT-A cells. The image cohort is 510 TCGA-KIRC patients from 18 tissue source sites, one diagnostic slide per patient, with 1,000 Phikon-v2 tile embeddings per slide. The independent unit is the patient throughout, and sites are held out together in image models. Pathologist slide records came from one public GDC metadata query (POST to \code{https://api.gdc.cancer.gov/cases}, 1,757,217 bytes, SHA-256 in the receipt), with no credentials sent.
+
+\subsection{Verification and output policy}
+Each defect followed Section IV.A of the master prompt: reproduce, determine the consequence, apply the minimal correction, test, rerun, compare, decide whether the conclusion changed, and state what remains uncertain. The steps are recorded in \code{research_review/opus_f_ledger.md}. New outputs are in \code{results/remediation_2026-11-05/}, each directory with a README giving command, seed, input hashes and date. No file under \code{ccrcc_analysis/artifacts/}, a completed run directory, the frozen labels or the out-of-fold (OOF) files was changed; \texttt{git status} confirms this. Repository scripts that write to \code{artifacts/} gained an \code{--output-dir} argument. Every reported number is in \code{research_review/claims_registry.csv}, with originals kept as superseded or invalid. Status words mean the following: confirmed, verified and specified before the outcome was seen or deterministic; exploratory, post hoc or preceded by a disclosed look; descriptive, a summary without an inferential claim; superseded, replaced by a corrected value; invalid, estimator or scale wrong.
+
+\subsection{Non-PT nephron index and decision rule}
+Candidate genes were selected from GSE159115 pseudobulk alone. A gene qualified for a segment (TAL, DCT/CNT, PC, IC, thin limb) with donor-median mean expression of at least 3 CP10K, detection in at least 30 percent of target cells, a maximum malignant patient mean at most 2 percent of the target and malignant detection at most 5 percent, at most 2 percent of the target in other tumor-sample cell types, at most 10 percent in benign PT, and at most 15 percent in non-nephron cells of normal samples. Selection read no TCGA or CPTAC expression value, outcome, or PT score. The list has 16 genes (\code{frozen_nephron_genes.json}, SHA-256 \code{3bd106ca...}). Podocyte genes could not be selected, since only 6 podocytes are annotated. The specification \code{SPEC_2026-11-05_D02.md} was written after the freeze and before any TCGA or CPTAC index value was read. It states validity gates, evidence for admixture (E1 to E4), evidence against (A1 to A5), and the mapping to a verdict. The coordinator's disclosed GDC probe means analyses of slide records are exploratory.
+
+The index $I$ is the mean of per-gene z-scores of log2(TPM+1), with z parameters from tumors. CPTAC values were rescaled to per-sample totals of $10^6$ first. The benign fraction estimator $\hat f$ was chosen by lower RMSE in in-silico mixtures, before PT, outcomes or images were read: the median over genes of $\max(\mathrm{TPM}-b,0)/(N-b)$, with $N$ the adjacent-normal median and $b$ the tumor 5th percentile. Attribution on the linear scale takes $\hat f N_g/\mathrm{TPM}_g$ per PT gene, and a corrected PT score subtracts the benign term before logging. Sensitivity used random adjacent normals mixed into the lowest-index tumor quartile at known fractions. An amendment (\code{AMENDMENT_2026-11-05_D02.md}), written after the first conditional run and labelled post hoc throughout, added a cortical anchor (normals with SLC12A3 at least 100 TPM and CA9 below 20 TPM), a segment-balanced estimator $f_{\mathrm{cons}}$, a phenotype flag for tumor-labelled samples (CA9 below 20 and NDUFA4L2 below 100 TPM), and an admixture-world simulation that supplies the detectable effect.
+
+Slide records were matched to the RNA vial and portion from the RNA aliquot barcode, with TOP and BOTTOM frozen sections kept separate. These sections flank the RNA tissue, and the image model uses a different FFPE diagnostic block. The GDC section\_location field was used as recorded, since 175 slides coded BS are recorded as TOP, and 49 patients have more than one RNA portion, in which case a slide from any listed portion was accepted. Single-cell analyses treat the patient as the unit, with same-sample T cells and macrophages as an ambient proxy. Non-negative least squares (NNLS) used seven compartments and markers that exclude the 11 PT genes, with held-out tumor and normal donors for validation and pre-specified gates.
+
+\subsection{Image models}
+A dual-form ridge solver reproduces the saved pipeline, including the 3-fold GroupKFold selection of alpha inside each training fold (Pearson with the saved OOF 0.9999999). Permutations pass through the whole pipeline with alpha reselected for each permuted label: 10,000 across all patients and 10,000 within site. Leave-one-site-out uses the 7 sites with at least 20 patients. Unconditional intervals use 400 random site partitions and 800 site bootstraps with complete refit. MIL refits used the executed source preserved in the run provenance (\code{executed_train_mil.py}, SHA-256 \code{d9120f0b...}), not HEAD's \code{train_mil.py}, on CPU as in the saved run. Refitting saved fold 0 at its seed reproduced the saved predictions with a maximum absolute difference of 0 at stored precision. Refits comprised 6 new seeds of the 25 saved folds, 3 seeds of leave-one-site-out, 10 shuffled-label runs on repeat-0 folds, and independent single-output heads.
+
+Nested H2 used Cox models on identical complete cases (n=464, 160 deaths) with age, sex, binary grade, binary stage and ABSOLUTE. Grade-only, stage-only and purity-only image predictors were fit with ridge on the same site folds; the MIL auxiliary head supplied the MIL purity score. Delta C is the primary effect size, from 500 paired out-of-bag bootstraps. H2 intervals are conditional on OOF scores except for one sensitivity analysis that refits the ridge image model inside each site bootstrap and scores out-of-bag sites. Competing baselines for recovery used identical patients (n=464) and the same folds, with paired site-cluster bootstrap intervals; image-plus-baseline models used stacking inside each training fold.
+
+\subsection{Survival, single-cell and other corrections}
+Sparse-event checks in CPTAC used Firth-penalized Cox regression \autocite{firth1993,heinze2001monotone} with profile likelihood intervals, implemented in \code{firth_cox.py} and tested on planted effects, plus ridge-penalized Cox. The D01 estimators are V0, the original self-inclusive reference; V1, normal donors leave themselves out; V2, every unit excludes its own donor; V3, V2 with matched reference and unit sizes (2 donors at 500 cells, unit 190 cells, 50 resamples); and V4, V3 after binomial thinning of every cell to 750 UMI (30 resamples). Module coordination was recomputed with all expressed module genes, with the saved panel genes, and at 750 and 1,500 UMI. D18 used a pre-specified delta C equivalence margin of 0.01. The module axes used leave-other-out infiltration, leave-axis-out amplitude and a Benjamini-Yekutieli step \autocite{benjamini2001dependency}. Tests in \code{ccrcc_analysis/tests/test_remediation.py} guard each code fix, and \code{d22_mutation_checks.py} reintroduces each bug to show that its test fails.
+
+\section{Results}
+\subsection{The bulk PT score mostly reflects tumor-cell expression}
+\begin{keyfinding}
+Benign nephron content is measurable, is concentrated in about 5 to 11 percent of specimens, and does not explain the PT survival association, PT-to-FAO coupling, PT-to-myeloid association or image recovery. The gene-wise bulk pattern follows malignant-cell expression. The pre-specified table labels this a mixture; the amended cortical anchor labels it mostly tumor-intrinsic.
+\end{keyfinding}
+
+The index passed all three validity gates (\cref{tab:decision}). Adjacent normals sat far above tumors (AUC 0.989 in TCGA, 0.999 in CPTAC), and in-silico mixtures were detected from 0.5 percent in both cohorts, the lowest fraction tested, with estimated fractions close to truth (\cref{fig:index}a). Floor effects therefore do not limit the index in the range of interest. Segment sub-indices shared a source within tumors (mean Spearman 0.41 and 0.38). Pathologist records support the same reading: in sections flanking the RNA tissue, percent normal cells tracked the index at Spearman 0.214 (TOP, n=518) and 0.281 (BOTTOM, n=477), and the index distinguished any nonzero percent normal with AUC 0.726 and 0.793. Percent normal cells is zero in 91.2 percent of records and has 16 distinct values, and TCGA selected tissue for high tumor content, so the range is truncated. ABSOLUTE purity did not index benign nephron content (Spearman -0.014 with the index, -0.085 with $f_{\mathrm{cons}}$, n=494).
+
+The PT score did not track the index in either cohort (\cref{fig:index}b,c). Spearman was -0.039 (95\% CI -0.125 to 0.050) in TCGA and +0.038 (-0.156 to 0.216) in CPTAC. Out-of-bag spline R\textsuperscript{2} was 0.006 (upper bound 0.063) in TCGA; the CPTAC estimate was numerically unstable because of index outliers, with an upper bound of 0.165. Excluding flagged samples gave +0.033 (-0.057 to 0.128) and +0.079 (-0.122 to 0.277). A post hoc index without intercalated-cell genes, which the lineage outliers inflate, gave +0.060 (-0.037 to 0.152) and +0.123 (-0.086 to 0.313), and UMOD alone gave +0.045 and +0.097; the TCGA HR with either was 0.637 and 0.636. The lowest-index half of tumors kept 86 and 88 percent of the PT SD. The statement of no association comes with a detectable effect: added half-normal admixture with SD 0.005 in TCGA, carrying 0.8 percent of PT variance, or SD 0.02 in CPTAC, carrying 7.3 percent, would have raised the expected Spearman above the observed upper bound. A world in which PT variance comes from admixture predicts Spearman 0.60 and 0.85, against the observed values near 0, and cannot reach the observed SD of the PT score even with admixture SD 0.4.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{report_09/d02_index.pdf}
+  \caption{\textbf{The nephron index is sensitive and does not track the PT score.} (a) Estimated against known benign fraction for random adjacent normals mixed into the lowest-index tumor quartile, 1,000 draws per fraction; lines are means, bands the 10th to 90th percentile; TCGA and CPTAC. (b, c) PT score against the index in TCGA tumors (n=533) and CPTAC tumors (n=110); triangles mark tumor-labelled samples lacking both CA9 and NDUFA4L2 (post hoc flag); Spearman with patient bootstrap 95\% CI. Sources: \code{d02a_nephron_index/insilico_mixtures.csv}, \code{tumor_table_TCGA.csv}, \code{tumor_table_CPTAC.csv}.}
+  \label{fig:index}
+\end{figure}
+
+Linear mixing explains little of the score in the typical tumor. With the median normal anchor, the median tumor had 2.9 percent (TCGA) and 10.4 percent (CPTAC) of its PT TPM attributable to benign kidney, averaged over genes. With the pre-specified cortex-rich anchor these are 14.1 and 12.1 percent, with 90th percentiles of 54.0 and 36.5 percent, and 11.1 and 7.3 percent of tumors above one half (\cref{fig:intrinsic}b). With the post hoc cortical anchor and $f_{\mathrm{cons}}$ the median is 8.3 and 11.5 percent, the 90th percentile 39.9 and 32.1 percent, and 7.5 and 7.3 percent of tumors are above one half. The median tumor would need a benign fraction of 0.21 (TCGA) or 0.18 (CPTAC) to supply its PT TPM, while its nephron genes bound that fraction at 0.0002 and 0.00004. PT expression exceeds the nephron-derived bound in 98.7 and 99.1 percent of tumors. On the log2 scale, cortical normals lie only 1.60 (TCGA) and 2.47 (CPTAC) tumor SDs above the tumor mean, so the 8.9 SD and the bound of 0.11 in the audit, which came from the linear-scale CPTAC score, do not transfer.
+
+\begin{table}[tbp]
+  \centering
+  \caption{\textbf{Pre-specified decision table for D02.} Thresholds were written before any TCGA or CPTAC index value was read. E rules are evidence for admixture, A rules are evidence against. R\textsuperscript{2} is out-of-bag spline. The HR attenuation is on the log scale. Source: \code{d02_verdict/decision_table_prespecified.csv}.}
+  \label{tab:decision}
+  \small
+  \begin{tabularx}{\linewidth}{Y L{2.3cm} L{2.3cm} L{1cm}}
+    \toprule
+    Rule & TCGA & CPTAC & Met \\
+    \midrule
+    G1: AUC at least 0.98; pooled normal over tumor at least 20 & 0.989; 1784 & 0.999; 468 & Yes \\
+    G2: detection limit at most 0.05 & 0.005 & 0.005 & Yes \\
+    G3: sub-index mean Spearman at least 0.2 & 0.412 & 0.380 & Yes \\
+    E1: R\textsuperscript{2} at least 0.30 in both & 0.006 & -1.438 & No \\
+    E2: attenuation at least 50 percent & -3.8 percent & not applicable & No \\
+    E3: median attributable share at least 50 percent & 2.9 percent & 10.4 percent & No \\
+    E4: PC1 cosine at least 0.95 (uninformative, control reaches 0.70 and 0.65) & 0.655 & 0.635 & No \\
+    A1: R\textsuperscript{2} at most 0.10; upper bound at most 0.20 & 0.006; 0.063 & -1.438; 0.165 & Yes \\
+    A2: attenuation at most 20 percent & -3.8 percent & not applicable & Yes \\
+    A3: cortex-rich median at most 0.20, p90 at most 0.50 & 0.141; 0.540 & 0.121; 0.365 & No \\
+    A4: low-index half SD ratio at least 0.8; HR below 1 & 0.857; 0.576 & 0.884; 0.520 & Yes \\
+    A5: fold spread of tumor over normal among PT genes at least 3 & 314 & 303 & Yes \\
+    Subset rule: at least 10 percent of tumors above one half & 4.7; 11.1 percent & 6.4; 7.3 percent & Yes \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Malignant cells express most PT genes, and the gene pattern in bulk follows them (\cref{fig:intrinsic}a). Eight of 10 PT genes exceeded the same-sample T cell and macrophage level by at least 3-fold in at least 5 of 7 patients; GATM and SLC34A1 did not. Malignant over benign PT-A was near 1 for CDHR5 (1.02) and SLC22A5 (0.98), near one quarter for CUBN (0.27) and LRP2 (0.23), and below 0.04 for GLYAT, MIOX, GATM, PCK1, SLC34A1 and ALDOB. These ratios predicted the bulk tumor-to-cortical ratio across the 10 genes (Spearman 0.96 in TCGA and 0.92 in CPTAC). Pure admixture predicts one ratio for all genes; the observed ratios span 314-fold and 303-fold. Tumor PT gene medians in tumors with $f_{\mathrm{cons}}$ below 0.01 match those of the full cohort, and LRP2, CDHR5 and SLC22A5 stay at 0.40 to 1.67 times the cortical level there across the two cohorts. Malignant-cell PT scores differed between patients (-0.526 to +0.250, between-patient variance 0.079 against sampling variance 0.0004), and benign PT-A cells sit near 6 on the same scale (\cref{fig:intrinsic}c). Seven patients cannot define a population distribution, so this shows that tumor-intrinsic variation exists without measuring its share of bulk variance.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{report_09/d02_intrinsic.pdf}
+  \caption{\textbf{PT expression in bulk follows malignant cells.} (a) Median malignant over benign PT-A CP10K (7 patients) against bulk tumor median over cortical normal median TPM, for the 10 PT genes; the dashed line is identity. Spearman across genes, TCGA and CPTAC. (b) Cumulative share of tumors by share of PT TPM attributable to benign kidney, averaged over genes, under the post hoc cortical anchor and the pre-specified 95th percentile ratio anchor. (c) Mean PT score per patient with cell bootstrap 95\% CI, on the malignant-cell z scale. Sources: \code{d02_verdict/pt_gene_evidence_table.csv}, \code{d02a_nephron_index/tumor_table_*.csv}, \code{d02c_scrna_pt/patient_pt_score.csv}.}
+  \label{fig:intrinsic}
+\end{figure}
+
+\begin{table}[tbp]
+  \centering
+  \caption{\textbf{Evidence by PT gene.} Malignant over benign PT-A: median of 7 patients, CP10K. Ambient: patients of 7 with malignant mean at least 3-fold over same-sample T cells and macrophages. Tumor over cortical normal: bulk median TPM ratios. Attributable: median and 90th percentile share of tumor TPM from the benign term ($f_{\mathrm{cons}}$ times the cortical anchor, post hoc). Source: \code{d02_verdict/pt_gene_evidence_table.csv}.}
+  \label{tab:ptgenes}
+  \small
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    Gene & \makecell[r]{Malignant\\over benign} & Ambient & \makecell[r]{TCGA\\ratio} & \makecell[r]{CPTAC\\ratio} & \makecell[r]{TCGA\\attributable} & \makecell[r]{CPTAC\\attributable} \\
+    \midrule
+    CDHR5 & 1.02 & 7 & 1.58 & 0.38 & 0.000; 0.04 & 0.002; 0.06 \\
+SLC22A5 & 0.98 & 7 & 1.51 & 0.71 & 0.000; 0.01 & 0.001; 0.01 \\
+CUBN & 0.27 & 7 & 0.47 & 0.25 & 0.002; 0.10 & 0.004; 0.10 \\
+LRP2 & 0.23 & 7 & 0.90 & 0.48 & 0.001; 0.07 & 0.001; 0.03 \\
+GLYAT & 0.036 & 6 & 0.22 & 0.22 & 0.004; 0.31 & 0.004; 0.13 \\
+MIOX & 0.029 & 7 & 0.089 & 0.054 & 0.010; 0.51 & 0.014; 0.29 \\
+GATM & 0.023 & 3 & 0.14 & 0.14 & 0.006; 0.17 & 0.005; 0.06 \\
+PCK1 & 0.018 & 7 & 0.048 & 0.027 & 0.021; 0.77 & 0.032; 0.86 \\
+SLC34A1 & 0.002 & 2 & 0.003 & 0.002 & 0.235; 1.00 & 0.395; 1.00 \\
+ALDOB & 0.0002 & 5 & 0.003 & 0.003 & 0.295; 1.00 & 0.214; 1.00 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Downstream PT associations persist conditional on benign content (\cref{fig:conditional}). In TCGA the adjusted HR was 0.637 (0.551 to 0.736), 0.626 (0.538 to 0.729) with the index, 0.615 (0.527 to 0.717) with an index spline, and 0.576 (0.458 to 0.724) in the lowest-index half; log-HR attenuation was -3.8 percent (-17.2 to 3.6). The index itself had no association given PT (HR 0.919, 0.761 to 1.110). Pathologist composition did not change the estimate either: HR 0.621 before and after percent normal in identical patients (n=435), and 0.622 to 0.637 with normal, tumor nuclei, stroma and necrosis together (n=434, attenuation 5.1 percent). PT-to-FAO Pearson r was 0.725 in TCGA, 0.750 given the index and 0.746 with $f_{\mathrm{cons}}$ below 0.01; in CPTAC 0.745, 0.757 and 0.773. PT-to-myeloid r strengthened from -0.132 to -0.245 in TCGA with $f_{\mathrm{cons}}$ below 0.01, and from -0.305 to -0.352 in CPTAC. Image recovery was 0.479, partial 0.473 given the index, and 0.466 with $f_{\mathrm{cons}}$ below 0.01. The image PT score ran slightly against the index (Spearman -0.137), although a separate ridge model recovered the index itself at Spearman 0.227.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{report_09/d02_conditional.pdf}
+  \caption{\textbf{PT associations conditional on benign content.} (a) Adjusted PT HR per SD with 95\% CI in TCGA (age, sex, grade, stage, ABSOLUTE; n=483, 164 deaths in the full model) and CPTAC (age, sex, grade, stage; n=104, 21 deaths), under the listed conditioning. Rows marked post hoc come from the amendment. (b) Correlations with patient bootstrap intervals where computed; image intervals resample sites and are conditional on saved OOF predictions. Source: \code{d02a_nephron_index/d02a_conditional_results.csv}.}
+  \label{fig:conditional}
+\end{figure}
+
+Benign content is real in a minority. $f_{\mathrm{cons}}$ had a TCGA median of 0.0007, a 95th percentile of 0.051 and a maximum of 0.357; 5.3 percent of TCGA and 4.5 percent of CPTAC tumors were at or above 0.05. For individual genes the benign term can dominate: at ALDOB and SLC34A1, whose malignant-cell expression is nearly absent, the median share attributable is 0.21 to 0.40 and the 90th percentile is 1.0, and these two genes track UMOD most closely in TCGA (Spearman 0.14 and 0.16). A separate subset is not benign. The tumor-labelled samples with the highest pre-specified $\hat f$ had almost no UMOD or ALDOB and lacked CA9, and their index came from intercalated-cell genes. Thirty TCGA and 8 CPTAC samples lack both CA9 and NDUFA4L2 with a mean PT near -1.1, a pattern compatible with non-clear-cell lineage, in line with nephron site of origin as a determinant of renal tumor molecular classes \autocite{chen2016taxonomy}. All 30 TCGA samples are recorded as clear cell, their median ABSOLUTE purity is 0.79 against 0.55, and they carry a worse adjusted hazard (HR 2.97, 1.55 to 5.72, flagged against unflagged). Pathology was not reviewed for this report, so this remains a flag. One patient, TCGA-CW-5591, has a tumor-labelled sample with CA9 at 0.7 TPM and a normal-labelled sample with CA9 at 426 TPM, a pattern consistent with a label swap. Excluding flagged samples gave a TCGA HR of 0.634 and an image Spearman of 0.446.
+
+NNLS deconvolution failed its pre-specified gate and is not used for inference. Held-out validation had benign PT mean absolute error 0.038 and Spearman 0.739, below the 0.8 required, with a false 1.6 percent benign PT at zero truth. The bulk gate passed (benign nephron 0.77 and 0.78 in normals, malignant 0.01 and 0.003). The estimated benign PT compartment correlated with the PT score (0.71 and 0.77) but not with $f_{\mathrm{cons}}$ (-0.07 and -0.09), which indicates that the compartment absorbs PT-like malignant expression. The fingerprint test E4 could not discriminate, since simulated pure admixture reaches a cosine of only 0.70 and 0.65.
+
+The image side has almost no composition evidence. No output of \code{automated_renal_audit.py} existed on real slides. The checkpoint was present, so the audit was run for the 7 of 25 packet slides with local pixels. Normal renal texture ranged from 0.8 to 48.9 percent of model-nonempty area, tracked the RNA nephron index (Spearman 0.86) and ran opposite to the image PT score (-0.54) in these 7 slides. These are fixed-model assignments from a model trained on TCGA-KIRC, on a different block from the RNA, at n=7. They show that diagnostic slides can contain substantial normal texture and establish nothing about the cohort. The reviewer annotations remain empty (0 features in 25 files).
+
+\textbf{Verdict.} Of the four candidate readings, mostly benign admixture is not supported, since E1, E2 and E3 all fail, and not separable does not apply, since the gates pass and the two anchors agree on direction. The pre-specified rules give a mixture, because A3 misses by the 90th percentile in TCGA and the subset rule fires at 11.1 percent under the 95th percentile anchor. The amended anchor gives mostly tumor-intrinsic. The numbers favor the second description for the population and the first for individual specimens and for ALDOB and SLC34A1.
+
+\textbf{Reworded claim.} The term \enquote{PT differentiation axis, composition and differentiation not separated} should change to the following: \enquote{a bulk PT gene score that, in most tumors, reflects PT gene expression in tumor cells; benign kidney raises it in a minority of specimens and can dominate ALDOB and SLC34A1 individually; its survival, FAO, myeloid and image associations are not explained by measured benign nephron content.} This is an observational statement about expression and does not establish that differentiation drives outcome.
+
+\subsection{No per-gene rewiring claim is defensible at 7 versus 3}
+The saved value of 491 of 800 reproduces exactly under the self-inclusive reference, and it is not a calibrated estimate. The count was 0 with either leave-self-out design, 161 with matched reference and unit sizes, and 507 after depth thinning (\cref{fig:d01}a). The audit's replacement value of 0 of 800 therefore also fails: those designs give normal units a smaller reference than malignant units, which inflates normal rewiring. In every design the count is 0 after dividing each unit's values by its own mean, and across genes the mean rewiring of malignant and normal units correlates at 0.93 to 0.98. The result is one unit-level shift repeated across genes (V4 malignant 15.81, normal 13.95; 7/7 above all normal units; exact p=1/120). This gap compares malignant cells to a normal PT reference with normal cells to the same kind of reference, so it says that malignant cells differ from PT cells and says nothing about specific genes. BH at q 0.10 over 800 genes requires at least 67 genes at the exact-p floor. A positive control that destroyed all correlations of planted genes in malignant units recovered 8 to 24 percent of planted genes at 1 to 50 percent planted, with 67 to 115 calls elsewhere. Only module-level patient summaries can be reported, and those are unstable as well.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{report_09/d01_estimators.pdf}
+  \caption{\textbf{Patient-level per-gene rewiring depends on the reference design.} GSE159115, 7 malignant patients and 3 normal PT donors, 800 genes. (a) Genes at BH q at most 0.10 under each estimator, and the count after dividing each unit's rewiring values by its own mean. (b) Mean rewiring per unit under four designs. Sources: \code{d01_scrna_reference/d01_estimator_comparison.csv}, \code{d01_unit_rewiring.csv}.}
+  \label{fig:d01}
+\end{figure}
+
+\subsection{Module coordination is unstable across gene list and depth}
+The glycolysis gain reproduces exactly on the saved panel (normal 0.082, malignant 0.236, 7/7, exact p=0.0083) and does not hold when depth or gene list changes (\cref{fig:d19}). Recomputed from raw counts on the same panel genes the full-depth values are 0.085 and 0.231 (6/7, p=0.017). At 750 UMI and 190 cells per unit, normal was 0.084 and malignant 0.080, with 1/7 above all normal units (p=0.87); at 1,500 UMI, 0.094 and 0.108, 1/7 (p=0.74). With all 21 expressed glycolysis genes at full depth, normal was 0.139 and malignant 0.109, 1/7 (p=0.91). Detection in 10 percent of both groups restores 6/7 (0.062 and 0.152, p=0.017). The audit's check that the difference is not a cell-count artifact is correct for cell count; depth is the factor it did not test. The panel-split report's statement that the test is selection-free by construction is wrong, since it uses only the panel's 10 of 21 glycolysis genes. PT coordination moves the other way in some designs (all genes at 750 UMI: 0.077 and 0.146, 7/7, q=0.042; panel genes at 750 UMI: 2/7). No module-level coordination statement is robust at this sample size. Two patients also appear in both groups.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{report_09/d19_coordination.pdf}
+  \caption{\textbf{Module coordination by gene list and depth.} GSE159115, mean within-module absolute correlation per unit. Thinned designs use 190 cells per unit and 30 draws. The panel full-depth column is recomputed from raw counts with this report's residualization and gives 6/7; the saved panel matrix gives the 7/7 in the artifact (\code{saved_panel_reproduction.csv}). The dashed line is the expected mean absolute correlation of independent genes at 190 cells. Sources: \code{d19_module_coordination/unit_coordination.csv}, \code{module_coordination_summary.csv}.}
+  \label{fig:d19}
+\end{figure}
+
+\subsection{H1 stands against an empirical null, with a wider unconditional interval}
+Image recovery of the RNA PT score lies far outside a full-pipeline null (\cref{fig:null}a). Ridge reached Spearman 0.457 against an all-patient null of mean -0.058 (SD 0.054, 97.5th percentile 0.072, maximum 0.196; z=9.5, p=0.0001 with 10,000 permutations) and a within-site null of mean -0.120 (SD 0.053; z=10.9, p=0.0001). The null is negative because held-out sites shift the training mean. The audit's proxy (mean -0.017) used a fixed alpha. The saved single MIL null of -0.111 lies at the 13th percentile of the all-patient null and the 67th of the within-site null, so its interval excluding zero says nothing, and the H1 gate of a lower bound above zero is weak as a test. Ten MIL shuffled-label runs on repeat-0 folds gave mean -0.018 (SD 0.051, range -0.062 to 0.112), against real MIL single repeats of 0.398 to 0.511. An earlier retrospective run under \code{runs/permutation_null_2026-11-05/} (500 seeds, mean -0.056, SD 0.056) agrees with this result.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{report_09/d09_d11_null.pdf}
+  \caption{\textbf{H1 against its empirical null and by what is refit.} TCGA-KIRC, 510 patients, 18 sites. (a) Spearman from 10,000 label permutations through the whole ridge pipeline with alpha reselected, across all patients and within site; ticks are 10 MIL shuffled-label runs on repeat-0 folds; vertical lines mark observed ridge, observed MIL, and the saved single MIL null. (b) Leave-one-site-out Spearman in sites with at least 20 patients; ridge with patient bootstrap 95\% CI, MIL mean prediction of 3 seeds. (c) Interval by what is refit: the saved site bootstrap with fixed predictions, MIL seed replicates on the same folds, single repeats, ridge over random site partitions and ridge site bootstrap with refit. Sources: \code{d09_d11_ridge/}, \code{d09_d11_mil_refits/}.}
+  \label{fig:null}
+\end{figure}
+
+Recovery generalizes across held-out sites and is smaller as a single model than as an ensemble. Ridge leave-one-site-out gave 0.465 to 0.791 in the seven sites (pooled 0.512, n=461), and MIL gave 0.496 to 0.806 from the mean prediction of 3 seeds (pooled 0.511). Across 7 MIL replicates of the 25 saved folds (the saved run and 6 new seeds), ensemble Spearman ranged from 0.469 to 0.505 (mean 0.480, SD 0.012), and single repeats from 0.398 to 0.511 (mean 0.463, SD 0.024). The saved 0.479 sits in the middle of the ensemble range, and a single fit is about 0.02 lower. The image HR ranged from 0.631 to 0.672 across replicates, and from 0.751 to 0.812 with RNA PT in the model. Ridge single repeats averaged 0.455 against the ensemble's 0.457, and random site partitions gave 0.480 (0.444 to 0.515). The site bootstrap with complete refit gave a median of 0.450 with interval 0.251 to 0.535, compared with the saved conditional interval of 0.410 to 0.539: the upper limit is unchanged and the lower limit falls. Fold-safe label standardization changed mean fold Spearman by 0.0002 (D25).
+
+\subsection{H2: the image score adds no measurable discrimination beyond RNA PT}
+\begin{keyfinding}
+Image PT and RNA PT each add about 0.02 to the C-index over clinical covariates with intervals that include 0, and neither adds measurably beyond the other. The image association beyond RNA PT falls further with image grade and purity in the model.
+\end{keyfinding}
+
+The nested models reproduce the saved values (image HR 0.654, RNA HR 0.637, both in one model 0.793 and 0.713; \cref{fig:h2}a). Delta C was +0.0205 (-0.0211 to 0.0467) for image PT over clinical covariates and +0.0223 (-0.0125 to 0.0500) for RNA PT. Image PT beyond RNA PT, the primary contrast, was +0.0041 (-0.0155 to 0.0170), and RNA PT beyond image PT was +0.0059 (-0.0199 to 0.0235) (\cref{fig:h2}b). With whole sites out of bag, these four contrasts were +0.0180 (-0.0286 to 0.0562), +0.0283 (-0.0072 to 0.0688), +0.0040 (-0.0262 to 0.0219) and +0.0143 (-0.0073 to 0.0451), so the reading does not depend on the resampling unit. With the ridge image model refit inside each of 360 usable site bootstraps, ridge image PT over clinical covariates was +0.0140 (-0.0208 to 0.0453) and beyond RNA PT +0.0028 (-0.0191 to 0.0212). The likelihood-ratio p of 0.0196 for image beyond RNA treats OOF scores as fixed and is conditional. With RNA PT, image grade and image purity in the model, the image PT HR was 0.846 (LR p=0.155, delta C +0.0002, -0.0131 to 0.0097), and with original TSS strata in place of the pooled \enquote{other} stratum 0.846 (0.678 to 1.056). The image grade predictor alone had HR 1.345 and delta C +0.0118 (-0.0227 to 0.0333); the image purity head had HR 0.955. This agrees with the audit's concern that the image score carries generic aggressiveness, and it removes the claim that the image score holds prognostic information that the PT label lacks: that claim depended on a conditional test and does not hold once image grade and purity are modelled. Primary H2 with exact-slide purity remains blocked, since no validated slide purity exists. Stage violated proportional hazards in all models (minimum p at most 0.001); stage-stratified HRs were 0.655 for RNA PT and 0.663 for image PT.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{report_09/d04_h2.pdf}
+  \caption{\textbf{Nested H2 and competing explanations.} (a) HR per SD with 95\% CI from Cox models with age, sex, grade, stage and ABSOLUTE, identical complete cases (n=464, 160 deaths). (b) Paired out-of-bag delta C (mean of 500 resamples, 95\% percentile interval); the bar reads as added score given listed scores. All conditional on fixed OOF scores. (c) Spearman with RNA PT on identical patients (n=464), same site folds, site-cluster 95\% CI. The site row is below zero by construction, since a held-out site has no site coefficient. Sources: \code{d04_h2_nested/nested_cox_models.csv}, \code{delta_c_contrasts.csv}, \code{competing_explanations_recovery.csv}.}
+  \label{fig:h2}
+\end{figure}
+
+Image recovery exceeds every non-image baseline on identical patients (\cref{fig:h2}c). MIL reached 0.476 (0.402 to 0.540) against clinical 0.291, ABSOLUTE spline 0.215, pathologist composition 0.105, the RNA nephron index -0.094 and all baselines combined 0.317; the paired MIL advantage over the combined baseline was 0.159 (0.059 to 0.261). Stacking image ridge with all baselines gave a gain of 0.153 (0.090 to 0.220) over the baselines alone, and partial Spearman after removing all baselines was 0.366 (0.270 to 0.460).
+
+\subsection{H3: independent predictors keep RNA coupling at the level expected for any gene-score pair}
+Independently trained predictors show the same inflation as the control pairs (\cref{fig:d12}). PT-to-FAO was 0.720 in RNA, 0.846 for independent ridge predictors (difference 0.056 to 0.192), 0.870 for independent MIL heads and 0.916 for the saved shared-trunk model. Across 2,000 random 10-gene score pairs, image r followed RNA r with slope 0.96 and intercept 0.19, so a pair with RNA r of 0.72 is expected near 0.88, at or above the observed value. A within-site shuffled FAO label, with no biology, gave ridge r 0.304 (0.195 for MIL heads), at recovery of -0.067 and -0.224, with the PT predictor. Control pairs with absolute RNA r below 0.1 had a median absolute image r of 0.154 (n=26). The pre-specified rule gives preserved for ridge (difference 0.126) and not interpretable for MIL (difference 0.151, threshold 0.15). PT-to-myeloid departs most from the control line, with image r of -0.293 and -0.324 against RNA -0.111, at low recovery of the myeloid score (0.155 and 0.141). These results do not support a specific image-level PT-to-FAO coupling. The RNA coupling itself persists with benign content conditioned (r 0.746), so its explanation by a shared benign tissue source is not supported, but this does not establish coupling within tumor cells.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{report_09/d12_coupling.pdf}
+  \caption{\textbf{Coupling of image predictors and negative controls.} TCGA-KIRC, 510 patients, same site folds. (a) RNA r with the PT score against image r from independent ridge predictors, for random 10-gene score pairs (grey) and named pairs (blue); the solid line is the fit to the random pairs, the dashed line is identity. (b) r with the PT score or PT head for RNA, independent ridge, independent single-output MIL heads (10 fits each), and the saved shared-trunk model where available. Source: \code{d12_coupling/}.}
+  \label{fig:d12}
+\end{figure}
+
+\subsection{CPTAC replication and the RNA scale}
+Every CPTAC RNA module in the repository was computed on a linear scale, a defect that the audit did not list (D30). The file has per-sample totals near $5\times10^5$ and values up to 271,964, and \code{cptac_io.load_omic} returned them unlogged, while TCGA scores use log2(TPM+1). The scale changes the estimate and its interval (\cref{fig:cptac}a). The repository's adjusted PT HR of 0.586 (0.347 to 0.990) becomes 0.691 (0.465 to 1.028) on log2(FPKM+1) and 0.732 (0.496 to 1.080) on log2(TPM+1), the TCGA definition. Firth estimates were 0.594 (0.347 to 0.981) on the linear scale and 0.724 (0.502 to 1.080) on the TCGA definition. Ridge penalties shrink toward 1 (0.771 at penalizer 0.05, 0.841 at 0.2). Events per parameter are 4.2, and leave-one-patient-out HRs range from 0.600 to 0.780. The protein estimate is 0.683 (0.397 to 1.173). The pre-HEAD value with normals in the z-scoring was 0.702 (0.423 to 1.164). The correct statement is a direction consistent with TCGA and an interval that includes 1. Post hoc sensitivities move the estimate substantially, which limits it further: HR 0.528 (0.340 to 0.818) excluding 8 flagged samples, and 0.572 (0.367 to 0.889) with the nephron index.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{report_09/d07_cptac.pdf}
+  \caption{\textbf{CPTAC survival estimate and axis correlations by RNA scale.} (a) Adjusted PT HR per SD with 95\% CI for age, sex, grade and stage (n=104, 21 deaths) by score scale and estimator. Firth intervals are profile likelihood. (b) Pearson r with the PT score in 110 tumors, each module scored on the repository's linear scale and on log2(TPM+1). Sources: \code{d07_cptac/cptac_survival_estimates.csv}, \code{axis_correlations_linear_vs_log.csv}.}
+  \label{fig:cptac}
+\end{figure}
+
+The scale also reverses a replication conclusion (\cref{fig:cptac}b). On log2(TPM+1), PT correlated with the IMmotion angiogenesis signature at +0.469 and the endothelial module at +0.449, compared with +0.076 and +0.046 on the linear scale. HIF targets moved from +0.196 to +0.453 and EMT from -0.587 to -0.232, while myeloid changed little (-0.327 to -0.305). The audit inventory and novelty matrix record that CPTAC does not replicate the TCGA PT-to-angiogenesis link; on the same scale as TCGA it does (adjusted +0.471, p=$2.4\times10^{-7}$, n=109). The four-state concordance measure rose from an ARI of 0.33 to 0.46, and the continuum verdict stands because k=3 remains unstable (PAC 0.25).
+
+\subsection{Remaining defects}
+PT score definition does not drive the result (D14). TCGA HRs were 0.635 for all 11 genes, 0.641 for PC1 of the 10 genes, 0.676 for an independently curated PanglaoDB PT set \autocite{franzen2019panglaodb} and 0.670 for GSE159115 PT-A markers, with the last two sets excluding the 11 repository genes and all intervals below 1. MSigDB gene sets could not be retrieved, since the endpoint redirects to a login. The result is also not specific to PT genes: a PanglaoDB distal tubule set gave HR 0.695 (0.586 to 0.823). Removing the two genes whose bulk level can be dominated by benign kidney, ALDOB and SLC34A1, gave 0.649 (0.565 to 0.746, post hoc). A post hoc split into genes retained in tumors (LRP2, CDHR5, SLC22A5, CUBN) and genes lost (GATM, GLYAT, MIOX, SLC34A1, ALDOB, PCK1) gave HRs of 0.642 and 0.649 separately and 0.712 and 0.879 jointly (r=0.80).
+
+A random gene-set control, added post hoc after random scores were seen to correlate with PT (mean r 0.35), shows that PT stands out from arbitrary gene sets, a known hazard for prognostic signatures \autocite{venet2011}. Across 2,000 random 10-gene scores the adjusted HR had median 0.942 and 95 percent range 0.792 to 1.228, and no random set reached the PT value of 0.637. Ridge image recovery had median 0.254 and 95 percent range 0.096 to 0.399, with PT at the 99.85th percentile (0.457). PT is correlated with a global score over 17,016 genes at r=0.40, and conditioning on that score gives HR 0.609 (0.522 to 0.710), PT-to-FAO r 0.670, PT-to-myeloid r -0.274 and MIL partial Spearman 0.450. The CPTAC HR given the global score is 0.636 (0.402 to 1.007). So the association is specific against random genes and not specific against kidney epithelial gene sets as a class.
+
+The module-axes tautology is fixed (D15). Adjusted immune and stromal were +0.311 and -0.311; with leave-other-out infiltration they are +0.289 and -0.213. With a leave-axis-out amplitude covariate, HIF targets were +0.247 (self-inclusive +0.162), glycolysis +0.029 (-0.049), and EMT -0.391. So PT-to-glycolysis shrinks to near zero even when the covariate excludes glycolysis genes, and HIF and angiogenesis (+0.311) remain positive. Amplitude is an empirical composite and not a defined biological factor. For the four-state classifier (D16), an additive continuous model gave PT 0.725, myeloid 1.314 and VEGF 0.847 per SD, and the interactions included 1; in a true two-by-two with PT-high myeloid-low as reference, PT-low myeloid-high had HR 3.03 (1.98 to 4.65). Regenerated stale artifacts are in \code{d17_regenerated/}, where the four-state report matches the stale file numerically, and the manifest with generating script and commit for each artifact is \code{misc_verification/artifact_manifest.csv} (D17).
+
+Multiplicity families differ from the plan (D13), and \cref{tab:multiplicity} records the tests actually run in each. The family columns are descriptive, with no new p values added here.
+
+\begin{table}[tbp]
+  \centering
+  \caption{\textbf{Multiplicity by family.} Tests run per family at HEAD or after correction, and the correction applied in code. Source: \code{misc_verification/d13_multiplicity_families.csv}.}
+  \label{tab:multiplicity}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{L{3.2cm} L{1.5cm} L{3.2cm} Y}
+    \toprule
+    Family & Tests & Correction & Note \\
+    \midrule
+    A: PT versus axes & 16 & BH across unadjusted and adjusted; BY added here & Amplitude column is descriptive and outside the family. Gene sets overlap. \\
+Therapeutic axes & 12 & BH &  \\
+B: bulk module test & not run by the runner & none & Orphan script, not in run\_all.py, superseded by module\_axes and survival\_full. \\
+Survival ladder & 7 & none & Primary M3 plus six named sensitivities. Report as a ladder of estimates. \\
+CPTAC replication & 10 & none & Estimates with intervals; D07 replaces the p value reading. \\
+Single-cell modules & 4 & BH added in d19 summary & Four modules with at least 3 panel genes; five with all expressed genes. \\
+Single-cell per-gene & 800 & BH & Not interpretable, D01. \\
+H\&E H1 baselines & 7 & none & Two further baselines unavailable: exact-slide purity. Paired intervals in D04. \\
+H\&E H2 models & 10 & none & Exploratory by the spec; D04 contrasts are effect sizes. \\
+Four-state classifier & 7 & none & Replaced by d16 models, reported as descriptive. \\
+Ligand-receptor & 26 & BH & n=7, hypothesis only. \\
+Remediation D02 tests & decision table & decision table, no p values & Pre-specified gates and thresholds. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The Büttner head-to-head does not support equivalence (D18). The tie defect was real and immaterial: 0.6 percent of values tie at zero after the expression filter, and new and old scores correlate at 0.99999998. The PT score beyond Büttner gave delta C +0.0054, 90 percent interval -0.0132 to 0.0202, and Büttner beyond PT gave +0.0037, -0.0092 to 0.0133, both outside the margin of 0.01. The two carry overlapping information, and both remain in a joint model (HR 0.718 and 0.801). Equivalence is not established, and no difference was detected. For purity handling (D20), the PT HR was 0.633 to 0.668 across no purity, infiltration, spline, tertile strata, stage strata and inverse-probability weights for the 35 patients lacking ABSOLUTE, who have lower PT (-0.353 against 0.022).
+
+The network evidence is weaker than the README states (D08). The benchmark at HEAD gives score 0.473, sensitivity 0.143 and null rate 0.017, against the README's 0.568, 0.333 and 0.023. Contrast counts on disk are 204, 170, 190 and 1,096 rewired and 72, 57, 36 and 62 silent, and rerunning all four contrasts at HEAD reproduces them exactly. The recurrence list has 7 genes, and 3 of them (CD163, CYBB, FPR3) are single-cell myeloid markers (odds ratio 18.4, q=0.016). Rewired calls in random half-splits of the grade contrast had a mean Jaccard index of 0.001 across 20 splits (maximum 0.015), with 0 to 192 calls per half, so the list is not stable at half the sample. The TOST margin moves the grade count from 29 at 0.2 SD to 169 at 0.5 SD (D29). D21 is documented: the sampled fraction runs from 2.2 to 76.7 percent and is unrelated to prediction error (Spearman 0.011). D26 reproduces. D27 is confirmed, with 26 tracked owner-only files. D28 is confirmed, except that \code{h1_beyond_covariates} is called by the smoke test. D05 and D06 are permanent limitations. The exact remedy for D05 is re-embedding about 20 slides at revision \code{2ae989a9} and comparing per-tile cosine, which needs the approximately 1.2 GB weights and exceeds the download rule. The executed training source itself is now verified by exact refit. D24 belongs to the hypoxia stage, which should note that D30 changes CPTAC HIF correlations.
+
+The audit's list of items checked and found sound was tested in the same way. Items 1, 2, 3, 4, 5, 6, 8, 9, 11, 12 and 14 hold: site and patient separation, fold-safe transforms, the test-time tile draw, one slide per patient, the H1 headline, frozen labels (maximum difference $4\times10^{-7}$), TCGA deduplication, the TCGA Cox values, cohort identifiers, the slide selection and the real-against-permuted separation. Item 7 holds more strongly: an exact refit reproduces saved predictions. Item 10 is incomplete: the CPTAC normal-row filter is right, while the HR it reproduces is on the wrong scale. Item 13 is incomplete: the glycolysis difference is not a cell-count artifact, and it is not robust to depth. Items 15 and 16 were not re-audited beyond one bag and the mean embedding cache.
+
+Tests were added and each guards its bug (D22). The suite now has 106 passing tests, up from 78. For D01, the leave-self-out tests fail when the self-inclusive reference is reintroduced, and the same holds for the 11 other injected bugs (\code{d22_tests/mutation_results.csv}). \cref{tab:defects} gives all defects, and \cref{tab:docs} lists the statements elsewhere that are now wrong.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.9cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{1.6cm}}
+\caption{\textbf{All audited defects, plus one found here.} Verified means reproduced with independent code. Output paths are under \code{results/remediation_2026-11-05/}.}\label{tab:defects}\\
+\toprule
+ID & Verified & Correction & Before & After & Conclusion changed \\
+\midrule\endfirsthead
+\toprule
+ID & Verified & Correction & Before & After & Conclusion changed \\
+\midrule\endhead
+D01 & Reproduced; audit's 0/800 not adopted & Own donor excluded, matched sizes, depth thinning; code fixed & 491/800, called calibrated & 0, 0, 161, 507; 0 in all designs after unit shift & Yes: no per-gene claim \\
+D02 & Reproduced & Index, slide records, single cell, linear bound, NNLS, CTM & Not separable; bound 0.11 & Mostly tumor-intrinsic, benign minority; pre-specified label mixture & Yes \\
+D03 & Reproduced from git & Wording; modules.py comment & Pre-specified primary & Post hoc primary, TCGA HR verified & Wording \\
+D04 & Reproduced & Nested model, image grade and purity, delta C & Image HR 0.654; LR p $10^{-6}$ & Delta C beyond RNA +0.0041 (-0.0155, 0.0170); full-model HR 0.846 & Yes \\
+D05 & Reproduced & Permanent limitation; remedy stated & Revision unknown & Unchanged; training source verified by exact refit & No \\
+D06 & Reproduced & Label as internal & No external image test & Unchanged & No \\
+D07 & Reproduced & Firth, ridge penalty, scale & 0.586 (0.347, 0.990) & 0.732 (0.496, 1.080); Firth 0.724 (0.502, 1.080) & Yes \\
+D08 & Reproduced & Recount, enrichment, split-half & README 0.568, 0.333 & 0.473, 0.143; myeloid OR 18.4; split-half Jaccard 0.001 & Sharpened \\
+D09 & Reproduced & Ensemble and single repeat reported; leave one site out & 0.479 read as one fit & Ensemble 0.479; single-repeat mean 0.463; MIL leave-one-site-out pooled 0.511 & No \\
+D10 & Reproduced & Random partitions, site bootstrap refit, MIL seeds & 0.410 to 0.539, conditional & Ridge refit 0.251 to 0.535; MIL seed ensembles 0.469 to 0.505 & Lower limit \\
+D11 & Reproduced; proxy replaced & 10,000 permutations, alpha reselected & Single -0.111; proxy mean -0.017 & Null mean -0.058, SD 0.054; p=0.0001; MIL 10 runs mean -0.018 & Gate replaced \\
+D12 & Reproduced & Independent heads, controls & Image r 0.916 & Independent ridge 0.846; MIL heads 0.870; control line predicts 0.88 & Yes \\
+D13 & Reproduced & Family table of tests run; BY added & Declared families & \code{misc_verification/d13_multiplicity_families.csv} & No \\
+D14 & Reproduced & Alternative definitions & HR 0.637 & 0.635 to 0.676; distal comparator 0.695 & No \\
+D15 & Reproduced & No mirror; leave-axis-out amplitude; code fixed & +0.311, -0.311 & +0.289, -0.213; glycolysis +0.029 & Partly \\
+D16 & Reproduced & Continuous and true 2x2 & Nested states & PT 0.725, myeloid 1.314 & No \\
+D17 & Reproduced & Manifest and regeneration & Stale files & \code{d17_regenerated/}; manifest & No \\
+D18 & Reproduced; tie effect immaterial & Average ranks; margin 0.01 & Equivalent & Not established; 90 percent intervals exceed margin & Wording \\
+D19 & Reproduced; audit check incomplete & All genes, depth thinning & Glycolysis 7/7, p 0.0083 & 1/7 at equal depth; 1/7 with all genes & Yes \\
+D20 & Reproduced & Spline, strata, IPW & HR 0.637 & 0.633 to 0.668 & No \\
+D21 & Reproduced & Documented; error check & Random tiles & Fraction unrelated to error (0.011) & No \\
+D22 & Reproduced & Tests, mutation checks & 78 tests & 106 tests; 12 of 12 guards work & No \\
+D23 & Reproduced & Run manifest; legacy step marked & Partial runner & \code{d23_run_manifest/} & No \\
+D24 & Noted only & Hypoxia stage & Not applicable & Not applicable & Deferred \\
+D25 & Reproduced & Fold-safe labels & Transductive z & Mean fold rho 0.4961 vs 0.4959 & No \\
+D26 & Reproduced & Documented & 510 of 533 & Same; p=0.25 & No \\
+D27 & Reproduced & Documented; user decision & 26 tracked files & Same & No \\
+D28 & Partly: smoke test calls it & TSS strata in D04 & Pooled stratum & Image HR 0.846 (0.678, 1.056) & No \\
+D29 & Reproduced & Margin sensitivity & 72 at 0.3 SD & 29 at 0.2 SD; 169 at 0.5 SD & No \\
+D30 (new) & Found here & Log2(TPM+1) in \code{cptac_io.py}; reruns & CPTAC angiogenesis +0.076 & +0.469; HIF +0.453 & Yes \\
+\bottomrule
+\end{longtable}
+}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{5.3cm}}
+\caption{\textbf{Statements elsewhere that are now wrong, and corrected wording.} User narrative documents were not edited.}\label{tab:docs}\\
+\toprule
+Location & Current statement & Corrected statement \\
+\midrule\endfirsthead
+\toprule
+Location & Current statement & Corrected statement \\
+\midrule\endhead
+\code{README.md}:18--19; \code{writeup/project_summary.tex}:109, 134; \code{PROJECT_REPORT_2026-08-24.md}:219, 384 & Glycolysis coordination transition is robust (7/7) & The 7/7 result holds on the saved panel at full depth only; at equal depth and with all genes it is 1/7. No module statement is robust at 7 versus 3. \\
+\code{README.md}:694; \code{writeup/project_summary.tex}:81; \code{artifacts/scrna_patient_level_report.md}:26; \code{PROJECT_REPORT_2026-08-24.md}:502, 556 & Calibrated 491/800 at the patient level & No calibrated count exists: 0 to 507 of 800 by reference design, 0 after removing a unit-level shift. \\
+\code{artifacts/scrna_panel_split_report.md}:3, 6; \code{README.md}:689--690 & Selection-free by construction; stable under a cell split & The test uses only panel members of the gene list. The genome-wide fraction is 0 under own-donor exclusion. \\
+\code{README.md}:461--464 & Score 0.5684, sensitivity 0.3333, null 0.0230 & Score 0.473, sensitivity 0.143, null 0.017 at HEAD. \\
+\code{README.md}:492--495 & 200/36, 323/40, 250/13, 1,099/8 & 204/72, 170/57, 190/36, 1,096/62, counted from \code{results_*.csv}. \\
+\code{README.md}:497--498 & Only FPR3, SLC16A3, SNORD17 in all three contrasts & Seven genes recur: CYBB, CD163, FPR3, USH1C, ALPK2, BIRC7, NXPH4. Three are myeloid markers. \\
+\code{ANALYSIS_PLAN.md}:10, 25, 30 & Pre-specified primary test & Written after the result (first computed in commit \code{a220317}, plan added in \code{01bd9a6}); a post hoc primary. \\
+\code{PROVENANCE.md}:66--67; \code{README.md}:682 & n=529, HR 0.644, PH-valid & n=483, 164 deaths, HR 0.637 (0.551, 0.736); stage and purity violate PH; stage-stratified 0.655. \\
+\code{artifacts/cptac_external_report.md}, \code{cptac_external_table.csv}; \code{research_review/01_repository_audit.md}:40; \code{02_analysis_inventory.md}:189; \code{04_research_timeline.md}:113 & CPTAC adjusted HR 0.586, p 0.046 & 0.732 (0.496, 1.080) on the TCGA definition; direction consistent, interval includes 1. \\
+\code{artifacts/therapeutic_axes_report.md}:54--59; \code{published_alignment_report.md}:21--25; \code{research_review/02_analysis_inventory.md} item 15; \code{06_novelty_matrix.md} row 5 & CPTAC does not replicate PT with angiogenesis & On log2(TPM+1) it does: endothelial +0.446, IMmotion angiogenesis +0.471 (adjusted). \\
+\code{writeup/project_summary.tex}:32, 171 & Statistically equivalent to Büttner & Neither adds measurably to the other; equivalence at a 0.01 margin is not established. \\
+\code{README.md}:21; \code{project_summary.tex}:111, 130 & PT survives FBP1 + HIF/glycolysis (HR 0.70 in the summary) & M5 PT HR 0.637 (0.492, 0.825) at HEAD. This is a within-module contrast with FBP1 in the model. \\
+\code{README.md}:30, 588 & Glycolysis is mostly an amplitude effect & PT-to-glycolysis falls to +0.029 with a covariate that excludes glycolysis genes. Amplitude is a composite, not a defined factor. \\
+\code{results/hne_pt_morphology/STUDY_PLAN.md} (4 ISUP lines) & ISUP grade & Fuhrman G1 to G4 in the data. \\
+\code{research_review/03_statistical_defects.md}, D01, D02, D11, D18, D19, D28 and checked items 10, 13 & 0/800; bound 0.11; proxy null; tie concern; not a cell-count artifact & See text and the ledger's list of corrections. \\
+\bottomrule
+\end{longtable}
+}
+
+\section{Discussion}
+The D02 result changes the reading of the central variable. The bulk PT score behaves as a measure of tumor-cell expression in most tumors, and four independent lines agree: a validated negative-control index is unrelated to it, the survival, FAO, myeloid and image associations do not move when benign content is conditioned, malignant cells express most of the genes, and the gene-wise pattern in bulk matches malignant over benign cells. This addresses a confound that the purity literature raises in general terms \autocite{aran2015,rhee2018} and that prior PT-identity scores did not isolate \autocite{buttner2015,khalil2026tms}. Benign kidney matters for individual specimens and for ALDOB and SLC34A1. The prognostic association remains an association: it stands apart from random gene sets but not from kidney epithelial sets as a class, since a distal tubule set gives a similar HR, and it is established in one cohort with a direction-consistent interval in the second.
+
+Several results that had been treated as standing findings do not hold under correction. The glycolysis coordination gain, the audit's remaining descriptive network result, depends on depth and on the variance panel. CPTAC significance depended on an unlogged scale, and correcting that scale also reverses the audit's conclusion on angiogenesis replication. Image-score information beyond RNA PT reduces to a conditional test. The direction of these changes is not uniform, which is relevant to how they should be read: the D02 result and the angiogenesis replication favor the PT axis, while the CPTAC interval and the H2 contrast weaken claims built on it.
+
+H1 is the best-supported image result. It stands clearly outside a correctly specified null and generalizes across held-out sites, and the conditional interval understates uncertainty mainly at its lower limit. These are internal results: the encoder pretraining corpus includes TCGA-KIRC slides \autocite{filiot2024phikonv2}, so this describes the downstream mapping across sites and is not independent validation.
+
+\subsection{Limitations}
+The nephron index cannot see a benign contribution that contains PT without distal nephron. Entrapped tubules at an infiltrating margin could be PT-rich; the cortical anchor and the 95th percentile ratio address this in part, and the 5.72 ratio in TCGA is driven by normals with almost no nephron gene expression. The fraction $\hat f$ is an RNA fraction and not a cell fraction. TCGA adjacent normals mix cortex-like and medulla-like samples, and TCGA and CPTAC RNA protocols differ in their representation of long transcripts such as LRP2. The amendment was post hoc and its effect is shown beside the pre-specified values; the pre-specified label remains a mixture. The phenotype flag is expression-based and could include clear-cell tumors with low HIF output. Pathologist records describe frozen sections flanking the RNA tissue, are coarse and zero-inflated, and were preceded by a disclosed probe. The diagnostic FFPE block used for images has no composition measurement apart from 7 exploratory CTM slides from a TCGA-trained model, so the image model may still read benign tissue on that block. The single-cell evidence rests on 7 patients and 3 PT-A donors, with dissociation and ambient effects that the T cell and macrophage proxy only partly addresses. Thinning reduces power in all units and penalizes low-correlation modules. CPTAC has 21 deaths and post hoc subsets move the estimate substantially. The 0.01 delta C margin was chosen by the analyst. H2 intervals mostly condition on OOF scores, and only 6 new MIL seed replicates were run. The ridge null calibrates ridge, and the MIL null has 10 permutations. The site bootstrap trains on fewer distinct sites than the cohort. D05 and D06 are permanent limitations here. Literature statements rest on abstracts, as recorded in the bibliography notes.
+
+\section{Conclusions}
+The bulk PT score in ccRCC mostly reflects tumor-cell expression, with a benign-admixed minority of specimens; the PT survival, FAO, myeloid and image associations are not explained by measured benign nephron content. No per-gene or module-level network claim can be made at 7 versus 3. CPTAC gives a direction-consistent HR of 0.732 with an interval that includes 1. H1 stands as internal, site-held-out recovery with a lower unconditional limit near 0.25 for ridge, and the image score does not measurably add to RNA PT. The next stages should use the corrected CPTAC scale, carry the phenotype flag as a sensitivity analysis, and treat the PT axis as tumor-cell expression with the limitations stated here.
+
+\section*{Data and code availability}
+Outputs: \code{results/remediation_2026-11-05/}, one README per directory. Scripts: \code{ccrcc_analysis/remediation/} (run order in \code{d23_run_manifest/remediation_run_order.txt}). Code fixes: \code{cptac_io.py}, \code{module_axes.py}, \code{buttner_headtohead.py}, \code{scrna_patient_level.py}, \code{scrna_panel_split.py}, \code{classifier_states.py}, \code{modules.py}, \code{run_all.py}, and output arguments in \code{analyze_contrast.py}, \code{cptac_external.py}, \code{therapeutic_axes.py}, \code{published_signature_alignment.py}, \code{pt_state_classifier.py}. Tests: \code{ccrcc_analysis/tests/}. Registry: \code{research_review/claims_registry.csv}. Ledger: \code{research_review/opus_f_ledger.md}. Specifications: \code{SPEC_2026-11-05_D02.md}, \code{AMENDMENT_2026-11-05_D02.md}, and the D08, D12, D14 and D18 specifications in their directories. Figure scripts: \code{research_review/figures/scripts/report_09_*.py}. Repository state: HEAD \code{e9af89c} plus uncommitted working tree; nothing was committed. Test command: \texttt{.venv/bin/python -m pytest -q tests hne\_pipeline/tests ccrcc\_analysis/tests}.
+
+\printbibliography
+\end{document}

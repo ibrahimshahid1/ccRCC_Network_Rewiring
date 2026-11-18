@@ -1,0 +1,238 @@
+\documentclass[11pt]{article}
+\usepackage{ccrccreport}
+\addbibresource{08_verified_references.bib}
+
+\reportnumber{04}
+\reportshorttitle{Research timeline}
+\reporttitle{Research timeline and narrative reconstruction at commit e9af89c: the network-rewiring hypothesis is unsupported, per-patient PT-module coordination is rejected, and the proximal-tubule axis became central after an unplanned result}
+\reportauthors{Ibrahim Shahid}
+\reportpreparedby{\texttt{sonnet\_a} (Claude Sonnet 5.5)}
+\reportdate{5 November 2026}
+\reportcommit{e9af89c}
+\reportkeywords{research timeline; network rewiring; silent shifters; proximal-tubule differentiation; H\&E morphology; clear-cell renal cell carcinoma}
+
+\begin{document}
+\makereporttitle
+
+\begin{abstract}
+This report reconstructs, from git history, file modification times and the documents themselves, how the ccRCC network-rewiring repository reached its state at commit \code{e9af89c}, and it classifies the network hypothesis against the stored outputs. The history comprises 99 commits: 56 from the predecessor spaceflight kidney-transcriptome lineage (2025-12-15 to 2026-05-22) and 43 from the ccRCC work, of which 38 fall on 23 to 24 May 2026. The hypothesis that co-expression rewiring provides a distinct layer of ccRCC information is unsupported: every prognostic or replication test was null, with a detector sensitivity of 0.14 at HEAD that prevents formal rejection. The narrower claim that per-patient proximal-tubule (PT) module coordination adds prognostic value over mean expression is rejected for the stated module and estimator (adjusted HR 0.870 [0.718, 1.055], OOB delta C +0.0001 [-0.0133, +0.0079], n=483). The PT axis became the central question after a strong association first seen on 2026-05-24 without a pre-specification, so the move was post hoc, whereas the H\&E study carries a dated analysis specification written before real-label predictions. Eight contradictions between documents and outputs are listed. This is a dated audit record; statistical adjudication appears in report 09.
+\end{abstract}
+
+\begin{tcolorbox}[enhanced,breakable,colback=white,colframe=rrwarn,sharp corners,boxrule=0.9pt,left=7pt,right=7pt,top=5pt,bottom=5pt,fontupper=\footnotesize,before skip=0.7em,after skip=0.9em]
+{\sffamily\small\bfseries\color{rrwarn}Correction note, 2026-11-05\par}\vspace{0.25em}
+This report is left as printed because it records what was found at the time. Later work superseded the statements below. Corrected values are read from the report named in the last column and from \code{research_review/claims_registry.csv} and \code{phase2b_returns/stage4_adjudication.json}. Line numbers (l.) refer to this report's \texttt{.tex} source before this note was inserted.\par\vspace{0.4em}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.215\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.065\linewidth}@{}}
+\toprule
+\textbf{Statement as printed} & \textbf{Corrected value} & \textbf{Reason} & \textbf{Report} \\
+\midrule
+\end{tabular}\par\vspace{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.215\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.065\linewidth}@{}}
+l.110: ``491/800 rewired'' is an artifact (``0/800 with leave-self-out; D01'') & 491 of 800 reproduces only under the self-inclusive reference. Own-donor-excluded designs give 0 (two designs), 161 (matched reference and unit sizes) and 507 (after depth thinning), and 0 in every design after a unit-level shift is removed. The 0/800 replacement is not adopted; no calibrated per-gene count exists. & Leave-self-out designs give normal units a smaller reference than malignant units, which inflates normal rewiring. The gap is one unit-level shift repeated across genes (D01). & 09 \\
+\midrule[0.3pt]
+\end{tabular}\par\vspace{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.215\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.065\linewidth}@{}}
+l.107, l.172: CPTAC HR 0.586 [0.347, 0.990]; ``HEAD 0.586, p=0.046'' & 0.732 (95\% CI 0.496 to 1.080; n=104, 21 deaths) on log2(TPM+1), the TCGA definition; Firth 0.724 (0.502 to 1.080). Direction consistent with TCGA, interval includes 1; the p value of 0.0457 does not hold. & Every CPTAC RNA module had been scored on an unlogged linear scale (D30); the earlier 0.586 is marked invalid in the claims registry. & 09 \\
+\midrule[0.3pt]
+\end{tabular}\par\vspace{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.215\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.065\linewidth}@{}}
+l.110, l.141: glycolysis coordination 7/7, p=0.0083, ``0.0125 with equal cell numbers''; ``Supported as a descriptive observation'' & 1/7 at equal depth and 1/7 with all genes (D19). In the rerun table the 21-gene module with all cells at full depth has 1/7 malignant patients above every normal donor (exact p=0.908), 0/7 after thinning to 750 UMI (p=1.0), and the 10-gene panel thinned to 1500 UMI has 1/7 (p=0.742). The 7/7 (p=0.0083, the floor) holds only on the saved panel at full depth. & Normal donors have much lower UMI depth than malignant units and the first check used the saved variance panel only; the coordination gain does not survive depth matching. & 09 \\
+\midrule[0.3pt]
+\end{tabular}\par\vspace{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.215\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.065\linewidth}@{}}
+l.91: ``CPTAC adjacent normals sit about 9 tumor SDs higher''; ``SD about 0.11 under a linear mixing bound'' & On log2(TPM+1), CPTAC adjacent normals lie 2.26 tumor SDs above tumors (cortical normals 2.47; TCGA 0.69 and 1.60). The bound of 0.11 does not transfer. & The 8.9 SD and the bound of 0.11 came from the linear-scale CPTAC score; a first-order bound is not a measurement on a log scale (D02, D30). & 09 \\
+\midrule[0.3pt]
+\end{tabular}\par\vspace{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.215\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.065\linewidth}@{}}
+l.91, l.178: ``The repository cannot tell differentiation from admixture'' & The pre-specified decision rule, applied to a non-PT nephron index frozen before use, returned \emph{mixture}. The index did not track tumor PT (Spearman $-$0.039, 95\% CI $-$0.125 to 0.050, TCGA n=533; +0.038, $-$0.156 to 0.216, CPTAC n=110) and adjusting for it moved the TCGA HR from 0.637 to 0.626. The reading that variation is mostly tumor-intrinsic is post hoc and does not replace the verdict of record. & Benign content was later measured (nephron index, malignant-cell expression, linear bound); the audit could only say nothing in the repository measured it (D02). & 09 \\
+\midrule[0.3pt]
+\end{tabular}\par\vspace{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.215\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.065\linewidth}@{}}
+l.178: ``the repository's own head-to-head with that score [B\"uttner 2015]'' & The comparator is a normal-kidney similarity proxy (B\"uttner-inspired, not a verified implementation of the S3 score): a genome-wide Spearman correlation to the mean TCGA adjacent-normal profile. Rerun with average ranks (n=483): proxy alone HR 0.671 (0.583 to 0.773); PT beyond proxy $\Delta$C +0.0054, 90\% interval $-$0.0132 to 0.0202; proxy beyond PT +0.0037, $-$0.0092 to 0.0133. Both lie outside the 0.01 margin, so equivalence is not established and no difference was detected. & The saved head-to-head predates HEAD code and claimed equivalence without a margin; the tie defect was real and immaterial (new and old scores correlate at 0.99999998) (D18). Report 09 gives the numbers; the proxy wording is the stage 4 adjudication, checked against \code{buttner_headtohead.py}. & 09 \\
+\midrule[0.3pt]
+\end{tabular}\par\vspace{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.215\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.065\linewidth}@{}}
+l.94, l.101: CPTAC PT--FAO ``0.76''; myeloid ``the one PT axis that replicates ... with a significant p-value''; ``T-effector and endothelial axes are not replicated in CPTAC'' & On log2(TPM+1), CPTAC (n=110): IMmotion angiogenesis +0.469 (adjusted +0.471, n=109), endothelial +0.449 (adjusted +0.446), HIF targets +0.453, VEGF-ligand hypoxia +0.455; myeloid inflammation changed little ($-$0.327 to $-$0.305). Angiogenesis and endothelial now replicate in direction. FAO 0.745 on log2(TPM+1) (linear 0.763). Myeloid rule label: no association by simultaneous interval in TCGA ($-$0.303 to 0.040) and CPTAC ($-$0.651 to 0.040). & Same unlogged-scale defect as the CPTAC HR (D30); the linear values were +0.076 and +0.046 unadjusted, and +0.06 and +0.024 adjusted. & 09, 10 \\
+\midrule[0.3pt]
+\end{tabular}\par\vspace{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.215\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.065\linewidth}@{}}
+l.94, l.97: PT with HIF target +0.48, glycolysis +0.43, angiogenesis +0.47; ``PT-low = HIF/glycolytic'' account ``rejected''; ``sign reversal'' & Earlier PT scores gave the printed values (stage 4 traces 0.478, 0.427, 0.471 to the 11-gene PT with FBP1 in 518 patients). On the 10-gene PT in 533 tumors: HIF targets 0.508, glycolysis 0.445, angiogenesis 0.501. HIF-target correlations lie inside expression-matched random gene sets (85.15th and 70.60th percentiles, TCGA and CPTAC), have no protein counterpart (r 0.134, 95\% CI $-$0.085 to 0.317) and fall without flagged tumors (0.385, 0.154). The contrast with an expected inverse pattern is withdrawn. & Mixed PT definitions; random-set baselines matched on expression (reports 10 and 11; stage 3 and stage 4 files). & 10, 11 \\
+\midrule[0.3pt]
+\end{tabular}\par\vspace{0pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.215\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.29\linewidth}>{\raggedright\arraybackslash}p{0.065\linewidth}@{}}
+l.107: ``the image score adds to RNA PT (HR 0.793, p=0.019)''; $\Delta$C +0.0199 [$-$0.0218, +0.0447] & Nested-model rerun: $\Delta$C for image PT over clinical covariates plus ABSOLUTE +0.0205 ($-$0.0211 to 0.0467); image PT beyond RNA PT +0.0041 ($-$0.0155 to 0.0170). Image HR with the original tissue-source-site strata 0.846 (0.678 to 1.056), against 0.793 unstratified; image beyond RNA PT, image grade and image purity has LR p=0.155. That the image score adds to RNA PT is not supported. & Reproduced HR 0.654 stands, but the incremental claim changed with strata and image-derived grade and purity (D04, D28). & 09 \\
+\bottomrule
+\end{tabular}\par\vspace{0pt}
+\end{tcolorbox}
+
+\section{Introduction}
+Most clear-cell renal cell carcinoma (ccRCC) tumors lose the metabolic program of the proximal tubule from which they arise, and the degree to which they retain it has been related to survival \cite{buttner2015,hakimi2016}. Single-cell and bulk studies describe a continuum from proximal-tubule-like to myeloid-inflamed and mesenchymal tumor states \cite{young2018,zhang2021pnas,obradovic2021}, and the TCGA and CPTAC cohorts provide bulk multi-omic data \cite{tcga2013ccrcc,clark2019}. Image foundation models allow bulk RNA scores to be predicted from H\&E tiles \cite{schmauch2020he2rna,filiot2024phikonv2}.
+
+The repository studied here started as a method for finding genes whose co-expression neighbourhood changes at unchanged mean expression, applied it to ccRCC, and in later work studied the PT differentiation score and its image correlates. The documents describe this history in ways that disagree with each other and with the outputs. A reconstruction limited to what git, the files and the outputs support was not available.
+
+\begin{provenancebox}
+\textbf{Status of this report.} This is a dated audit record as of 5 November 2026 at HEAD \code{e9af89c}. Statistical adjudication of the defects it cites (D01 to D29, report 03) is carried out separately and appears in \code{research_review/09_statistical_remediation.pdf}. Where the later report and this one differ, the later report is the current statement.
+\end{provenancebox}
+
+The aim of this report is to establish the dated sequence of work, state what the repository currently establishes about PT differentiation, FAO and metabolic programs, myeloid and immune associations, tumor morphology, survival and the single-cell findings, classify the network hypothesis by sub-hypothesis, decide whether the move to differentiation and morphology was hypothesis-driven, exploratory or post hoc, and list contradictions between documents and outputs. Repository state is in report 01, analyses in report 02 and defects in report 03.
+
+\section{Methods}
+\subsection{Sources}
+The sources were \texttt{git log} (commit times; the early commits are in UTC, later ones carry offsets of -04:00 or -05:00), file modification times (local time, EST), commit messages, and the documents named in each row of the timeline. Where a date is inferred from a modification time or from a document header rather than a commit, the timeline says so.
+
+\subsection{Reconstruction rules}
+Only what the code and outputs support is reconstructed. Where documents and outputs disagree, the report records the disagreement and does not resolve it. Verdicts on the network hypothesis use one word per sub-hypothesis: \emph{supported}, \emph{unsupported}, \emph{rejected}, \emph{inconclusive}, \emph{invalid} or \emph{untestable}. ``Rejected'' is reserved for cases in which the interval excludes effects of the size that matter; ``unsupported'' is used where the test was null but the detector's power does not allow rejection.
+
+\subsection{Figure}
+The figure uses all 99 commits in \texttt{git log} at HEAD; times are converted to UTC. Panel (a) counts commits per ISO week. Panel (b) shows every commit between 2026-05-23 00:00 and 2026-05-25 00:00 UTC. Milestone dates in panel (a) are those of the timeline table, and those taken from modification times are marked.
+
+\section{Results}
+\subsection{Timeline}
+The history has two lineages. The 56 commits through 2026-05-22 belong to the predecessor project \code{RRRM2_Kidney_Transcriptome}, and 43 commits follow it. Work in the ccRCC lineage is concentrated on 23 to 24 May 2026, when 38 commits were made within 48 hours (\cref{fig:timeline}); the remediation of June 2026 appears only as file modification times and was committed on 2026-07-17.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{report_04/commit_timeline.pdf}
+  \caption{\textbf{Dated timeline of commits and milestones.} All 99 commits in \texttt{git log} at HEAD \code{e9af89c} (UTC). Panel (a): commits per week for the predecessor lineage (grey, n = 56) and the ccRCC work (blue, n = 43); vertical lines mark milestones from \cref{tab:timeline}, those of 2026-06-26 and 2026-07-02 being dated from file modification times and a document field, not from commits. Panel (b): the 38 commits of 23 to 24 May 2026, one tick each; numbered commits are 1 \code{12da22e} harness simulator; 2 \code{5c3f9df} benchmark.py; 3 \code{f1811f5} first real TCGA contrasts; 4 \code{9975435} network score has no prognostic value; 5 \code{fa9e3c2} driver-mutation rewiring; 6 \code{9fb7440} TOST silent-shifter redefinition; 7 \code{05cc7f9} single-cell design memo; 8 \code{62a60e4} scRNA first pass, labelled confounded; 9 \code{d9dcb5c} scRNA neighbourhood biology; 10 \code{a220317} PT module tested in TCGA bulk; 11 \code{ce3b99f} CPTAC protein check of the PT module. Source: \texttt{git log --format=\%h|\%aI}; script \code{figures/scripts/fig_report_04.py}.}
+  \label{fig:timeline}
+\end{figure}
+
+{\small
+\begin{longtable}{L{0.17\linewidth} L{0.52\linewidth} L{0.21\linewidth}}
+  \caption{\textbf{Timeline of the repository.} Commit hashes are given where the event is a commit. Evidence names the source for each row.}\label{tab:timeline}\\
+  \toprule Date & Event & Evidence \\ \midrule
+  \endfirsthead
+  \toprule Date & Event & Evidence \\ \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  2025-12-15 to 2026-05-22 & Predecessor project \code{RRRM2_Kidney_Transcriptome}: spaceflight kidney transcriptome, deconvolution (TMS/Chen MuSiC, DCT subtypes), node2vec and LIONESS network embeddings at n=5 per cell. Its own conclusion: the network layer is hypothesis-generating annotation. & git log (\code{8ecb817} through \code{125e2a2}); \code{writeup/scope_report.tex} section 1 \\
+  2026-05-23 & Harness built: synthetic planted-truth simulator (\code{12da22e}), \code{benchmark.py} + \code{methodology.py} + \code{program.md} (\code{5c3f9df}), autoresearch iterations 1 to 4 (\code{8a54dd9}, \code{8d81a83}, \code{a034764}). TCGA-KIRC and CPTAC downloaders (\code{eef0577}). First real contrasts: stage and tumor/normal (\code{f1811f5}), grade/stage/concordant with symbols (\code{9f80007}). & git log \\
+  2026-05-23 & Network results come back negative: CPTAC ``silent shifters do not translate to protein/phospho'' (\code{2b25171}); legacy network score ``has no prognostic value'' in TCGA survival (\code{9975435}). LaTeX scope report (\code{4b484a2}). & commit messages; \code{survival_report.txt} \\
+  2026-05-23 to 24 & Switch to driver-mutation rewiring (\code{fa9e3c2}, message ``Pivot to driver-mutation rewiring''). VHL hypoxia enrichment found to be a DE-filter power artifact (\code{898cf61}). Harness reframed as the contribution (\code{d1e79be}). Silent-shifter redefined with TOST and composition gate (\code{9fb7440}), PCA k=1 then k=3 (\code{aba272c}, \code{73570bb}). Deconvolution and bMIND-style variants tested; none beat residualization (\code{88f7898}, \code{bdfc7b6}). & commit messages; \code{methodology_benchmark/results.tsv} \\
+  2026-05-24 (UTC 09:54 to 20:03) & Single-cell study design memo (\code{05cc7f9}); GSE159115 fetched (\code{9084c90}); first scRNA rewiring labelled ``confounded'' (\code{62a60e4}), technical-covariate adjustment (\code{c4d5778}, \code{3d8c3c2}); neighbourhood biology (\code{d9dcb5c}): glycolysis coordination higher in malignant cells in 7/7 patients, PT-identity neighbourhood dissolution described. & commit messages \\
+  2026-05-24 19:57 & \textbf{The PT module is defined from the single-cell network analysis and tested in TCGA bulk the same day} (\code{a220317}): PT-identity HR 0.66/SD univariate, 0.64 after clinical and purity proxy, p=1e-8, C-index 0.745 to 0.759; hypoxia-glycolysis weak. This is the first look at the PT module's outcome association. & commit message; \code{bulk_module_test.py} at that commit \\
+  2026-05-24 20:02 & CPTAC protein check of the PT module (\code{ce3b99f}): coherence +0.395; grade association p=0.34 (``honest verdict'': underpowered). & commit message \\
+  2026-06-12 & Repository re-created (\code{6e3ea7a} ``initial'', \code{1928c16}, \code{c770d96}). & git log \\
+  2026-06-26 (mtimes 10:45 to 13:31) & Remediation of ten known violations: patient-level single-cell inference (\code{scrna_patient_level.py}), one tumor per patient (538 to 533), standardized TOST margin, BH on equivalence, panel-split control, PH diagnostics, CPTAC external replication, family-wise multiplicity plan. README and \code{ANALYSIS_PLAN.md} written around this. & artifact mtimes; README resolution log. Not committed until \code{01bd9a6}. \\
+  2026-06-28 to 06-30 & Buttner head-to-head (06-28 12:01); therapeutic-axis mapping; four-state classifier (23:00); \code{RESEARCH_EXTENSIONS.md}; sign audit (06-30) rejects ``PT-low = HIF/glycolytic''. & mtimes; README status box \\
+  2026-06 (undated) & \code{network_information_bound.tex}: network statistics cannot carry more information than X. & file header ``June 2026'' \\
+  2026-07-01 & Classifier states, coordination-timing test (negative), tumor-to-myeloid LR analysis; \code{IMMOTION_DATA_ACCESS.md}; archived run \code{results/run_2026-07-01_184250/} (single step). & mtimes; run metadata \\
+  2026-07-02 & H\&E study plan written and RNA labels frozen ``before any image is touched'' (\code{label_definitions.json} \texttt{created\_utc 2026-07-02T02:51Z}; \code{STUDY_PLAN.md}). The study's stated rationale: an image is not a function of the RNA matrix, so it is the first independent information channel. & \code{results/hne_pt_morphology/} \\
+  2026-07-17 & Commit \code{01bd9a6} consolidates the remediation: docs, analysis scripts, artifacts; deletes old tests and \code{walkthrough.md}; moves superseded outputs to \code{artifacts/legacy/}. & git \\
+  2026-08-16, 08-24 (document dates) & Internal critique (\code{AUDIT_2026-08-16.md}) and technical report (\code{PROJECT_REPORT_2026-08-24.md}); first committed at HEAD. & file headers \\
+  2026-11-04 05:55 to 08:13 & Embedding run on the XPS 15: 510 of 510 bags, 264 embedded in this run (about 240 per hour), 49 download retries; archived shuffled-label MIL run with random patient folds. & \code{xps/spool/download_log.txt}; \code{embedding_log.tsv} \\
+  2026-11-05 about 09:50 to 10:49 (EST) & ZIP imported and hash-recorded; run specification written at 10:01 (after inspecting the archived null, before any real-label prediction); ridge 10:02, site-fold null 10:07, primary MIL 10:13, six-head MIL 10:20; CPTAC loader fix and rerun of axes, survival and CPTAC 10:14 to 10:48; evaluation 10:33; report 10:36; sensitivities added after seeing main OOF results (\code{analysis_decisions.json}, 10:48). & file mtimes; \code{analysis_spec.json} (\texttt{created\_utc 15:01Z}) \\
+  2026-11-05 12:17 to 13:44 & Raw-slide mounted-drive QC: 197 of 510 slides on \code{/Volumes/DATA}; GrandQC masks; 76-case artifact sensitivity; annotation packet templates (no labels). & \code{MOUNTED_ANALYSIS_REPORT.md}; \code{packet_receipt.json} \\
+  2026-11-05 14:14 & HEAD \code{e9af89c}: ``Implementation of H\&E Image Pipeline''. & git \\
+\end{longtable}}
+
+\subsection{What the repository currently establishes}
+The statements below are limited to what files on disk support.
+
+\subsubsection{Molecular identity and proximal-tubule differentiation}
+The ``PT identity'' score is the mean of ten gene-wise z-scored log2 TPM values (LRP2, CDHR5, SLC22A5, GATM, GLYAT, MIOX, CUBN, SLC34A1, ALDOB, PCK1; plus FBP1 in the 11-gene version). The set is hand-curated and was defined from a GSE159115 normal-PT vs tumor-cell comparison (commit message \code{a220317}), not from TCGA or CPTAC outcomes as far as git shows. Gene selection did not use H\&E images or any evaluation patient.
+
+The score describes a metabolic (gluconeogenic and transporter) program of normal proximal tubule. In TCGA it is lower in high grade and high stage (p=2e-5 and 6e-5 in the orphaned \code{bulk_module_report.md}), and more PT-like tumors survive longer (HR 0.637 per SD [0.551, 0.736], n=483, 164 events; recomputed).
+
+What it measures is not isolated. Benign proximal tubule in the sampled tissue would raise the score; the DNA-based purity estimates explain almost none of it linearly (R$^2$ 0.004) and a spline explains about 7\% in cross-validation; CPTAC adjacent normals sit about 9 tumor SDs higher; and a modest admixture fraction (SD about 0.11 under a linear mixing bound) would suffice to produce the observed tumor-to-tumor variation (D02). The repository cannot tell differentiation from admixture.
+
+\subsubsection{FAO and metabolic programs}
+PT\textasciitilde FAO is the strongest correlation (TCGA r=0.725, partial 0.717; CPTAC tumors 0.76), with no shared genes. PT\textasciitilde HIF target is +0.48, glycolysis +0.43 and angiogenesis +0.47 (positive, not negative). After a ``metabolic amplitude'' covariate the glycolysis and HIF correlations shrink to about zero or +0.16, but the covariate contains those axes (D15), so the amplitude interpretation is unproven. The earlier ``PT-low = HIF/glycolytic'' account is rejected by the data in the repository (README sign audit): PT-high tumors express more HIF targets and glycolysis genes, a sign reversal of what the single-cell narrative predicted. FAO and PT share a normal-kidney source and are both reduced in tumors, which alone predicts the correlation.
+
+\begin{provenancebox}
+\textbf{Note added at typesetting.} The source gives PT\textasciitilde HIF target as +0.48, glycolysis +0.43 and angiogenesis +0.47 here, whereas report 02 (entry 11, \code{module_axes}, adjusted) gives +0.473, +0.412 and +0.474, and entry 15 (\code{therapeutic_axes}) gives hif\_target +0.485. The working notes do not state which table each rounded value comes from, so the small differences (for example 0.43 against 0.412) are not resolved here. Both sets are kept as written. No finding changes.
+\end{provenancebox}
+
+\subsubsection{Myeloid and immune associations}
+PT\textasciitilde myeloid inflammation is r=-0.13 (labels), -0.20 partial (TCGA) and -0.32 to -0.39 in CPTAC RNA (p<1e-3, n=109), the one PT axis that replicates in a second cohort with a significant p-value. PT\textasciitilde EMT is -0.02 in the frozen labels and -0.22 adjusted. PT\textasciitilde T-effector and endothelial axes are not replicated in CPTAC. All are bulk module correlations, which mix cell fractions and programs; there is no deconvolution, and the single-cell ligand-receptor analysis (n=7) is hypothesis-generating.
+
+\subsubsection{Tumor morphology}
+A frozen-encoder (Phikon-v2) mean or attention embedding of 1000 random tissue tiles predicts the RNA PT score with Spearman 0.479 (site-cluster CI 0.410 to 0.539; per-repeat 0.445 to 0.481; R$^2$ 0.24) under site-held-out CV (18 TSS sites). This is above the grade, stage, site and ABSOLUTE baselines combined ($\rho$ 0.277), and within seven large sites ($\rho$ 0.52 to 0.75). Attention MIL beats mean-pool ridge by +0.022 (CI -0.013 to +0.065), so the extra model adds no clear value. The tissue source is TCGA only; encoder pretraining overlap with TCGA is asserted by the repository and unverified here. Whether the image model reads tumor differentiation, benign kidney or grade-correlated texture is not resolved: exact-slide annotations do not exist.
+
+\subsubsection{Survival}
+In TCGA, PT differentiation has HR 0.637 (n=483); it is stable to the purity covariate; stage violates proportional hazards (handled by stratification: HR 0.655); and the OOB delta C is +0.0205 [-0.0144, +0.0461], so the discrimination gain over clinical covariates plus ABSOLUTE is uncertain. In CPTAC the HR is 0.586 [0.347, 0.990] with 21 events (D07). The image-based HR is 0.654 (n=464); delta C is +0.0199 [-0.0218, +0.0447]; and the image score adds to RNA PT (HR 0.793, p=0.019, the auditor's computation).
+
+\subsubsection{Patient-level single-cell findings}
+There are 7 tumor patients and 3 normal donors (two donors contribute both). Glycolysis-module coordination is higher in malignant cells in all 7 (exact p=0.0083, the floor); PT coordination is not (1/7). The patient-level per-gene ``491/800 rewired'' claim is an artifact of the reference (0/800 with leave-self-out; D01). What can be concluded at this size is a descriptive, module-level difference for these seven tumors. No gene-level or population-level conclusion follows.
+
+\subsubsection{Why the project moved toward differentiation and morphology}
+The documents say that co-expression network statistics are deterministic functions of the expression matrix (\code{network_information_bound.tex}) and empirically added nothing (silent shifters not prognostic, no CPTAC translation, PT coordination adds no C-index gain), while the PT-low/myeloid/EMT continuum was already known in the literature (STUDY\_PLAN section 1). H\&E is the first channel that is not a function of the RNA matrix. The outputs support the first half of that account, since the network layer was null where tested. The second half, that the PT axis is the right target, rests on a result first obtained on 2026-05-24 without a pre-specification (D03). The move to H\&E was therefore a post hoc decision driven by a strong exploratory association, not a test-driven hypothesis refinement. The H\&E study itself, by contrast, did carry a dated spec before real predictions (partially honest: the spec was written after the archived null was seen and sensitivity analyses were added after results).
+
+\subsection{The network hypothesis}
+\subsubsection{The precise hypothesis}
+The hypothesis is stated across \code{README.md}, \code{writeup/scope_report.tex} and \code{writeup/project_summary.tex}:
+
+\begin{quote}
+A ``silent shifter'' is a gene whose co-expression neighbourhood differs between two conditions (rewiring q $\le$ 0.10 on the sum of absolute Fisher-z edge changes over a shared top-120 correlation skeleton) while its mean expression is positively shown to be practically equivalent (TOST, margin 0.30 SD, p $\le$ 0.05). The program asked whether (i) such genes distinguish ccRCC aggressiveness (grade, stage), driver status, or malignant transformation; (ii) they recur across contrasts and replicate in an independent omic layer (CPTAC protein/phospho); (iii) a network score built from them, or a per-patient network coordination score of the PT/glycolysis modules, predicts overall survival beyond clinical variables and beyond the mean-expression module; and (iv) coordination changes precede mean-level changes along the PT to malignant transition.
+\end{quote}
+
+\subsubsection{Evidence by sub-hypothesis}
+\Cref{tab:network} gives, for each sub-hypothesis, the test, the result and the verdict.
+
+{\small
+\begin{longtable}{L{0.17\linewidth} L{0.37\linewidth} L{0.14\linewidth} L{0.22\linewidth}}
+  \caption{\textbf{Evidence and verdict by sub-hypothesis.} CI are 95\% intervals as reported in the artifacts; q is the BH-adjusted p-value.}\label{tab:network}\\
+  \toprule Sub-hypothesis & Test and result & Verdict & Why this word \\ \midrule
+  \endfirsthead
+  \toprule Sub-hypothesis & Test and result & Verdict & Why this word \\ \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  (i) bulk silent shifters mark aggressiveness & Contrasts give 72/57/36 silent shifters (grade/stage/concordant) among 1200 genes; 7 genes recur in all three: CYBB, CD163, FPR3, USH1C, ALPK2, BIRC7, NXPH4 (two are myeloid markers). The project's own summary: ``collapses under purity adjustment; driver rewiring is a purity artifact''. & Unsupported & No independent evidence that these are network phenomena rather than composition; detector sensitivity of 0.14 at HEAD means failure to find structure is weak evidence of absence, so ``rejected'' is not used. \\
+  (i') driver status & VHL/BAP1/SETD2 0 rewired, PBRM1 123/2 (legacy); VHL ``enrichment'' was a DE-filter artifact (\code{898cf61}). & Unsupported (legacy, no CNV) & Older method state; VHL status mismeasured without CNV. \\
+  (ii) replication in CPTAC & 60-gene set not enriched in grade-differential proteins/phosphosites. & Unsupported & Null for the legacy set; the current 7-gene recurrence set was never tested. \\
+  (iii) silent-shifter network score prognostic & Univariate HR 1.073 [0.952, 1.209], OOB gain +0.0036 [-0.0152, +0.0135]. & Unsupported & Null with a CI that includes modest gains. \\
+  (iii') PT-module LIONESS coordination adds to mean & Adjusted alone HR 1.229 (p=0.003); with PT mean 0.870 [0.718, 1.055] p=0.16; OOB gain +0.0001 [-0.0133, +0.0079]; n=483, 164 events. & Rejected for this operationalisation & An interval that excludes gains above about 0.008 C-index is informative; ``rejected'' applies only to this 10-gene module and this single-sample LIONESS estimator, and no formal equivalence margin was pre-set. \\
+  Single cell: PT coordination loss & 1/7 malignant patients above the maximum normal donor, p=0.19. & Unsupported & Underpowered at 7 vs 3, but the point estimates are also small (0.196 vs 0.153). \\
+  Single cell: glycolysis coordination gain & 7/7, p=0.0083 (floor), 0.0125 with equal cell numbers, within-donor +0.052 and +0.305. & Supported as a descriptive observation & Not a rewiring test: raised within-module correlation can follow from a mean-expression or cell-state shift; 7 tumors only. \\
+  Single cell: per-gene patient-level rewiring & 491/800 vs 0/800 with leave-self-out. & Invalid & D01. \\
+  (iv) coordination precedes level & Area +0.073, Null-B p=0.203, CI [-0.267, +0.325]. & Inconclusive & Wide interval, 11 units; the authors themselves call it ``null/fragile''. \\
+  Tumor-to-myeloid ligand-receptor & LGALS9-CD44 r=-0.94, q=0.085 (n=7). & Untestable at this n & 7 patients, a single pair under q 0.1 out of 26. \\
+  Information bound & Theory only. & Not an empirical test & Correct as a population statement; the note itself concedes finite-sample efficiency and external variables as escape hatches. \\
+\end{longtable}}
+
+\subsubsection{Overall classification}
+\begin{itemize}
+  \item The hypothesis that co-expression network rewiring provides a clinically or biologically distinct layer of ccRCC information is \textbf{unsupported}. Where tested, every prognostic or replication test was null. It is not formally rejected because the detector's simulated sensitivity is 14\%, the benchmark is a development benchmark, and bulk composition cannot be separated from rewiring with the available adjustments.
+  \item The narrower claim that per-patient PT-module coordination adds prognostic value over mean expression is \textbf{rejected} for the stated module and estimator.
+  \item Network-level single-cell conclusions at 7 vs 3 are \textbf{untestable} at gene or network level; only the glycolysis-module coordination difference remains, as a descriptive observation.
+  \item Documents that disagree with outputs: README (stale benchmark and contrast tables; ``calibrated 491/800''), \code{project_summary.tex} (``Rejected'' for H1 on purity grounds, though the adjustment applied was PCA, not purity; ``Buttner equivalent'' without an equivalence test), PROVENANCE (stale headline Cox), \code{scope_report.tex} (historical).
+\end{itemize}
+
+\subsection{Was the transition to the differentiation and morphology hypothesis hypothesis-driven, exploratory or post hoc?}
+\begin{itemize}
+  \item The PT module itself was a priori in the sense that it came from a single-cell comparison before the TCGA bulk test, and no outcome-based gene selection is visible in git.
+  \item The decision to make PT differentiation the project's central axis was post hoc: it followed the first, strong, unplanned TCGA result on 2026-05-24 and the string of null network results of 2026-05-23/24. \code{ANALYSIS_PLAN.md} describes it as ``pre-specified'' in a document first committed on 2026-07-17 (D03).
+  \item The H\&E study is the most disciplined part: labels frozen on 2026-07-02 with a SHA-256 enforced in code; a dated analysis spec before real predictions; explicit labels such as ``retrospective continuation; not a signed or registered amendment''; unavailable analyses reported as unavailable. It is nevertheless exploratory with respect to H2, because the primary purity-controlled H2 could not run.
+  \item No analysis of a hypoxia-centred hypothesis exists in the repository; the data and gaps relevant to it are in the last section of report 02 and in D24.
+\end{itemize}
+
+\subsection{Open contradictions between documents and outputs}
+The following eight contradictions are for the manuscript author.
+\begin{enumerate}
+  \item README ``calibrated 491/800'' vs recomputed 0/800 with a leave-self-out reference.
+  \item README benchmark (0.568, sensitivity 0.333) vs HEAD (0.473, 0.143).
+  \item README contrast counts vs CSVs; README ``FPR3, SLC16A3, SNORD17'' vs the recurrence table.
+  \item PROVENANCE headline (n=529, HR 0.644, PH-valid) vs HEAD (n=483, HR 0.637, stage and purity violate PH).
+  \item \code{ANALYSIS_PLAN.md} ``pre-specified'' vs git order.
+  \item CPTAC: pre-HEAD HR 0.70, p=0.17 vs HEAD 0.586, p=0.046; both rest on 21 events.
+  \item \code{STUDY_PLAN.md} ``ISUP grade'' vs data Fuhrman.
+  \item The H\&E H3 ``PT-FAO image r=0.916'' vs RNA 0.72: a model artifact, not a reproduction.
+\end{enumerate}
+
+\section{Discussion}
+The history shows a methods-first project in which 38 of the 43 ccRCC commits were made within 48 hours in May 2026, and in which the first PT survival result appeared on the second of those days. That result shaped the later direction, whereas the network hypotheses, which had motivated the work, were null in every test that could be run. The PT axis is supported as a statistical association by independent recomputation (HR 0.637 in TCGA, direction replicated in CPTAC, Spearman 0.479 for image recovery), but its designation as the central axis was not tested before it was chosen, and the committed analysis plan describes it otherwise (D03). The prior literature on similarity to proximal tubule \cite{buttner2015} provides independent support for the direction, although the repository's own head-to-head with that score is stale and uninterpretable (D18).
+
+For a manuscript, the consequences are that the TCGA PT Cox result should be described as exploratory and confirmed in direction in CPTAC, that the network analyses should be reported as a null with the detector's sensitivity stated, and that the single-cell glycolysis coordination result should be reported as descriptive at 7 vs 3.
+
+\subsection{Limitations}
+The timeline depends on commit times, modification times and document headers, which are not equally reliable: modification times can change on copy or regeneration, and early commits are in UTC while later ones carry local offsets. The reconstruction does not include the content of the conversations in which decisions were made. The verdict words are the auditor's classification, and ``rejected'' for PT coordination applies to the stated module and estimator with no pre-set equivalence margin. Adjudication appears in report 09.
+
+\section{Conclusions}
+The network-rewiring hypothesis is unsupported by every test that could be run, and the per-patient PT-module coordination claim is rejected for the stated module (HR 0.870 [0.718, 1.055]). The PT differentiation axis became central after an unplanned result on 2026-05-24, which makes that move post hoc, and the H\&E study then carried a dated specification. Eight contradictions between documents and outputs are listed for correction.
+
+\section*{Data and code availability}
+The timeline is reconstructed from the repository at commit \code{e9af89c} (\texttt{git log}), the file modification times, and the documents named in \cref{tab:timeline}. The figure was generated by \code{research_review/figures/scripts/fig_report_04.py} using \code{.venv/bin/python}, and is stored as \code{research_review/figures/report_04/commit_timeline.pdf}. The working notes are \code{research_review/04_research_timeline.md}.
+
+\printbibliography
+\end{document}

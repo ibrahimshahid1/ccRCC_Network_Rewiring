@@ -1,0 +1,903 @@
+[
+  {
+    "title": "Learning to predict RNA sequence expressions from whole slide images with applications for search and classification.",
+    "authorString": "Alsaafin A, Safarpoor A, Sikaroudi M, Hipp JD, Tizhoosh HR.",
+    "pubYear": "2023",
+    "journalInfo": {
+      "issue": "1",
+      "volume": "6",
+      "journalIssueId": 3514479,
+      "dateOfPublication": "2023 Mar",
+      "monthOfPublication": 3,
+      "yearOfPublication": 2023,
+      "journal": {
+        "medlineAbbreviation": "Commun Biol",
+        "title": "Communications biology",
+        "essn": "2399-3642",
+        "issn": "2399-3642",
+        "isoabbreviation": "Commun Biol",
+        "nlmid": "101719179"
+      },
+      "printPublicationDate": "2023-03-01"
+    },
+    "pageInfo": "304",
+    "doi": "10.1038/s42003-023-04583-x",
+    "id": "36949169",
+    "pmcid": "PMC10033650",
+    "abstractText": "Deep learning methods are widely applied in digital pathology to address clinical challenges such as prognosis and diagnosis. As one of the most recent applications, deep models have also been used to extract molecular features from whole slide images. Although molecular tests carry rich information, they are often expensive, time-consuming, and require additional tissue to sample. In this paper, we propose tRNAsformer, an attention-based topology that can learn both to predict the bulk RNA-seq from an image and represent the whole slide image of a glass slide simultaneously. The tRNAsformer uses multiple instance learning to solve a weakly supervised problem while the pixel-level annotation is not available for an image. We conducted several experiments and achieved better performance and faster convergence in comparison to the state-of-the-art algorithms. The proposed tRNAsformer can assist as a computational pathology tool to facilitate a new generation of search and classification methods by combining the tissue morphology and the molecular fingerprint of the biopsy samples.",
+    "key": "alsaafin2023",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1038/s42003-023-04583-x%22&format=json&resultType=core"
+  },
+  {
+    "title": "Systematic pan-cancer analysis of tumour purity.",
+    "authorString": "Aran D, Sirota M, Butte AJ.",
+    "pubYear": "2015",
+    "journalInfo": {
+      "volume": "6",
+      "journalIssueId": 2456778,
+      "dateOfPublication": "2015 Dec",
+      "monthOfPublication": 12,
+      "yearOfPublication": 2015,
+      "journal": {
+        "medlineAbbreviation": "Nat Commun",
+        "title": "Nature communications",
+        "essn": "2041-1723",
+        "issn": "2041-1723",
+        "isoabbreviation": "Nat Commun",
+        "nlmid": "101528555"
+      },
+      "printPublicationDate": "2015-12-01"
+    },
+    "pageInfo": "8971",
+    "doi": "10.1038/ncomms9971",
+    "id": "26634437",
+    "pmcid": "PMC4671203",
+    "abstractText": "The tumour microenvironment is the non-cancerous cells present in and around a tumour, including mainly immune cells, but also fibroblasts and cells that comprise supporting blood vessels. These non-cancerous components of the tumour may play an important role in cancer biology. They also have a strong influence on the genomic analysis of tumour samples, and may alter the biological interpretation of results. Here we present a systematic analysis using different measurement modalities of tumour purity in >10,000 samples across 21 cancer types from the Cancer Genome Atlas. Patients are stratified according to clinical features in an attempt to detect clinical differences driven by purity levels. We demonstrate the confounding effect of tumour purity on correlating and clustering tumours with transcriptomics data. Finally, using a differential expression method that accounts for tumour purity, we find an immunotherapy gene signature in several cancer types that is not detected by traditional differential expression analyses.",
+    "key": "aran2015",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1038/ncomms9971%22&format=json&resultType=core"
+  },
+  {
+    "key": "benjamini2001dependency",
+    "doi": "10.1214/aos/1013699998",
+    "status": "Crossref metadata; no primary abstract verified",
+    "title": [
+      "The control of the false discovery rate in multiple testing under dependency"
+    ],
+    "authors": [
+      {
+        "given": "Yoav",
+        "family": "Benjamini",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Daniel",
+        "family": "Yekutieli",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": {
+      "date-parts": [
+        [
+          2001,
+          8,
+          1
+        ]
+      ]
+    },
+    "journal": [
+      "The Annals of Statistics"
+    ],
+    "volume": "29",
+    "issue": "4",
+    "pages": "1165-1188",
+    "url": "https://api.crossref.org/works/10.1214%2Faos%2F1013699998"
+  },
+  {
+    "title": "Molecular Stratification of Clear Cell Renal Cell Carcinoma by Consensus Clustering Reveals Distinct Subtypes and Survival Patterns.",
+    "authorString": "Brannon AR, Reddy A, Seiler M, Arreola A, Moore DT, Pruthi RS, Wallen EM, Nielsen ME, Liu H, Nathanson KL, Ljungberg B, Zhao H, Brooks JD, Ganesan S, Bhanot G, Rathmell WK.",
+    "pubYear": "2010",
+    "journalInfo": {
+      "issue": "2",
+      "volume": "1",
+      "journalIssueId": 1760615,
+      "dateOfPublication": "2010 Feb",
+      "monthOfPublication": 2,
+      "yearOfPublication": 2010,
+      "journal": {
+        "medlineAbbreviation": "Genes Cancer",
+        "title": "Genes & cancer",
+        "essn": "1947-6027",
+        "issn": "1947-6019",
+        "isoabbreviation": "Genes Cancer",
+        "nlmid": "101516546"
+      },
+      "printPublicationDate": "2010-02-01"
+    },
+    "pageInfo": "152-163",
+    "doi": "10.1177/1947601909359929",
+    "id": "20871783",
+    "pmcid": "PMC2943630",
+    "abstractText": "Clear cell renal cell carcinoma (ccRCC) is the predominant RCC subtype, but even within this classification, the natural history is heterogeneous and difficult to predict. A sophisticated understanding of the molecular features most discriminatory for the underlying tumor heterogeneity should be predicated on identifiable and biologically meaningful patterns of gene expression. Gene expression microarray data were analyzed using software that implements iterative unsupervised consensus clustering algorithms to identify the optimal molecular subclasses, without clinical or other classifying information. ConsensusCluster analysis identified two distinct subtypes of ccRCC within the training set, designated clear cell type A (ccA) and B (ccB). Based on the core tumors, or most well-defined arrays, in each subtype, logical analysis of data (LAD) defined a small, highly predictive gene set that could then be used to classify additional tumors individually. The subclasses were corroborated in a validation data set of 177 tumors and analyzed for clinical outcome. Based on individual tumor assignment, tumors designated ccA have markedly improved disease-specific survival compared to ccB (median survival of 8.6 vs 2.0 years, P = 0.002). Analyzed by both univariate and multivariate analysis, the classification schema was independently associated with survival. Using patterns of gene expression based on a defined gene set, ccRCC was classified into two robust subclasses based on inherent molecular features that ultimately correspond to marked differences in clinical outcome. This classification schema thus provides a molecular stratification applicable to individual tumors that has implications to influence treatment decisions, define biological mechanisms involved in ccRCC tumor progression, and direct future drug discovery.",
+    "key": "brannon2010",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1177/1947601909359929%22&format=json&resultType=core"
+  },
+  {
+    "title": "ClearCode34: A prognostic risk predictor for localized clear cell renal cell carcinoma.",
+    "authorString": "Brooks SA, Brannon AR, Parker JS, Fisher JC, Sen O, Kattan MW, Hakimi AA, Hsieh JJ, Choueiri TK, Tamboli P, Maranchie JK, Hinds P, Miller CR, Nielsen ME, Rathmell WK.",
+    "pubYear": "2014",
+    "journalInfo": {
+      "issue": "1",
+      "volume": "66",
+      "journalIssueId": 2170892,
+      "dateOfPublication": "2014 Jul",
+      "monthOfPublication": 7,
+      "yearOfPublication": 2014,
+      "journal": {
+        "medlineAbbreviation": "Eur Urol",
+        "title": "European urology",
+        "essn": "1873-7560",
+        "issn": "0302-2838",
+        "nlmid": "7512719",
+        "isoabbreviation": "Eur Urol"
+      },
+      "printPublicationDate": "2014-07-01"
+    },
+    "pageInfo": "77-84",
+    "doi": "10.1016/j.eururo.2014.02.035",
+    "id": "24613583",
+    "pmcid": "PMC4058355",
+    "abstractText": "<h4>Background</h4>Gene expression signatures have proven to be useful tools in many cancers to identify distinct subtypes of disease based on molecular features that drive pathogenesis, and to aid in predicting clinical outcomes. However, there are no current signatures for kidney cancer that are applicable in a clinical setting.<h4>Objective</h4>To generate a signature biomarker for the clear cell renal cell carcinoma (ccRCC) good risk (ccA) and poor risk (ccB) subtype classification that could be readily applied to clinical samples to develop an integrated model for biologically defined risk stratification.<h4>Design, setting, and participants</h4>A set of 72 ccRCC sample standards was used to develop a 34-gene classifier (ClearCode34) for assigning ccRCC tumors to subtypes. The classifier was applied to RNA-sequencing data from 380 nonmetastatic ccRCC samples from the Cancer Genome Atlas (TCGA), and to 157 formalin-fixed clinical samples collected at the University of North Carolina.<h4>Outcome measurements and statistical analysis</h4>Kaplan-Meier analyses were performed on the individual cohorts to calculate recurrence-free survival (RFS), cancer-specific survival (CSS), and overall survival (OS). Training and test sets were randomly selected from the combined cohorts to assemble a risk prediction model for disease recurrence.<h4>Results and limitations</h4>The subtypes were significantly associated with RFS (p<0.01), CSS (p<0.01), and OS (p<0.01). Hazard ratios for subtype classification were similar to those of stage and grade in association with recurrence risk, and remained significant in multivariate analyses. An integrated molecular/clinical model for RFS to assign patients to risk groups was able to accurately predict CSS above established, clinical risk-prediction algorithms.<h4>Conclusions</h4>The ClearCode34-based model provides prognostic stratification that improves upon established algorithms to assess risk for recurrence and death for nonmetastatic ccRCC patients.<h4>Patient summary</h4>We developed a 34-gene subtype predictor to classify clear cell renal cell carcinoma tumors according to ccA or ccB subtypes and built a subtype-inclusive model to analyze patient survival outcomes.",
+    "key": "brooks2014clearcode34",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.eururo.2014.02.035%22&format=json&resultType=core"
+  },
+  {
+    "title": "Survival Prediction of Clear Cell Renal Cell Carcinoma Based on Gene Expression Similarity to the Proximal Tubule of the Nephron.",
+    "authorString": "B\u00fcttner F, Winter S, Rausch S, Reustle A, Kruck S, Junker K, Stenzl A, Agaimy A, Hartmann A, Bedke J, Schwab M, Schaeffeler E.",
+    "pubYear": "2015",
+    "journalInfo": {
+      "issue": "6",
+      "volume": "68",
+      "journalIssueId": 2341170,
+      "dateOfPublication": "2015 Dec",
+      "monthOfPublication": 12,
+      "yearOfPublication": 2015,
+      "journal": {
+        "medlineAbbreviation": "Eur Urol",
+        "title": "European urology",
+        "essn": "1873-7560",
+        "issn": "0302-2838",
+        "nlmid": "7512719",
+        "isoabbreviation": "Eur Urol"
+      },
+      "printPublicationDate": "2015-12-01"
+    },
+    "pageInfo": "1016-1020",
+    "doi": "10.1016/j.eururo.2015.05.045",
+    "id": "26072688",
+    "pmcid": null,
+    "abstractText": "<h4>Unlabelled</h4>There is evidence that molecular features support subclassification of tumours, thereby improving prediction of patient outcome. Currently, two gene expression signatures (ccA/ccB and ClearCode34) have been established to classify clear cell renal cell carcinoma (ccRCC). Because RCC arises from nephron cell types, we aimed to explore its heterogeneity on a molecular level by comparing gene expression between tumour tissue and nephron regions. Based on genes that differ in expression between nephron regions, expression data of 479 ccRCCs and 212 papillary and 66 chromophobe RCCs from The Cancer Genome Atlas were correlated to those of nephron cell types. Cancer-specific survival (CSS) of ccRCC patients was significantly associated with gene expression similarity to the proximal tubules. Subsequently, a ccRCC risk score (S3-score) was established. Survival analyses indicated that the S3-score was significantly associated with CSS considering all cases of ccRCC, as well as metastatic and nonmetastatic ccRCC. Results could be validated in an independent cohort. The S3-score significantly improved the predictive ability of the ccA/ccB and ClearCode34 signatures, and the clinicopathologic-based stage, size, grade, and necrosis score (p [chi-square] = 1.56E-04). Intratumour heterogeneity of the S3-score was observed in 6 of 10 ccRCCs. In summary, the nephron-based S3-score enables prognostic risk stratification for ccRCC. Further studies are needed to evaluate its clinical utility.<h4>Patient summary</h4>We developed a novel risk score for clear cell renal cell carcinoma to identify patients at risk of worse outcome that may improve patient care in the future.",
+    "key": "buttner2015",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.eururo.2015.05.045%22&format=json&resultType=core"
+  },
+  {
+    "title": "Absolute quantification of somatic DNA alterations in human cancer.",
+    "authorString": "Carter SL, Cibulskis K, Helman E, McKenna A, Shen H, Zack T, Laird PW, Onofrio RC, Winckler W, Weir BA, Beroukhim R, Pellman D, Levine DA, Lander ES, Meyerson M, Getz G.",
+    "pubYear": "2012",
+    "journalInfo": {
+      "issue": "5",
+      "volume": "30",
+      "journalIssueId": 1941919,
+      "dateOfPublication": "2012 May",
+      "monthOfPublication": 5,
+      "yearOfPublication": 2012,
+      "journal": {
+        "medlineAbbreviation": "Nat Biotechnol",
+        "title": "Nature biotechnology",
+        "essn": "1546-1696",
+        "issn": "1087-0156",
+        "isoabbreviation": "Nat Biotechnol",
+        "nlmid": "9604648"
+      },
+      "printPublicationDate": "2012-05-01"
+    },
+    "pageInfo": "413-421",
+    "doi": "10.1038/nbt.2203",
+    "id": "22544022",
+    "pmcid": "PMC4383288",
+    "abstractText": "We describe a computational method that infers tumor purity and malignant cell ploidy directly from analysis of somatic DNA alterations. The method, named ABSOLUTE, can detect subclonal heterogeneity and somatic homozygosity, and it can calculate statistical sensitivity for detection of specific aberrations. We used ABSOLUTE to analyze exome sequencing data from 214 ovarian carcinoma tumor-normal pairs. This analysis identified both pervasive subclonal somatic point-mutations and a small subset of predominantly clonal and homozygous mutations, which were overrepresented in the tumor suppressor genes TP53 and NF1 and in a candidate tumor suppressor gene CDK12. We also used ABSOLUTE to infer absolute allelic copy-number profiles from 3,155 diverse cancer specimens, revealing that genome-doubling events are common in human cancer, likely occur in cells that are already aneuploid, and influence pathways of tumor progression (for example, with recessive inactivation of NF1 being less common after genome doubling). ABSOLUTE will facilitate the design of clinical sequencing studies and studies of cancer genome evolution and intra-tumor heterogeneity.",
+    "key": "carter2012absolute",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1038/nbt.2203%22&format=json&resultType=core"
+  },
+  {
+    "title": "Deep Learning-Based Classification of Epithelial-Mesenchymal Transition for Predicting Response to Therapy in Clear Cell Renal Cell Carcinoma.",
+    "authorString": "Chen Q, Kuai Y, Wang S, Zhu X, Wang H, Liu W, Cheng L, Yang D.",
+    "pubYear": "2021",
+    "journalInfo": {
+      "volume": "11",
+      "journalIssueId": 3115901,
+      "dateOfPublication": "2021 ",
+      "monthOfPublication": 0,
+      "yearOfPublication": 2021,
+      "journal": {
+        "medlineAbbreviation": "Front Oncol",
+        "title": "Frontiers in oncology",
+        "essn": "2234-943X",
+        "issn": "2234-943X",
+        "isoabbreviation": "Front Oncol",
+        "nlmid": "101568867"
+      },
+      "printPublicationDate": "2021-01-01"
+    },
+    "pageInfo": "782515",
+    "doi": "10.3389/fonc.2021.782515",
+    "id": "35141144",
+    "pmcid": "PMC8819137",
+    "abstractText": "Epithelial-mesenchymal transition (EMT) profoundly impacts prognosis and immunotherapy of clear cell renal cell carcinoma (ccRCC). However, not every patient is tested for EMT status because this requires additional genetic studies. In this study, we developed an EMT gene signature to classify the H&E-stained slides from The Cancer Genome Atlas (TCGA) into epithelial and mesenchymal subtypes, then we trained a deep convolutional neural network to classify ccRCC which according to our EMT subtypes accurately and automatically and to further predict genomic data and prognosis. The clinical significance and multiomics analysis of the EMT signature was investigated. Patient cohorts from TCGA (n = 252) and whole slide images were used for training, testing, and validation using an algorithm to predict the EMT subtype. Our approach can robustly distinguish features predictive of the EMT subtype in H&E slides. Visualization techniques also detected EMT-associated histopathological features. Moreover, EMT subtypes were characterized by distinctive genomes, metabolic states, and immune components. Deep learning convolutional neural networks could be an extremely useful tool for predicting the EMT molecular classification of ccRCC tissue. The underlying multiomics information can be crucial in applying the appropriate and tailored targeted therapy to the patient.",
+    "key": "chen2021emt",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.3389/fonc.2021.782515%22&format=json&resultType=core"
+  },
+  {
+    "title": "Integrated Proteogenomic Characterization of Clear Cell Renal Cell Carcinoma.",
+    "authorString": "Clark DJ, Dhanasekaran SM, Petralia F, Pan J, Song X, Hu Y, da Veiga Leprevost F, Reva B, Lih TM, Chang HY, Ma W, Huang C, Ricketts CJ, Chen L, Krek A, Li Y, Rykunov D, Li QK, Chen LS, Ozbek U, Vasaikar S, Wu Y, Yoo S, Chowdhury S, Wyczalkowski MA, Ji J, Schnaubelt M, Kong A, Sethuraman S, Avtonomov DM, Ao M, Colaprico A, Cao S, Cho KC, Kalayci S, Ma S, Liu W, Ruggles K, Calinawan A, G\u00fcm\u00fc\u015f ZH, Geiszler D, Kawaler E, Teo GC, Wen B, Zhang Y, Keegan S, Li K, Chen F, Edwards N, Pierorazio PM, Chen XS, Pavlovich CP, Hakimi AA, Brominski G, Hsieh JJ, Antczak A, Omelchenko T, Lubinski J, Wiznerowicz M, Linehan WM, Kinsinger CR, Thiagarajan M, Boja ES, Mesri M, Hiltke T, Robles AI, Rodriguez H, Qian J, Feny\u00f6 D, Zhang B, Ding L, Schadt E, Chinnaiyan AM, Zhang Z, Omenn GS, Cieslik M, Chan DW, Nesvizhskii AI, Wang P, Zhang H, Clinical Proteomic Tumor Analysis Consortium.",
+    "pubYear": "2019",
+    "journalInfo": {
+      "issue": "4",
+      "volume": "179",
+      "journalIssueId": 2876080,
+      "dateOfPublication": "2019 Oct",
+      "monthOfPublication": 10,
+      "yearOfPublication": 2019,
+      "journal": {
+        "medlineAbbreviation": "Cell",
+        "title": "Cell",
+        "essn": "1097-4172",
+        "issn": "0092-8674",
+        "nlmid": "0413066",
+        "isoabbreviation": "Cell"
+      },
+      "printPublicationDate": "2019-10-01"
+    },
+    "pageInfo": "964-983.e31",
+    "doi": "10.1016/j.cell.2019.10.007",
+    "id": "31675502",
+    "pmcid": "PMC7331093",
+    "abstractText": "To elucidate the deregulated functional modules that drive clear cell renal cell carcinoma (ccRCC), we performed comprehensive genomic, epigenomic, transcriptomic, proteomic, and phosphoproteomic characterization of treatment-naive ccRCC and paired normal adjacent tissue samples. Genomic analyses identified a distinct molecular subgroup associated with genomic instability. Integration of proteogenomic measurements uniquely identified protein dysregulation of cellular mechanisms impacted by genomic alterations, including oxidative phosphorylation-related metabolism, protein translation processes, and phospho-signaling modules. To assess the degree of immune infiltration in individual tumors,\u00a0we identified microenvironment cell signatures that\u00a0delineated four immune-based ccRCC subtypes characterized by distinct cellular pathways. This study reports a large-scale proteogenomic analysis of ccRCC to discern the functional impact of genomic alterations and provides evidence for rational treatment selection stemming from ccRCC pathobiology.",
+    "key": "clark2019",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.cell.2019.10.007%22&format=json&resultType=core"
+  },
+  {
+    "title": "HIF drives lipid deposition and cancer in ccRCC via repression of fatty acid metabolism.",
+    "authorString": "Du W, Zhang L, Brett-Morris A, Aguila B, Kerner J, Hoppel CL, Puchowicz M, Serra D, Herrero L, Rini BI, Campbell S, Welford SM.",
+    "pubYear": "2017",
+    "journalInfo": {
+      "issue": "1",
+      "volume": "8",
+      "journalIssueId": 2612726,
+      "dateOfPublication": "2017 Nov",
+      "monthOfPublication": 11,
+      "yearOfPublication": 2017,
+      "journal": {
+        "medlineAbbreviation": "Nat Commun",
+        "title": "Nature communications",
+        "essn": "2041-1723",
+        "issn": "2041-1723",
+        "nlmid": "101528555",
+        "isoabbreviation": "Nat Commun"
+      },
+      "printPublicationDate": "2017-11-01"
+    },
+    "pageInfo": "1769",
+    "doi": "10.1038/s41467-017-01965-8",
+    "id": "29176561",
+    "pmcid": "PMC5701259",
+    "abstractText": "Clear cell renal cell carcinoma (ccRCC) is histologically defined by its lipid and glycogen-rich cytoplasmic deposits. Alterations in the VHL tumor suppressor stabilizing the hypoxia-inducible factors (HIFs) are the most prevalent molecular features of clear cell tumors. The significance of lipid deposition remains undefined. We describe the mechanism of lipid deposition in ccRCC by identifying the rate-limiting component of mitochondrial fatty acid transport, carnitine palmitoyltransferase 1A (CPT1A), as a direct HIF target gene. CPT1A is repressed by HIF1 and HIF2, reducing fatty acid transport into the mitochondria, and forcing fatty acids to lipid droplets for storage. Droplet formation occurs independent of lipid source, but only when CPT1A is repressed. Functionally, repression of CPT1A is critical for tumor formation, as elevated CPT1A expression limits tumor growth. In human tumors, CPT1A expression and activity are decreased versus normal kidney; and poor patient outcome associates with lower expression of CPT1A in tumors in TCGA. Together, our studies identify HIF control of fatty acid metabolism as essential for ccRCC tumorigenesis.",
+    "key": "du2017cpt1a",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1038/s41467-017-01965-8%22&format=json&resultType=core"
+  },
+  {
+    "key": "filiot2024phikonv2",
+    "status": "preprint; verify author source",
+    "bib_entry": "@misc{filiot2024phikonv2,\n  author = {Filiot, A. and Jacob, P. and Mac Kain, A. and Saillard, C.},\n  title = {Phikon-v2, A large and public feature extractor for biomarker prediction},\n  year = {2024},\n  eprinttype = {arxiv},\n  eprint = {2409.09173},\n  note = {verified_via arXiv listing page and full PDF text read; Hugging Face model card (huggingface.co/owkin/phikon-v2) read; URL see note; URL https://arxiv.org/abs/2409.09173 ; https://huggingface.co/owkin/phikon-v2. PREPRINT (arXiv, submitted 2024-09-13). Model card commit retrieved: 2ae989a9c40cffaa27f0a6cb29cc94d1d6f9a5fd. Authors re-fetched from the source API on 2026-11-05 (Crossref for the ASCO abstract, arXiv API, medRxiv API).}\n}\n"
+  },
+  {
+    "key": "firth1993",
+    "doi": "10.1093/biomet/80.1.27",
+    "status": "Crossref metadata; no primary abstract verified",
+    "title": [
+      "Bias reduction of maximum likelihood estimates"
+    ],
+    "authors": [
+      {
+        "given": "DAVID",
+        "family": "FIRTH",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": {
+      "date-parts": [
+        [
+          1993
+        ]
+      ]
+    },
+    "journal": [
+      "Biometrika"
+    ],
+    "volume": "80",
+    "issue": "1",
+    "pages": "27-38",
+    "url": "https://api.crossref.org/works/10.1093%2Fbiomet%2F80.1.27"
+  },
+  {
+    "title": "PanglaoDB: a web server for exploration of mouse and human single-cell RNA sequencing data.",
+    "authorString": "Franz\u00e9n O, Gan LM, Bj\u00f6rkegren JLM.",
+    "pubYear": "2019",
+    "journalInfo": {
+      "volume": "2019",
+      "journalIssueId": 2769383,
+      "dateOfPublication": "2019 Jan",
+      "monthOfPublication": 1,
+      "yearOfPublication": 2019,
+      "journal": {
+        "medlineAbbreviation": "Database (Oxford)",
+        "title": "Database : the journal of biological databases and curation",
+        "essn": "1758-0463",
+        "issn": "1758-0463",
+        "isoabbreviation": "Database (Oxford)",
+        "nlmid": "101517697"
+      },
+      "printPublicationDate": "2019-01-01"
+    },
+    "pageInfo": "baz046",
+    "doi": "10.1093/database/baz046",
+    "id": "30951143",
+    "pmcid": "PMC6450036",
+    "abstractText": "Single-cell RNA sequencing is an increasingly used method to measure gene expression at the single cell level and build cell-type atlases of tissues. Hundreds of single-cell sequencing datasets have already been published. However, studies are frequently deposited as raw data, a format difficult to access for biological researchers due to the need for data processing using complex computational pipelines. We have implemented an online database, PanglaoDB, accessible through a user-friendly interface that can be used to explore published mouse and human single cell RNA sequencing studies. PanglaoDB contains pre-processed and pre-computed analyses from more than 1054 single-cell experiments covering most major single cell platforms and protocols, based on more than 4 million cells from a wide range of tissues and organs. The online interface allows users to query and explore cell types, genetic pathways and regulatory networks. In addition, we have established a community-curated cell-type marker compendium, containing more than 6000 gene-cell-type associations, as a resource for automatic annotation of cell types.",
+    "key": "franzen2019panglaodb",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1093/database/baz046%22&format=json&resultType=core"
+  },
+  {
+    "title": "An Integrated Metabolic Atlas of Clear Cell Renal Cell Carcinoma.",
+    "authorString": "Hakimi AA, Reznik E, Lee CH, Creighton CJ, Brannon AR, Luna A, Aksoy BA, Liu EM, Shen R, Lee W, Chen Y, Stirdivant SM, Russo P, Chen YB, Tickoo SK, Reuter VE, Cheng EH, Sander C, Hsieh JJ.",
+    "pubYear": "2016",
+    "journalInfo": {
+      "issue": "1",
+      "volume": "29",
+      "journalIssueId": 2363257,
+      "dateOfPublication": "2016 Jan",
+      "monthOfPublication": 1,
+      "yearOfPublication": 2016,
+      "journal": {
+        "medlineAbbreviation": "Cancer Cell",
+        "title": "Cancer cell",
+        "essn": "1878-3686",
+        "issn": "1535-6108",
+        "nlmid": "101130617",
+        "isoabbreviation": "Cancer Cell"
+      },
+      "printPublicationDate": "2016-01-01"
+    },
+    "pageInfo": "104-116",
+    "doi": "10.1016/j.ccell.2015.12.004",
+    "id": "26766592",
+    "pmcid": "PMC4809063",
+    "abstractText": "Dysregulated metabolism is a hallmark of cancer, manifested through alterations in metabolites. We performed metabolomic profiling on 138 matched clear cell renal cell carcinoma (ccRCC)/normal tissue pairs and found that ccRCC is characterized by broad shifts in central carbon metabolism, one-carbon metabolism, and antioxidant response. Tumor progression and metastasis were associated with metabolite increases in glutathione and cysteine/methionine metabolism pathways. We develop an analytic pipeline and visualization tool (metabolograms) to bridge the gap between TCGA transcriptomic profiling and our metabolomic data, which enables us to assemble an integrated pathway-level metabolic atlas and to demonstrate discordance between transcriptome and metabolome. Lastly, expression profiling was performed on a high-glutathione cluster, which corresponds to a poor-survival subgroup in the ccRCC TCGA cohort.",
+    "key": "hakimi2016",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.ccell.2015.12.004%22&format=json&resultType=core"
+  },
+  {
+    "key": "hassanpour2022asco",
+    "doi": "10.1200/jco.2022.40.16_suppl.4533",
+    "status": "Crossref metadata; no primary abstract verified",
+    "title": [
+      "Estimating clear cell renal cell carcinoma transcriptomic signatures using machine learning and histopathology images."
+    ],
+    "authors": [
+      {
+        "given": "Saeed",
+        "family": "Hassanpour",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Geisel School of Medicine at Dartmouth, Hanover, NH;"
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Naofumi",
+        "family": "Tomita",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Geisel School of Medicine at Dartmouth, Hanover, NH;"
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Ritesh",
+        "family": "Kotecha",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Memorial Sloan Kettering Cancer Center, New York, NY;"
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Chung-Han",
+        "family": "Lee",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Memorial Sloan Kettering Cancer Center, New York, NY;"
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "year": {
+      "date-parts": [
+        [
+          2022,
+          6,
+          1
+        ]
+      ]
+    },
+    "journal": [
+      "Journal of Clinical Oncology"
+    ],
+    "volume": "40",
+    "issue": "16_suppl",
+    "pages": "4533-4533",
+    "url": "https://api.crossref.org/works/10.1200%2Fjco.2022.40.16_suppl.4533"
+  },
+  {
+    "title": "A solution to the problem of monotone likelihood in Cox regression.",
+    "authorString": "Heinze G, Schemper M.",
+    "pubYear": "2001",
+    "journalInfo": {
+      "issue": "1",
+      "volume": "57",
+      "journalIssueId": 955810,
+      "dateOfPublication": "2001 Mar",
+      "monthOfPublication": 3,
+      "yearOfPublication": 2001,
+      "journal": {
+        "medlineAbbreviation": "Biometrics",
+        "title": "Biometrics",
+        "essn": "1541-0420",
+        "issn": "0006-341X",
+        "nlmid": "0370625",
+        "isoabbreviation": "Biometrics"
+      },
+      "printPublicationDate": "2001-03-01"
+    },
+    "pageInfo": "114-119",
+    "doi": "10.1111/j.0006-341x.2001.00114.x",
+    "id": "11252585",
+    "pmcid": null,
+    "abstractText": "The phenomenon of monotone likelihood is observed in the fitting process of a Cox model if the likelihood converges to a finite value while at least one parameter estimate diverges to +/- infinity. Monotone likelihood primarily occurs in small samples with substantial censoring of survival times and several highly predictive covariates. Previous options to deal with monotone likelihood have been unsatisfactory. The solution we suggest is an adaptation of a procedure by Firth (1993, Biometrika 80, 27-38) originally developed to reduce the bias of maximum likelihood estimates. This procedure produces finite parameter estimates by means of penalized maximum likelihood estimation. Corresponding Wald-type tests and confidence intervals are available, but it is shown that penalized likelihood ratio tests and profile penalized likelihood confidence intervals are often preferable. An empirical study of the suggested procedures confirms satisfactory performance of both estimation and inference. The advantage of the procedure over previous options of analysis is finally exemplified in the analysis of a breast cancer study.",
+    "key": "heinze2001monotone",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1111/j.0006-341x.2001.00114.x%22&format=json&resultType=core"
+  },
+  {
+    "key": "ilse2018attention",
+    "status": "preprint; verify author source",
+    "bib_entry": "@misc{ilse2018attention,\n  author        = {Ilse, M. and Tomczak, J. M. and Welling, M.},\n  title         = {Attention-based Deep Multiple Instance Learning},\n  year          = {2018},\n  eprint        = {1802.04712},\n  archiveprefix = {arXiv},\n  note          = {verified_via arXiv API query, id 1802.04712; preprint record}\n}\n"
+  },
+  {
+    "title": "Tissue Memory Score captures proximal tubular identity loss and independently stratifies survival in clear cell renal cell carcinoma.",
+    "authorString": "Khalil S, Hamdan M.",
+    "pubYear": "2026",
+    "journalInfo": {
+      "issue": "10",
+      "volume": "44",
+      "journalIssueId": 4267990,
+      "dateOfPublication": "2026 Oct",
+      "monthOfPublication": 10,
+      "yearOfPublication": 2026,
+      "journal": {
+        "medlineAbbreviation": "Urol Oncol",
+        "title": "Urologic oncology",
+        "essn": "1873-2496",
+        "issn": "1078-1439",
+        "isoabbreviation": "Urol Oncol",
+        "nlmid": "9805460"
+      },
+      "printPublicationDate": "2026-10-01"
+    },
+    "pageInfo": "749-758",
+    "doi": "10.1016/j.urolonc.2026.07.011",
+    "id": "42542400",
+    "pmcid": null,
+    "abstractText": "<h4>Purpose</h4>In clear cell renal cell carcinoma (ccRCC), stage dominates prognosis, and grading of tubular dedifferentiation depends on observer judgment. We evaluated the Tissue Memory Score (TMS), a continuous measure of retained proximal tubular identity, for independent prognosis, biological validity, platform robustness, and replication.<h4>Methods</h4>TMS scores a tumor's proximity to the kidney centroid in a locked principal-component space of 2,694 healthy GTEx samples; higher values denote greater kidney identity. The prespecified cohort was TCGA-KIRC (n = 540); a rank-based variant was transferred between platforms. Multivariable Cox regression adjusted for stage, purity, and mutational burden tested the overall-survival association, with a disease-specific analysis. Biological validity used ClearCode34, renal markers, ISUP grade, and BAP1, PBRM1, and SETD2 status. External validation used CPTAC-3 and E-MTAB-1980, pooled by random-effects meta-analysis.<h4>Results</h4>TMS was independently associated with overall survival (HR 0.595 per SD; P = 6.6 \u00d7 10<sup>-5</sup>) and improved discrimination over stage (paired \u0394C-index 0.0189). The rank-based score reproduced it (Spearman \u03c1 = 0.976), and the association was stronger for disease-specific survival (hazard ratio [HR] 0.43). TMS was higher in ClearCode34 ccA than ccB tumors (Cohen d = 0.93), fell with grade, and separated BAP1-mutant (lower) from PBRM1-mutant (higher) tumors. It replicated in E-MTAB-1980 (HR 0.51; 0.63 stage-adjusted) and was concordant in CPTAC-3 (HR 0.78). In stage II-III disease, 5-year survival differed by 17.3 points by TMS tertile (adjusted HR 0.56).<h4>Conclusions</h4>TMS is a platform-robust, biologically anchored measure of proximal tubular identity loss that replicated externally and warrants prospective evaluation for post-nephrectomy ccRCC risk stratification.",
+    "key": "khalil2026tms",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.urolonc.2026.07.011%22&format=json&resultType=core"
+  },
+  {
+    "title": "Estimating Sample-Specific Regulatory Networks.",
+    "authorString": "Kuijjer ML, Tung MG, Yuan G, Quackenbush J, Glass K.",
+    "pubYear": "2019",
+    "journalInfo": {
+      "volume": "14",
+      "journalIssueId": 2806087,
+      "dateOfPublication": "2019 Apr",
+      "monthOfPublication": 4,
+      "yearOfPublication": 2019,
+      "journal": {
+        "medlineAbbreviation": "iScience",
+        "title": "iScience",
+        "essn": "2589-0042",
+        "issn": "2589-0042",
+        "isoabbreviation": "iScience",
+        "nlmid": "101724038"
+      },
+      "printPublicationDate": "2019-04-01"
+    },
+    "pageInfo": "226-240",
+    "doi": "10.1016/j.isci.2019.03.021",
+    "id": "30981959",
+    "pmcid": "PMC6463816",
+    "abstractText": "Biological systems are driven by intricate interactions among molecules. Many methods have been developed that draw on large numbers of expression samples to infer connections between genes (or their products). The result is an aggregate network representing a single estimate for the likelihood of each interaction, or \"edge,\" in the network. Although informative, aggregate models fail to capture population heterogeneity. Here we propose a method to reverse engineer sample-specific networks from aggregate networks. We demonstrate our approach in several contexts, including simulated, yeast microarray, and human lymphoblastoid cell line RNA sequencing data. We use these sample-specific networks to study changes in network topology across time and to characterize shifts in gene regulation that were not apparent in the expression data. We believe that generating sample-specific networks will greatly facilitate the application of network methods to large, complex, and heterogeneous multi-omic datasets, supporting the emerging field of precision network medicine.",
+    "key": "kuijjer2019lioness",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1016/j.isci.2019.03.021%22&format=json&resultType=core"
+  },
+  {
+    "title": "Fructose-1,6-bisphosphatase opposes renal carcinoma progression.",
+    "authorString": "Li B, Li B, Qiu B, Lee DS, Walton ZE, Ochocki JD, Mathew LK, Mancuso A, Gade TP, Keith B, Nissim I, Simon MC.",
+    "pubYear": "2014",
+    "journalInfo": {
+      "issue": "7517",
+      "volume": "513",
+      "journalIssueId": 2200335,
+      "dateOfPublication": "2014 Sep",
+      "monthOfPublication": 9,
+      "yearOfPublication": 2014,
+      "journal": {
+        "medlineAbbreviation": "Nature",
+        "title": "Nature",
+        "essn": "1476-4687",
+        "issn": "0028-0836",
+        "nlmid": "0410462",
+        "isoabbreviation": "Nature"
+      },
+      "printPublicationDate": "2014-09-01"
+    },
+    "pageInfo": "251-255",
+    "doi": "10.1038/nature13557",
+    "id": "25043030",
+    "pmcid": "PMC4162811",
+    "abstractText": "Clear cell renal cell carcinoma (ccRCC), the most common form of kidney cancer, is characterized by elevated glycogen levels and fat deposition. These consistent metabolic alterations are associated with normoxic stabilization of hypoxia-inducible factors (HIFs) secondary to von Hippel-Lindau (VHL) mutations that occur in over 90% of ccRCC tumours. However, kidney-specific VHL deletion in mice fails to elicit ccRCC-specific metabolic phenotypes and tumour formation, suggesting that additional mechanisms are essential. Recent large-scale sequencing analyses revealed the loss of several chromatin remodelling enzymes in a subset of ccRCC (these included polybromo-1, SET domain containing 2 and BRCA1-associated protein-1, among others), indicating that epigenetic perturbations are probably important contributors to the natural history of this disease. Here we used an integrative approach comprising pan-metabolomic profiling and metabolic gene set analysis and determined that the gluconeogenic enzyme fructose-1,6-bisphosphatase 1 (FBP1) is uniformly depleted in over six hundred ccRCC tumours examined. Notably, the human FBP1 locus resides on chromosome 9q22, the loss of which is associated with poor prognosis for ccRCC patients. Our data further indicate that FBP1 inhibits ccRCC progression through two distinct mechanisms. First, FBP1 antagonizes glycolytic flux in renal tubular epithelial cells, the presumptive ccRCC cell of origin, thereby inhibiting a potential Warburg effect. Second, in pVHL (the protein encoded by the VHL gene)-deficient ccRCC cells, FBP1 restrains cell proliferation, glycolysis and the pentose phosphate pathway in a catalytic-activity-independent manner, by inhibiting nuclear HIF function via direct interaction with the HIF inhibitory domain. This unique dual function of the FBP1 protein explains its ubiquitous loss in ccRCC, distinguishing FBP1 from previously identified tumour suppressors that are not consistently mutated in all tumours.",
+    "key": "li2014fbp1",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1038/nature13557%22&format=json&resultType=core"
+  },
+  {
+    "title": "Development of a Histopathology Informatics Pipeline for Classification and Prediction of Clinical Outcomes in Subtypes of Renal Cell Carcinoma.",
+    "authorString": "Marostica E, Barber R, Denize T, Kohane IS, Signoretti S, Golden JA, Yu KH.",
+    "pubYear": "2021",
+    "journalInfo": {
+      "issue": "10",
+      "volume": "27",
+      "journalIssueId": 3170678,
+      "dateOfPublication": "2021 May",
+      "monthOfPublication": 5,
+      "yearOfPublication": 2021,
+      "journal": {
+        "medlineAbbreviation": "Clin Cancer Res",
+        "title": "Clinical cancer research : an official journal of the American Association for Cancer Research",
+        "essn": "1557-3265",
+        "issn": "1078-0432",
+        "nlmid": "9502500",
+        "isoabbreviation": "Clin Cancer Res"
+      },
+      "printPublicationDate": "2021-05-01"
+    },
+    "pageInfo": "2868-2878",
+    "doi": "10.1158/1078-0432.ccr-20-4119",
+    "id": "33722896",
+    "pmcid": null,
+    "abstractText": "<h4>Purpose</h4>Histopathology evaluation is the gold standard for diagnosing clear cell (ccRCC), papillary, and chromophobe renal cell carcinoma (RCC). However, interrater variability has been reported, and the whole-slide histopathology images likely contain underutilized biological signals predictive of genomic profiles.<h4>Experimental design</h4>To address this knowledge gap, we obtained whole-slide histopathology images and demographic, genomic, and clinical data from The Cancer Genome Atlas, the Clinical Proteomic Tumor Analysis Consortium, and Brigham and Women's Hospital (Boston, MA) to develop computational methods for integrating data analyses. Leveraging these large and diverse datasets, we developed fully automated convolutional neural networks to diagnose renal cancers and connect quantitative pathology patterns with patients' genomic profiles and prognoses.<h4>Results</h4>Our deep convolutional neural networks successfully detected malignancy (AUC in the independent validation cohort: 0.964-0.985), diagnosed RCC histologic subtypes (independent validation AUCs of the best models: 0.953-0.993), and predicted stage I ccRCC patients' survival outcomes (log-rank test <i>P</i> = 0.02). Our machine learning approaches further identified histopathology image features indicative of copy-number alterations (AUC > 0.7 in multiple genes in patients with ccRCC) and tumor mutation burden.<h4>Conclusions</h4>Our results suggest that convolutional neural networks can extract histologic signals predictive of patients' diagnoses, prognoses, and genomic variations of clinical importance. Our approaches can systematically identify previously unknown relations among diverse data modalities.",
+    "key": "marostica2021",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1158/1078-0432.CCR-20-4119%22&format=json&resultType=core"
+  },
+  {
+    "title": "Digital profiling of gene expression from histology images with linearized attention.",
+    "authorString": "Pizurica M, Zheng Y, Carrillo-Perez F, Noor H, Yao W, Wohlfart C, Vladimirova A, Marchal K, Gevaert O.",
+    "pubYear": "2024",
+    "journalInfo": {
+      "issue": "1",
+      "volume": "15",
+      "journalIssueId": 3845334,
+      "dateOfPublication": "2024 Nov",
+      "monthOfPublication": 11,
+      "yearOfPublication": 2024,
+      "journal": {
+        "medlineAbbreviation": "Nat Commun",
+        "title": "Nature communications",
+        "essn": "2041-1723",
+        "issn": "2041-1723",
+        "isoabbreviation": "Nat Commun",
+        "nlmid": "101528555"
+      },
+      "printPublicationDate": "2024-11-01"
+    },
+    "pageInfo": "9886",
+    "doi": "10.1038/s41467-024-54182-5",
+    "id": "39543087",
+    "pmcid": "PMC11564640",
+    "abstractText": "Cancer is a heterogeneous disease requiring costly genetic profiling for better understanding and management. Recent advances in deep learning have enabled cost-effective predictions of genetic alterations from whole slide images (WSIs). While transformers have driven significant progress in non-medical domains, their application to WSIs lags behind due to high model complexity and limited dataset sizes. Here, we introduce SEQUOIA, a linearized transformer model that predicts cancer transcriptomic profiles from WSIs. SEQUOIA is developed using 7584 tumor samples across 16 cancer types, with its generalization capacity validated on two independent cohorts comprising 1368 tumors. Accurately predicted genes are associated with key cancer processes, including inflammatory response, cell cycles and metabolism. Further, we demonstrate the value of SEQUOIA in stratifying the risk of breast cancer recurrence and in resolving spatial gene expression at loco-regional levels. SEQUOIA hence deciphers clinically relevant information from WSIs, opening avenues for personalized cancer management.",
+    "key": "pizurica2024sequoia",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1038/s41467-024-54182-5%22&format=json&resultType=core"
+  },
+  {
+    "title": "A deep learning model to predict RNA-Seq expression of tumours from whole slide images.",
+    "authorString": "Schmauch B, Romagnoni A, Pronier E, Saillard C, Maill\u00e9 P, Calderaro J, Kamoun A, Sefta M, Toldo S, Zaslavskiy M, Clozel T, Moarii M, Courtiol P, Wainrib G.",
+    "pubYear": "2020",
+    "journalInfo": {
+      "issue": "1",
+      "volume": "11",
+      "journalIssueId": 2990843,
+      "dateOfPublication": "2020 Aug",
+      "monthOfPublication": 8,
+      "yearOfPublication": 2020,
+      "journal": {
+        "medlineAbbreviation": "Nat Commun",
+        "title": "Nature communications",
+        "essn": "2041-1723",
+        "issn": "2041-1723",
+        "isoabbreviation": "Nat Commun",
+        "nlmid": "101528555"
+      },
+      "printPublicationDate": "2020-08-01"
+    },
+    "pageInfo": "3877",
+    "doi": "10.1038/s41467-020-17678-4",
+    "id": "32747659",
+    "pmcid": "PMC7400514",
+    "abstractText": "Deep learning methods for digital pathology analysis are an effective way to address multiple clinical questions, from diagnosis to prediction of treatment outcomes. These methods have also been used to predict gene mutations from pathology images, but no comprehensive evaluation of their potential for extracting molecular features from histology slides has yet been performed. We show that HE2RNA, a model based on the integration of multiple data modes, can be trained to systematically predict RNA-Seq profiles from whole-slide images alone, without expert annotation. Through its interpretable design, HE2RNA provides virtual spatialization of gene expression, as validated by CD3- and CD20-staining on an independent dataset. The transcriptomic representation learned by HE2RNA can also be transferred on other datasets, even of small size, to increase prediction performance for specific molecular phenotypes. We illustrate the use of this approach in clinical diagnosis purposes such as the identification of tumors with microsatellite instability.",
+    "key": "schmauch2020he2rna",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1038/s41467-020-17678-4%22&format=json&resultType=core"
+  },
+  {
+    "title": "Comprehensive molecular characterization of clear cell renal cell carcinoma.",
+    "authorString": "Cancer Genome Atlas Research Network.",
+    "pubYear": "2013",
+    "journalInfo": {
+      "issue": "7456",
+      "volume": "499",
+      "journalIssueId": 2054147,
+      "dateOfPublication": "2013 Jul",
+      "monthOfPublication": 7,
+      "yearOfPublication": 2013,
+      "journal": {
+        "medlineAbbreviation": "Nature",
+        "title": "Nature",
+        "essn": "1476-4687",
+        "issn": "0028-0836",
+        "isoabbreviation": "Nature",
+        "nlmid": "0410462"
+      },
+      "printPublicationDate": "2013-07-01"
+    },
+    "pageInfo": "43-49",
+    "doi": "10.1038/nature12222",
+    "id": "23792563",
+    "pmcid": "PMC3771322",
+    "abstractText": "Genetic changes underlying clear cell renal cell carcinoma (ccRCC) include alterations in genes controlling cellular oxygen sensing (for example, VHL) and the maintenance of chromatin states (for example, PBRM1). We surveyed more than 400 tumours using different genomic platforms and identified 19 significantly mutated genes. The PI(3)K/AKT pathway was recurrently mutated, suggesting this pathway as a potential therapeutic target. Widespread DNA hypomethylation was associated with mutation of the H3K36 methyltransferase SETD2, and integrative analysis suggested that mutations involving the SWI/SNF chromatin remodelling complex (PBRM1, ARID1A, SMARCA4) could have far-reaching effects on other pathways. Aggressive cancers demonstrated evidence of a metabolic shift, involving downregulation of genes involved in the TCA cycle, decreased AMPK and PTEN protein levels, upregulation of the pentose phosphate pathway and the glutamine transporter genes, increased acetyl-CoA carboxylase protein, and altered promoter methylation of miR-21 (also known as MIR21) and GRB10. Remodelling cellular metabolism thus constitutes a recurrent pattern in ccRCC that correlates with tumour stage and severity and offers new views on the opportunities for disease treatment.",
+    "key": "tcga2013ccrcc",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1038/nature12222%22&format=json&resultType=core"
+  },
+  {
+    "title": "GrandQC: A comprehensive solution to quality control problem in digital pathology.",
+    "authorString": "Weng Z, Seper A, Pryalukhin A, Mairinger F, Wickenhauser C, Bauer M, Glamann L, Bl\u00e4ker H, Lingscheidt T, Hulla W, Jonigk D, Schallenberg S, Bychkov A, Fukuoka J, Braun M, Sch\u00f6mig-Markiefka B, Klein S, Thiel A, Bozek K, Netto GJ, Quaas A, B\u00fcttner R, Tolkach Y.",
+    "pubYear": "2024",
+    "journalInfo": {
+      "issue": "1",
+      "volume": "15",
+      "journalIssueId": 3862028,
+      "dateOfPublication": "2024 Dec",
+      "monthOfPublication": 12,
+      "yearOfPublication": 2024,
+      "journal": {
+        "medlineAbbreviation": "Nat Commun",
+        "title": "Nature communications",
+        "essn": "2041-1723",
+        "issn": "2041-1723",
+        "nlmid": "101528555",
+        "isoabbreviation": "Nat Commun"
+      },
+      "printPublicationDate": "2024-12-01"
+    },
+    "pageInfo": "10685",
+    "doi": "10.1038/s41467-024-54769-y",
+    "id": "39681557",
+    "pmcid": "PMC11649692",
+    "abstractText": "Histological slides contain numerous artifacts that can significantly deteriorate the performance of image analysis algorithms. Here we develop the GrandQC tool for tissue and multi-class artifact segmentation. GrandQC allows for high-precision tissue segmentation (Dice score 0.957) and segmentation of tissue without artifacts (Dice score 0.919-0.938 dependent on magnification). Slides from 19 international pathology departments digitized with the most common scanning systems and from The Cancer Genome Atlas dataset were used to establish a QC benchmark, analyzing inter-institutional, intra-institutional, temporal, and inter-scanner slide quality variations. GrandQC improves the performance of downstream image analysis algorithms. We open-source the GrandQC tool, our large manually annotated test dataset, and all QC masks for the entire TCGA cohort to address the problem of QC in digital/computational pathology. GrandQC can be used as a tool to monitor sample preparation and scanning quality in pathology departments and help to track and eliminate major artifact sources.",
+    "key": "weng2024grandqc",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1038/s41467-024-54769-y%22&format=json&resultType=core"
+  },
+  {
+    "title": "Grade-Dependent Metabolic Reprogramming in Kidney Cancer Revealed by Combined Proteomics and Metabolomics Analysis.",
+    "authorString": "Wettersten HI, Hakimi AA, Morin D, Bianchi C, Johnstone ME, Donohoe DR, Trott JF, Aboud OA, Stirdivant S, Neri B, Wolfert R, Stewart B, Perego R, Hsieh JJ, Weiss RH.",
+    "pubYear": "2015",
+    "journalInfo": {
+      "issue": "12",
+      "volume": "75",
+      "journalIssueId": 2295111,
+      "dateOfPublication": "2015 Jun",
+      "monthOfPublication": 6,
+      "yearOfPublication": 2015,
+      "journal": {
+        "medlineAbbreviation": "Cancer Res",
+        "title": "Cancer research",
+        "essn": "1538-7445",
+        "issn": "0008-5472",
+        "isoabbreviation": "Cancer Res",
+        "nlmid": "2984705R"
+      },
+      "printPublicationDate": "2015-06-01"
+    },
+    "pageInfo": "2541-2552",
+    "doi": "10.1158/0008-5472.can-14-1703",
+    "id": "25952651",
+    "pmcid": "PMC4470795",
+    "abstractText": "Kidney cancer [or renal cell carcinoma (RCC)] is known as \"the internist's tumor\" because it has protean systemic manifestations, suggesting that it utilizes complex, nonphysiologic metabolic pathways. Given the increasing incidence of this cancer and its lack of effective therapeutic targets, we undertook an extensive analysis of human RCC tissue employing combined grade-dependent proteomics and metabolomics analysis to determine how metabolic reprogramming occurring in this disease allows it to escape available therapeutic approaches. After validation experiments in RCC cell lines that were wild-type or mutant for the Von Hippel-Lindau tumor suppressor, in characterizing higher-grade tumors, we found that the Warburg effect is relatively more prominent at the expense of the tricarboxylic acid cycle and oxidative metabolism in general. Further, we found that the glutamine metabolism pathway acts to inhibit reactive oxygen species, as evidenced by an upregulated glutathione pathway, whereas the \u03b2-oxidation pathway is inhibited, leading to increased fatty acylcarnitines. In support of findings from previous urine metabolomics analyses, we also documented tryptophan catabolism associated with immune suppression, which was highly represented in RCC compared with other metabolic pathways. Together, our results offer a rationale to evaluate novel antimetabolic treatment strategies being developed in other disease settings as therapeutic strategies in RCC.",
+    "key": "wettersten2015",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1158/0008-5472.CAN-14-1703%22&format=json&resultType=core"
+  },
+  {
+    "title": "Inferring tumour purity and stromal and immune cell admixture from expression data.",
+    "authorString": "Yoshihara K, Shahmoradgoli M, Mart\u00ednez E, Vegesna R, Kim H, Torres-Garcia W, Trevi\u00f1o V, Shen H, Laird PW, Levine DA, Carter SL, Getz G, Stemke-Hale K, Mills GB, Verhaak RG.",
+    "pubYear": "2013",
+    "journalInfo": {
+      "volume": "4",
+      "journalIssueId": 2012237,
+      "dateOfPublication": "2013 ",
+      "monthOfPublication": 0,
+      "yearOfPublication": 2013,
+      "journal": {
+        "medlineAbbreviation": "Nat Commun",
+        "title": "Nature communications",
+        "essn": "2041-1723",
+        "issn": "2041-1723",
+        "isoabbreviation": "Nat Commun",
+        "nlmid": "101528555"
+      },
+      "printPublicationDate": "2013-01-01"
+    },
+    "pageInfo": "2612",
+    "doi": "10.1038/ncomms3612",
+    "id": "24113773",
+    "pmcid": "PMC3826632",
+    "abstractText": "Infiltrating stromal and immune cells form the major fraction of normal cells in tumour tissue and not only perturb the tumour signal in molecular studies but also have an important role in cancer biology. Here we describe 'Estimation of STromal and Immune cells in MAlignant Tumours using Expression data' (ESTIMATE)--a method that uses gene expression signatures to infer the fraction of stromal and immune cells in tumour samples. ESTIMATE scores correlate with DNA copy number-based tumour purity across samples from 11 different tumour types, profiled on Agilent, Affymetrix platforms or based on RNA sequencing and available through The Cancer Genome Atlas. The prediction accuracy is further corroborated using 3,809 transcriptional profiles available elsewhere in the public domain. The ESTIMATE method allows consideration of tumour-associated normal cells in genomic and transcriptomic studies. An R-library is available on https://sourceforge.net/projects/estimateproject/.",
+    "key": "yoshihara2013",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1038/ncomms3612%22&format=json&resultType=core"
+  },
+  {
+    "title": "Single-cell transcriptomes from human kidneys reveal the cellular identity of renal tumors.",
+    "authorString": "Young MD, Mitchell TJ, Vieira Braga FA, Tran MGB, Stewart BJ, Ferdinand JR, Collord G, Botting RA, Popescu DM, Loudon KW, Vento-Tormo R, Stephenson E, Cagan A, Farndon SJ, Del Castillo Velasco-Herrera M, Guzzo C, Richoz N, Mamanova L, Aho T, Armitage JN, Riddick ACP, Mushtaq I, Farrell S, Rampling D, Nicholson J, Filby A, Burge J, Lisgo S, Maxwell PH, Lindsay S, Warren AY, Stewart GD, Sebire N, Coleman N, Haniffa M, Teichmann SA, Clatworthy M, Behjati S.",
+    "pubYear": "2018",
+    "journalInfo": {
+      "issue": "6402",
+      "volume": "361",
+      "journalIssueId": 2715586,
+      "dateOfPublication": "2018 Aug",
+      "monthOfPublication": 8,
+      "yearOfPublication": 2018,
+      "journal": {
+        "medlineAbbreviation": "Science",
+        "title": "Science (New York, N.Y.)",
+        "essn": "1095-9203",
+        "issn": "0036-8075",
+        "isoabbreviation": "Science",
+        "nlmid": "0404511"
+      },
+      "printPublicationDate": "2018-08-01"
+    },
+    "pageInfo": "594-599",
+    "doi": "10.1126/science.aat1699",
+    "id": "30093597",
+    "pmcid": "PMC6104812",
+    "abstractText": "Messenger RNA encodes cellular function and phenotype. In the context of human cancer, it defines the identities of malignant cells and the diversity of tumor tissue. We studied 72,501 single-cell transcriptomes of human renal tumors and normal tissue from fetal, pediatric, and adult kidneys. We matched childhood Wilms tumor with specific fetal cell types, thus providing evidence for the hypothesis that Wilms tumor cells are aberrant fetal cells. In adult renal cell carcinoma, we identified a canonical cancer transcriptome that matched a little-known subtype of proximal convoluted tubular cell. Analyses of the tumor composition defined cancer-associated normal cells and delineated a complex vascular endothelial growth factor (VEGF) signaling circuit. Our findings reveal the precise cellular identities and compositions of human kidney tumors.",
+    "key": "young2018",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1126/science.aat1699%22&format=json&resultType=core"
+  },
+  {
+    "title": "Single-cell analyses of renal cell cancers reveal insights into tumor microenvironment, cell of origin, and therapy response.",
+    "authorString": "Zhang Y, Narayanan SP, Mannan R, Raskind G, Wang X, Vats P, Su F, Hosseini N, Cao X, Kumar-Sinha C, Ellison SJ, Giordano TJ, Morgan TM, Pitchiaya S, Alva A, Mehra R, Cieslik M, Dhanasekaran SM, Chinnaiyan AM.",
+    "pubYear": "2021",
+    "journalInfo": {
+      "issue": "24",
+      "volume": "118",
+      "journalIssueId": 3175640,
+      "dateOfPublication": "2021 Jun",
+      "monthOfPublication": 6,
+      "yearOfPublication": 2021,
+      "journal": {
+        "medlineAbbreviation": "Proc Natl Acad Sci U S A",
+        "title": "Proceedings of the National Academy of Sciences of the United States of America",
+        "essn": "1091-6490",
+        "issn": "0027-8424",
+        "nlmid": "7505876",
+        "isoabbreviation": "Proc Natl Acad Sci U S A"
+      },
+      "printPublicationDate": "2021-06-01"
+    },
+    "pageInfo": "e2103240118",
+    "doi": "10.1073/pnas.2103240118",
+    "id": "34099557",
+    "pmcid": "PMC8214680",
+    "abstractText": "Diverse subtypes of renal cell carcinomas (RCCs) display a wide spectrum of histomorphologies, proteogenomic alterations, immune cell infiltration patterns, and clinical behavior. Delineating the cells of origin for different RCC subtypes will provide mechanistic insights into their diverse pathobiology. Here, we employed single-cell RNA sequencing (scRNA-seq) to develop benign and malignant renal cell atlases. Using a random forest model trained on this cell atlas, we predicted the putative cell of origin for more than 10 RCC subtypes. scRNA-seq also revealed several attributes of the tumor microenvironment in the most common subtype of kidney cancer, clear cell RCC (ccRCC). We elucidated an active role for tumor epithelia in promoting immune cell infiltration, potentially explaining why ccRCC responds to immune checkpoint inhibitors, despite having a low neoantigen burden. In addition, we characterized an association between high endothelial cell types and lack of response to immunotherapy in ccRCC. Taken together, these single-cell analyses of benign kidney and RCC provide insight into the putative cell of origin for RCC subtypes and highlight the important role of the tumor microenvironment in influencing ccRCC biology and response to therapy.",
+    "key": "zhang2021pnas",
+    "status": "Europe PMC indexed metadata and abstract",
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=DOI%3A%2210.1073/pnas.2103240118%22&format=json&resultType=core"
+  }
+]

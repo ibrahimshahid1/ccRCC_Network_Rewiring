@@ -1,0 +1,382 @@
+{
+  "version": "6.9",
+  "hitCount": 1,
+  "request": {
+    "queryString": "DOI:\"10.1016/j.eururo.2015.05.045\"",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 25,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "26072688",
+        "source": "MED",
+        "pmid": "26072688",
+        "doi": "10.1016/j.eururo.2015.05.045",
+        "title": "Survival Prediction of Clear Cell Renal Cell Carcinoma Based on Gene Expression Similarity to the Proximal Tubule of the Nephron.",
+        "authorString": "B\u00fcttner F, Winter S, Rausch S, Reustle A, Kruck S, Junker K, Stenzl A, Agaimy A, Hartmann A, Bedke J, Schwab M, Schaeffeler E.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "B\u00fcttner F",
+              "lastName": "B\u00fcttner",
+              "firstName": "Florian",
+              "initials": "F",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-0657-9522"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Dr. Margarete Fischer-Bosch Institute of Clinical Pharmacology, Stuttgart, Germany; University of Tuebingen, Tuebingen, Germany; German Cancer Consortium (DKTK) and German Cancer Research Center (DKFZ), Heidelberg, Germany."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Winter S",
+              "lastName": "Winter",
+              "firstName": "Stefan",
+              "initials": "S",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Dr. Margarete Fischer-Bosch Institute of Clinical Pharmacology, Stuttgart, Germany; University of Tuebingen, Tuebingen, Germany."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Rausch S",
+              "lastName": "Rausch",
+              "firstName": "Steffen",
+              "initials": "S",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Urology, University Hospital Tuebingen, Tuebingen, Germany."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Reustle A",
+              "lastName": "Reustle",
+              "firstName": "Anna",
+              "initials": "A",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-6724-8065"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Dr. Margarete Fischer-Bosch Institute of Clinical Pharmacology, Stuttgart, Germany; University of Tuebingen, Tuebingen, Germany."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Kruck S",
+              "lastName": "Kruck",
+              "firstName": "Stephan",
+              "initials": "S",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-8514-3371"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Urology, University Hospital Tuebingen, Tuebingen, Germany."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Junker K",
+              "lastName": "Junker",
+              "firstName": "Kerstin",
+              "initials": "K",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Urology and Pediatric Urology, Saarland University Medical Center and Saarland University Faculty of Medicine, Homburg/Saar, Germany."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Stenzl A",
+              "lastName": "Stenzl",
+              "firstName": "Arnulf",
+              "initials": "A",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Urology, University Hospital Tuebingen, Tuebingen, Germany."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Agaimy A",
+              "lastName": "Agaimy",
+              "firstName": "Abbas",
+              "initials": "A",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Institute of Pathology, University Hospital Erlangen, Erlangen, Germany."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Hartmann A",
+              "lastName": "Hartmann",
+              "firstName": "Arndt",
+              "initials": "A",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Institute of Pathology, University Hospital Erlangen, Erlangen, Germany."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Bedke J",
+              "lastName": "Bedke",
+              "firstName": "Jens",
+              "initials": "J",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-2778-3108"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "German Cancer Consortium (DKTK) and German Cancer Research Center (DKFZ), Heidelberg, Germany; Department of Urology, University Hospital Tuebingen, Tuebingen, Germany."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Schwab M",
+              "lastName": "Schwab",
+              "firstName": "Matthias",
+              "initials": "M",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9984-075X"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Dr. Margarete Fischer-Bosch Institute of Clinical Pharmacology, Stuttgart, Germany; University of Tuebingen, Tuebingen, Germany; German Cancer Consortium (DKTK) and German Cancer Research Center (DKFZ), Heidelberg, Germany; Department of Clinical Pharmacology, University Hospital Tuebingen, Tuebingen, Germany. Electronic address: matthias.schwab@ikp-stuttgart.de."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Schaeffeler E",
+              "lastName": "Schaeffeler",
+              "firstName": "Elke",
+              "initials": "E",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Dr. Margarete Fischer-Bosch Institute of Clinical Pharmacology, Stuttgart, Germany; University of Tuebingen, Tuebingen, Germany."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0002-0657-9522"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-6724-8065"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-8514-3371"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9984-075X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2778-3108"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": [
+            "altmetrics"
+          ]
+        },
+        "journalInfo": {
+          "issue": "6",
+          "volume": "68",
+          "journalIssueId": 2341170,
+          "dateOfPublication": "2015 Dec",
+          "monthOfPublication": 12,
+          "yearOfPublication": 2015,
+          "journal": {
+            "medlineAbbreviation": "Eur Urol",
+            "title": "European urology",
+            "essn": "1873-7560",
+            "issn": "0302-2838",
+            "nlmid": "7512719",
+            "isoabbreviation": "Eur Urol"
+          },
+          "printPublicationDate": "2015-12-01"
+        },
+        "pubYear": "2015",
+        "pageInfo": "1016-1020",
+        "abstractText": "<h4>Unlabelled</h4>There is evidence that molecular features support subclassification of tumours, thereby improving prediction of patient outcome. Currently, two gene expression signatures (ccA/ccB and ClearCode34) have been established to classify clear cell renal cell carcinoma (ccRCC). Because RCC arises from nephron cell types, we aimed to explore its heterogeneity on a molecular level by comparing gene expression between tumour tissue and nephron regions. Based on genes that differ in expression between nephron regions, expression data of 479 ccRCCs and 212 papillary and 66 chromophobe RCCs from The Cancer Genome Atlas were correlated to those of nephron cell types. Cancer-specific survival (CSS) of ccRCC patients was significantly associated with gene expression similarity to the proximal tubules. Subsequently, a ccRCC risk score (S3-score) was established. Survival analyses indicated that the S3-score was significantly associated with CSS considering all cases of ccRCC, as well as metastatic and nonmetastatic ccRCC. Results could be validated in an independent cohort. The S3-score significantly improved the predictive ability of the ccA/ccB and ClearCode34 signatures, and the clinicopathologic-based stage, size, grade, and necrosis score (p [chi-square] = 1.56E-04). Intratumour heterogeneity of the S3-score was observed in 6 of 10 ccRCCs. In summary, the nephron-based S3-score enables prognostic risk stratification for ccRCC. Further studies are needed to evaluate its clinical utility.<h4>Patient summary</h4>We developed a novel risk score for clear cell renal cell carcinoma to identify patients at risk of worse outcome that may improve patient care in the future.",
+        "affiliation": "Dr. Margarete Fischer-Bosch Institute of Clinical Pharmacology, Stuttgart, Germany; University of Tuebingen, Tuebingen, Germany; German Cancer Consortium (DKTK) and German Cancer Research Center (DKFZ), Heidelberg, Germany.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print-Electronic",
+        "pubTypeList": {
+          "pubType": [
+            "Comparative Study",
+            "Research Support, Non-U.S. Gov't",
+            "Journal Article"
+          ]
+        },
+        "meshHeadingList": {
+          "meshHeading": [
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Kidney Tubules, Proximal"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Humans"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Carcinoma, Renal Cell",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "MO",
+                    "qualifierName": "mortality"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Kidney Neoplasms",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "MO",
+                    "qualifierName": "mortality"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Prognosis"
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Gene Expression Regulation, Neoplastic"
+            }
+          ]
+        },
+        "keywordList": {
+          "keyword": [
+            "Renal cell carcinoma",
+            "Biomarker",
+            "Ccrcc",
+            "Personalised Medicine",
+            "Nephron"
+          ]
+        },
+        "subsetList": {
+          "subset": [
+            {
+              "code": "IM",
+              "name": "Index Medicus"
+            }
+          ]
+        },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1016/j.eururo.2015.05.045"
+            }
+          ]
+        },
+        "commentCorrectionList": {
+          "commentCorrection": [
+            {
+              "source": "MED",
+              "id": "26166627",
+              "reference": "Eur Urol. 2015 Dec;68(6):1021-2. doi: 10.1016/j.eururo.2015.06.037",
+              "type": "Comment in",
+              "orderIn": 1
+            }
+          ]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 52,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "Y",
+        "hasData": "N",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCompletion": "2016-08-31",
+        "dateOfCreation": "2015-06-16",
+        "dateOfRevision": "2015-11-07",
+        "electronicPublicationDate": "2015-06-12",
+        "firstPublicationDate": "2015-06-12",
+        "firstIndexDate": "2015-06-16",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}

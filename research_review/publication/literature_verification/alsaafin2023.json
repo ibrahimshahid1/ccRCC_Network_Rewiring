@@ -1,0 +1,236 @@
+{
+  "version": "6.9",
+  "hitCount": 1,
+  "request": {
+    "queryString": "DOI:\"10.1038/s42003-023-04583-x\"",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 25,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "36949169",
+        "source": "MED",
+        "pmid": "36949169",
+        "pmcid": "PMC10033650",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC10033650"
+          ]
+        },
+        "doi": "10.1038/s42003-023-04583-x",
+        "title": "Learning to predict RNA sequence expressions from whole slide images with applications for search and classification.",
+        "authorString": "Alsaafin A, Safarpoor A, Sikaroudi M, Hipp JD, Tizhoosh HR.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Alsaafin A",
+              "lastName": "Alsaafin",
+              "firstName": "Areej",
+              "initials": "A",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Rhazes Lab, Artificial Intelligence and Informatics, Mayo Clinic, Rochester, MN, USA."
+                  },
+                  {
+                    "affiliation": "Kimia Lab, University of Waterloo, Waterloo, ON, Canada."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Safarpoor A",
+              "lastName": "Safarpoor",
+              "firstName": "Amir",
+              "initials": "A",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-6927-5617"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Kimia Lab, University of Waterloo, Waterloo, ON, Canada."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Sikaroudi M",
+              "lastName": "Sikaroudi",
+              "firstName": "Milad",
+              "initials": "M",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Kimia Lab, University of Waterloo, Waterloo, ON, Canada."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Hipp JD",
+              "lastName": "Hipp",
+              "firstName": "Jason D",
+              "initials": "JD",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Division of Computational Pathology and AI, Mayo Clinic, Rochester, MN, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Tizhoosh HR",
+              "lastName": "Tizhoosh",
+              "firstName": "H R",
+              "initials": "HR",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5488-601X"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Rhazes Lab, Artificial Intelligence and Informatics, Mayo Clinic, Rochester, MN, USA. tizhoosh.hamid@mayo.edu."
+                  },
+                  {
+                    "affiliation": "Kimia Lab, University of Waterloo, Waterloo, ON, Canada. tizhoosh.hamid@mayo.edu."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5488-601X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6927-5617"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": [
+            "altmetrics",
+            "supporting_data"
+          ]
+        },
+        "journalInfo": {
+          "issue": "1",
+          "volume": "6",
+          "journalIssueId": 3514479,
+          "dateOfPublication": "2023 Mar",
+          "monthOfPublication": 3,
+          "yearOfPublication": 2023,
+          "journal": {
+            "medlineAbbreviation": "Commun Biol",
+            "title": "Communications biology",
+            "essn": "2399-3642",
+            "issn": "2399-3642",
+            "isoabbreviation": "Commun Biol",
+            "nlmid": "101719179"
+          },
+          "printPublicationDate": "2023-03-01"
+        },
+        "pubYear": "2023",
+        "pageInfo": "304",
+        "abstractText": "Deep learning methods are widely applied in digital pathology to address clinical challenges such as prognosis and diagnosis. As one of the most recent applications, deep models have also been used to extract molecular features from whole slide images. Although molecular tests carry rich information, they are often expensive, time-consuming, and require additional tissue to sample. In this paper, we propose tRNAsformer, an attention-based topology that can learn both to predict the bulk RNA-seq from an image and represent the whole slide image of a glass slide simultaneously. The tRNAsformer uses multiple instance learning to solve a weakly supervised problem while the pixel-level annotation is not available for an image. We conducted several experiments and achieved better performance and faster convergence in comparison to the state-of-the-art algorithms. The proposed tRNAsformer can assist as a computational pathology tool to facilitate a new generation of search and classification methods by combining the tissue morphology and the molecular fingerprint of the biopsy samples.",
+        "affiliation": "Rhazes Lab, Artificial Intelligence and Informatics, Mayo Clinic, Rochester, MN, USA.",
+        "publicationStatus": "epublish",
+        "language": "eng",
+        "pubModel": "Electronic",
+        "pubTypeList": {
+          "pubType": [
+            "Research Support, Non-U.S. Gov't",
+            "research-article",
+            "Journal Article"
+          ]
+        },
+        "meshHeadingList": {
+          "meshHeading": [
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Base Sequence"
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Algorithms"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "RNA-Seq"
+            }
+          ]
+        },
+        "subsetList": {
+          "subset": [
+            {
+              "code": "IM",
+              "name": "Index Medicus"
+            }
+          ]
+        },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1038/s42003-023-04583-x"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "html",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC10033650"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "pdf",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC10033650?pdf=render"
+            }
+          ]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 35,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "Y",
+        "hasLabsLinks": "Y",
+        "hasData": "Y",
+        "license": "cc by",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCompletion": "2023-03-24",
+        "dateOfCreation": "2023-03-23",
+        "dateOfRevision": "2023-11-01",
+        "electronicPublicationDate": "2023-03-22",
+        "firstPublicationDate": "2023-03-22",
+        "firstIndexDate": "2023-03-25",
+        "fullTextReceivedDate": "2025-02-04",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}

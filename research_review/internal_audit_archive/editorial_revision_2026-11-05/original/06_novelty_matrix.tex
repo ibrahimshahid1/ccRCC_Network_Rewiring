@@ -1,0 +1,192 @@
+% Typeset from 06_novelty_matrix.md (working notes kept in place). Non-substantive conversion.
+\documentclass[11pt]{article}
+\usepackage{ccrccreport}
+\addbibresource{08_verified_references.bib}
+
+\reportnumber{06}
+\reportshorttitle{Novelty matrix}
+\reporttitle{Novelty matrix for 15 project findings: the proximal-tubule axis is a reproduction, and only H\&E recovery of PT identity and the hypoxia-conditional question are candidates for new work}
+\reportauthors{Ibrahim Shahid}
+\reportpreparedby{\texttt{sonnet\_b} (Claude Sonnet 5.5)}
+\reportdate{5 November 2026}
+\reportcommit{e9af89c}
+\reportkeywords{novelty assessment; clear-cell renal cell carcinoma; proximal-tubule identity; prior art; search log}
+
+\begin{document}
+\makereporttitle
+
+\begin{abstract}
+The project reports 15 findings on proximal-tubule (PT) identity in clear-cell renal cell carcinoma (ccRCC), and publication value depends on which of them are new. Each finding was classified against the literature retrieved in report 05, using the classification of Master Prompt III.C and a deliberately high prior for ``already known''. Of 15 findings, 5 are primarily previously established or reproductions (findings 1 to 4 and 12), 1 is a new association using existing data that CPTAC RNA does not replicate (finding 5), 3 are methodological extensions or applications (findings 8, 9 and 11), 2 are novel hypotheses requiring validation (findings 7 and 14), 3 are unsupported novelty claims (findings 6, 10 and 13), and 1 is a recognised confounder (finding 15). The central PT-prognosis result was published for bulk TCGA-KIRC by B\"uttner 2015 and Khalil 2026 (hazard ratio 0.595 per standard deviation) and at single-cell level by Young 2018. Two items had no precedent in 99 logged PubMed queries, H\&E prediction of a PT-identity score in ccRCC and the hypoxia-conditional-on-PT question. Because PubMed ANDs every term, 36 of the 99 queries returned zero hits and the absences are weak evidence. Reproduction, rigor and novelty are kept as three separate dimensions in every row.
+\end{abstract}
+
+\section{Introduction}
+The subject of this report is the novelty of a set of findings about proximal-tubule identity in ccRCC. A PT-identity axis, the degree to which a tumour retains the transcriptional identity of the proximal tubule from which clear-cell tumours are thought to arise, is measured in the repository with an 11-gene module (including PCK1, FBP1, LRP2 and CUBN; the primary version excludes FBP1) and has been related there to prognosis, fatty-acid oxidation, myeloid and angiogenesis scores, single-cell coordination, and H\&E image features from a frozen Phikon-v2 encoder with an attention multiple-instance (MIL) head.
+
+Report 05 established that PT identity as a survival-associated axis is already in the literature \cite{buttner2015,khalil2026tms,young2018}. This report asks, finding by finding, whether anything the project claims adds knowledge, or only reproduces known results, or fails to support a novelty claim. It deliberately separates three dimensions in every row: \emph{reproduction} (the finding confirms known results), \emph{rigor} (the quality of the method), and \emph{novelty} (new knowledge).
+
+\section{Methods}
+\subsection{Order of reading}
+The project claims were read only after sections 1 to 8 of report 05 had been saved. Claims are treated as unverified. Code and statistics were not audited and nothing was rerun. Numbers quoted from the project are copied from its reports and not recomputed.
+
+\subsection{Claim sources}
+The claim sources read were \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/CONTINUATION_REPORT.md} and the header of its \code{results_report.md}, \code{README.md} (top section), \code{PROJECT_REPORT_2026-08-24.md} (sections 1.1 to 1.4 and headings), \code{writeup/project_summary.tex} (abstract and conclusion), and all \code{ccrcc_analysis/artifacts/*_report.md}. \code{writeup/scope_report.tex} and \code{network_information_bound.tex} were not read beyond a grep, nor most of the 116 KB project report.
+
+\subsection{Classification and search rules}
+Classifications follow Master Prompt III.C, with the prior for ``already known'' set high. A finding is labelled potentially novel only if targeted searches failed to find a precedent, and the searches are logged in \cref{sec:searchlog}. All searches are weak evidence: PubMed free-text search ANDs every term, abstracts only were read, and Consensus returned at most 3 papers per call. ``Not found'' never means ``does not exist''.
+
+\subsection{Typesetting-time recomputation}
+At typesetting, the search log was parsed from the Markdown appendix by \code{research_review/figures/scripts/fig_06_novelty.py} to count queries and zero-hit queries, to draw \cref{fig:searchsummary} and to produce the full log table. The topic grouping of the log in \cref{tab:searchlog} was assigned at typesetting from keywords in each query string; the original report listed the queries chronologically and did not pair each query with an individual absence claim. The citation keys were re-verified against PubMed (report 05, Methods), and all titles matched.
+
+\section{Results}
+\subsection{Headline observations}
+\begin{enumerate}
+  \item The central finding, a PT-identity axis that is prognostic in TCGA-KIRC, is \textbf{previously established} twice for bulk TCGA data (B\"uttner 2015 \cite{buttner2015}; Khalil 2026 \cite{khalil2026tms}) and at single-cell level (Young 2018 \cite{young2018}). The project's own head-to-head against B\"uttner finds equivalence, which agrees with this reading. The project's writeup says its contribution is ``mechanistic and integrative, not a new biomarker''; that framing is consistent with the literature.
+  \item No precedent was found for (a) predicting a PT-identity score from H\&E in ccRCC, and (b) the specific hypoxia-conditional-on-PT question. Both are absences from weak searches. Finding (a) is a new target in an established genre (H\&E to RNA programs, including a ccRCC conference abstract for angiogenesis and myeloid scores).
+  \item The statistically most defensible novel-looking pieces are negative or methodological results: network coordination adds nothing over mean expression, cell-level versus patient-level pseudo-replication, and purity and amplitude controls. These are rigor, not biological novelty.
+  \item Khalil 2026 (Urol Oncol, retrieved from PubMed) is a very close recent precedent that the project's own bibliography did not appear to include (the DOI bibliography has no matching entry; the project's other documents were not searched for it).
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.82\linewidth]{report_06/novelty_matrix_heatmap.pdf}
+  \caption{\textbf{Novelty matrix as a heatmap: 15 project findings by classification.} Rows are the 15 findings of \cref{tab:matrix}; columns are the classifications of Master Prompt III.C as used in the report's own table. Dark cells (``primary'') mark the classification stated first in the row, light cells (``also'') a second classification named in the same row. The right-hand column names the closest precedents from the report. Findings are the project's claims as recorded in the report, not results recomputed here. Source: \code{research_review/06_novelty_matrix.md}, section B, drawn by \code{research_review/figures/scripts/fig_06_novelty.py}.}
+  \label{fig:heatmap}
+\end{figure}
+
+\subsection{Matrix of findings}
+\Cref{tab:matrix} gives the matrix. Each row lists the finding as claimed, its classification, the closest precedents with what was read, the precise difference from them, and the publication-value comment. Where a project statistic is given, it is copied from the project reports.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{1.75in} >{\raggedright\arraybackslash}p{1.25in} >{\raggedright\arraybackslash}p{2.85in}@{}}
+\caption{\textbf{Novelty matrix.} Columns: project finding as claimed, classification, and closest precedents with the precise difference and a publication-value comment. Evidence for precedents is abstract level unless stated. Source: \code{research_review/06_novelty_matrix.md} section B; project numbers are quoted from the project reports and were not recomputed.}\label{tab:matrix}\\
+\toprule
+\# & Project finding (as claimed) & Classification & Precedents, difference, comment \\
+\midrule
+\endfirsthead
+\toprule
+\# & Project finding & Classification & Precedents, difference, comment \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & An 11-gene PT-identity module (PCK1, FBP1, LRP2, CUBN and others; primary version without FBP1) is prognostic in TCGA-KIRC (HR about 0.64 per SD, n = 483 to 529, 164 to 173 events) and adjusted for grade, stage and ABSOLUTE purity. & \textbf{Previously established; independent reproduction.} &
+\textit{Precedents.} B\"uttner 2015 \cite{buttner2015} (similarity to proximal tubule, survival, validated independently, improves on ccA/ccB, ClearCode34 and a clinicopathologic score); Khalil 2026 \cite{khalil2026tms} (PT identity score, HR 0.595/SD, adjusts for stage, purity and TMB, replicates in E-MTAB-1980 and CPTAC-3).
+\textit{Difference.} The project uses 11 hand-picked genes versus B\"uttner's genome-wide similarity (17,321 genes by the project's writeup) and Khalil's GTEx PCA centroid. The project's own test of the PT module added over B\"uttner gives +0.004 OOB C-index, CI spanning zero.
+\textit{Comment.} Not publishable as a prognostic finding; value is interpretability and a sanity-check reproduction. \\
+2 & PT identity falls with grade and stage; lower in SETD2-mutant, higher in VHL/PBRM1-mutant (bulk). & \textbf{Previously established; reproduction.} &
+\textit{Precedents.} Khalil 2026 (falls with ISUP grade, BAP1 lower, PBRM1 higher); Wettersten 2015 \cite{wettersten2015} (grade-dependent metabolic shift); TCGA 2013 \cite{tcga2013ccrcc} (aggressive tumours show a metabolic shift, m1/ccA better survival).
+\textit{Difference.} The VHL-mutant higher PT association is odd to interpret (VHL is nearly universal in ccRCC, and a mutant versus wild-type comparison in 172 versus 200 tumours reflects detection and purity, not obviously biology); it was not examined in the literature read.
+\textit{Comment.} Reproduction only. \\
+3 & PT identity is a FAO/oxidative signature (RNA r = +0.72 with a FAO module; +0.63 after amplitude control). & \textbf{Previously established (qualitatively); independent reproduction.} &
+\textit{Precedents.} Du 2017 \cite{du2017cpt1a} (CPT1A repressed by HIF-1/HIF-2, lipid droplets); Hakimi 2016 \cite{hakimi2016} and Wettersten 2015 (loss of oxidative metabolism with progression); TCGA 2013 (down-regulated TCA/AMPK).
+\textit{Difference.} The specific quantification of FAO gene-set correlation with an 11-gene PT module. Caveat for audit: both modules are renal and mitochondrial metabolic genes expressed in proximal tubule, so a correlation can arise from normal-kidney content (benign admixture) as well as tumour dedifferentiation.
+\textit{Comment.} Not new. The amplitude-control framing is rigor. \\
+4 & PT-low pole is myeloid/EMT/stromal (bulk, TCGA r about $-0.2$ after adjustment; CPTAC RNA r = $-0.32$ to $-0.35$, n = 109). & \textbf{Independent reproduction of a known qualitative picture; at best a new association using existing data.} &
+\textit{Precedents.} IMmotion150 \cite{mcdermott2018} (myeloid signature differentially associated with PFS); Motzer 2020 \cite{motzer2020cancercell} (seven subsets with distinct angiogenesis, immune, metabolism and stromal programs); Braun 2021 \cite{braun2021cancercell} (M2-like macrophages increase with stage); Rhee 2018 \cite{rhee2018} (immune genes inversely related to purity).
+\textit{Difference.} The project relates a PT-identity axis to a myeloid signature, and no paper doing that exact correlation was found. However, advanced stage, higher grade, lower purity and more immune and stromal content go together, so the correlation could be generic. The project partially adjusts (infiltration, grade, stage).
+\textit{Comment.} Low to moderate value. Not a mechanism. \\
+5 & PT-high tumours have higher angiogenesis, HIF-target and VEGF-ligand scores (r about +0.48 to +0.49 adjusted; lower after amplitude control, +0.19 to +0.30). The project rejects its earlier ``PT-low = HIF/glycolytic'' shorthand. & \textbf{New association using existing data (not independently replicated).} CPTAC RNA does not replicate the Angio link (r = +0.02 to +0.06, p about 0.5 to 0.8), though HIF target r = +0.22 (p = 0.02) does. &
+\textit{Precedents.} Gordan 2008 \cite{gordan2008}, TCGA 2013 and the ccA/ccB literature relate differentiated and angiogenic states; Motzer 2020 (angiogenesis subsets). Abstracts alone could not confirm that angiogenesis tracks differentiation in published subtypes.
+\textit{Difference.} The positive HIF-vs-PT correlation is plausible if HIF targets partly reflect normal-kidney and endothelial content. The CPTAC non-replication of the angiogenesis link weakens the claim.
+\textit{Comment.} Treat as exploratory. It must not be called a replicated result. \\
+6 & Four-state classifier (PThi/VEGF etc.) and survival by state. & \textbf{Unsupported novelty claim.} The project itself concludes that ``continuum is the honest representation'' (k = 3 unstable, PAC 0.245, ARI 0.33 TCGA to CPTAC). &
+\textit{Precedents.} IMmotion and Motzer subsets (angiogenesis, immune and myeloid groups) \cite{mcdermott2018,motzer2020cancercell}.
+\textit{Difference.} The project's states are quantile-style cuts, not stable clusters.
+\textit{Comment.} Do not publish states. A continuum is fine. \\
+7 & Single cell: malignant versus normal-PT shows \textbf{glycolytic coordination gain} (7/7 malignant patients above the maximum normal donor; exact p = 0.0083; n = 7 patients, 3 normal donors); PT-identity coordination not significant (1/7). & \textbf{Novel hypothesis requiring validation (weak).} &
+\textit{Precedents.} No ccRCC precedent for module-coordination gain was found. Single-cell association measures are method-sensitive (Skinnider 2019 \cite{skinnider2019}). Bulk co-expression is composition-confounded (Bruns 2025 \cite{bruns2025}; Aran 2015 \cite{aran2015}). Glycolytic upregulation in ccRCC itself is established (TCGA 2013; Wettersten 2015).
+\textit{Difference.} The new element is coordination (mean within-module correlation) of glycolysis genes rather than their mean. There are only 7 patients and 3 donors, one donor with 3 cells, and malignant versus normal-PT cells differ in type, count and depth; a mean-expression rise alone can raise within-module correlation in sparse counts. These alternative explanations are not excluded in the artifacts read. The project's own timing analysis (``coordination before level'') is a null or fragile result by its own verdict.
+\textit{Comment.} Hypothesis level only. A reviewer would ask for depth and dropout controls. \\
+8 & Per-patient network coordination (LIONESS) adds no prognostic value over mean expression; information-theoretic ceiling theorem. & \textbf{Methodological extension; negative result.} The proofs were not read. &
+\textit{Precedents.} Differential co-expression is established (de la Fuente 2010 \cite{delafuente2010}; Tesson 2010 \cite{tesson2010}; Chowdhury 2020 survey \cite{chowdhury2020}). The literature read warns that bulk co-expression changes can reflect composition (Bruns 2025). No paper with the same formal ceiling was found.
+\textit{Difference.} The project contribution is a worked, calibrated negative result in ccRCC.
+\textit{Comment.} Useful as a cautionary methods note, not as a biological discovery. \\
+9 & ``Silent shifter'' concept (rewiring with positive TOST equivalence of mean) and a calibrated rewiring statistic with synthetic planted-truth gates. & \textbf{Methodological extension (novelty of the TOST filter unverified).} &
+\textit{Precedents.} de la Fuente 2010 argues that differential networking captures changes missed by differential expression; DiffCoEx (Tesson 2010). Post-claim searches for ``differential co-expression without differential expression'' and ``TOST equivalence + differential correlation'' returned nothing relevant (weak).
+\textit{Difference.} The explicit equivalence test on the mean is the stated new part. The idea that connectivity can change without a change in the mean is not new.
+\textit{Comment.} Methods level at best; the project reports that it was answered ``largely in the negative''. \\
+10 & Tumour-to-macrophage ligand-receptor: PT-low patients show higher potential for LGALS9-CD44 and SPP1-CD44 (n = 7 patients; 1 pair passes q $\le$ 0.10; random-pair best-pair p = 0.042; mean p = 0.144). & \textbf{Unsupported novelty claim; hypothesis only.} &
+\textit{Precedents.} SPP1+ TAMs in ccRCC (Vuong 2026 \cite{vuong2026}); TREM2 macrophages and high-grade ccRCC (Raghubar 2023 \cite{raghubar2023}); tumour-epithelium effects on immune infiltration (Zhang 2021 \cite{zhang2021pnas}).
+\textit{Difference.} n = 7 and a permutation of 7 patient scores; selection of 44 pairs.
+\textit{Comment.} Do not present as a finding. \\
+11 & \textbf{H\&E to PT identity:} frozen Phikon-v2 plus attention MIL, Spearman 0.479 (site-bootstrap CI 0.410 to 0.539), n = 510; mean-pool ridge 0.457; MIL minus ridge $\Delta\rho$ 0.022 (CI $-0.013$ to 0.065); beats a grade/stage/site/ABSOLUTE baseline by $\Delta\rho$ 0.199 (CI 0.117 to 0.301, n = 469). & \textbf{Methodological application; independent reproduction of an established genre on a new target.} For the specific target (PT identity from ccRCC H\&E) no precedent was found; weak search. &
+\textit{Precedents.} HE2RNA \cite{schmauch2020he2rna}, SEQUOIA \cite{pizurica2024sequoia}, tRNAsformer \cite{alsaafin2023}, Fu 2020 \cite{fu2020} (expression-histology associations ``reflect tumor composition''); ccRCC: Hassanpour 2022 \cite{hassanpour2022asco} abstract (angio r 0.65, myeloid r 0.10, 202-slide test set), Marostica 2021 \cite{marostica2021}, Acosta 2022 \cite{acosta2022}; nuclear grade from WSI (Zheng 2025 \cite{zheng2025}).
+\textit{Difference.} The target is a short renal-differentiation module, not Angio. Because PT identity is strongly tied to grade and to tumour versus benign composition, the recovered signal may largely reflect grade-associated nuclear and cytoplasmic morphology and composition. The project's baseline adjustment (grade, stage, site, ABSOLUTE) addresses part of this. The encoder was also exposed to TCGA images (report 07), with a single cohort and no external image cohort.
+\textit{Comment.} Moderate as an internal proof of concept. Needs an independent image cohort not in PANCAN-XL. \\
+12 & Image-predicted PT associates with survival (HR/SD 0.654, 95\% CI 0.555 to 0.772, +ABSOLUTE; incremental OOB $\Delta$C 0.0199, interval $-0.0218$ to 0.0447). & \textbf{Independent reproduction (weak); incremental value unestablished.} &
+\textit{Precedents.} Cheng 2017 \cite{cheng2017}, Tabibu 2019 \cite{tabibu2019}, Marostica 2021 (image-based prognosis in ccRCC).
+\textit{Difference.} The project itself marks incremental discrimination as uncertain.
+\textit{Comment.} Not novel; the honest interval is already reported. \\
+13 & H3: image-predicted PT-FAO coupling r = 0.916 versus RNA 0.72 (``amplified, not quantitatively reproduced''). & \textbf{Unsupported novelty claim; expected artifact of a shared latent factor in predictions.} &
+\textit{Precedents.} General principle: predicted outputs from one shared representation correlate more than the targets. No paper stating it was retrieved, so this is labelled the reviewer's inference.
+\textit{Comment.} Do not present as biological coupling. \\
+14 & Hypoxia-centred hypothesis (Master Prompt IV.C): variation in hypoxia signalling among tumours with similar PT differentiation explains morphology and immune differences. & \textbf{Novel hypothesis requiring validation.} No direct precedent found (weak absence). The prior that parts of it are already known is high. &
+\textit{Precedents.} HIF-1 vs HIF-2 subtypes among VHL-deficient tumours (Gordan 2008); 14q/HIF1A (Shen 2011 \cite{shen2011}, Monzon 2011 \cite{monzon2011}; contested by Shenoy 2020 \cite{shenoy2020}); HIF to FAO (Du 2017); hypoxia and SPP1+ TAMs (Vuong 2026); PT-identity prognosis (B\"uttner 2015, Khalil 2026); H\&E-to-hypoxia in breast (Manescu 2025 \cite{manescu2025}).
+\textit{Difference.} No retrieved paper conditions on PT differentiation. The key conceptual risk is that in VHL-null ccRCC, Buffa/Winter/Ragnum-type signatures \cite{buffa2010,winter2007,ragnum2015} built from HIF targets probably read constitutive HIF output rather than oxygen tension (the reviewer's inference from signature construction; Vuong 2026 says ``pseudohypoxic'' and uses SPP1+ TAMs as ``a proxy of true hypoxia''). The residual after PT adjustment may therefore be HIF isoform dominance, 14q status, vascular content or necrosis, not hypoxia.
+\textit{Comment.} Feasible and plausibly publishable as an exploratory analysis stated with caveats; the novelty claim must be restricted to ``not found in our search''. \\
+15 & Benign PT admixture as a confound (project's own analysis). & \textbf{Previously recognised confounder; rigor, not novelty.} &
+\textit{Precedents.} Aran 2015 (purity confounds correlations and clustering), Yoshihara 2013 \cite{yoshihara2013}, Rhee 2018 (purity effect on OXPHOS and immune genes). No ccRCC-specific benign-nephron admixture study was found.
+\textit{Difference.} The project notes that ABSOLUTE and CPE do not identify benign PT contamination specifically and proposes a pathology pilot and deconvolution.
+\textit{Comment.} The unresolved item that most limits every PT-related claim: PT-high may partly mean ``more normal kidney''. \\
+\end{longtable}
+}
+
+\subsection{Interpretation of the pattern}
+\begin{keyfinding}
+The project reproduces, with sensible controls, an axis that is already described. Its value for publication is as a careful reproduction plus the H\&E recoverability result, and not as new biology.
+\end{keyfinding}
+What could be genuinely new if it holds up is (i) PT identity recoverable from routine H\&E (finding 11) and (ii) the hypoxia-conditional question (finding 14). Both need independent validation, and (ii) needs a definition of hypoxia that separates HIF output from oxygen tension. The project should not claim as novel the PT-prognosis link (findings 1 and 2), PT-FAO (finding 3), PT-myeloid (finding 4, qualitatively new only), coupling amplification (finding 13), ligand-receptor results (finding 10) or the state classifier (finding 6).
+
+\subsection{Claims of absence and the searches that support them}\label{sec:searchlog}
+Five claims of absence are made: no ccRCC H\&E-to-PT-identity precedent; no hypoxia-conditional-on-PT precedent; no ccRCC module-coordination precedent; no TOST plus differential-correlation precedent; and no ccRCC benign-admixture study. For each, the relevant queries returned zero hits or irrelevant hits. Because PubMed ANDs all terms and many queries were long, zero-hit results are low-sensitivity. Consensus (3 papers per query) found the Hassanpour abstract and the Acosta and Chen deep-learning papers but no PT or hypoxia H\&E papers.
+
+The log below keeps every recorded query. All searches are dated 2026-11-05. ``PubMed E-utilities'' means \code{esearch} through the shell (NCBI), sorted by relevance, with the number of hits shown. Entries marked ``after claims'' were run after the project claims were read, and the last five of those are metadata lookups (as the original report states). \Cref{fig:searchsummary} summarises the log, and \cref{tab:searchlog} lists it grouped by the topic of the query text (grouping assigned at typesetting). Counts in the millions (for example queries containing OR operators) are logged as returned and are uninformative, not evidence of presence.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{report_06/search_log_summary.pdf}
+  \caption{\textbf{PubMed esearch queries logged, by topic of the query and by whether any record was returned.} 99 queries in total (85 before and 14 after the project claims were read). Bars count queries; purple segments are queries with zero hits and blue segments queries with at least one hit. Topic groups were assigned at typesetting from query keywords. Hit counts that reflect OR-expanded or very broad queries are counted as hits. Source: appendix of \code{research_review/06_novelty_matrix.md}, parsed by \code{research_review/figures/scripts/fig_06_novelty.py}.}
+  \label{fig:searchsummary}
+\end{figure}
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\input{figures/report_06/search_log_table.tex}
+}
+
+\paragraph{Other tool calls (not counted above).}
+\begin{itemize}
+  \item PubMed MCP \code{lookup_article_by_citation} (journal, year, volume, first page, author) for TCGA 2013, Brannon 2010, Beuselinck 2015, Brooks 2014, McDermott 2018, Motzer 2020 (Cancer Cell), Clark 2019, Krishna 2021, Bi 2021, Li 2014 FBP1, Hakimi 2016, Ricketts 2018, Braun 2020, Motzer 2020 (JAVELIN), Obradovic 2021, Au 2021, Gordan 2007, Chen 2016, Cheng 2017, Du 2017, Lu 2024 (CONCH), Kaelin 2008, Gerlinger 2012 and Turajlic 2018 (2026-11-05, before the claims were read). A Wettersten 2017 citation guess returned NOT\_FOUND; the actual paper is Wettersten 2015.
+  \item PubMed MCP \code{search_articles}: natural-language queries for TCGA 2013, Young 2018, PT differentiation, Zhang 2021, Mapping single-cell kidney (Li 2022), Braun 2021 and Bi 2021 (before the claims were read). The query translation ANDed all terms, so these were used only to locate PMIDs.
+  \item Consensus \code{search} (3 results each, no filters): ``H\&E whole slide image prediction of gene expression clear cell renal cell carcinoma deep learning''; ``hypoxia signature in VHL-deficient clear cell renal cell carcinoma HIF-1 versus HIF-2 pseudohypoxia''; ``differential co-expression network rewiring cancer single-cell dropout pitfalls'' (before the claims were read).
+  \item bioRxiv/medRxiv \code{get_preprint} DOI 10.1101/2023.07.21.23292757 (Phikon v1); the arXiv listing page for 2206.02647 (HIPT) via curl; the arXiv PDF 2409.09173 (Phikon-v2) via WebFetch then local \code{pdftotext}; the Hugging Face model card, API, commit list, raw \code{preprocessor_config.json} and raw README via WebFetch; PMC XML for TCGA 2013 (PMC3771322) via NCBI efetch.
+\end{itemize}
+
+\subsection{Unverified or unreachable items}
+\begin{itemize}
+  \item Hassanpour 2022 is a meeting abstract; its full text was not retrieved (Consensus record only). See the note below for the DOI.
+  \item Abstracts were not read for Kaelin 2008, Turajlic 2018 or Gerlinger 2012 (PMIDs matched by citation only).
+  \item Full texts were not read except TCGA 2013 (PMC) and Phikon-v2 (arXiv PDF).
+  \item \code{scope_report.tex}, \code{network_information_bound.tex} (beyond grep) and most of the 116 KB project report were not read.
+  \item Assumed to be real but not checked here: that the project's IMmotion and JAVELIN gene lists reproduce the published signatures (the published gene lists were not retrieved, and abstracts do not list genes).
+\end{itemize}
+
+\begin{provenancebox}
+\textbf{Note added at typesetting.} (1) The original section E states that Hassanpour 2022 had no DOI retrieved. During bibliography repair the Crossref record for the ASCO meeting abstract was found (DOI 10.1200/JCO.2022.40.16\_suppl.4533), with four authors (Hassanpour, Tomita, Kotecha, Lee) and the same title; the bibliography entry now carries them. The abstract remains a conference abstract and its full text was not retrieved. The Pearson r values quoted in finding 11 come from the Consensus record and were not rechecked. (2) The bibliography repair found no title mismatch among 71 PubMed-indexed entries and no PMID or DOI change, so no row of the matrix relied on a mismatched entry and no classification changed. (3) The original text describes five absence claims and gives the search appendix chronologically; it does not pair queries with claims, so \cref{tab:searchlog} groups them by query topic as a reading aid. Report 05 refers to six targeted queries for the hypoxia-conditional question; the log does not mark which six they are, and the hypoxia group of \cref{tab:searchlog} holds 27 queries.
+\end{provenancebox}
+
+\section{Discussion}
+The matrix shows that the project's most robust contributions are reproductions and negative results, and that its two candidates for new knowledge both rest on weak absence evidence. PT-prognosis, PT-FAO and PT-grade relations all have direct precedents, and the PT-myeloid and PT-angiogenesis associations are qualitatively expected from the subtype literature, with the angiogenesis association not replicated in CPTAC RNA. The single-cell coordination result (finding 7) involves 7 patients and 3 normal donors and is a hypothesis. The H\&E result (finding 11) is a new target in a mature genre and depends on whether the encoder pretraining and the composition confound (report 07; finding 15) can be separated from PT-specific morphology.
+
+\subsection{Limitations}
+Every statement of absence is based on weak search: PubMed ANDs every term, 36 of 99 logged queries returned zero hits, abstracts only were read, and Consensus returned at most 3 papers per call. The project's numbers are quoted, not recomputed, code and statistics were not audited, and some project documents were not read in full (see the unverified list). The classifications are one reviewer's judgments against the literature retrieved in report 05.
+
+\section{Conclusions}
+Of 15 findings, the PT-prognosis, PT-grade, PT-FAO, PT-myeloid and image-survival results are reproductions or known associations, the four-state classifier, ligand-receptor and image coupling results are unsupported novelty claims, the angiogenesis association is a new but unreplicated association, two methodological findings are extensions or negative results, the glycolytic coordination result and the hypoxia-conditional question are hypotheses, and benign admixture is a recognised confounder. H\&E recovery of PT identity and the hypoxia-conditional design are the two items for which no precedent was found, and both require independent validation, an image cohort outside the pretraining corpus for the first and a definition of hypoxia that separates HIF output from oxygen tension for the second.
+
+\section*{Data and code availability}
+Typeset from \code{research_review/06_novelty_matrix.md} (working notes, left in place). Bibliography: \code{research_review/08_verified_references.bib}, with the repair log \code{research_review/bib_verification_log.csv}. Scripts: \code{research_review/figures/scripts/fig_06_novelty.py} (\cref{fig:heatmap}, \cref{fig:searchsummary} and the log table \code{research_review/figures/report_06/search_log_table.tex}) and \code{research_review/figures/scripts/repair_bibliography.py}. Repository state: commit \code{e9af89c}. Build: \code{research_review/build_reports.sh 06_novelty_matrix}.
+
+\printbibliography
+\end{document}

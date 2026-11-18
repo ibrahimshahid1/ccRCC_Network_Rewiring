@@ -1,0 +1,257 @@
+\documentclass[11pt]{article}
+\usepackage{ccrccreport}
+\addbibresource{08_verified_references.bib}
+
+\reportnumber{01}
+\reportshorttitle{Repository audit}
+\reporttitle{Repository audit at commit e9af89c: the TCGA proximal-tubule survival association reproduces, while the network-rewiring claims and several documented numbers do not match the files on disk}
+\reportauthors{Ibrahim Shahid}
+\reportpreparedby{\texttt{sonnet\_a} (Claude Sonnet 5.5)}
+\reportdate{5 November 2026}
+\reportcommit{e9af89c}
+\reportkeywords{repository audit; reproducibility; clear-cell renal cell carcinoma; proximal-tubule score; histopathology foundation model; provenance}
+
+\begin{document}
+\makereporttitle
+
+\begin{abstract}
+The repository \code{ccRCC_Network_Rewiring} combines a network-rewiring methodology benchmark, bulk and single-cell analyses of clear-cell renal cell carcinoma (ccRCC), and, since commit \code{e9af89c}, a pipeline that predicts a bulk RNA proximal-tubule (PT) differentiation score from H\&E slides. This audit establishes what the repository contains at that commit, which pipelines are active, superseded or abandoned, and whether the numerical artifacts on disk match the code and the documents. HEAD adds 333 files (+137,005 and -1,424 lines), of which 253 are run outputs and annotation packets. The test baseline is 78 passed. The TCGA PT survival hazard ratio reproduces (0.637 per SD, 95\% CI 0.551 to 0.736, n=483, 164 events), and the H\&E site-held-out recovery of the RNA PT score reproduces (Spearman 0.4789, CI 0.4103 to 0.5390, n=510). Five documents disagree with the files on disk, among them the README benchmark (sensitivity 0.333 documented, 0.143 at HEAD) and the ``calibrated'' 491/800 single-cell rewiring count (0/800 with a leave-self-out reference). The 510 XPS embedding bags carry no encoder revision, weights hash or environment record. Defects are itemised in report 03, analyses in report 02, and the narrative in report 04. This is a dated audit record; statistical adjudication appears in report 09.
+\end{abstract}
+
+\section{Introduction}
+Clear-cell renal cell carcinoma (ccRCC) is the dominant renal cancer subtype, and its tumors are characterised by loss of the proximal-tubule (PT) metabolic program, by hypoxia-inducible factor activity after VHL loss, and by variable immune and stromal infiltration \cite{tcga2013ccrcc,ricketts2018,hakimi2016}. Survival prediction from the similarity of a tumor transcriptome to normal proximal tubule has been reported previously \cite{buttner2015}, and single-cell atlases describe the cellular identity of renal tumors \cite{young2018,zhang2021pnas}. Histopathology foundation models extract frozen tile features that predict molecular readouts from H\&E slides \cite{schmauch2020he2rna,filiot2024phikonv2}.
+
+The repository audited here starts from a different question. It first asked whether gene-level changes in co-expression neighbourhood at unchanged mean expression (``silent shifters'') carry information about ccRCC aggressiveness. After null results in the network analyses, it studied a bulk RNA PT differentiation score and, in the latest commit, whether H\&E tile embeddings recover that score. No single document in the repository states what is current, what is superseded, and whether the stored numbers match the code.
+
+\begin{provenancebox}
+\textbf{Status of this report.} This is a dated audit record as of 5 November 2026 at HEAD \code{e9af89c}. It documents the repository as found. Statistical adjudication of the defects it lists is carried out separately and appears in \code{research_review/09_statistical_remediation.pdf}. Where the later report and this one differ, the later report is the current statement.
+\end{provenancebox}
+
+The aim of this report is to establish the repository state, classify each pipeline, test whether artifacts on disk match their generating code, and record what could not be verified. Defect IDs D01 to D29 refer to report 03, analysis entries to report 02, and the project narrative and the verdict on the network hypothesis to report 04.
+
+\section{Methods}
+\subsection{Scope and conventions}
+The audit covered the repository at branch \code{main}, HEAD \code{e9af89c89eceb2eb2af77cbfc9093ff9390deef9}. Nothing outside \code{research_review/} was modified. ``Recomputed'' means that the number was re-derived from a saved table or output with a throwaway script kept in the session scratchpad. ``Not attempted'' means that no attempt was made. The existence of a file was not treated as evidence that an analysis ran.
+
+\subsection{Procedures}
+Repository state was read with git (log, status, \texttt{diff --numstat} against \code{HEAD~1}). The size and content of the latest commit were obtained by diffing artifacts against \code{HEAD~1}. Pipeline status was assigned from the scripts, the artifact dates and the runner \code{ccrcc_analysis/run_all.py}. To test whether artifacts match code, the file modification time of each artifact was compared with the modification time and last commit of its generating script, and cheap values were recomputed. For the H\&E run the SHA-256 digests of labels, manifest, covariates, CV assignments and executed training source were compared across \code{analysis_spec.json}, \code{oof_abmil.json} and the current files. The test suite was run as \texttt{.venv/bin/python -m pytest -q tests hne\_pipeline/tests ccrcc\_analysis/tests}. Provenance of the XPS extraction was read from bag attributes, the embedding audit JSON, the XPS requirements file and the download log.
+
+\section{Results}
+\subsection{Repository state}
+HEAD is a single commit with a clean tracked working tree, the only untracked path being \code{research_review/}. The test baseline reproduces at 78 passed.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{\textbf{Repository state at the start of the audit.} Values verified with git on 2026-11-05.}
+  \label{tab:state}
+  \small
+  \begin{tabularx}{\linewidth}{L{3.0cm} Y}
+    \toprule
+    Item & Value \\
+    \midrule
+    Branch & \code{main} \\
+    HEAD & \code{e9af89c89eceb2eb2af77cbfc9093ff9390deef9}, ``Implementation of H\&E Image Pipeline'', 2026-11-05 14:14:24 -0500, author ibrahim \\
+    Previous commits & \code{01bd9a6} (2026-07-17, ``Remediation: add docs, scripts, and artifacts''), \code{c770d96} (2026-06-12), \code{1928c16} (2026-06-12), \code{6e3ea7a} (``initial'', 2026-06-12) \\
+    Total history & 98 commits per PROJECT\_REPORT; the log shows an older lineage (\code{RRRM2_Kidney_Transcriptome}, spaceflight kidney transcriptome deconvolution, 2025-12-15 to 2026-05-22) followed by the ccRCC work from 2026-05-22 onward \\
+    Working tree & clean for tracked files; only untracked path is \code{research_review/} (created by the coordinator) \\
+    Uncommitted changes to tracked files & none \\
+    Tracked files & 487 \\
+    Ignored but present locally & \code{CODE_NOTES.md} (explicitly gitignored; exists on disk), \code{ccrcc_data/} (TCGA, CPTAC, GSE159115), \code{data/} (embeddings, tiles, imports, external), \code{**/checkpoints/} (75 \code{.pt} files in the XPS run), \code{ccrcc_analysis/artifacts/panel.npz}, \code{scrna_panel.npz}, \code{_scrnacache}, \code{_mutcache}, \code{*.h5} \\
+    Test baseline & \texttt{.venv/bin/python -m pytest -q tests hne\_pipeline/tests ccrcc\_analysis/tests}: 78 passed (re-run by the auditor) \\
+    Environment & \code{.venv}, Python 3.12.14; scanpy, anndata and gseapy absent (not needed for the saved single-cell cache) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Pipelines and data flow}
+\Cref{fig:schematic} summarises the pipelines found, the data they read and the stores they write. It is a schematic drawn from the audit, not a data figure; the status of each pipeline is given in \cref{tab:pipelines}.
+
+\begin{figure}[!htbp]
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[font=\sffamily\scriptsize,
+    box/.style={draw=rrrule,fill=rrpanel,rounded corners=2pt,align=center,minimum height=0.9cm,text width=2.7cm,inner sep=3pt},
+    src/.style={box,fill=white,draw=rrmuted},
+    act/.style={box,draw=rrgood,line width=0.8pt},
+    old/.style={box,draw=rrneutral,dashed},
+    bad/.style={box,draw=rrbad,line width=0.8pt},
+    arr/.style={-{Stealth[length=4pt]},color=rrmuted,line width=0.6pt}]
+    \node[src] (tcga) {TCGA-KIRC RNA, clinical,\\ mutation (\code{ccrcc_data/tcga_kirc})};
+    \node[src,below=0.35cm of tcga] (cptac) {CPTAC ccRCC RNA, protein,\\ phospho (\code{ccrcc_data/cptac_ccrcc})};
+    \node[src,below=0.35cm of cptac] (sc) {GSE159115 single cell\\ (\code{ccrcc_data/scrna})};
+    \node[src,below=0.35cm of sc] (gdc) {GDC DX slides, 510 patients\\ (XPS 15 and mounted drive)};
+    \node[act,right=1.5cm of tcga,yshift=0.0cm] (bulk) {Bulk PT modules, survival, CPTAC replication\\ (\code{modules}, \code{survival_full}, \code{cptac_external})};
+    \node[old,below=0.35cm of bulk] (net) {Network contrasts, mutation rewiring, legacy scores\\ (superseded or negative)};
+    \node[bad,below=0.35cm of net] (scp) {Single-cell: module coordination active;\\ per-gene rewiring invalid (D01)};
+    \node[act,below=0.35cm of scp] (hne) {H\&E pipeline: Phikon-v2 bags on XPS, MIL and ridge on Mac\\ (\code{hne_pipeline/})};
+    \node[old,above=0.35cm of bulk] (bench) {Synthetic benchmark\\ (\code{methodology_benchmark/})};
+    \node[box,right=1.5cm of net] (art) {Artifacts\\ \code{ccrcc_analysis/artifacts/}};
+    \node[box,right=1.5cm of hne] (run) {Run outputs\\ \code{results/hne_pt_morphology/runs/}};
+    \node[box,right=1.5cm of bulk] (lab) {Frozen RNA labels\\ \code{results/hne_pt_morphology/}\\ \code{pt_morphology_labels.csv}};
+    \draw[arr] (tcga) -- (bulk); \draw[arr] (cptac.east) -- (bulk.south west);
+    \draw[arr] (tcga.south east) -- (net.north west); \draw[arr] (sc.east) -- (scp);
+    \draw[arr] (gdc.east) -- (hne); \draw[arr] (bench) -- (bulk) node[midway,right] {};
+    \draw[arr] (bulk) -- (lab); \draw[arr] (lab.south) |- (hne.north east);
+    \draw[arr] (net) -- (art); \draw[arr] (hne) -- (run); \draw[arr] (bulk.east) -- ++(0.4,0) |- (art.north west);
+    \draw[arr] (scp.east) -- ++(0.5,0) |- (art.south west);
+    \node[draw=rrgood,line width=0.8pt,minimum width=0.5cm,minimum height=0.25cm,label=right:{active}] at (-0.5,-8.4) {};
+    \node[draw=rrneutral,dashed,minimum width=0.5cm,minimum height=0.25cm,label=right:{superseded or negative}] at (2.2,-8.4) {};
+    \node[draw=rrbad,line width=0.8pt,minimum width=0.5cm,minimum height=0.25cm,label=right:{part invalid}] at (6.4,-8.4) {};
+  \end{tikzpicture}}
+  \caption{\textbf{Schematic (not a data figure) of the repository pipelines and data flow at \code{e9af89c}.} Left column: input data stores. Centre: analysis pipelines, outlined by status (green solid, active; grey dashed, superseded or negative; red, partly invalid). Right: where outputs are written. Classification from \cref{tab:pipelines} of this report.}
+  \label{fig:schematic}
+\end{figure}
+
+\begin{longtable}{L{0.30\linewidth} L{0.17\linewidth} L{0.37\linewidth}}
+  \caption{\textbf{Pipeline status classification at HEAD.} ``D'' identifiers refer to report 03. Classification by the auditor from scripts, artifact dates and \code{run_all.py}.}\label{tab:pipelines}\\
+  \toprule
+  Pipeline & Class & Evidence \\
+  \midrule
+  \endfirsthead
+  \toprule Pipeline & Class & Evidence \\ \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \code{methodology_benchmark/} (simulator, harness, \code{methodology.py}) & Active (development harness) & Re-run at HEAD (22 s): score 0.473, AUROC 0.8035, sensitivity 0.143, gates pass (D08). \\
+  Bulk silent-shifter contrasts (\code{analyze_contrast.py}, \code{aggregate_aggressiveness.py}) & Completed; inactive; conclusion negative & Artifacts of 2026-06-26/28 exist. Not re-run by the auditor. \\
+  Driver-mutation rewiring (\code{analyze_mutation_contrast.py}, \code{mutation_specificity.py}) & Abandoned or superseded & Outputs moved to \code{artifacts/legacy/} in \code{01bd9a6}; not in \code{run_all.py}; VHL/BAP1/SETD2 0 rewired, PBRM1 123/2 in the legacy files. \\
+  Legacy survival network score (\code{survival_analysis.py}) & Superseded by \code{survival_full.py} but still in \code{run_all.py} & HR 1.073 p=0.25 univariate; OOB gain +0.0036 [-0.0152, +0.0135]. \\
+  Legacy CPTAC validation (\code{cptac_validate.py}, \code{cptac_pt_validate.py}) & Superseded & Outputs in \code{legacy/}. \\
+  Cell-level single-cell (\code{analyze_scrna.py}, \code{scrna_neighborhood.py}) & Superseded (pseudoreplicated) & \code{legacy/scrna_*}. \\
+  Patient-level single-cell (\code{scrna_patient_level.py}, \code{scrna_panel_split.py}) & Active; per-gene part invalid (D01) & Artifacts 2026-06-26. \\
+  Single-cell timing and ligand-receptor (\code{scrna_coordination_timing.py}, \code{ligand_receptor_pt_myeloid.py}, \code{lr_pairs.py}) & Completed; negative or exploratory & 2026-07-01. \\
+  PT module analyses (\code{modules.py}, \code{module_axes.py}, \code{survival_full.py}, \code{cptac_external.py}, \code{therapeutic_axes.py}, \code{published_signature_alignment.py}, \code{pt_state_classifier.py}, \code{classifier_states.py}, \code{buttner_headtohead.py}, \code{bulk_module_test.py}) & Active core: \code{modules}, \code{module_axes}, \code{survival_full}, \code{cptac_external}, \code{therapeutic_axes}, \code{published_signature_alignment}. Stale: \code{buttner}, \code{pt_state_classifier}, \code{classifier_states}. Superseded: \code{bulk_module_test}. & Modification times in D17. \\
+  H\&E labels, manifest, covariates (\code{freeze_hne_labels.py}, \code{pathology_manifest.py}, \code{01_gdc_manifest.py}) & Completed; frozen & v1 label hash verified; labels recomputed exactly. \\
+  H\&E extraction on XPS (\code{03_extract_embeddings.py} and \code{wsi_tiling.py}) & Completed (510/510 bags); provenance incomplete & D05. \\
+  H\&E modeling and evaluation (\code{cv.py}, \code{train_mil.py}, \code{evaluate.py}) & Active; H1 completed; H2 primary blocked; H3 secondary done & H1 and H2 reproduced. \\
+  Raw-slide QC and annotation (\code{raw_slide_qc.py}, \code{grandqc_audit.py}, \code{artifact_sensitivity.py}, \code{retained_cohort_analysis.py}, \code{automated_renal_audit.py}, \code{renal_texture_model.py}, \code{slide_annotations.py}, \code{annotation_sampling.py}, \code{prepare_*}) & Experimental; partial. No human annotations exist. & Reviewer GeoJSON: 25 files, 0 features. 197 of 510 raw slides are on the mounted drive. \\
+  Cloud (\code{hne_pipeline/cloud/}) & Abandoned or unused (12-line stub, README, smoke script) & No cloud jobs run (coordinator brief forbids them). \\
+  \code{run_all.py} & Active but incomplete (D23) & Covers 18 steps; excludes H\&E and 11 scripts. \\
+\end{longtable}
+
+\subsection{What the latest commit changed}
+The commit \code{e9af89c} changed 333 files, adding 137,005 and deleting 1,424 lines. The files are dominated by run outputs and annotation packets (\cref{fig:commit}); roughly half of the files are run outputs, annotation-packet templates and tests, and the code and numerical artifacts that matter are listed here.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\linewidth]{report_01/commit_e9af89c_by_area.pdf}
+  \caption{\textbf{What commit \code{e9af89c} changed, by area.} All 333 changed files (+137,005, -1,424 lines) of the diff \code{e9af89c~1..e9af89c}, grouped by path prefix. Panel (a): files changed. Panel (b): lines added (blue) and deleted (red) on a logarithmic axis; six binary PNG files count as files and have no line counts. Source: \texttt{git diff --numstat e9af89c\textasciitilde{}1 e9af89c}; script \code{figures/scripts/fig_report_01.py}.}
+  \label{fig:commit}
+\end{figure}
+
+\paragraph{What it adds.}
+(1) A complete H\&E morphology pipeline in \code{hne_pipeline/} (about 7,400 lines): manifest and download (\code{01_gdc_manifest.py}, \code{download_gdc_slides.py}, \code{embed_and_delete.py}, \code{ledger.py}), embedding extraction (\code{03_extract_embeddings.py}, \code{wsi_tiling.py}), embedding audit (\code{audit_embeddings.py}, \code{contracts.py}), site-held-out CV (\code{cv.py}), attention-MIL and ridge training (\code{train_mil.py}), evaluation (\code{evaluate.py}), figure rendering, and a second tier of raw-slide QC and annotation tooling (\code{raw_slide_qc.py}, \code{grandqc_audit.py}, \code{artifact_sensitivity.py}, \code{retained_cohort_analysis.py}, \code{automated_renal_audit.py}, \code{renal_texture_model.py}, \code{slide_annotations.py}, \code{annotation_sampling.py}, \code{prepare_annotation_packet.py}).
+(2) Run outputs for the XPS embeddings: \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/} (OOF predictions, H1/H2/H3 tables, report, provenance) and \code{results/hne_pt_morphology/runs/raw_slides_2026-11-05/} (mounted-drive QC, GrandQC sensitivity, annotation packet, cohort analysis).
+(3) Purity machinery (\code{ccrcc_analysis/purity.py}, \code{purity_analysis.py}) that matches published ABSOLUTE and Aran CPE estimates \cite{aran2015} to the selected RNA specimen.
+(4) The shared CPTAC loader \code{ccrcc_analysis/cptac_io.py}, which excludes normal-adjacent \code{.N} rows before any scoring, plus \code{PT_DIFFERENTIATION_FULL} and \code{PT_DIFFERENTIATION_NO_FBP1} in \code{modules.py}.
+(5) Two internal review documents (\code{AUDIT_2026-08-16.md}, \code{PROJECT_REPORT_2026-08-24.md}) that predate the commit in content but were first committed here.
+
+\begin{provenancebox}
+\textbf{Note added at typesetting.} The source notes describe the commit as adding a ``complete'' H\&E pipeline. At \code{e9af89c~1}, \texttt{git ls-tree} lists 11 files under \code{hne_pipeline/} (including \code{train_mil.py}, \code{evaluate.py}, \code{03_extract_embeddings.py} and a smoke test). The commit modified those 11 files and added 35 more (46 files, +9,986 and -569 lines under \code{hne_pipeline/}, counted at typesetting). The finding is unchanged; the pipeline was extended and completed by this commit rather than created from nothing. The ``about 7,400 lines'' figure was not recomputed.
+\end{provenancebox}
+
+\paragraph{Which numerical artifacts changed and why.}
+The changes are compared with \code{HEAD~1} in \cref{tab:artifacts}.
+
+\begin{longtable}{L{0.17\linewidth} L{0.24\linewidth} L{0.26\linewidth} L{0.23\linewidth}}
+  \caption{\textbf{Numerical artifacts that changed in \code{e9af89c}.} HR is the hazard ratio per SD of the PT score; brackets are 95\% confidence intervals as stored in the artifacts.}\label{tab:artifacts}\\
+  \toprule Artifact & Before & After & Cause \\ \midrule
+  \endfirsthead
+  \toprule Artifact & Before & After & Cause \\ \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \code{cptac_external_report.md} and \code{_table.csv} & PT-identity RNA adjusted HR 0.702 [0.423, 1.164], p=0.17; protein 0.661 p=0.143; HIF/glycolysis 1.732 p=0.019; protein coherence +0.790 & no-FBP1 RNA adjusted 0.586 [0.347, 0.990] p=0.0457; full PT 0.577 p=0.0449; protein no-FBP1 0.683 p=0.167; HIF/glycolysis 1.807 p=0.013; coherence +0.395 & CPTAC z-scoring previously included 75 normal-adjacent \code{.N} samples (AUDIT B1). The auditor confirmed the table's old/new PT score correlation is 0.930, matching the audit's figure. Primary definition also switched to no-FBP1. \\
+  \code{survival_full_report.md} and \code{_table.csv} & n=529, 173 events; purity proxy (immune+stromal) covariate; PT HR 0.644 [0.554, 0.749], C 0.759 & n=483, 164 events; ABSOLUTE purity covariate; no-FBP1 PT HR 0.637 [0.551, 0.736], C 0.751; full PT 0.635; M5 PT HR 0.637 [0.492, 0.825]; OOB delta C +0.0205 [-0.0144, +0.0461] & Covariate changed from a 20-gene immune/stromal score to published ABSOLUTE purity (46 patients lost). One patient (TCGA-DV-A4W0) changed specimen in the table (2.5 z-units; the other 528 patients' scores changed by under 0.02 z). The PT HR is stable to the covariate choice (0.648 without purity, 0.650 with the infiltration score; recomputed). \\
+  \code{module_axes_report.md}, \code{published_alignment_report.md}, \code{therapeutic_axes_report.md} & ``purity'' wording & ``infiltration'' wording; CPTAC replication correlations moved slightly (for example PT vs immotion\_myeloid r -0.391 to -0.353, p 2.7e-5 to 1.7e-4) & Terminology rename plus the CPTAC \code{.N} fix. TCGA numbers unchanged. \\
+  \code{therapeutic_axes.csv} & 12 axis correlations & same to about 1e-15 & Floating-point noise only; no scientific change (full diff checked). \\
+\end{longtable}
+
+The commit did not overturn the TCGA PT-prognosis result. It made the CPTAC replication borderline instead of clearly null (D07), it demoted the immune/stromal ``purity proxy'' to an infiltration score, and it opened a second line of work, image prediction of the RNA PT score, whose results were generated on the same day.
+
+\paragraph{What the commit did not change.}
+The immune/stromal tautology in \code{module_axes.py}, the self-adjusting amplitude covariate, the four-state classifier, the single-cell reference bias (D01), the double-\code{argsort} ranking in \code{buttner_headtohead.py}, and the stale README tables (D08, D15 to D18). Two code files were renamed in terminology only (\code{purity_proxy} to \code{immune_stromal_infiltration_score}).
+
+\subsection{Document inventory and reliability}
+\begin{longtable}{L{0.28\linewidth} L{0.25\linewidth} L{0.37\linewidth}}
+  \caption{\textbf{Documents in the repository and their reliability at HEAD.} Assessment by the auditor against files on disk.}\label{tab:docs}\\
+  \toprule Document & What it is & Reliability at HEAD \\ \midrule
+  \endfirsthead
+  \toprule Document & What it is & Reliability at HEAD \\ \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  \code{README.md} & Method description and status. Status box dated 2026-06-26 and 2026-06-30. & Method text is accurate. The benchmark table, the TCGA contrast tables, the 491/800 ``calibrated'' statement and ``PT-identity survives FBP1 + HIF'' are stale or flawed (D01, D08, D17). Mutation table reports legacy cached results (the README says so). \\
+  \code{ANALYSIS_PLAN.md} & Multiplicity families and endpoints. & Calls the PT Cox ``pre-specified''; git shows the result existed first (D03). Family B is not implemented (D13). \\
+  \code{METHODS_DECISIONS.md} & Remediation decisions with citations. & Accurate on intent; the patient-level single-cell design it adopts has the D01 defect. \\
+  \code{CODE_NOTES.md} & Long design notes, gitignored, local only. & Pre-remediation (says duplicates not collapsed). Not authoritative. \\
+  \code{PROVENANCE.md} & Manifest and headline result. & Headline result (n=529, HR 0.644, PH p=0.30) is the pre-HEAD value; benchmark numbers match HEAD (0.017/0.003/0.010). \\
+  \code{RESEARCH_EXTENSIONS.md} & Forward plan E1 to E9. & Planning only. E1 (amplitude control) and E2 (composition) are the right gates and are not completed. \\
+  \code{DATASET_OPPORTUNITIES.md}, \code{IMMOTION_DATA_ACCESS.md}, \code{immotion_access_email.md} & Dataset triage and a controlled-access request (IMmotion151/150, JAVELIN). & Planning. No treated-cohort data is in the repo. \\
+  \code{AUDIT_2026-08-16.md} & Internal critique of the code. & Mostly accurate. Status of its items at HEAD is in D17. Its prediction that normal-PT admixture is the main issue is borne out by D02 evidence. \\
+  \code{PROJECT_REPORT_2026-08-24.md} & 116 KB technical description at HEAD \code{01bd9a6}. & Out of date on the H\&E study (``built, not yet run''). Treat as a description of the repository before the embeddings existed. The 800 lines were not verified individually. \\
+  \code{writeup/scope_report.tex}/\code{.pdf} & Autoresearch harness and bulk silent-shifter application, May 2026. & Historical; concludes with a cautionary negative about co-expression rewiring. \\
+  \code{writeup/project_summary.tex}/\code{.pdf} & Summary at June 2026 with a hypothesis table (H1 to H7). & Contains stale numbers (HR 0.70 in the FBP1 model, ``calibrated 491/800'', Buttner ``equivalent''). \\
+  \code{writeup/network_information_bound.tex}/\code{.pdf} & Theory note: data-processing inequality for network statistics. & A theoretical statement, not an empirical result; the note itself says finite-sample priors can add information. \\
+  \code{writeup/single_cell_ccrcc_path.md} & Design memo; warns single cell is ``deep in cells, shallow in patients''. & Prescient: the later 7 vs 3 design is exactly the trap it describes. \\
+  \code{results/coordination_timing_2026-07-01/} & LaTeX report and script for the timing test. & Matches the artifact \code{scrna_coordination_timing_report.md}; negative. \\
+  \code{results/hne_pt_morphology/STUDY_PLAN.md} & H\&E study plan (thesis, H1 to H3). & Not updated after results. Uses ``ISUP grade''; data are Fuhrman. Primary H2 as designed was never run. \\
+  \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/CONTINUATION_REPORT.md}, \code{results_report.md} & The run's own narrative and tables. & Accurate against the files recomputed (H1, H2, H3, RNA survival, fold sizes, nulls). Appropriately hedged. \\
+  \code{results/hne_pt_morphology/runs/raw_slides_2026-11-05/MOUNTED_ANALYSIS_REPORT.md} & Raw-slide QC and artifact sensitivity. & Plausibly accurate; not rerun (subset n=76). \\
+  \code{hne_pipeline/README.md} & Commands. & Consistent with code. \\
+\end{longtable}
+
+\subsection{Do the artifacts on disk match the code at HEAD?}
+Regenerated at HEAD (2026-11-05 10:14 to 10:48): \code{module_axes*}, \code{therapeutic_axes*}, \code{published_alignment_report.md}, \code{cptac_external*}, \code{survival_full*}. The run logs \code{runs/xps_2026-11-04_v1/*_stdout.txt} and \code{regression_tests.txt} (14 passed at that time) corroborate that they were run in the same session as the H\&E analysis. The headline Cox values in \code{survival_full} and \code{cptac_external} were recomputed from the saved tables and agree.
+
+Several artifacts are stale or orphaned. Stale, predating HEAD code changes: \code{buttner_headtohead*} (06-28), \code{pt_state_*} (06-28), \code{classifier_states_*} (07-01). Orphaned: \code{bulk_module_report.md} (06-26), \code{survival_report.txt}, \code{survival_table.csv} (06-26; the latter is still an input to \code{survival_full.py}). Unchanged code and artifacts, consistent with each other by date: contrasts (\code{results_*.csv}, 06-26 13:30), \code{scrna_patient_level_*} (06-26 10:53), \code{scrna_panel_split_report.md} (06-26), \code{ligand_receptor_*} and \code{scrna_coordination_timing*} (07-01).
+
+The README tables are out of date relative to \code{results_*.csv} (D08), and the README benchmark does not match HEAD although PROVENANCE.md does. The only archived runner output, \code{results/run_2026-07-01_184250/}, is a single step with \texttt{git\_commit: null} (D23).
+
+For the H\&E run, every saved OOF file carries the SHA-256 of labels, manifest, covariates, CV assignments and the executed training source, and \code{evaluate.py} refuses to run if they mismatch. The covariates, labels and CV hashes match across \code{analysis_spec.json}, \code{oof_abmil.json} and the current files (the recomputed hash for labels begins \code{c4d705b7}). The source of \code{train_mil.py} at HEAD differs from the executed source; the executed bytes are preserved and hash-verified in \code{provenance/} (D05). The saved \code{oof_abmil_perm0.csv} in \code{runs/xps_2026-11-04_v1/} was regenerated on the Mac with site folds; the XPS-side \code{oof_abmil_perm0.csv} (random-patient folds) is a different file (diff non-empty).
+
+\subsection{Environment reproducibility of the XPS extraction}
+The bag attributes are \code{encoder}, \code{file_id}, \code{file_name}, \code{mpp} and \code{tile_l0} only. \code{input_audit/embedding_audit.json} records \texttt{patients\_missing\_provenance: 510} and its own limitation list (``Legacy extraction has no encoder commit, weights hash, or runtime record''). The XPS \code{requirements.txt} has unpinned \code{torch>=2.0} and \code{transformers>=4.40}, and \code{from_pretrained} is called without \code{revision}. No environment lock exists for the extraction machine (Windows, judging by \texttt{[WinError 10054]} in \code{xps/spool/download_log.txt}, 49 retries). The XPS log shows 510 of 510 bags written, 510 ``ok'', tile counts all exactly 1000, \code{n_tissue} minimum 1304 and mean 17,441.
+
+Slides came from two sources: 197 copied from the existing drive (md5-verified before copy per \code{embed_and_delete.py::copy_verified}) and 313 from GDC (md5 at download). The log does not list per-slide md5 results, and these were not re-verified. The Mac analysis environment, by contrast, is recorded in \code{environment.json} and \code{environment.lock.txt}, with \code{environment_lock_check.json} listing no discrepancies.
+
+\subsection{Network hypothesis in brief}
+The hypothesis tested was that gene-level silent shifters (co-expression neighbourhood change with equivalent mean expression, TOST) differentiate ccRCC aggressiveness, driver status or malignant transformation, replicate across omic layers, and that per-patient network coordination of the PT/glycolysis modules adds prognostic information beyond mean expression. The full treatment is in report 04. The classification is as follows.
+
+\begin{itemize}
+  \item Gene-level silent-shifter biomarkers and their replication and prognosis: \textbf{unsupported} (null in survival, CPTAC and driver contrasts; recurrence dominated by myeloid genes). Not formally rejected, because the detector's simulated sensitivity at HEAD is 0.14.
+  \item Per-patient PT-module network coordination adds prognostic information beyond mean expression: \textbf{rejected} for this operationalisation (adjusted HR 0.870 [0.718, 1.055], OOB delta C +0.0001 [-0.0133, +0.0079], n=483).
+  \item Single-cell PT-identity coordination loss: \textbf{unsupported} (1/7, p=0.19). Glycolysis coordination gain: supported descriptively (7/7, p=0.0083, the floor) at 7 vs 3, not specific to a network mechanism.
+  \item Coordination-before-level timing: \textbf{inconclusive} (negative, wide interval).
+  \item Per-gene patient-level rewiring fraction (491/800): \textbf{invalid} (D01).
+  \item Tumor-to-myeloid ligand-receptor hypothesis: \textbf{untestable} at n=7 patients (hypothesis-generating only).
+\end{itemize}
+
+\subsection{Items checked and found sound}
+Site and patient separation in CV, one slide per patient, H1 reproduction, frozen-label reproduction, executed-source hash, TCGA deduplication, Cox convergence guards, the \code{.N} fix, patient-ID independence of TCGA and CPTAC, selection of the 510 slides, and the glycolysis coordination result not being a cell-count artifact. Evidence for each is in the section ``Checked and sound'' of report 03.
+
+\subsection{Gaps the audit could not close}
+\begin{itemize}
+  \item Phikon-v2 pretraining composition and the model card (assigned to the literature review). The repository asserts TCGA/CPTAC overlap in \code{analysis_spec.json} and \code{CONTINUATION_REPORT.md}; this was not checked and no claim is made about it.
+  \item \code{prep_ccrcc.py}, the TCGA contrasts, the mutation contrasts, the single-cell timing and ligand-receptor scripts, the GrandQC, CTM and annotation scripts, and any MIL training were not re-run.
+  \item \code{PROJECT_REPORT_2026-08-24.md} was not read line by line; the sections on scope, workflows, evidence and failures were read and their claims compared with the files.
+  \item The mounted drive \code{/Volumes/DATA} appears to be present but was not read.
+  \item The ZIP SHA-256 was recomputed by the coordinator, not by the auditor.
+\end{itemize}
+
+\section{Discussion}
+The audit supports a narrower description of the repository than its documents give. The strongest established findings are an association between the bulk PT differentiation score and overall survival in TCGA-KIRC (HR 0.637 per SD, n=483, 164 events), stable to the purity covariate (0.648 without purity, 0.650 with the infiltration score), and recoverability of that score from H\&E tile means across held-out TCGA tissue source sites (Spearman 0.4789). These agree in direction with the earlier report that tumor similarity to normal proximal tubule predicts survival \cite{buttner2015}. The network-rewiring results are null where tested, and one headline count in the README (491/800) is an artifact of the reference used (D01).
+
+The commit \code{e9af89c} regenerated several artifacts whose values moved by a documented cause (the CPTAC \code{.N} fix, the covariate change to ABSOLUTE purity), and it left the documents that cite the previous values unchanged. Consequently the README, PROVENANCE and the \code{writeup/} files disagree with the files on disk in the cases listed in \cref{tab:docs} and report 04. The H\&E run is the best documented part of the repository: hashes are recorded and enforced, and the executed training source is preserved. Its extraction stage is the weakest: no bag carries an encoder revision, weights hash or runtime record.
+
+\subsection{Limitations}
+The audit relied on saved outputs for many analyses; the items listed in the gaps above were not re-run. A number that was read from a report rather than recomputed is marked as such in report 02. Reliability ratings for documents are judgments by the auditor and were not given a second reviewer. The line count of ``about 7,400'' for the H\&E code is carried from the working notes and was not recomputed. Findings about scientific validity (for example D02, the separability of PT differentiation from benign proximal-tubule admixture) are statements about what the repository can show, not adjudications; adjudication appears in report 09.
+
+\section{Conclusions}
+At \code{e9af89c} the repository holds one completed and reproducible TCGA PT survival analysis, one reproducible site-held-out H\&E recovery of the RNA PT score, a set of superseded or null network analyses, and documents that partly describe an earlier state. Artifacts regenerated at HEAD agree with their code; stale artifacts are listed in \cref{tab:pipelines} and D17. The XPS embedding extraction cannot be reproduced from the recorded provenance (D05).
+
+\section*{Data and code availability}
+All inputs for this report are in the repository at commit \code{e9af89c}. The figure was generated by \code{research_review/figures/scripts/fig_report_01.py} from \texttt{git diff --numstat e9af89c\textasciitilde{}1 e9af89c}, using \code{.venv/bin/python}, and is stored as \code{research_review/figures/report_01/commit_e9af89c_by_area.pdf}. The working notes are \code{research_review/01_repository_audit.md}. The test command was \texttt{.venv/bin/python -m pytest -q tests hne\_pipeline/tests ccrcc\_analysis/tests}. Throwaway recomputation scripts were kept in the session scratchpad and are not part of the repository. The extraction archive is \code{ccrcc_outputs_2026-11-04.zip} (1,275,692,023 bytes), SHA-256 \code{715acecedd6624d82d6ff7b53ee5ebd5295a7a126959af92925b67742fdbd032}, as recorded by the coordinator.
+
+\printbibliography
+\end{document}

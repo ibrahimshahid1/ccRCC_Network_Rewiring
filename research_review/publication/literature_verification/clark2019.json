@@ -1,0 +1,2601 @@
+{
+  "version": "6.9",
+  "hitCount": 1,
+  "request": {
+    "queryString": "DOI:\"10.1016/j.cell.2019.10.007\"",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 25,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "31675502",
+        "source": "MED",
+        "pmid": "31675502",
+        "pmcid": "PMC7331093",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC7331093"
+          ]
+        },
+        "doi": "10.1016/j.cell.2019.10.007",
+        "title": "Integrated Proteogenomic Characterization of Clear Cell Renal Cell Carcinoma.",
+        "authorString": "Clark DJ, Dhanasekaran SM, Petralia F, Pan J, Song X, Hu Y, da Veiga Leprevost F, Reva B, Lih TM, Chang HY, Ma W, Huang C, Ricketts CJ, Chen L, Krek A, Li Y, Rykunov D, Li QK, Chen LS, Ozbek U, Vasaikar S, Wu Y, Yoo S, Chowdhury S, Wyczalkowski MA, Ji J, Schnaubelt M, Kong A, Sethuraman S, Avtonomov DM, Ao M, Colaprico A, Cao S, Cho KC, Kalayci S, Ma S, Liu W, Ruggles K, Calinawan A, G\u00fcm\u00fc\u015f ZH, Geiszler D, Kawaler E, Teo GC, Wen B, Zhang Y, Keegan S, Li K, Chen F, Edwards N, Pierorazio PM, Chen XS, Pavlovich CP, Hakimi AA, Brominski G, Hsieh JJ, Antczak A, Omelchenko T, Lubinski J, Wiznerowicz M, Linehan WM, Kinsinger CR, Thiagarajan M, Boja ES, Mesri M, Hiltke T, Robles AI, Rodriguez H, Qian J, Feny\u00f6 D, Zhang B, Ding L, Schadt E, Chinnaiyan AM, Zhang Z, Omenn GS, Cieslik M, Chan DW, Nesvizhskii AI, Wang P, Zhang H, Clinical Proteomic Tumor Analysis Consortium.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Clark DJ",
+              "lastName": "Clark",
+              "firstName": "David J",
+              "initials": "DJ",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, Johns Hopkins University, Baltimore, MD 21231, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Dhanasekaran SM",
+              "lastName": "Dhanasekaran",
+              "firstName": "Saravana M",
+              "initials": "SM",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, University of Michigan, Ann Arbor, MI 48109, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Petralia F",
+              "lastName": "Petralia",
+              "firstName": "Francesca",
+              "initials": "F",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Genetics and Genomic Sciences and Icahn Institute for Data Science and Genomic Technology, Icahn School of Medicine at Mount Sinai, New York, NY 10029, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Pan J",
+              "lastName": "Pan",
+              "firstName": "Jianbo",
+              "initials": "J",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-6014-8160"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, Johns Hopkins University, Baltimore, MD 21231, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Song X",
+              "lastName": "Song",
+              "firstName": "Xiaoyu",
+              "initials": "X",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-1909-6244"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Population Health Science and Policy, Icahn School of Medicine at Mount Sinai, New York, NY 10029, USA; Tisch Cancer Institute, Icahn School of Medicine at Mount Sinai, New York, NY 10029, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Hu Y",
+              "lastName": "Hu",
+              "firstName": "Yingwei",
+              "initials": "Y",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, Johns Hopkins University, Baltimore, MD 21231, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "da Veiga Leprevost F",
+              "lastName": "da Veiga Leprevost",
+              "firstName": "Felipe",
+              "initials": "F",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-8228-5374"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, University of Michigan, Ann Arbor, MI 48109, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Reva B",
+              "lastName": "Reva",
+              "firstName": "Boris",
+              "initials": "B",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Genetics and Genomic Sciences and Icahn Institute for Data Science and Genomic Technology, Icahn School of Medicine at Mount Sinai, New York, NY 10029, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Lih TM",
+              "lastName": "Lih",
+              "firstName": "Tung-Shing M",
+              "initials": "TM",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, Johns Hopkins University, Baltimore, MD 21231, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Chang HY",
+              "lastName": "Chang",
+              "firstName": "Hui-Yin",
+              "initials": "HY",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, University of Michigan, Ann Arbor, MI 48109, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Ma W",
+              "lastName": "Ma",
+              "firstName": "Weiping",
+              "initials": "W",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Genetics and Genomic Sciences and Icahn Institute for Data Science and Genomic Technology, Icahn School of Medicine at Mount Sinai, New York, NY 10029, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Huang C",
+              "lastName": "Huang",
+              "firstName": "Chen",
+              "initials": "C",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Lester and Sue Smith Breast Center, Baylor College of Medicine, Houston, TX 77030, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Ricketts CJ",
+              "lastName": "Ricketts",
+              "firstName": "Christopher J",
+              "initials": "CJ",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Urologic Oncology Branch, Center for Cancer Research, National Cancer Institute, National Institutes of Health, Bethesda, MD 20892, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Chen L",
+              "lastName": "Chen",
+              "firstName": "Lijun",
+              "initials": "L",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, Johns Hopkins University, Baltimore, MD 21231, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Krek A",
+              "lastName": "Krek",
+              "firstName": "Azra",
+              "initials": "A",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Genetics and Genomic Sciences and Icahn Institute for Data Science and Genomic Technology, Icahn School of Medicine at Mount Sinai, New York, NY 10029, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Li Y",
+              "lastName": "Li",
+              "firstName": "Yize",
+              "initials": "Y",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Washington University School of Medicine, St. Louis, MO 63110, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Rykunov D",
+              "lastName": "Rykunov",
+              "firstName": "Dmitry",
+              "initials": "D",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Genetics and Genomic Sciences and Icahn Institute for Data Science and Genomic Technology, Icahn School of Medicine at Mount Sinai, New York, NY 10029, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Li QK",
+              "lastName": "Li",
+              "firstName": "Qing Kay",
+              "initials": "QK",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, Johns Hopkins University, Baltimore, MD 21231, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Chen LS",
+              "lastName": "Chen",
+              "firstName": "Lin S",
+              "initials": "LS",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Public Health Sciences, University of Chicago, Chicago, IL 60637, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Ozbek U",
+              "lastName": "Ozbek",
+              "firstName": "Umut",
+              "initials": "U",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Population Health Science and Policy, Icahn School of Medicine at Mount Sinai, New York, NY 10029, USA; Tisch Cancer Institute, Icahn School of Medicine at Mount Sinai, New York, NY 10029, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Vasaikar S",
+              "lastName": "Vasaikar",
+              "firstName": "Suhas",
+              "initials": "S",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-9763-3899"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Translational Molecular Pathology, MD Anderson Cancer Center, Houston, TX 77030, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Wu Y",
+              "lastName": "Wu",
+              "firstName": "Yige",
+              "initials": "Y",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-7727-901X"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Washington University School of Medicine, St. Louis, MO 63110, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Yoo S",
+              "lastName": "Yoo",
+              "firstName": "Seungyeul",
+              "initials": "S",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5616-2293"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Genetics and Genomic Sciences and Icahn Institute for Data Science and Genomic Technology, Icahn School of Medicine at Mount Sinai, New York, NY 10029, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Chowdhury S",
+              "lastName": "Chowdhury",
+              "firstName": "Shrabanti",
+              "initials": "S",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-8429-7822"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Genetics and Genomic Sciences and Icahn Institute for Data Science and Genomic Technology, Icahn School of Medicine at Mount Sinai, New York, NY 10029, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Wyczalkowski MA",
+              "lastName": "Wyczalkowski",
+              "firstName": "Matthew A",
+              "initials": "MA",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Washington University School of Medicine, St. Louis, MO 63110, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Ji J",
+              "lastName": "Ji",
+              "firstName": "Jiayi",
+              "initials": "J",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Population Health Science and Policy, Icahn School of Medicine at Mount Sinai, New York, NY 10029, USA; Tisch Cancer Institute, Icahn School of Medicine at Mount Sinai, New York, NY 10029, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Schnaubelt M",
+              "lastName": "Schnaubelt",
+              "firstName": "Michael",
+              "initials": "M",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, Johns Hopkins University, Baltimore, MD 21231, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Kong A",
+              "lastName": "Kong",
+              "firstName": "Andy",
+              "initials": "A",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, University of Michigan, Ann Arbor, MI 48109, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Sethuraman S",
+              "lastName": "Sethuraman",
+              "firstName": "Sunantha",
+              "initials": "S",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-2636-5983"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Washington University School of Medicine, St. Louis, MO 63110, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Avtonomov DM",
+              "lastName": "Avtonomov",
+              "firstName": "Dmitry M",
+              "initials": "DM",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, University of Michigan, Ann Arbor, MI 48109, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Ao M",
+              "lastName": "Ao",
+              "firstName": "Minghui",
+              "initials": "M",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, Johns Hopkins University, Baltimore, MD 21231, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Colaprico A",
+              "lastName": "Colaprico",
+              "firstName": "Antonio",
+              "initials": "A",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Public Health Sciences, University of Miami Miller School of Medicine, Miami, FL 33136, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Cao S",
+              "lastName": "Cao",
+              "firstName": "Song",
+              "initials": "S",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Washington University School of Medicine, St. Louis, MO 63110, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Cho KC",
+              "lastName": "Cho",
+              "firstName": "Kyung-Cho",
+              "initials": "KC",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, Johns Hopkins University, Baltimore, MD 21231, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Kalayci S",
+              "lastName": "Kalayci",
+              "firstName": "Selim",
+              "initials": "S",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-5468-1273"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Genetics and Genomic Sciences and Icahn Institute for Data Science and Genomic Technology, Icahn School of Medicine at Mount Sinai, New York, NY 10029, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Ma S",
+              "lastName": "Ma",
+              "firstName": "Shiyong",
+              "initials": "S",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, Johns Hopkins University, Baltimore, MD 21231, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Liu W",
+              "lastName": "Liu",
+              "firstName": "Wenke",
+              "initials": "W",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Institute for Systems Genetics and Department of Biochemistry and Molecular Pharmacology, New York University School of Medicine, New York, NY 10016, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Ruggles K",
+              "lastName": "Ruggles",
+              "firstName": "Kelly",
+              "initials": "K",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-0152-0863"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Medicine, New York University School of Medicine, New York, NY 10016, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Calinawan A",
+              "lastName": "Calinawan",
+              "firstName": "Anna",
+              "initials": "A",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Genetics and Genomic Sciences and Icahn Institute for Data Science and Genomic Technology, Icahn School of Medicine at Mount Sinai, New York, NY 10029, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "G\u00fcm\u00fc\u015f ZH",
+              "lastName": "G\u00fcm\u00fc\u015f",
+              "firstName": "Zeynep H",
+              "initials": "ZH",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-7364-2202"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Genetics and Genomic Sciences and Icahn Institute for Data Science and Genomic Technology, Icahn School of Medicine at Mount Sinai, New York, NY 10029, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Geiszler D",
+              "lastName": "Geiszler",
+              "firstName": "Daniel",
+              "initials": "D",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Computational Medicine and Bioinformatics, University of Michigan, Ann Arbor, MI 48109, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Kawaler E",
+              "lastName": "Kawaler",
+              "firstName": "Emily",
+              "initials": "E",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-7438-7282"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Institute for Systems Genetics and Department of Biochemistry and Molecular Pharmacology, New York University School of Medicine, New York, NY 10016, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Teo GC",
+              "lastName": "Teo",
+              "firstName": "Guo Ci",
+              "initials": "GC",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, University of Michigan, Ann Arbor, MI 48109, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Wen B",
+              "lastName": "Wen",
+              "firstName": "Bo",
+              "initials": "B",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-2261-3150"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Lester and Sue Smith Breast Center, Baylor College of Medicine, Houston, TX 77030, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Zhang Y",
+              "lastName": "Zhang",
+              "firstName": "Yuping",
+              "initials": "Y",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, University of Michigan, Ann Arbor, MI 48109, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Keegan S",
+              "lastName": "Keegan",
+              "firstName": "Sarah",
+              "initials": "S",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Institute for Systems Genetics and Department of Biochemistry and Molecular Pharmacology, New York University School of Medicine, New York, NY 10016, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Li K",
+              "lastName": "Li",
+              "firstName": "Kai",
+              "initials": "K",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Lester and Sue Smith Breast Center, Baylor College of Medicine, Houston, TX 77030, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Chen F",
+              "lastName": "Chen",
+              "firstName": "Feng",
+              "initials": "F",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Departments of Medicine and Cell Biology and Physiology, Washington University School of Medicine, St. Louis, MO 63110, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Edwards N",
+              "lastName": "Edwards",
+              "firstName": "Nathan",
+              "initials": "N",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Biochemistry and Cellular Biology, Georgetown University, Washington, DC 20007, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Pierorazio PM",
+              "lastName": "Pierorazio",
+              "firstName": "Phillip M",
+              "initials": "PM",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Brady Urological Institute and Department of Urology, Johns Hopkins University, Baltimore, MD 21231, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Chen XS",
+              "lastName": "Chen",
+              "firstName": "Xi Steven",
+              "initials": "XS",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Public Health Sciences, University of Miami Miller School of Medicine, Miami, FL 33136, USA; Sylvester Comprehensive Cancer Center, University of Miami Miller School of Medicine, Miami, FL 33136, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Pavlovich CP",
+              "lastName": "Pavlovich",
+              "firstName": "Christian P",
+              "initials": "CP",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Brady Urological Institute and Department of Urology, Johns Hopkins University, Baltimore, MD 21231, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Hakimi AA",
+              "lastName": "Hakimi",
+              "firstName": "A Ari",
+              "initials": "AA",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Surgery, Urology Service, Memorial Sloan Kettering Cancer Center, New York, NY 10065, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Brominski G",
+              "lastName": "Brominski",
+              "firstName": "Gabriel",
+              "initials": "G",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Urology, Pozna\u0144 University of Medical Sciences, Szwajcarska 3, Pozna\u0144 61-285, Poland."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Hsieh JJ",
+              "lastName": "Hsieh",
+              "firstName": "James J",
+              "initials": "JJ",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Medicine, Washington University School of Medicine, St. Louis, MO 63110, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Antczak A",
+              "lastName": "Antczak",
+              "firstName": "Andrzej",
+              "initials": "A",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Urology, Pozna\u0144 University of Medical Sciences, Szwajcarska 3, Pozna\u0144 61-285, Poland."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Omelchenko T",
+              "lastName": "Omelchenko",
+              "firstName": "Tatiana",
+              "initials": "T",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Sloan Kettering Institute, Memorial Sloan Kettering Cancer Center, New York, NY 10065, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Lubinski J",
+              "lastName": "Lubinski",
+              "firstName": "Jan",
+              "initials": "J",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Genetics and Pathology, Pomeranian Medical University, Szczecin 71-252, Poland."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Wiznerowicz M",
+              "lastName": "Wiznerowicz",
+              "firstName": "Maciej",
+              "initials": "M",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "International Institute for Molecular Oncology, Pozna\u0144 60-203, Poland; Pozna\u0144 University of Medical Sciences, Poznan 60-701, Poland."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Linehan WM",
+              "lastName": "Linehan",
+              "firstName": "W Marston",
+              "initials": "WM",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Urologic Oncology Branch, Center for Cancer Research, National Cancer Institute, National Institutes of Health, Bethesda, MD 20892, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Kinsinger CR",
+              "lastName": "Kinsinger",
+              "firstName": "Christopher R",
+              "initials": "CR",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Office of Cancer Clinical Proteomics Research, National Cancer Institute, Bethesda, MD 20892, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Thiagarajan M",
+              "lastName": "Thiagarajan",
+              "firstName": "Mathangi",
+              "initials": "M",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Frederick National Laboratory for Cancer Research, Frederick, MD 21702, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Boja ES",
+              "lastName": "Boja",
+              "firstName": "Emily S",
+              "initials": "ES",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Office of Cancer Clinical Proteomics Research, National Cancer Institute, Bethesda, MD 20892, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Mesri M",
+              "lastName": "Mesri",
+              "firstName": "Mehdi",
+              "initials": "M",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Office of Cancer Clinical Proteomics Research, National Cancer Institute, Bethesda, MD 20892, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Hiltke T",
+              "lastName": "Hiltke",
+              "firstName": "Tara",
+              "initials": "T",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Office of Cancer Clinical Proteomics Research, National Cancer Institute, Bethesda, MD 20892, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Robles AI",
+              "lastName": "Robles",
+              "firstName": "Ana I",
+              "initials": "AI",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5019-4374"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Office of Cancer Clinical Proteomics Research, National Cancer Institute, Bethesda, MD 20892, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Rodriguez H",
+              "lastName": "Rodriguez",
+              "firstName": "Henry",
+              "initials": "H",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Office of Cancer Clinical Proteomics Research, National Cancer Institute, Bethesda, MD 20892, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Qian J",
+              "lastName": "Qian",
+              "firstName": "Jiang",
+              "initials": "J",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Ophthalmology, Johns Hopkins University, Baltimore, MD 21231, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Feny\u00f6 D",
+              "lastName": "Feny\u00f6",
+              "firstName": "David",
+              "initials": "D",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Institute for Systems Genetics and Department of Biochemistry and Molecular Pharmacology, New York University School of Medicine, New York, NY 10016, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Zhang B",
+              "lastName": "Zhang",
+              "firstName": "Bing",
+              "initials": "B",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Lester and Sue Smith Breast Center, Baylor College of Medicine, Houston, TX 77030, USA; Department of Molecular and Human Genetics, Baylor College of Medicine, Houston, TX 77030, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Ding L",
+              "lastName": "Ding",
+              "firstName": "Li",
+              "initials": "L",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Washington University School of Medicine, St. Louis, MO 63110, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Schadt E",
+              "lastName": "Schadt",
+              "firstName": "Eric",
+              "initials": "E",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Genetics and Genomic Sciences and Icahn Institute for Data Science and Genomic Technology, Icahn School of Medicine at Mount Sinai, New York, NY 10029, USA; Sema4, Stamford, CT 06902, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Chinnaiyan AM",
+              "lastName": "Chinnaiyan",
+              "firstName": "Arul M",
+              "initials": "AM",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, University of Michigan, Ann Arbor, MI 48109, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Zhang Z",
+              "lastName": "Zhang",
+              "firstName": "Zhen",
+              "initials": "Z",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, Johns Hopkins University, Baltimore, MD 21231, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Omenn GS",
+              "lastName": "Omenn",
+              "firstName": "Gilbert S",
+              "initials": "GS",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Computational Medicine and Bioinformatics, University of Michigan, Ann Arbor, MI 48109, USA; Department of Internal Medicine, Human Genetics, and School of Public Health, University of Michigan, Ann Arbor, MI 48109, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Cieslik M",
+              "lastName": "Cieslik",
+              "firstName": "Marcin",
+              "initials": "M",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, University of Michigan, Ann Arbor, MI 48109, USA. Electronic address: mcieslik@med.mich.edu."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Chan DW",
+              "lastName": "Chan",
+              "firstName": "Daniel W",
+              "initials": "DW",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, Johns Hopkins University, Baltimore, MD 21231, USA. Electronic address: dchan@jhmi.edu."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Nesvizhskii AI",
+              "lastName": "Nesvizhskii",
+              "firstName": "Alexey I",
+              "initials": "AI",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, University of Michigan, Ann Arbor, MI 48109, USA. Electronic address: nesvi@med.umich.edu."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Wang P",
+              "lastName": "Wang",
+              "firstName": "Pei",
+              "initials": "P",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Genetics and Genomic Sciences and Icahn Institute for Data Science and Genomic Technology, Icahn School of Medicine at Mount Sinai, New York, NY 10029, USA. Electronic address: pei.wang@mssm.edu."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Zhang H",
+              "lastName": "Zhang",
+              "firstName": "Hui",
+              "initials": "H",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, Johns Hopkins University, Baltimore, MD 21231, USA. Electronic address: huizhang@jhu.edu."
+                  }
+                ]
+              }
+            },
+            {
+              "collectiveName": "Clinical Proteomic Tumor Analysis Consortium"
+            }
+          ]
+        },
+        "investigatorList": {
+          "investigator": [
+            {
+              "fullName": "Hashimi AS",
+              "lastName": "Hashimi",
+              "firstName": "Abdul Samad",
+              "initials": "AS"
+            },
+            {
+              "fullName": "Pico AR",
+              "lastName": "Pico",
+              "firstName": "Alexander R",
+              "initials": "AR"
+            },
+            {
+              "fullName": "Karpova A",
+              "lastName": "Karpova",
+              "firstName": "Alla",
+              "initials": "A",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-0467-0215"
+              }
+            },
+            {
+              "fullName": "Charamut A",
+              "lastName": "Charamut",
+              "firstName": "Alyssa",
+              "initials": "A"
+            },
+            {
+              "fullName": "Paulovich AG",
+              "lastName": "Paulovich",
+              "firstName": "Amanda G",
+              "initials": "AG"
+            },
+            {
+              "fullName": "Perou AM",
+              "lastName": "Perou",
+              "firstName": "Amy M",
+              "initials": "AM"
+            },
+            {
+              "fullName": "Malovannaya A",
+              "lastName": "Malovannaya",
+              "firstName": "Anna",
+              "initials": "A"
+            },
+            {
+              "fullName": "Marrero-Oliveras A",
+              "lastName": "Marrero-Oliveras",
+              "firstName": "Annette",
+              "initials": "A"
+            },
+            {
+              "fullName": "Agarwal A",
+              "lastName": "Agarwal",
+              "firstName": "Anupriya",
+              "initials": "A"
+            },
+            {
+              "fullName": "Hindenach B",
+              "lastName": "Hindenach",
+              "firstName": "Barbara",
+              "initials": "B"
+            },
+            {
+              "fullName": "Pruetz B",
+              "lastName": "Pruetz",
+              "firstName": "Barbara",
+              "initials": "B"
+            },
+            {
+              "fullName": "Kim BJ",
+              "lastName": "Kim",
+              "firstName": "Beom-Jun",
+              "initials": "BJ"
+            },
+            {
+              "fullName": "Druker BJ",
+              "lastName": "Druker",
+              "firstName": "Brian J",
+              "initials": "BJ"
+            },
+            {
+              "fullName": "Newton CJ",
+              "lastName": "Newton",
+              "firstName": "Chelsea J",
+              "initials": "CJ"
+            },
+            {
+              "fullName": "Birger C",
+              "lastName": "Birger",
+              "firstName": "Chet",
+              "initials": "C"
+            },
+            {
+              "fullName": "Jones CD",
+              "lastName": "Jones",
+              "firstName": "Corbin D",
+              "initials": "CD"
+            },
+            {
+              "fullName": "Tognon C",
+              "lastName": "Tognon",
+              "firstName": "Cristina",
+              "initials": "C"
+            },
+            {
+              "fullName": "Mani DR",
+              "lastName": "Mani",
+              "firstName": "D R",
+              "initials": "DR"
+            },
+            {
+              "fullName": "Valley DR",
+              "lastName": "Valley",
+              "firstName": "Dana R",
+              "initials": "DR"
+            },
+            {
+              "fullName": "Rohrer DC",
+              "lastName": "Rohrer",
+              "firstName": "Daniel C",
+              "initials": "DC",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-1784-9196"
+              }
+            },
+            {
+              "fullName": "Zhou DC",
+              "lastName": "Zhou",
+              "firstName": "Daniel C",
+              "initials": "DC"
+            },
+            {
+              "fullName": "Tansil D",
+              "lastName": "Tansil",
+              "firstName": "Darlene",
+              "initials": "D"
+            },
+            {
+              "fullName": "Chesla D",
+              "lastName": "Chesla",
+              "firstName": "David",
+              "initials": "D"
+            },
+            {
+              "fullName": "Heiman D",
+              "lastName": "Heiman",
+              "firstName": "David",
+              "initials": "D"
+            },
+            {
+              "fullName": "Wheeler D",
+              "lastName": "Wheeler",
+              "firstName": "David",
+              "initials": "D"
+            },
+            {
+              "fullName": "Tan D",
+              "lastName": "Tan",
+              "firstName": "Donghui",
+              "initials": "D"
+            },
+            {
+              "fullName": "Chan D",
+              "lastName": "Chan",
+              "firstName": "Doug",
+              "initials": "D"
+            },
+            {
+              "fullName": "Demir E",
+              "lastName": "Demir",
+              "firstName": "Emek",
+              "initials": "E",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-3663-7113"
+              }
+            },
+            {
+              "fullName": "Malc E",
+              "lastName": "Malc",
+              "firstName": "Ewa",
+              "initials": "E",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-4596-1142"
+              }
+            },
+            {
+              "fullName": "Modugno F",
+              "lastName": "Modugno",
+              "firstName": "Francesmary",
+              "initials": "F"
+            },
+            {
+              "fullName": "Getz G",
+              "lastName": "Getz",
+              "firstName": "Gaddy",
+              "initials": "G"
+            },
+            {
+              "fullName": "Hostetter G",
+              "lastName": "Hostetter",
+              "firstName": "Galen",
+              "initials": "G"
+            },
+            {
+              "fullName": "Wilson GD",
+              "lastName": "Wilson",
+              "firstName": "George D",
+              "initials": "GD"
+            },
+            {
+              "fullName": "Hart GW",
+              "lastName": "Hart",
+              "firstName": "Gerald W",
+              "initials": "GW"
+            },
+            {
+              "fullName": "Zhu H",
+              "lastName": "Zhu",
+              "firstName": "Heng",
+              "initials": "H"
+            },
+            {
+              "fullName": "Liu H",
+              "lastName": "Liu",
+              "firstName": "Hongwei",
+              "initials": "H"
+            },
+            {
+              "fullName": "Culpepper H",
+              "lastName": "Culpepper",
+              "firstName": "Houston",
+              "initials": "H"
+            },
+            {
+              "fullName": "Sun H",
+              "lastName": "Sun",
+              "firstName": "Hua",
+              "initials": "H",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-2169-0808"
+              }
+            },
+            {
+              "fullName": "Zhou H",
+              "lastName": "Zhou",
+              "firstName": "Hua",
+              "initials": "H"
+            },
+            {
+              "fullName": "Day J",
+              "lastName": "Day",
+              "firstName": "Jacob",
+              "initials": "J"
+            },
+            {
+              "fullName": "Suh J",
+              "lastName": "Suh",
+              "firstName": "James",
+              "initials": "J"
+            },
+            {
+              "fullName": "Huang J",
+              "lastName": "Huang",
+              "firstName": "Jasmine",
+              "initials": "J"
+            },
+            {
+              "fullName": "McDermott J",
+              "lastName": "McDermott",
+              "firstName": "Jason",
+              "initials": "J"
+            },
+            {
+              "fullName": "Whiteaker JR",
+              "lastName": "Whiteaker",
+              "firstName": "Jeffrey R",
+              "initials": "JR"
+            },
+            {
+              "fullName": "Tyner JW",
+              "lastName": "Tyner",
+              "firstName": "Jeffrey W",
+              "initials": "JW",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-2133-0960"
+              }
+            },
+            {
+              "fullName": "Eschbacher J",
+              "lastName": "Eschbacher",
+              "firstName": "Jennifer",
+              "initials": "J"
+            },
+            {
+              "fullName": "Chen J",
+              "lastName": "Chen",
+              "firstName": "Jin",
+              "initials": "J"
+            },
+            {
+              "fullName": "McGee J",
+              "lastName": "McGee",
+              "firstName": "John",
+              "initials": "J"
+            },
+            {
+              "fullName": "Zhu J",
+              "lastName": "Zhu",
+              "firstName": "Jun",
+              "initials": "J"
+            },
+            {
+              "fullName": "Ketchum KA",
+              "lastName": "Ketchum",
+              "firstName": "Karen A",
+              "initials": "KA"
+            },
+            {
+              "fullName": "Rodland KD",
+              "lastName": "Rodland",
+              "firstName": "Karin D",
+              "initials": "KD"
+            },
+            {
+              "fullName": "Clauser K",
+              "lastName": "Clauser",
+              "firstName": "Karl",
+              "initials": "K"
+            },
+            {
+              "fullName": "Robinson K",
+              "lastName": "Robinson",
+              "firstName": "Karna",
+              "initials": "K"
+            },
+            {
+              "fullName": "Krug K",
+              "lastName": "Krug",
+              "firstName": "Karsten",
+              "initials": "K"
+            },
+            {
+              "fullName": "Hoadley KA",
+              "lastName": "Hoadley",
+              "firstName": "Katherine A",
+              "initials": "KA"
+            },
+            {
+              "fullName": "Um KS",
+              "lastName": "Um",
+              "firstName": "Ki Sung",
+              "initials": "KS"
+            },
+            {
+              "fullName": "Elburn K",
+              "lastName": "Elburn",
+              "firstName": "Kim",
+              "initials": "K"
+            },
+            {
+              "fullName": "Holloway K",
+              "lastName": "Holloway",
+              "firstName": "Kimberly",
+              "initials": "K"
+            },
+            {
+              "fullName": "Wang LB",
+              "lastName": "Wang",
+              "firstName": "Liang-Bo",
+              "initials": "LB"
+            },
+            {
+              "fullName": "Blumenberg L",
+              "lastName": "Blumenberg",
+              "firstName": "Lili",
+              "initials": "L"
+            },
+            {
+              "fullName": "Hannick L",
+              "lastName": "Hannick",
+              "firstName": "Linda",
+              "initials": "L"
+            },
+            {
+              "fullName": "Qi L",
+              "lastName": "Qi",
+              "firstName": "Liqun",
+              "initials": "L"
+            },
+            {
+              "fullName": "Sokoll LJ",
+              "lastName": "Sokoll",
+              "firstName": "Lori J",
+              "initials": "LJ"
+            },
+            {
+              "fullName": "Cornwell M",
+              "lastName": "Cornwell",
+              "firstName": "MacIntosh",
+              "initials": "M"
+            },
+            {
+              "fullName": "Loriaux M",
+              "lastName": "Loriaux",
+              "firstName": "Marc",
+              "initials": "M"
+            },
+            {
+              "fullName": "Domagalski MJ",
+              "lastName": "Domagalski",
+              "firstName": "Marcin J",
+              "initials": "MJ"
+            },
+            {
+              "fullName": "Gritsenko MA",
+              "lastName": "Gritsenko",
+              "firstName": "Marina A",
+              "initials": "MA"
+            },
+            {
+              "fullName": "Anderson M",
+              "lastName": "Anderson",
+              "firstName": "Matthew",
+              "initials": "M"
+            },
+            {
+              "fullName": "Monroe ME",
+              "lastName": "Monroe",
+              "firstName": "Matthew E",
+              "initials": "ME"
+            },
+            {
+              "fullName": "Ellis MJ",
+              "lastName": "Ellis",
+              "firstName": "Matthew J",
+              "initials": "MJ"
+            },
+            {
+              "fullName": "Dyer M",
+              "lastName": "Dyer",
+              "firstName": "Maureen",
+              "initials": "M"
+            },
+            {
+              "fullName": "Anurag M",
+              "lastName": "Anurag",
+              "firstName": "Meenakshi",
+              "initials": "M"
+            },
+            {
+              "fullName": "Burke MC",
+              "lastName": "Burke",
+              "firstName": "Meghan C",
+              "initials": "MC"
+            },
+            {
+              "fullName": "Borucki M",
+              "lastName": "Borucki",
+              "firstName": "Melissa",
+              "initials": "M"
+            },
+            {
+              "fullName": "Gillette MA",
+              "lastName": "Gillette",
+              "firstName": "Michael A",
+              "initials": "MA"
+            },
+            {
+              "fullName": "Birrer MJ",
+              "lastName": "Birrer",
+              "firstName": "Michael J",
+              "initials": "MJ"
+            },
+            {
+              "fullName": "Lewis M",
+              "lastName": "Lewis",
+              "firstName": "Michael",
+              "initials": "M"
+            },
+            {
+              "fullName": "Ittmann MM",
+              "lastName": "Ittmann",
+              "firstName": "Michael M",
+              "initials": "MM"
+            },
+            {
+              "fullName": "Smith M",
+              "lastName": "Smith",
+              "firstName": "Michael",
+              "initials": "M"
+            },
+            {
+              "fullName": "Vernon M",
+              "lastName": "Vernon",
+              "firstName": "Michael",
+              "initials": "M"
+            },
+            {
+              "fullName": "Chaikin M",
+              "lastName": "Chaikin",
+              "firstName": "Michelle",
+              "initials": "M"
+            },
+            {
+              "fullName": "Chheda MG",
+              "lastName": "Chheda",
+              "firstName": "Milan G",
+              "initials": "MG"
+            },
+            {
+              "fullName": "Khan M",
+              "lastName": "Khan",
+              "firstName": "Munziba",
+              "initials": "M"
+            },
+            {
+              "fullName": "Roche N",
+              "lastName": "Roche",
+              "firstName": "Nancy",
+              "initials": "N"
+            },
+            {
+              "fullName": "Edwards NJ",
+              "lastName": "Edwards",
+              "firstName": "Nathan J",
+              "initials": "NJ"
+            },
+            {
+              "fullName": "Vatanian N",
+              "lastName": "Vatanian",
+              "firstName": "Negin",
+              "initials": "N"
+            },
+            {
+              "fullName": "Tignor N",
+              "lastName": "Tignor",
+              "firstName": "Nicole",
+              "initials": "N"
+            },
+            {
+              "fullName": "Beckmann N",
+              "lastName": "Beckmann",
+              "firstName": "Noam",
+              "initials": "N"
+            },
+            {
+              "fullName": "Grady P",
+              "lastName": "Grady",
+              "firstName": "Pamela",
+              "initials": "P"
+            },
+            {
+              "fullName": "Castro P",
+              "lastName": "Castro",
+              "firstName": "Patricia",
+              "initials": "P"
+            },
+            {
+              "fullName": "Piehowski P",
+              "lastName": "Piehowski",
+              "firstName": "Paul",
+              "initials": "P",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5108-2227"
+              }
+            },
+            {
+              "fullName": "McGarvey PB",
+              "lastName": "McGarvey",
+              "firstName": "Peter B",
+              "initials": "PB",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-8312-6017"
+              }
+            },
+            {
+              "fullName": "Mieczkowski P",
+              "lastName": "Mieczkowski",
+              "firstName": "Piotr",
+              "initials": "P"
+            },
+            {
+              "fullName": "Hariharan P",
+              "lastName": "Hariharan",
+              "firstName": "Pushpa",
+              "initials": "P"
+            },
+            {
+              "fullName": "Gao Q",
+              "lastName": "Gao",
+              "firstName": "Qingsong",
+              "initials": "Q",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9930-8499"
+              }
+            },
+            {
+              "fullName": "Dhir R",
+              "lastName": "Dhir",
+              "firstName": "Rajiv",
+              "initials": "R"
+            },
+            {
+              "fullName": "Kothadia RB",
+              "lastName": "Kothadia",
+              "firstName": "Ramani Bhupendra",
+              "initials": "RB"
+            },
+            {
+              "fullName": "Thangudu RR",
+              "lastName": "Thangudu",
+              "firstName": "Ratna R",
+              "initials": "RR"
+            },
+            {
+              "fullName": "Montgomery R",
+              "lastName": "Montgomery",
+              "firstName": "Rebecca",
+              "initials": "R"
+            },
+            {
+              "fullName": "Jayasinghe RG",
+              "lastName": "Jayasinghe",
+              "firstName": "Reyka G",
+              "initials": "RG"
+            },
+            {
+              "fullName": "Smith RD",
+              "lastName": "Smith",
+              "firstName": "Richard D",
+              "initials": "RD"
+            },
+            {
+              "fullName": "Edwards R",
+              "lastName": "Edwards",
+              "firstName": "Robert",
+              "initials": "R"
+            },
+            {
+              "fullName": "Zelt R",
+              "lastName": "Zelt",
+              "firstName": "Robert",
+              "initials": "R"
+            },
+            {
+              "fullName": "Bremner R",
+              "lastName": "Bremner",
+              "firstName": "Ross",
+              "initials": "R"
+            },
+            {
+              "fullName": "Liu R",
+              "lastName": "Liu",
+              "firstName": "Ruiyang",
+              "initials": "R"
+            },
+            {
+              "fullName": "Hong R",
+              "lastName": "Hong",
+              "firstName": "Runyu",
+              "initials": "R"
+            },
+            {
+              "fullName": "Mareedu S",
+              "lastName": "Mareedu",
+              "firstName": "Sailaja",
+              "initials": "S"
+            },
+            {
+              "fullName": "Payne SH",
+              "lastName": "Payne",
+              "firstName": "Samuel H",
+              "initials": "SH"
+            },
+            {
+              "fullName": "Cottingham S",
+              "lastName": "Cottingham",
+              "firstName": "Sandra",
+              "initials": "S"
+            },
+            {
+              "fullName": "Markey SP",
+              "lastName": "Markey",
+              "firstName": "Sanford P",
+              "initials": "SP"
+            },
+            {
+              "fullName": "Jewell SD",
+              "lastName": "Jewell",
+              "firstName": "Scott D",
+              "initials": "SD"
+            },
+            {
+              "fullName": "Patel S",
+              "lastName": "Patel",
+              "firstName": "Shalin",
+              "initials": "S"
+            },
+            {
+              "fullName": "Satpathy S",
+              "lastName": "Satpathy",
+              "firstName": "Shankha",
+              "initials": "S"
+            },
+            {
+              "fullName": "Richey S",
+              "lastName": "Richey",
+              "firstName": "Shannon",
+              "initials": "S"
+            },
+            {
+              "fullName": "Davies SR",
+              "lastName": "Davies",
+              "firstName": "Sherri R",
+              "initials": "SR"
+            },
+            {
+              "fullName": "Cai S",
+              "lastName": "Cai",
+              "firstName": "Shuang",
+              "initials": "S"
+            },
+            {
+              "fullName": "Boca SM",
+              "lastName": "Boca",
+              "firstName": "Simina M",
+              "initials": "SM"
+            },
+            {
+              "fullName": "Patil S",
+              "lastName": "Patil",
+              "firstName": "Snehal",
+              "initials": "S"
+            },
+            {
+              "fullName": "Sengupta S",
+              "lastName": "Sengupta",
+              "firstName": "Sohini",
+              "initials": "S"
+            },
+            {
+              "fullName": "Carter S",
+              "lastName": "Carter",
+              "firstName": "Sonya",
+              "initials": "S"
+            },
+            {
+              "fullName": "Gabriel S",
+              "lastName": "Gabriel",
+              "firstName": "Stacey",
+              "initials": "S"
+            },
+            {
+              "fullName": "Thomas SN",
+              "lastName": "Thomas",
+              "firstName": "Stefani N",
+              "initials": "SN"
+            },
+            {
+              "fullName": "De Young S",
+              "lastName": "De Young",
+              "firstName": "Stephanie",
+              "initials": "S"
+            },
+            {
+              "fullName": "Stein SE",
+              "lastName": "Stein",
+              "firstName": "Stephen E",
+              "initials": "SE"
+            },
+            {
+              "fullName": "Carr SA",
+              "lastName": "Carr",
+              "firstName": "Steven A",
+              "initials": "SA"
+            },
+            {
+              "fullName": "Foltz SM",
+              "lastName": "Foltz",
+              "firstName": "Steven M",
+              "initials": "SM"
+            },
+            {
+              "fullName": "Hilsenbeck S",
+              "lastName": "Hilsenbeck",
+              "firstName": "Sue",
+              "initials": "S"
+            },
+            {
+              "fullName": "Krubit T",
+              "lastName": "Krubit",
+              "firstName": "Tanya",
+              "initials": "T"
+            },
+            {
+              "fullName": "Liu T",
+              "lastName": "Liu",
+              "firstName": "Tao",
+              "initials": "T"
+            },
+            {
+              "fullName": "Skelly T",
+              "lastName": "Skelly",
+              "firstName": "Tara",
+              "initials": "T"
+            },
+            {
+              "fullName": "Westbrook T",
+              "lastName": "Westbrook",
+              "firstName": "Thomas",
+              "initials": "T"
+            },
+            {
+              "fullName": "Borate U",
+              "lastName": "Borate",
+              "firstName": "Uma",
+              "initials": "U"
+            },
+            {
+              "fullName": "Velvulou U",
+              "lastName": "Velvulou",
+              "firstName": "Uma",
+              "initials": "U"
+            },
+            {
+              "fullName": "Petyuk VA",
+              "lastName": "Petyuk",
+              "firstName": "Vladislav A",
+              "initials": "VA"
+            },
+            {
+              "fullName": "Bocik WE",
+              "lastName": "Bocik",
+              "firstName": "William E",
+              "initials": "WE"
+            },
+            {
+              "fullName": "Chen X",
+              "lastName": "Chen",
+              "firstName": "Xi",
+              "initials": "X"
+            },
+            {
+              "fullName": "Shi Y",
+              "lastName": "Shi",
+              "firstName": "Yan",
+              "initials": "Y"
+            },
+            {
+              "fullName": "Geffen Y",
+              "lastName": "Geffen",
+              "firstName": "Yifat",
+              "initials": "Y"
+            },
+            {
+              "fullName": "Lu Y",
+              "lastName": "Lu",
+              "firstName": "Yihao",
+              "initials": "Y"
+            },
+            {
+              "fullName": "Wang Y",
+              "lastName": "Wang",
+              "firstName": "Ying",
+              "initials": "Y"
+            },
+            {
+              "fullName": "Maruvka Y",
+              "lastName": "Maruvka",
+              "firstName": "Yosef",
+              "initials": "Y"
+            },
+            {
+              "fullName": "Li Z",
+              "lastName": "Li",
+              "firstName": "Zhi",
+              "initials": "Z"
+            },
+            {
+              "fullName": "Shi Z",
+              "lastName": "Shi",
+              "firstName": "Zhiao",
+              "initials": "Z"
+            },
+            {
+              "fullName": "Tu Z",
+              "lastName": "Tu",
+              "firstName": "Zhidong",
+              "initials": "Z"
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5019-4374"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5108-2227"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5616-2293"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6014-8160"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6977-9348"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-7727-901X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-8429-7822"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-9529-6550"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-9763-3899"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-0152-0863"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-0810-2437"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-1784-9196"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-2133-0960"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-3663-7113"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-4596-1142"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-5468-1273"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-6890-6453"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-7364-2202"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-7438-7282"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-8228-5374"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-8312-6017"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9930-8499"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-0467-0215"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-1074-281X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-1909-6244"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2169-0808"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2261-3150"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2636-5983"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2911-3722"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": [
+            "altmetrics",
+            "supporting_data"
+          ]
+        },
+        "journalInfo": {
+          "issue": "4",
+          "volume": "179",
+          "journalIssueId": 2876080,
+          "dateOfPublication": "2019 Oct",
+          "monthOfPublication": 10,
+          "yearOfPublication": 2019,
+          "journal": {
+            "medlineAbbreviation": "Cell",
+            "title": "Cell",
+            "essn": "1097-4172",
+            "issn": "0092-8674",
+            "nlmid": "0413066",
+            "isoabbreviation": "Cell"
+          },
+          "printPublicationDate": "2019-10-01"
+        },
+        "pubYear": "2019",
+        "pageInfo": "964-983.e31",
+        "abstractText": "To elucidate the deregulated functional modules that drive clear cell renal cell carcinoma (ccRCC), we performed comprehensive genomic, epigenomic, transcriptomic, proteomic, and phosphoproteomic characterization of treatment-naive ccRCC and paired normal adjacent tissue samples. Genomic analyses identified a distinct molecular subgroup associated with genomic instability. Integration of proteogenomic measurements uniquely identified protein dysregulation of cellular mechanisms impacted by genomic alterations, including oxidative phosphorylation-related metabolism, protein translation processes, and phospho-signaling modules. To assess the degree of immune infiltration in individual tumors,\u00a0we identified microenvironment cell signatures that\u00a0delineated four immune-based ccRCC subtypes characterized by distinct cellular pathways. This study reports a large-scale proteogenomic analysis of ccRCC to discern the functional impact of genomic alterations and provides evidence for rational treatment selection stemming from ccRCC pathobiology.",
+        "affiliation": "Department of Pathology, Johns Hopkins University, Baltimore, MD 21231, USA.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print",
+        "pubTypeList": {
+          "pubType": [
+            "research-article",
+            "Journal Article",
+            "Research Support, N.I.H., Extramural"
+          ]
+        },
+        "grantsList": {
+          "grant": [
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA210972",
+              "orderIn": 0
+            },
+            {
+              "agency": "Clinical Proteomic Tumor Analysis Consortium",
+              "grantId": "U24CA210954",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA210985",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIH",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA210955",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA210993",
+              "orderIn": 0
+            },
+            {
+              "agency": "National Cancer Institute\u2019s",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "P30 CA008748",
+              "orderIn": 0
+            },
+            {
+              "agency": "Clinical Proteomic Tumor Analysis Consortium",
+              "grantId": "U24CA210985",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "T32 CA140044",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA210954",
+              "orderIn": 0
+            },
+            {
+              "agency": "Clinical Proteomic Tumor Analysis Consortium",
+              "grantId": "U24CA210993",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIGMS NIH HHS",
+              "acronym": "GM",
+              "grantId": "R01 GM108711",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA210967",
+              "orderIn": 0
+            },
+            {
+              "agency": "Clinical Proteomic Tumor Analysis Consortium",
+              "grantId": "U24CA210967",
+              "orderIn": 0
+            },
+            {
+              "agency": "Clinical Proteomic Tumor Analysis Consortium",
+              "grantId": "U24CA210972",
+              "orderIn": 0
+            }
+          ]
+        },
+        "meshHeadingList": {
+          "meshHeading": [
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Humans"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Carcinoma, Renal Cell",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "IM",
+                    "qualifierName": "immunology"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "PA",
+                    "qualifierName": "pathology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Neoplasm Proteins",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "IM",
+                    "qualifierName": "immunology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Disease-Free Survival"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Signal Transduction",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Gene Expression Regulation, Neoplastic",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Oxidative Phosphorylation"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Phosphorylation",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Genome, Human",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Adult"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Aged"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Aged, 80 and over"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Middle Aged"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Female"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Male"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Tumor Microenvironment",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "IM",
+                    "qualifierName": "immunology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Transcriptome",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "IM",
+                    "qualifierName": "immunology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Exome",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Biomarkers, Tumor",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "IM",
+                    "qualifierName": "immunology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Proteogenomics"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Exome Sequencing"
+            }
+          ]
+        },
+        "keywordList": {
+          "keyword": [
+            "Proteomics",
+            "drug targets",
+            "Renal carcinoma",
+            "Tumor Microenvironment",
+            "Phosphoproteomics",
+            "Ccrcc",
+            "Proteogenomics",
+            "Chromosomal Translocation",
+            "Immune Infiltration",
+            "Cptac"
+          ]
+        },
+        "chemicalList": {
+          "chemical": [
+            {
+              "name": "Neoplasm Proteins",
+              "registryNumber": "0"
+            },
+            {
+              "name": "Biomarkers, Tumor",
+              "registryNumber": "0"
+            }
+          ]
+        },
+        "subsetList": {
+          "subset": [
+            {
+              "code": "IM",
+              "name": "Index Medicus"
+            }
+          ]
+        },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1016/j.cell.2019.10.007"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "html",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC7331093"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "pdf",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC7331093?pdf=render"
+            }
+          ]
+        },
+        "commentCorrectionList": {
+          "commentCorrection": [
+            {
+              "source": "MED",
+              "id": "31780818",
+              "reference": "Nat Rev Nephrol. 2020 Mar;16(3):133-134. doi: 10.1038/s41581-019-0233-5",
+              "type": "Comment in",
+              "orderIn": 1
+            },
+            {
+              "source": "MED",
+              "id": "31923397",
+              "reference": "Cell. 2020 Jan 9;180(1):207. doi: 10.1016/j.cell.2019.12.026",
+              "type": "Erratum in",
+              "orderIn": 2
+            }
+          ]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 625,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "Y",
+        "hasLabsLinks": "Y",
+        "hasData": "Y",
+        "license": "cc by",
+        "authMan": "Y",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "Y",
+        "manuscriptId": "NIHMS1597713",
+        "hasTMAccessionNumbers": "Y",
+        "tmAccessionTypeList": {
+          "accessionType": [
+            "doi"
+          ]
+        },
+        "dateOfCompletion": "2020-05-27",
+        "dateOfCreation": "2019-11-02",
+        "dateOfRevision": "2024-09-22",
+        "firstPublicationDate": "2019-10-01",
+        "firstIndexDate": "2019-11-02",
+        "fullTextReceivedDate": "2025-02-05",
+        "embargoDate": "2020-10-31",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}

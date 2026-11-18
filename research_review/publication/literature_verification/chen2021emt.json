@@ -1,0 +1,260 @@
+{
+  "version": "6.9",
+  "hitCount": 1,
+  "request": {
+    "queryString": "DOI:\"10.3389/fonc.2021.782515\"",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 25,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "35141144",
+        "source": "MED",
+        "pmid": "35141144",
+        "pmcid": "PMC8819137",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC8819137"
+          ]
+        },
+        "doi": "10.3389/fonc.2021.782515",
+        "title": "Deep Learning-Based Classification of Epithelial-Mesenchymal Transition for Predicting Response to Therapy in Clear Cell Renal Cell Carcinoma.",
+        "authorString": "Chen Q, Kuai Y, Wang S, Zhu X, Wang H, Liu W, Cheng L, Yang D.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Chen Q",
+              "lastName": "Chen",
+              "firstName": "Qiwei",
+              "initials": "Q",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-5548-2428"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Urology, First Affiliated Hospital of Dalian Medical University, Dalian, China."
+                  },
+                  {
+                    "affiliation": "School of Information Science and Technology of Dalian Maritime University, Dalian, China."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Kuai Y",
+              "lastName": "Kuai",
+              "firstName": "Yue",
+              "initials": "Y",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "School of Information and Communication Engineering, Dalian University of Technology, Dalian, China."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Wang S",
+              "lastName": "Wang",
+              "firstName": "Shujing",
+              "initials": "S",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Biochemistry and Molecular Biology, Dalian Medical University, Dalian, China."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Zhu X",
+              "lastName": "Zhu",
+              "firstName": "Xinqing",
+              "initials": "X",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Urology, First Affiliated Hospital of Dalian Medical University, Dalian, China."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Wang H",
+              "lastName": "Wang",
+              "firstName": "Hongyu",
+              "initials": "H",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "School of Information and Communication Engineering, Dalian University of Technology, Dalian, China."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Liu W",
+              "lastName": "Liu",
+              "firstName": "Wenlong",
+              "initials": "W",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "School of Information and Communication Engineering, Dalian University of Technology, Dalian, China."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Cheng L",
+              "lastName": "Cheng",
+              "firstName": "Liang",
+              "initials": "L",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-6049-5293"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology and Laboratory Medicine, Indiana University School of Medicine, Indianapolis, IN, United States."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Yang D",
+              "lastName": "Yang",
+              "firstName": "Deyong",
+              "initials": "D",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Urology, First Affiliated Hospital of Dalian Medical University, Dalian, China."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6049-5293"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-5548-2428"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": [
+            "altmetrics",
+            "supporting_data"
+          ]
+        },
+        "journalInfo": {
+          "volume": "11",
+          "journalIssueId": 3115901,
+          "dateOfPublication": "2021 ",
+          "monthOfPublication": 0,
+          "yearOfPublication": 2021,
+          "journal": {
+            "medlineAbbreviation": "Front Oncol",
+            "title": "Frontiers in oncology",
+            "essn": "2234-943X",
+            "issn": "2234-943X",
+            "isoabbreviation": "Front Oncol",
+            "nlmid": "101568867"
+          },
+          "printPublicationDate": "2021-01-01"
+        },
+        "pubYear": "2021",
+        "pageInfo": "782515",
+        "abstractText": "Epithelial-mesenchymal transition (EMT) profoundly impacts prognosis and immunotherapy of clear cell renal cell carcinoma (ccRCC). However, not every patient is tested for EMT status because this requires additional genetic studies. In this study, we developed an EMT gene signature to classify the H&E-stained slides from The Cancer Genome Atlas (TCGA) into epithelial and mesenchymal subtypes, then we trained a deep convolutional neural network to classify ccRCC which according to our EMT subtypes accurately and automatically and to further predict genomic data and prognosis. The clinical significance and multiomics analysis of the EMT signature was investigated. Patient cohorts from TCGA (n = 252) and whole slide images were used for training, testing, and validation using an algorithm to predict the EMT subtype. Our approach can robustly distinguish features predictive of the EMT subtype in H&E slides. Visualization techniques also detected EMT-associated histopathological features. Moreover, EMT subtypes were characterized by distinctive genomes, metabolic states, and immune components. Deep learning convolutional neural networks could be an extremely useful tool for predicting the EMT molecular classification of ccRCC tissue. The underlying multiomics information can be crucial in applying the appropriate and tailored targeted therapy to the patient.",
+        "affiliation": "Department of Urology, First Affiliated Hospital of Dalian Medical University, Dalian, China.",
+        "publicationStatus": "epublish",
+        "language": "eng",
+        "pubModel": "Electronic-eCollection",
+        "pubTypeList": {
+          "pubType": [
+            "research-article",
+            "Journal Article"
+          ]
+        },
+        "keywordList": {
+          "keyword": [
+            "Histopathology",
+            "Epithelial-mesenchymal Transition",
+            "Clear Cell Renal Cell Carcinoma",
+            "Immune Checkpoint Inhibitor",
+            "Deep Learning"
+          ]
+        },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.3389/fonc.2021.782515"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "html",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC8819137"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "pdf",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC8819137?pdf=render"
+            }
+          ]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 6,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "Y",
+        "hasLabsLinks": "Y",
+        "hasData": "Y",
+        "license": "cc by",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "Y",
+        "tmAccessionTypeList": {
+          "accessionType": [
+            "geo",
+            "doi"
+          ]
+        },
+        "dateOfCreation": "2022-02-10",
+        "dateOfRevision": "2023-11-05",
+        "electronicPublicationDate": "2022-01-24",
+        "firstPublicationDate": "2022-01-24",
+        "firstIndexDate": "2022-02-11",
+        "fullTextReceivedDate": "2025-02-04",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}

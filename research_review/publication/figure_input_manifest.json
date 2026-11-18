@@ -1,0 +1,87 @@
+[
+  {
+    "path": "results/hne_pt_morphology/runs/xps_2026-11-04_v1/h1_baselines.csv",
+    "bytes": 1998,
+    "sha256": "b1424d147f518f1d474c1ff6de35e1a96c85adad73e5cea09f77854140e2bc21"
+  },
+  {
+    "path": "results/hne_pt_morphology/runs/xps_2026-11-04_v1/h1_recovery.csv",
+    "bytes": 157,
+    "sha256": "fd85f9c5b9818099acc15a4bbd8cd8babf2b558cca700d12d9cda5e33812907b"
+  },
+  {
+    "path": "results/hne_pt_morphology/runs/xps_2026-11-04_v1/mil_ridge_comparison.json",
+    "bytes": 199,
+    "sha256": "8feba637c921c62339606c5357b97a255eee0ebfca217291f03e8c4abbf77b65"
+  },
+  {
+    "path": "results/hne_pt_morphology/runs/xps_2026-11-04_v1/oof_abmil.csv",
+    "bytes": 61971,
+    "sha256": "0e16abae653676bd72f34507284b693057e576015c9ca8ab9e8d86b7f85fcbe4"
+  },
+  {
+    "path": "results/remediation_2026-11-05/d02_verdict/pt_gene_evidence_table.csv",
+    "bytes": 3042,
+    "sha256": "f644d08e4c360f0dde7430e2fb514a9cfb6ed62e8c8e35e52504b2222686c75b"
+  },
+  {
+    "path": "results/remediation_2026-11-05/d02a_nephron_index/d02a_conditional_results.csv",
+    "bytes": 25295,
+    "sha256": "14b980091b76496831dd8274d4023b437718b54804d3d14b333f1b4832a9b38c"
+  },
+  {
+    "path": "results/remediation_2026-11-05/d02a_nephron_index/insilico_mixtures.csv",
+    "bytes": 3333,
+    "sha256": "2438cec23d52b9d2a1b791b4a768db77d576ac8d1b35e0c2f44a38a1165d6428"
+  },
+  {
+    "path": "results/remediation_2026-11-05/d02a_nephron_index/tumor_table_CPTAC.csv",
+    "bytes": 62167,
+    "sha256": "c490a7e8373c7353a789a12a926ce39834a3138004bcfbc2076ce6596922cc47"
+  },
+  {
+    "path": "results/remediation_2026-11-05/d02a_nephron_index/tumor_table_TCGA.csv",
+    "bytes": 267144,
+    "sha256": "86814429672c3444595b6bb6ea351f0ff1c5ecddcc97e23a98bffc09341157d6"
+  },
+  {
+    "path": "results/remediation_2026-11-05/d04_h2_nested/delta_c_contrasts.csv",
+    "bytes": 2645,
+    "sha256": "595c2325bf21b4f3e8541677cb23dc561871aa15abb73b0c0174f804917da773"
+  },
+  {
+    "path": "results/remediation_2026-11-05/d04_h2_nested/nested_cox_models.csv",
+    "bytes": 3316,
+    "sha256": "fac80a2abdb0d462c0667c79f910f945b0bbdfa8254c18d978f5209c6f743450"
+  },
+  {
+    "path": "results/remediation_2026-11-05/d07_cptac/cptac_survival_estimates.csv",
+    "bytes": 5762,
+    "sha256": "69c80b3550d03c95f147d5a5fd6ee74bc480fe23f2a9d3d0dd9ee9bb1837e21c"
+  },
+  {
+    "path": "results/remediation_2026-11-05/d09_d11_mil_refits/leave_one_site_out_mil.csv",
+    "bytes": 518,
+    "sha256": "6af36ce251800d57d8f22874752ec60212b9a695bea0853b96c1b1f7fa4b7865"
+  },
+  {
+    "path": "results/remediation_2026-11-05/d09_d11_ridge/leave_one_site_out.csv",
+    "bytes": 614,
+    "sha256": "b7a7103e92566efe626c3aa31b6b5f5ff96a625a0ab7b053d877c65b0bff61a0"
+  },
+  {
+    "path": "results/remediation_2026-11-05/d09_d11_ridge/null_all.npz",
+    "bytes": 228635,
+    "sha256": "2ca5b0ac153c75d9a0740204a7b74c58d00f8a341526b0ee9c789e375fd30da7"
+  },
+  {
+    "path": "results/remediation_2026-11-05/d09_d11_ridge/null_within_site.npz",
+    "bytes": 226050,
+    "sha256": "8d2416b3bf178e8961d26de91153567f40fea7b880fe435a80662f219967064c"
+  },
+  {
+    "path": "results/remediation_2026-11-05/d14_pt_definitions/pt_definitions.csv",
+    "bytes": 2277,
+    "sha256": "bedc6e230e3f024b750b165a14f4522fbb37acd83428a466a7d63485e729ff89"
+  }
+]

@@ -1,0 +1,602 @@
+% Prioritized research roadmap (master prompt Section X, item 5). Internal document, audience Ibrahim; repository paths allowed.
+\documentclass[11pt]{article}
+\usepackage{publication/journalstyle}
+\addbibresource{publication/references_revised.bib}
+\addbibresource{publication/references_extra_research_roadmap.bib}
+\title{Prioritized research roadmap for proximal-tubule-associated expression and histological prediction in clear-cell renal cell carcinoma}
+\author{Ibrahim Shahid\thanks{Drafted by an AI agent for Ibrahim Shahid, the project owner; see the disclosures in Methods.}}
+\date{}
+\hypersetup{pdftitle={Prioritized research roadmap for proximal-tubule-associated expression in ccRCC},pdfauthor={Ibrahim Shahid}}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\subsubsection}{0pt}{0.9em}{0.25em}
+\renewcommand{\UrlFont}{\ttfamily\small}
+\makeatletter
+\def\UrlBreaks{\do\/\do\_\do-\do.}
+\makeatother
+\newcommand{\code}[1]{\path{#1}}
+\newcommand{\capcode}[1]{\texttt{\detokenize{#1}}}
+\setlength{\LTpre}{0.3em}
+\setlength{\LTpost}{0.6em}
+% One specification block. Columns sum to the text width.
+\newenvironment{spec}{\begingroup\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.08}%
+\begin{longtable}{@{}L{2.35cm} L{13.85cm}@{}}\toprule}{\bottomrule\end{longtable}\addtocounter{table}{-1}\endgroup}
+\usepackage{needspace}
+\newcommand{\spechead}[1]{\Needspace{9\baselineskip}\subsubsection*{#1}}
+\newcommand{\row}[2]{\textbf{#1} & #2 \\ \addlinespace[1.5pt]}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\begin{abstract}
+\noindent\textbf{Background:} The revised manuscript describes proximal-tubule (PT)-associated expression in clear-cell renal cell carcinoma (ccRCC) as a bulk transcriptional axis with an image-predictable component. Its image results are internal to TCGA and use an encoder whose pretraining probably included the evaluation slides. Thirty-eight tumor-labelled samples have had no pathology review for this study, the embedded weights are unverified, slide composition is unmeasured at scale, and nothing measures tissue oxygen.
+
+\noindent\textbf{Methods:} Every open item from the final adjudication, the hypoxia stage's list of what was not tested, Table 4 of report 10 and modules M1 to M6 of report 12 was assigned to one specified analysis or cut. An item was cut when no outcome could change a claim in the paper. Items were ranked by judged scientific information gain. Availability of external cohorts and encoders was checked through metadata services and article text. No data were downloaded and no score was computed.
+
+\noindent\textbf{Results:} Three items are done (I7, I8, I9; report 14). FAO stayed above the expression-matched random range in both cohorts, the TCGA estimate was robust on the published ccRCC list, the CPTAC interval excluded 1 on source-labeled tumors, post hoc, and removing PT-dominant genes did not weaken the comparator outside TCGA. Twenty-two items remain: 8 immediate, 8 near-term and 6 long-term. The top scientific priority is an external slide and RNA evaluation outside encoder pretraining, which has two routes. The first is public data with a gated encoder: the UNI card and paper state that TCGA and CPTAC were excluded, and CPTAC-CCRCC slides (222 pathology subjects, 190 GB) and RNA (223 patients at GDC) are public, but UNI denies personal email accounts. The second is UTSeq (196 samples) or IMmotion150 slides (226 slides), which need data agreements. Checks also found that GDC holds exactly 519 diagnostic and 1,654 frozen TCGA-KIRC slides, the same counts as the Phikon-v2 corpus rows; that CPTAC-3 has 113 further patients with open RNA and 11 reported deaths; that public UT Southwestern tissue microarrays (118 and 365 patients) carry grade and a survival file but no RNA; and that JAVELIN Renal 101 and CheckMate data statements place normalized RNA in supplements, so those cohorts may not need an application. Prospective tissue oxygen remains the only way to test oxygen.
+
+\noindent\textbf{Conclusions:} Two items need only a dated specification and existing tables: the admixture rule elements on the published TCGA list, and the filtered comparator on source-labeled CPTAC tumors. Four more, each awaiting named user decisions or a reviewer, can change printed claims at low cost: pathology review, encoder verification, a TPM composition retest and slide composition. The user must also name the primary CPTAC population. Committing and releasing the code is required before submission, whatever those items return.
+\end{abstract}
+\noindent\textbf{Keywords:} clear-cell renal cell carcinoma; proximal tubule; research plan; external evaluation; foundation model pretraining; tissue hypoxia
+\clearpage
+
+\section{Introduction}
+Clear-cell renal cell carcinoma carries HIF activity from VHL loss in most tumors, and its renal tubular identity varies between tumors and tracks survival \autocite{tcga2013ccrcc,buttner2015,khalil2026tms}. Whole-slide models can predict transcriptomic scores in this disease \autocite{hassanpour2022asco,jasti2025angio}, and frozen pathology encoders are now the usual feature extractors for such models \autocite{chen2024uni,filiot2024phikonv2,neidlinger2026}. The revised manuscript of this project reports a data-informed 10-gene PT score associated with overall survival in TCGA (HR, 0.637; 95\% CI, 0.551--0.736; 483 patients, 164 deaths), directionally consistent but imprecise estimates in E-MTAB-1980 (HR, 0.670; 95\% CI, 0.436--1.029; 99 patients, 23 deaths) and CPTAC (HR, 0.732; 95\% CI, 0.496--1.080; 104 patients, 21 deaths), and site-held-out image recovery within TCGA ($\rho=0.479$ for MIL and 0.457 for mean-pooled ridge).
+
+Those results leave specific claims open. The PanglaoDB distal-tubule comparator is at least as strong in E-MTAB-1980 (0.561) and on all CPTAC patients (0.608), though not on source-labeled CPTAC tumors (0.617), and filtering it to 64 genes did not change a joint label, so specificity to PT genes is not established outside TCGA. Thirty TCGA and 8 CPTAC tumor-labelled samples have low CA9 and NDUFA4L2 expression and had no pathology review for this study; 6 of the 8 CPTAC tumors already carry the source study's non-ccRCC annotation \autocite{clark2019}. Random genes share a global factor in TCGA (mean pairwise $r$ 0.281), partly from TPM composition. The pre-specified admixture rule returned mixture, and PT-only benign contributions remain unresolved. Whether the embedded weights match a named revision is unverified, and overlap between the evaluation slides and encoder pretraining is probable and unverifiable by identifier. The hypoxia rule fixed tissue oxygen as not currently testable in advance.
+
+To address these gaps, this roadmap specifies the analyses that could change a claim in the paper, in the order of what they could change, and states for each what result would support or weaken it. It also states what could not be verified about each external resource, because this check found access in earlier reports to be stated too narrowly in several places, and one accession to be wrong.
+
+\section{Methods}
+\subsection{Sources and inclusion rule}
+The candidate list was the union of modules M1 to M6 of report 12, the blocked items in Table 4 of report 10, \code{open_items} in \code{research_review/phase2b_returns/stage4_adjudication.json} and \code{not_tested} in \code{research_review/phase2b_returns/stage3_hypoxia.json}. Claims at stake were read from \code{manuscript_impacts} in the same adjudication and from the baseline manuscript. Where sources conflicted, stage 4 values and output files were used. Each candidate either became one specification in the Results or was cut with a stated reason. An item was cut if no possible outcome could change a claim in the paper. A few items not on the candidate list were added because the availability checks showed a route that earlier reports had not considered (N2, N3, N4); these are marked as additions in the disposition table. Three more (I7, I8, I9) were added after independent review of the write-ups.
+
+\subsection{Ranking}
+Rank is a judgment and not a computed score. Three questions were asked of each item: which printed claims could change and how central they are; whether both outcomes are plausible, so that the result is informative; and whether other items cannot be read without it. Burden was not part of rank. It is reported separately, so a costly item such as prospective oxygen can rank above a cheap one. Commit and release (I5) is required regardless of rank and is not ranked.
+
+\subsection{Thresholds and carried-forward rules}
+Numerical thresholds below are proposals unless attributed to an existing specification, and each must be fixed in a dated specification before its governing result is read. The rules of report 12 carry forward. Scores are parsed from retrieved sources. Genes shared with PT, FAO or the outcome are removed. A result counts only if it exceeds random gene scores matched on size, expression and correlation with PT (R-P), and it is read against all 50 Hallmark sets, since random sets are a weak null for a coherent curated set \autocite{venet2011random,liberzon2015hallmark}. R-E sets match on size and expression only. T1 is the partial Spearman of a score with its image prediction given RNA PT, and T2 adds out-of-fold ridge image PT. Flagged tumors are analyzed both ways until I1 settles them. Site summaries use REML with Hartung-Knapp intervals floored at 1, Q-based I squared and prediction intervals \autocite{rover2015hksj,higgins2009reevaluation}. Sample sizes were not recalculated: they are read from \code{results/remediation_2026-11-05/hypoxia/power_plan.csv} and \code{power_curve.csv}, which use a Fisher z approximation with two-sided alpha 0.05 and 8 covariates, giving 202 units for partial $r$ 0.20, 93 for 0.30 and 55 for 0.40 at power 0.80, and 43 events for HR 0.65, 70 for HR 1.40 and 158 for HR 1.25 per SD. The effects are assumptions.
+
+\subsection{Availability checks}
+Checks were run overnight between 5 and 6 November 2026 by the machine clock, and each value is listed with its source in \code{research_review/figures/research_roadmap/availability_checks.csv}. They read metadata only: the GDC files and cases endpoints, the TCIA collection page, the cBioPortal study, attribute and profile endpoints, GEO through E-utilities esummary, the EGA metadata service, the Figshare and GitHub listing APIs, the Hugging Face model API and model card pages, HTTP headers of the Xena table, ClinicalTrials.gov and PubMed. Full article text came from PubMed Central, Europe PMC and NCBI efetch, and the Phikon-v2 preprint was read as a PDF in the scratchpad. The GEO web page returned a verification page, nature.com could not be fetched, and Europe PMC returned HTTP 500 for several articles, so the alternatives above were used. No data file was downloaded, no gene score was computed in any new cohort, and \code{/Volumes/DATA} was not read. One disclosure applies to N2: marginal vital-status counts of CPTAC-3 were read at GDC while writing this plan. They were never linked to any score, but they are outcome information seen before that specification exists.
+
+\subsection{Disclosures}
+\emph{Model assignment.} \code{opus_f} ran in staged sessions and not as one continuous session. \code{sonnet_a} and \code{sonnet_b} roles were re-run to typeset. The coordinator session filled \code{opus_w} at the deadline, and Phase 3 writers are fresh Opus agents under that role; this document was written by one of them. \emph{Probe.} The coordinator ran a read-only GDC probe before specifications, which makes those relationships exploratory. \emph{Other tool.} Codex edited the tree. Its 18-page revision is now the baseline, at the user's request, and baseline Figures 1 to 4 are its work. \emph{External drive.} At about 21:29, stage 2 read \code{/Volumes/DATA} and the drive left the system. An earlier status file, \code{results/hne_pt_morphology/runs/raw_slides_2026-11-05/drive_io_status.json}, already recorded read stalls and was not read first. The drive holds personal files. The cause is unknown and is not established as drive failure, nothing was written to it, and 181 of 197 specified slides were not classified. \emph{Gene lists.} Buffa and Winter lists were read from public MSigDB gene-set card pages without login or file download, and Enrichr supplied Hallmark. If the user considers that out of scope, those two scores drop, with primary score and limb labels unaffected. Vuong 2026 Table S5 is blocked, so a two-gene text proxy was used, and it is not the published signature. \emph{Repository state.} Nothing is committed. HEAD is \code{e9af89c}. The encoder weights download (about 1.2 GB) still awaits the user. \emph{Not independently confirmed:} permutation nulls and q values, R-PC sets, bootstrap excess intervals, Part E, Part F, tile clusters, GSE159115 cell-source splits, Firth models, frozen TCGA transport, and random-set HR distributions in CPTAC and E-MTAB-1980. Replay reached one directory and one MIL fold refit, READMEs before stage 4 hold no code hash, and the late-script check reads named scripts only. \code{research_review/publication/}, \code{internal_audit_archive/}, \code{tmp/}, \code{results/manuscript_2026-11-05/} and \code{results/hne_pt_morphology/runs/permutation_null_2026-11-05/} were not verified at stage 4, except that the ridge null agrees with stage 1.
+
+\section{Results}
+\subsection{Priorities and dependencies}
+\Cref{tab:ranks} and \cref{fig:priorities} give the order. Ranks were revised after I7, I8 and I9 were run, and those three no longer appear (\cref{tab:done}). External evaluation outside encoder pretraining ranks first and has two routes, N1 and L1. Pathology review ranks second, and it gains weight, because the admixture verdict of record now depends on 30 flagged TCGA tumors. I11 sits beside it because it asks the same question on a source-defined list and needs only a specification. Encoder verification stays third because every plan that applies a frozen TCGA model to new slides assumes it. N2 moves up from 7 to 4 because external deaths are now the limit on both the population question and specificity. N8 moves up from 14 to 8 because stage 5 leaves renal gene content beyond PT as the stronger reading outside TCGA, which makes a head-to-head with published scores more pressing. The rest follow the claim each can move.
+
+{\small\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}r L{0.6cm} L{5.4cm} L{1.52cm} L{5.3cm} L{1.45cm}@{}}
+\caption{\textbf{Ranked items.} Rank is a judgment of information gain, independent of burden. Waits on refers to \cref{tab:decisions}; Spec.\ is a dated specification.}\label{tab:ranks}\\
+\toprule
+Rank & ID & Item & Tier & Claim it can change & Waits on \\
+\midrule
+\endfirsthead
+\toprule
+Rank & ID & Item & Tier & Claim it can change & Waits on \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1 & N1 & Independent encoder, TCGA and CPTAC slides & Near-term & Encoder exposure; external recovery & U5, U7 \\
+1 & L1 & External slides with RNA, outside pretraining & Long-term & ``Within TCGA'' on image claims & U6 \\
+2 & I1 & Pathology review, 38 flagged tumors & Immediate & Flagged-tumor results; verdict dependence; possible swap & U3, U7 \\
+2a & I11 & Admixture rule elements on the TCGA list & Immediate & Discussion reading of the verdict's dependence on flagged tumors & Spec. \\
+3 & I2 & Encoder verification, about 20 slides & Immediate & Encoder identity; frozen-model plans & U1, U7 \\
+4 & N2 & CPTAC-3, 113 further patients & Near-term & External RNA estimates; specificity & U7 \\
+5 & I3 & TPM composition retest on RSEM table & Immediate & Global factor; TCGA correlations & U7 \\
+6 & I4 & Diagnostic-slide composition at scale & Immediate & Benign-tissue caveat & U2 or U7 \\
+7 & L2 & Prospective tissue oxygen & Long-term & ``Nothing here measures oxygen'' & U8 \\
+8 & N8 & Exact comparison, published scores & Near-term & Proxy comparison; renal gene content & Lists \\
+9 & N3 & UTSW microarrays, frozen image PT & Near-term & ``One image cohort''; image prognosis & U1, U7 \\
+10 & N4 & Frozen sections beside the RNA tissue & Near-term & PT-only benign admixture & U3, U7 \\
+11 & N5 & Cell source, single-cell and spatial & Near-term & Malignant-cell PT; within-cell PT--FAO & U7 \\
+12 & N6 & Exact-slide annotation and primary H2 & Near-term & H2 could not be performed & U3 \\
+13 & N7 & IMmotion150 public RNA table & Near-term & Myeloid term in treated tumors & U7 \\
+14 & L3 & Treated cohorts, PT by arm & Long-term & No treatment-predictive evidence & U6, U7 \\
+15 & I6 & CPTAC purity tables & Immediate & CPTAC estimates without purity & U7 \\
+16 & I10 & Filtered comparator on the 103 CPTAC tumors & Immediate & Specificity wording on source-labeled tumors & Spec. \\
+17 & L4 & In situ cell source & Long-term & Cellular source unresolved & U8 \\
+18 & L5 & HIF-1 and HIF-2 staining & Long-term & Isoforms not separated & U6, U8 \\
+19 & L6 & Functional experiments & Long-term & Expression is not FAO activity & U8 \\
+-- & I5 & Commit, release, reproduce & Immediate & Data and code availability & U4 \\
+\end{longtable}}
+
+\begin{figure}[!htb]
+\centering\includegraphics[width=\linewidth]{research_roadmap/fig_priorities.pdf}
+\caption{\textbf{Schematic of priorities and dependencies; no data are plotted.} Each box is one specified analysis, grouped by tier, with its rank (a judgment; rank 1 has two routes, outlined). The left bar and printed line state what it waits for; U1 to U8 are in \cref{tab:decisions}, and a specification means a dated specification written before the run. An arrow means the first result changes how the second item is run or read. Source: this plan; script \capcode{figures/scripts/research_roadmap_figures.py}.}\label{fig:priorities}
+\end{figure}
+\FloatBarrier
+
+\subsection{What the availability checks returned}
+\Cref{tab:encoders} and \cref{tab:cohorts} record the checks. Five results change earlier plans. First, GDC lists exactly 519 diagnostic slides (513 patients) and 1,654 tissue slides (537 patients) for TCGA-KIRC, the same counts as the 519 FFPE and 1,654 fresh-frozen rows of the Phikon-v2 corpus \autocite{filiot2024phikonv2}. Report 07 could not map those rows to GDC terms. TCIA likewise lists 783 slide entries for CPTAC-CCRCC, the same as its corpus row. The identical counts make near-complete containment of the 510 analyzed slides more likely, and this remains an inference from counts and not an identifier match. Second, the UNI card and paper both state that TCGA and CPTAC were left out of pretraining \autocite{chen2024uni}, so public CPTAC slides become an external test with that encoder. Third, the card denies access to accounts whose primary email is personal, the same blocker that report 07 records for this project. Fourth, CPTAC-3 at GDC holds more patients than the project uses. Fifth, the data statements of JAVELIN Renal 101 \autocite{motzer2020javelin} and of the CheckMate analysis \autocite{braun2020natmed} place normalized RNA in supplementary tables, which differs from the open item that treats treated cohorts as controlled access. The supplement files were not opened, so their gene coverage and per-patient outcome columns are unverified. No checked encoder offers independence verifiable by identifier; the strongest available evidence is an explicit statement by its authors.
+
+{\small\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}L{1.8cm} L{4.1cm} L{2.4cm} L{3.2cm} L{3.9cm}@{}}
+\caption{\textbf{Encoders checked.} Corpus statements are as written by their authors; no encoder publishes a slide manifest, so independence is documented and not verified by identifier. Sizes and gating from the Hugging Face API. Site counts are image-cohort patients.}\label{tab:encoders}\\
+\toprule
+Encoder & Stated pretraining corpus & Weights & Access & Caveat \\
+\midrule
+\endfirsthead
+\toprule
+Encoder & Stated pretraining corpus & Weights & Access & Caveat \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Phikon-v2 & PANCAN-XL, 58,359 slides. Includes TCGA-KIRC FFPE 519, frozen 1,654, CPTAC-CCRCC 783 & 1,213,455,560 bytes; head is the named revision & Not gated; awaits the user's permission & Exposure of TCGA and CPTAC. Kidney rows name only TCGA, CPTAC and GTEx \\
+UNI & Mass-100K from MGH, BWH and GTEx. Card: no TCGA, CPTAC, PAIP, CAMELYON, PANDA or others in TCIA. Paper: excluded on purpose & 1,213,527,781 bytes & Gated. Primary account email must be institutional; personal email ``will be denied'' & TCGA site CZ is named Harvard on the GDC code table (40 of 510), so the same patients on other slides cannot be excluded \\
+Prov-GigaPath & 171,189 slides from Providence; TCGA used for evaluation \autocite{xu2024gigapath} & 4,540,023,137 bytes (tile encoder) & Gated; conditions visible only after login, not read & No TCGA-KIRC site is named Providence on the code table; statement about TCGA rests on the abstract \\
+Virchow2 & MSKCC, as listed in the Phikon-v2 comparison table & 2,525,001,112 bytes & Gated & Not preferred: TCGA site BP is named MSKCC (139 of 510) \\
+\end{longtable}}
+
+{\small\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}L{2.0cm} L{3.8cm} L{3.7cm} L{1.2cm} L{4.6cm}@{}}
+\caption{\textbf{External resources checked, with what could not be verified.} UTSW, UT Southwestern; TMA, tissue microarray. ``In corpus'' reads the kidney rows of Extended Table 6 of the Phikon-v2 preprint; ``not named'' is not proof of absence, since four internal datasets are listed only as private.}\label{tab:cohorts}\\
+\toprule
+Cohort & Slides & RNA and outcomes & In corpus & Not verified \\
+\midrule
+\endfirsthead
+\toprule
+Cohort & Slides & RNA and outcomes & In corpus & Not verified \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+TCGA-KIRC & GDC, open: 519 diagnostic, 475.7 GB, median 910.6 MB; 1,654 frozen, 334.2 GB, median 177.1 MB & 533 tumors; 483 patients, 164 deaths in the adjusted model & Yes & Overlap by slide or patient identifier \\
+CPTAC-CCRCC & TCIA, public, CC BY 4.0: 222 pathology subjects, 783 slide entries, 190 GB, Aspera plugin. GDC lists no CPTAC-3 kidney slides & GDC, open STAR counts: 223 cases coded renal cell carcinoma NOS (8312/3). All 110 project patients are among them. Vital status: 33 dead, 173 alive, 17 not reported & Yes (783) & Match of TCIA subjects to GDC cases; clear-cell status of the other 113; per-case slides for the 8 flagged tumors \\
+UTSW TMA1, TMA2 \autocite{acosta2022} & Figshare Plus \code{10.25452/figshare.plus.19324118}, CC BY 4.0: 15 files, 13.87 GB; 118 and 365 patients, plus a xenograft array & No RNA. Core maps hold grade and BAP1; a file \code{Anonymized_Survival_v2.xls} is listed on GitHub & Not named & Files not opened; deaths and covariates unknown \\
+UTSW WSI cohort \autocite{acosta2022} & Figshare Plus \code{10.25452/figshare.plus.19310870}, CC BY 4.0: 1,292 files, 510.4 GB; 1,282 slides & No RNA in the deposit; BAP1, PBRM1, SETD2 status & Not named & Whether UTSeq samples link to these slides; outcomes \\
+UTSeq \autocite{jasti2025angio} & Held by UT Southwestern. H\&E flank the punched RNA regions & 196 samples with RNA-seq & Not named & Access granted to this project; patient count; outcomes. Statement: direct email, institutional permission, data user agreement \\
+IMmotion150 \autocite{mcdermott2018,jasti2025angio} & 226 slides, one per patient; proprietary to Roche; shared by agreement to Jasti et al. & cBioPortal: 263 samples with mRNA, PFS (public). EGA EGAD00001004183, controlled. Trial NCT01984242, 305 enrolled & Not named & Whether Roche would share slides with this project; coding of arm; PFS events (not read) \\
+Visium sets & GSE175540, 24 samples, files CSV, H5, JPG, JSON, PNG \autocite{meylan2022tls}. Li 2022: 16 sections, 8 patients \autocite{li2022cancercell}. E-MTAB-12767: 10 sections, 6 patients \autocite{raghubar2023} & Spatial RNA on the same section & Not named & Whether any image reaches 0.5 microns per pixel; annotation quality. Not opened \\
+JAVELIN Renal 101 \autocite{motzer2020javelin} & None checked & 720 patients with RNA-seq (350, 370). Statement: clinical response in Supplementary Table 11, normalized RNA in Table 13. Trial NCT02684006, 886 enrolled & n/a & Gene coverage, arm and PFS per patient in the supplements \\
+CheckMate 009, 010, 025 \autocite{braun2020natmed} & None checked & 311 patients with RNA-seq. Statement: clinical data in Supplementary Table 1, normalized RNA in Table 4 & n/a & Same; CheckMate 025 is the randomized part \\
+IMmotion151 \autocite{motzer2020cancercell} & None checked & EGA EGAS00001004353, controlled: clinical EGAD00001006617 (836 patients), processed RNA EGAD00001006618 (823 tumors). Trial NCT02420821, 915 enrolled & n/a & Committee decision; institutional requirement \\
+\end{longtable}}
+
+\subsection{Immediate: corrections and missing analyses with existing resources}
+Manuscript corrections from the adjudication are being applied in this phase by the writers of \code{manuscript_revised} and \code{supplementary_methods}, so they are not repeated here. Those documents were not verified when this plan was written; a reviser later aligned its wording with them. The items below are analyses or checks. I1 to I6 each wait on an outside person, a permission or a download, so strictly they are ready once a named decision is made. I7 to I9 ran under the stage 5 specification and are recorded at the end of this subsection with their readings. I10 and I11 need only existing tables and a dated specification.
+
+\spechead{I1. Pathology review of the 38 flagged tumors and TCGA-CW-5591 (rank 2; module M1)}
+\begin{spec}
+\row{Claim at stake}{Without these tumors the CPTAC HR moves from 0.732 to 0.535 (95\% CI, 0.348--0.821; 96 patients, 20 deaths), which does not replace 0.732. TCGA FAO moves from $r$ 0.725 to 0.773, TCGA myeloid from $-0.132$ to $-0.275$, PT with HIF targets to 0.385 and 0.154, and the Hallmark image label from supported to excluded (T2 0.328 to 0.259). TCGA HR 0.635, MIL 0.446 and ridge refit 0.448 do not move.}
+\row{Hypothesis}{The 30 TCGA and 8 CPTAC tumor-labelled samples with low CA9 and NDUFA4L2 expression are mainly not clear-cell carcinoma or not tumor-dominant tissue. Six of the 8 CPTAC tumors already carry the source study's non-ccRCC annotation \autocite{clark2019}, and C3N-00315 and C3N-01648 are flagged but labeled clear-cell. This would explain VHL calls in 1 of 24 against 171 of 348 and PBRM1 calls in 0 of 24 against 153 of 348. Separately, the TCGA-CW-5591 tumor and normal RNA labels are exchanged: 01A RNA has CA9 0.71 and UMOD 414 TPM, 11A RNA has CA9 426 and UMOD 1.06 TPM, yet exome data from 01A carry VHL p.Q195* at allele fraction 0.233. Jasti et al.\ also excluded TCGA slides with non-ccRCC-like pathology (5) or only benign parenchyma (2) \autocite{jasti2025angio}, without listing identifiers.}
+\row{Required data}{TCGA-CW-5591 is one of the 30 TCGA tumors, so the review set is 38 tumors plus its normal section. TCGA, GDC open access: 31 diagnostic files for 28 patients (24.86 GB) and 92 frozen files for 30 patients (16.84 GB). TCGA-CW-5591 and TCGA-CW-6087 have no diagnostic slide, which is why 28 and not 30 are in the image cohort. TCGA-CW-5591 has \code{01A-01-TS1}, \code{01A-01-BS1} and \code{11A-01-TS1} (302 MB). CPTAC: C3L-00359, C3N-00313, C3N-00315, C3N-00492, C3N-00832, C3N-01175, C3N-01180 and C3N-01648, expected in TCIA CPTAC-CCRCC (per-case presence not verified). Controls: 38 unflagged tumors drawn with seed 20261105 from the same sites. Sites 6D and T7 hold one image-cohort patient each, and that patient is flagged, so where a site has no other eligible tumor the controls come from other sites. Identifiers: \code{flag_non_ccrcc_phenotype} in \code{results/remediation_2026-11-05/d02a_nephron_index/tumor_table_*.csv}.}
+\row{Statistical methodology}{Proportion read as not clear-cell or not tumor-dominant, with exact 95\% interval, compared with controls by Fisher exact test. Second reader on 20 cases chosen by seed, Cohen's kappa. Six of the 24 image-cohort patients at site AK are flagged, so site AK is reported separately and its within-site recovery recomputed without them. Reviewed cases are read beside the genomic taxonomy of Chen et al.\ where case labels are available \autocite{chen2016taxonomy}.}
+\row{Evaluation design}{A renal pathologist, blinded to scores, flag and outcome, reads every available section and records histological type, WHO/ISUP grade, tumor area percent, benign tubules and necrosis. Rule fixed in report 12: at least half not clear-cell removes them from the primary set in later work, with all PT, hypoxia and image results reported on the new set beside the old one; fewer than a quarter keeps them, and the flag stays a sensitivity; in between, each tumor follows its own diagnosis. TCGA-CW-5591: if 01A sections show carcinoma and 11A sections show kidney, RNA labels were exchanged after sectioning; if the sections agree with the RNA, tissue labels were exchanged.}
+\row{Anticipated limitations}{Diagnostic slides come from a different block from the RNA, and frozen sections flank it without being it. One reader unless a second is found. Slide metadata can reveal TCGA identity, and 26 owner-only packet files are tracked in git (D27), so slides must reach the reviewer outside the repository. The flag was defined post hoc on \textit{CA9}, which is 1 of 11 HIF-target genes, and \textit{NDUFA4L2}, which is in no score, so part of the PT--HIF change may be mechanical; that share was not quantified.}
+\row{Supports}{At least 19 of 38 read as not clear-cell. The Hallmark image result is then a property of misfiled tumors, and results on reviewed tumors are reported beside the current ones. CPTAC 0.535 stays post hoc and must not be presented as a significant external result.}
+\row{Weakens or falsifies}{Fewer than 10 of 38 read as not clear-cell. These are clear-cell tumors with low expression of two HIF targets, the flag stays a sensitivity, and the shifts above are sampling or biology, not misfiling.}
+\row{Difficulty or burden}{Pathologist hours; no compute. 41.7 GB of TCGA slides (sum of file sizes); CPTAC size not read. Waits on U3 and U7.}
+\end{spec}
+
+\spechead{I2. Encoder verification by re-embedding about 20 slides (rank 3; D05)}
+\begin{spec}
+\row{Claim at stake}{Identity of the embedded weights is unverified: extraction pinned no revision, and 0 of 510 bags record a revision or hash. Every plan that embeds new slides and applies a frozen TCGA model assumes that these vectors can be reproduced from public weights.}
+\row{Hypothesis}{The 510 stored bags were produced by weights identical to \code{model.safetensors} at revision \code{2ae989a9c40cffaa27f0a6cb29cc94d1d6f9a5fd} of \code{owkin/phikon-v2}.}
+\row{Required data}{Weights: 1,213,455,560 bytes, not gated, and the hub head is still the named revision (Hugging Face API, this run). The download awaits the user's permission. Slides: 20, made of the 7 local GDC working copies in \code{data/processed/raw_slides_2026-11-05/gdc_working_cache/} (sites BP, CJ, B0, EU, B8) and 13 from GDC drawn by seed from other sites. Coordinates: \code{data/embeddings/<patient>.h5}.}
+\row{Statistical methodology}{Re-embed the stored tile coordinates with \code{hne_pipeline/03_extract_embeddings.py} at the named revision, historical preprocessing (CLS token; 224 pixels at 0.5 microns per pixel; bicubic from 448 pixels at 0.25) and fp16 on a non-CPU device. Per-tile cosine with the stored vector, summarized per slide by median and 1st percentile. Negative control: cosine with a different tile of the same slide. Perturbation control: the same tiles with bilinear resizing, to show how far a preprocessing change moves the cosine. Downstream check: stored and new mean embeddings through the fitted TCGA ridge, absolute difference in predicted PT in units of cohort SD.}
+\row{Evaluation design}{Rule: consistent if at least 18 of 20 slides have median cosine at least 0.999 and 1st percentile at least 0.99, and the predicted PT difference is below 0.05 SD on each. Not consistent if at least 3 slides have a median below 0.99. Otherwise indeterminate, and the perturbation control is used to find which step differs. SHA-256 of the weights and the environment are recorded.}
+\row{Anticipated limitations}{A pass supports identity and cannot prove it, since precision and hardware differ and the XPS cache snapshot is not in the archive. Twenty of 510 bags. This item says nothing about whether the encoder saw these slides.}
+\row{Supports}{Rule reads consistent. The manuscript can say the bags are consistent with the named revision on re-embedding of 20 slides, and frozen models can be applied to newly embedded slides.}
+\row{Weakens or falsifies}{Rule reads not consistent. Printed downstream results stand as computed but cannot be reproduced from public weights, and N3 and L1 need the 510 slides re-embedded (at most 475.7 GB, the size of all 519 GDC files) before any frozen model is used.}
+\row{Difficulty or burden}{1.2 GB once. About 12 GB for 13 slides at the GDC median of 910.6 MB (arithmetic on the median). Hours on one device; the first slide is timed before the rest start. Waits on U1 and, past the seven local slides, U7.}
+\end{spec}
+
+\spechead{I3. TPM composition retest on an RSEM table (rank 5; module M2)}
+\begin{spec}
+\row{Claim at stake}{Random genes share mean pairwise $r$ 0.281 in TCGA, 0.099 in CPTAC and 0.005 in E-MTAB-1980, and in TCGA this is partly TPM composition (post hoc). The printed consequence is that every correlation between two scores in TCGA needs a random reference. Given the factor the PT HR is classed robust (0.608) and moves away from 1 with the renormalized factor (0.543, classed sensitive), while TCGA PT--FAO attenuates from $r$ 0.725 to 0.670 (0.592--0.736), below the lower limit of its unadjusted interval and well above 0.}
+\row{Hypothesis}{The global factor G in TCGA is largely a property of TPM composition, so it shrinks on a table normalized differently from the same samples. Current diagnostic: coherence, the median mean pairwise $r$ of 200 random 50-gene sets, fell from 0.226 to 0.087 after renormalizing without the 100 most abundant and mitochondrial genes, and G tracked the top-100 share at Spearman $-0.821$.}
+\row{Required data}{Xena \code{TCGA.KIRC.sampleMap/HiSeqV2} \autocite{goldman2020xena}: 32,349,770 bytes, unit $\log_2$(norm\_count+1), from \code{*.rsem.genes.normalized_results}, version 2017-10-13, public (headers and metadata read; file not downloaded). RNA plate: aliquot barcodes are already local in \code{results/remediation_2026-11-05/d02b_slide_records/slide_records_rna_samples.csv}, field \code{rna_aliquots}, for all 533 patients; 475 have one RNA-seq aliquot and 58 have two or three, so the aliquot behind the expression table must be resolved first. This lifts the plate blocker in the open items. CPTAC clamp field, 25 yes and 85 no. Pan-cancer RPPA table, 18.9 MB, for VHL protein.}
+\row{Statistical methodology}{Repeat Parts A to D of \code{results/remediation_2026-11-05/hypoxia/SPEC_2026-11-05_S3.md} unchanged on the RSEM table in the same 533 tumors, with R-E and R-P sets redrawn on that table. Coherence as above; G; PT with G; PT with FAO, myeloid and HIF targets with percentiles in R-E; Cox PT HR with the same covariates, with and without G. Variance of G explained by plate and by site (site $R^2$ 0.105 now), with permutation of plate within site. CPTAC: clamp added to the immune model. RPPA: VHL protein against flag status and scores.}
+\row{Evaluation design}{Same samples, seeds and rules as the TPM run; only the table changes. Rule from M2: coherence at or below half of the TPM value (0.113) with all limb labels unchanged means labels are robust to normalization. Any limb label change means the result depends on normalization, and the manuscript says so. Plate $R^2$ at least 0.30 adds batch as a named source of G.}
+\row{Anticipated limitations}{Probe map is hg19 and about 10 percent of symbols are not HUGO names by the Xena note, so the 10 PT genes are checked by hand first. Upper-quartile normalization has its own composition effects, so a residual factor is not proof of biology. No new patients. TCGA has no ischemia time (two GDC fields empty on 1,055 samples), and clamp tracks surgery type and center.}
+\row{Supports}{Coherence at or below 0.113 and labels unchanged. ``Partly TPM composition'' stands, and the labels do not depend on it.}
+\row{Weakens or falsifies}{Coherence stays above 0.113: composition is not the main source, and the printed wording changes. A limb label changes: the hypoxia additional result is normalization-dependent.}
+\row{Difficulty or burden}{Days. 32 MB. Part D with R-P sets is the memory-heavy step and waits until the machine is out of swap. Ridge only. Waits on U7.}
+\end{spec}
+
+\spechead{I4. Diagnostic-slide composition at scale (rank 6; S2F, inventory \#26)}
+\begin{spec}
+\row{Claim at stake}{Image features may reflect benign tubules. Current evidence: 16 unrepresentative slides, 4 with at least 20 percent normal texture, maximum 0.608, normal share with MIL image PT $\rho=-0.292$ ($-0.838$ to $0.162$), rule label not determined.}
+\row{Hypothesis}{Image PT tracks visible normal renal texture on the 1,000 tiles the model embedded.}
+\row{Required data}{This runs only after the user has checked and backed up the external drive, or on downloaded copies. Nobody reads \code{/Volumes/DATA} before that. Plan: \code{results/hne_pt_morphology/runs/raw_slides_2026-11-05/available_slide_plan.csv}, 197 slides, 176.1 GB; 181 remain, 167.0 GB, median 941 MB, with GDC md5 in the plan. CTM, the renal texture classifier, checkpoint SHA-256 9ceb694d4b05\ldots{} \autocite{brummer2023ctm}.}
+\row{Statistical methodology}{As written in \code{results/remediation_2026-11-05/s2f_slide_texture/SPEC_2026-11-05_S2F.md}: Spearman of image PT with normal and cancer shares, site-cluster bootstrap 2000; partial Spearman of image PT with RNA PT given both shares; tile-subset ridge with (i) all tiles, (ii) normal-texture tiles removed, (iii) cancer-texture tiles only on slides with at least 100, with paired differences; Cox with and without normal share, where 20 percent or less log-HR attenuation is not attenuated and 50 percent or more is explained.}
+\row{Evaluation design}{Rule unchanged. ``Tracks'': Spearman at least 0.30 with interval excluding 0, or (ii) or (iii) lowers recovery by at least 0.10 with paired interval excluding 0. ``No evidence'': the first fails, (ii) and (iii) have intervals excluding 0, and paired intervals include 0 or lie above it. Otherwise not determined. Fewer than 60 slides gives no label. Slides run in the fixed random order, seed 20261105.}
+\row{Anticipated limitations}{CTM was trained on TCGA-KIRC among others and its source covers 499 of the 510 patients. ``Normal'' is not PT-specific, and benign PT that CTM calls cancer stays invisible. No pathologist unless N6 runs. The 197 slides are selected by availability (BP 59, B0 38, CJ 21, A3 18, B8 18, AK 14, CZ 11, others 18).}
+\row{Supports}{Label ``tracks''. The benign-tissue caveat becomes a result, and image recovery is partly a composition effect.}
+\row{Weakens or falsifies}{Label ``no evidence''. Visible normal texture does not drive recovery; benign PT that resembles tumor texture remains open.}
+\row{Difficulty or burden}{167.0 GB. Per-slide times were 95 to 535 seconds on the drive, including md5 and flip checks, and 20 to 32 seconds on local copies (\code{slide_log.csv}), so at most about 1.6 hours for classification on healthy storage (arithmetic at 32 seconds), plus the ridge step. Per-slide checkpoints; \code{s2f_slide_texture.py} resumes. Only 9.9 GB is free on the data volume, so storage must be found first. Waits on U2 or U7.}
+\end{spec}
+
+\spechead{I5. Commit, release and reproduce (required, not ranked)}
+\begin{spec}
+\row{Claim at stake}{Data and code availability must be true at submission. Today nothing is committed: public HEAD \code{e9af89c} does not contain these analyses and still has the CPTAC linear-scale default.}
+\row{Hypothesis}{A clean checkout of a tagged release reproduces every number printed in the abstract and conclusions from public inputs and archived intermediates.}
+\row{Required data}{The working tree; \code{research_review/claim_maps/}; \code{research_review/claims_registry.csv} (13,368 rows); \code{results/remediation_2026-11-05/s4_manifest/}.}
+\row{Statistical methodology}{No inference. Exact comparison of recomputed values with \code{raw_value} in the claim maps, within printed rounding. Independent recomputation, without importing project functions, of values not yet confirmed, in the order they are printed: Firth models, frozen TCGA transport, random-set HR distributions in CPTAC and E-MTAB-1980, bootstrap excess intervals, R-PC sets, Parts E and F, tile clusters, GSE159115 cell-source splits, then permutation nulls and q values.}
+\row{Evaluation design}{Fresh clone of the tag in an empty directory, pinned environment. Step 1, test suite (191 passed at stage 4). Step 2, replay of each script that runs without slides. Step 3, the recomputation above. Step 4, read the five paths not verified at stage 4. Output: a mismatch table. Then archive with a DOI.}
+\row{Anticipated limitations}{Some inputs cannot be redistributed, and embedding bags are large. Replay so far reached one directory and one MIL fold. READMEs before stage 4 hold no code hash. Nothing here tests scientific claims.}
+\row{Supports}{No mismatch beyond rounding, and a versioned release exists. The availability statement can then name it.}
+\row{Weakens or falsifies}{Any abstract or conclusion number fails to reproduce. It is corrected or removed before submission.}
+\row{Difficulty or burden}{Hours, apart from the 20,000 ridge permutations, which need their own slot. Waits on U4. No agent commits or pushes without the user's instruction.}
+\end{spec}
+
+\spechead{I6. CPTAC purity tables (rank 15)}
+\begin{spec}
+\row{Claim at stake}{CPTAC partial correlations and survival models carry no purity term, including the hypoxia--myeloid partial $r$ 0.627 (0.471--0.739) and HR 0.732.}
+\row{Hypothesis}{Adding purity leaves the CPTAC readings unchanged.}
+\row{Required data}{Clark et al.\ Tables S1 and S7 \autocite{clark2019}. Script routes failed: cell.com 403, PMC a 1,817-byte HTML page, Europe PMC a 190-byte zip with an empty file. The local cBioPortal attribute lists for \code{rcc_cptac_gdc} hold no purity column. The user retrieves the tables in a browser, with a receipt. E-MTAB-1980 stays without purity, since an expression-derived value would not be independent of the score.}
+\row{Statistical methodology}{Add purity to version P and F in \code{s2c_module_axes.py}, to the immune model and to the Cox model. Firth penalization for the Cox model, since 21 deaths already gave 4.2 deaths per parameter before purity is added.}
+\row{Evaluation design}{Sensitivity read by the stage 2 rule: robust if the estimate lies inside the reference interval and its status against the null is unchanged.}
+\row{Anticipated limitations}{Few deaths. Purity method differs from TCGA ABSOLUTE. Applies to the 110 patients only.}
+\row{Supports}{All readings robust. The missing covariate is closed as a limitation.}
+\row{Weakens or falsifies}{A reading turns sensitive, in which case the CPTAC limb of the hypoxia rule is reported with purity beside the current value.}
+\row{Difficulty or burden}{Minutes for the user, hours to run. Waits on U7.}
+\end{spec}
+
+\spechead{I11. Admixture rule elements on the published TCGA list (rank 2a; added after stage 5)}
+\begin{spec}
+\row{Claim at stake}{The two elements behind the verdict of record changed status without 30 flagged TCGA tumors (90th percentile 0.540 to 0.420; share above one half 11.1 to 7.8 percent, 39 of 503), and 20 of those 30 are off the published list. The flag is a post hoc screen. Whether the same elements change on a source-defined population was not run, because the stage 5 specification did not name it.}
+\row{Hypothesis}{On the 485 listed tumors the 90th percentile under the cortex-rich anchor falls to 0.50 or below and the share above one half falls below 10 percent.}
+\row{Required data}{Existing local tables: the join in \code{results/remediation_2026-11-06/s5_population_controls/s5b_tcga/}, and the code path of \code{ccrcc_analysis/remediation/s5d_admixture.py}. No download.}
+\row{Statistical methodology}{The element evaluator of stage 5, with PT, index z-scores and the tumor background term rebuilt on the 485, and thresholds from \code{d02_verdict/decision_table_prespecified.csv}.}
+\row{Evaluation design}{Post hoc. No label is derived and the verdict of record stays mixture, as in stage 5. Reported beside the flag-excluded elements.}
+\row{Anticipated limitations}{A further subset of one rule. The 33 tumors absent from the table leave with the 15 chromophobe, and the table does not say why they are absent.}
+\row{Supports}{Both elements change on the list: the dependence holds on a source-defined population, and the Discussion sentence can say so.}
+\row{Weakens or falsifies}{Neither changes: the dependence belongs to the flag and not to the list, and the Discussion's suggestion that the mixture partly reflects tumors outside ccRCC must go.}
+\row{Difficulty or burden}{Minutes on existing tables. Waits on a dated specification.}
+\end{spec}
+
+\spechead{I10. Filtered comparator on the 103 CPTAC tumors labeled clear-cell (rank 16; added after stage 5)}
+\begin{spec}
+\row{Claim at stake}{The filtered comparator ran on all patients only. On the 103 tumors the unfiltered joint label stays not separable (PT 0.581, comparator 1.018). If the filtered list reads differently there, the sentence that specificity is not established outside TCGA would need a qualifier for source-labeled CPTAC tumors.}
+\row{Hypothesis}{The joint label stays not separable on the 103 tumors.}
+\row{Required data}{Existing local tables and \code{ccrcc_analysis/remediation/s5c_comparator.py}. No download.}
+\row{Statistical methodology}{Marginal and joint Cox models on the 97 patients and 20 deaths, with the dated specificity rule unchanged, under both standardizations.}
+\row{Evaluation design}{The specification must state before the run that 20 deaths cannot separate two correlated scores, and that a label favoring PT here does not establish specificity.}
+\row{Anticipated limitations}{A third post hoc step on one cohort. Either label is weak evidence, and the filtered score tracks the non-PT index, so part of it may be benign distal content.}
+\row{Supports}{A label favoring PT on the 103: weak, post hoc support in one cohort, printed with that qualifier.}
+\row{Weakens or falsifies}{Comparator at least as strong by point estimate: renal gene content beyond PT stays the stronger reading on source-labeled tumors too.}
+\row{Difficulty or burden}{Minutes on existing tables. Waits on a dated specification, and most useful once the user has named the primary population (U11).}
+\end{spec}
+
+\subsubsection*{Completed: I7, I8 and I9}
+Stage 5 ran these three under \code{results/remediation_2026-11-06/s5_population_controls/SPEC_2026-11-06_S5.md}, and an independent agent re-derived them (\code{research_review/opus_f_stage5_check.md}). \Cref{tab:done} reads each result against the supports and falsifies criteria that this roadmap stated before the run. All three are post hoc, and report 14 holds the detail.
+
+{\small\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}L{0.7cm} L{5.0cm} L{5.0cm} L{5.0cm}@{}}
+\caption{\textbf{Items run at stage 5, read against their stated criteria.} Percentiles are among 2,000 random sets. R-E: matched on size and expression decile. $G$: the global expression factor.}\label{tab:done}\\
+\toprule
+ID & Result & Stated criteria & Reading \\
+\midrule
+\endfirsthead
+\toprule
+ID & Result & Stated criteria & Reading \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+I7 & FAO: $r$ 0.725 and 0.745 against R-E 97.5th percentiles of 0.597 and 0.640; percentiles 100.00 and 99.60; with SD matching 99.95 and 99.95; given $G$ 99.90 and 99.50. E-MTAB-1980, own pool, 99.95. Myeloid: percentiles 0.00 and 0.00; given $G$ 11.20 and 6.00. & Supports: percentile above 97.5 in both cohorts, so the qualifier can go. Falsifies: at or below 97.5 in TCGA, so FAO joins HIF targets. Hypothesis also said myeloid stays below the range. & \textbf{Supports met for FAO}, and the qualifier was dropped. The myeloid half holds unconditionally and fails given $G$, inside the range in both cohorts; the rule label stays no association. The stated limit stands: random sets are a weak null for a coherent curated set, and benign PT and mitochondrial content stay open. \\
+I8 & TCGA list, 485 of 533 tumors: 0.646 (0.555--0.752); 445 patients, 150 deaths; robust. CPTAC, 103 labeled tumors: 0.588 (0.393--0.881); 97 patients, 20 deaths; sensitive. Protein 0.513 (0.295--0.895). FAO, myeloid and angiogenesis correlations robust; HIF targets and glycolysis sensitive. Flagged barcodes: 10 listed, 11 chromophobe, 9 absent. & Supports: readings robust, caveat closes. Falsifies: a reading moves outside its reference interval, so the abstract and 0.732 must be revisited. Hypothesis said the CPTAC HR stays imprecise. & \textbf{Supports met for TCGA.} For CPTAC neither criterion fits cleanly: 0.588 lies inside the all-patient interval, so the falsifying criterion is not met, but its interval changed status against 1, so the rule reads it sensitive and the hypothesis of an imprecise estimate fails. The stated limitation applies: this must not be called replication. The abstract was restated to carry both populations. \\
+I9 & Filtered to 64 genes, no purity: TCGA 0.793 (0.653--0.962), CPTAC 0.594 (0.293--1.205), E-MTAB-1980 0.515 (0.276--0.962). Joint labels unchanged: PT favored, not separable, not separable. PT at 5.95 and 5.65 percentiles in CPTAC and E-MTAB-1980. Filtered score with non-PT index, Spearman 0.580, 0.581, 0.385. & Supports: comparator weaker and the rule favoring PT outside TCGA. Falsifies: filtered comparator at least as strong, so renal gene content beyond PT is the stronger reading. & \textbf{Falsifying criterion met by point estimate outside TCGA}, on all patients. The list weakened only in TCGA. An unchanged label was stated in advance as likely. Podocyte-dominant genes could not be identified at the 20-cell threshold, so that part of the item was not done. The score tracks the non-PT index, so part of it may be benign distal content. \\
+\end{longtable}}
+
+\noindent\textbf{What stage 5 did not run, and whether it could change a claim.} The filtered comparator on the 103 tumors could qualify the specificity sentence for source-labeled CPTAC tumors, so it stays as I10. The admixture elements on the TCGA list could change how the Discussion reads the verdict's dependence, though not the verdict of record, so they stay as I11. Pooling with the restricted CPTAC estimate cannot change a claim, so it is cut (\cref{tab:cut}).
+
+\subsection{Near-term: hypothesis testing, robustness and comparisons}
+
+\spechead{N1. Encoder documented as independent, on TCGA and CPTAC slides (rank 1, first route)}
+\begin{spec}
+\row{Claim at stake}{Image recovery ($\rho=0.479$ and 0.457; refit interval 0.251--0.535) and all T2 results are site-held-out within TCGA with a probably exposed encoder. The paper requires pretraining-aware external evaluation.}
+\row{Hypothesis}{(a) Recovery of RNA PT in TCGA does not depend on the encoder having seen the evaluation slides. (b) A head trained on TCGA recovers RNA PT in CPTAC when neither cohort was in encoder pretraining.}
+\row{Required data}{Encoder: UNI, or Prov-GigaPath if UNI access fails (\cref{tab:encoders}). TCGA: the 510 diagnostic slides from GDC. CPTAC: TCIA CPTAC-CCRCC slides, with RNA from GDC, restricted to clear-cell cases after matching subjects. Stored Phikon-v2 bags for the comparison, re-embedded CPTAC slides at the named revision.}
+\row{Statistical methodology}{Factorial of encoder (Phikon-v2; independent encoder) by evaluation (TCGA site-held-out; CPTAC frozen). Primary model mean-pooled ridge with nested penalty selection; MIL second with the stated architecture. Estimands: (1) out-of-fold Spearman with RNA PT per encoder and the paired difference, site-cluster bootstrap 2000, plus within-site REML summary with prediction interval; (2) frozen-head Spearman in CPTAC, patient bootstrap 2000; (3) 200 R-P 10-gene targets through the same pipeline as reference; (4) IMmotion150 angiogenesis as positive control (T2 0.484 in TCGA); (5) T2 for Hallmark and HIF targets only after PT passes. For UNI, repeat TCGA without site CZ. Flagged tumors both ways.}
+\row{Evaluation design}{Same tile coordinates, scale and folds in TCGA. Heads trained only on TCGA, parameters hashed, dated specification before any CPTAC slide is embedded, one evaluation, no tuning on CPTAC. CPTAC RNA standardized within CPTAC, with TCGA parameters as sensitivity. Rule: TCGA arm, ``exposure not needed'' if the paired interval lies inside $\pm0.10$, ``depends on encoder'' if the independent encoder is lower by at least 0.10 with interval excluding 0. CPTAC arm, ``transfers'' if the lower 95\% bound exceeds 0.20 and the estimate exceeds the 97.5th percentile of random targets, ``does not transfer'' if the upper bound is below 0.20 while angiogenesis passes, ``not interpretable'' if angiogenesis fails.}
+\row{Anticipated limitations}{Encoders differ in performance and learn different features \autocite{neidlinger2026}, so a drop cannot be assigned to exposure alone. No manifest exists for any encoder, so independence rests on what its authors state. Site CZ overlap with the Massachusetts corpus cannot be excluded for UNI. Phikon-v2 on CPTAC has exposure (783 slides) and tests domain transfer only, and must be labelled so. The correspondence of CPTAC slides to RNA tissue was not checked.}
+\row{Supports}{Paired interval inside $\pm0.10$ and CPTAC reads transfers: image recovery holds with an encoder documented as not having seen either cohort, the first evidence with an RNA target outside TCGA.}
+\row{Weakens or falsifies}{CPTAC reads does not transfer: recovery is bound to TCGA. Phikon-v2 high on TCGA and independent encoder lower by at least 0.10, with CPTAC also low, makes exposure a live explanation of the printed values.}
+\row{Difficulty or burden}{Largest compute here. 475.7 GB and 190 GB, 665.7 GB in total on healthy storage against 9.9 GB free now. Weeks on one device, not feasible under present memory pressure. Waits on U5 and U7. No agent may submit the user's email to any service.}
+\end{spec}
+
+\spechead{N2. CPTAC-3, 113 further patients with open RNA (rank 4; addition)}
+\begin{spec}
+\row{Claim at stake}{On all patients both external estimates are directionally consistent but imprecise and neither interval excludes 1; on the 103 source-labeled CPTAC tumors the interval excludes 1, post hoc, on 20 deaths. Pooled estimates are exploratory: 0.659 (0.495--0.876, floored Hartung-Knapp, $k=3$), prediction interval 0.284--1.528. Joint models read not separable from the distal comparator outside TCGA, and PT sits at the 5.95 and 5.65 percentiles of random 10-gene sets in CPTAC and E-MTAB-1980.}
+\row{Hypothesis}{In CPTAC-3 patients not used so far, higher PT score goes with longer survival, and with them the PT and distal terms can be separated in an external joint model.}
+\row{Required data}{GDC: 223 cases coded renal cell carcinoma NOS with open STAR-count tumor RNA, all primary tumors. The 110 project patients are all among them, leaving 113. Reported vital status: 22 dead and 88 alive among the 110; 11 dead, 85 alive and 17 not reported among the 113. Grade is complete (G1 19, G2 114, G3 68, G4 22), and stage is not reported in 17. GDC and cBioPortal \code{rcc_cptac_gdc} do not label clear cell, so subjects are matched to the TCIA CPTAC-CCRCC list first. Forty of the 223 have two to five tumor RNA files. E-MTAB-1980 is local.}
+\row{Statistical methodology}{Same 10 genes, same scale (rescaled to a per-sample total of $10^6$). Standardization parameters carried from the 110, with re-estimation as sensitivity. Cox with age, sex, binary grade and stage; Firth with profile intervals \autocite{firth1993}. Joint PT and distal model. Percentile among 2,000 random 10-gene sets. Then one-stage Cox stratified by cohort for CPTAC-3 and E-MTAB-1980 (up to 56 deaths), and an exploratory update of the pooled estimate. Patients with several files use their mean; PT intraclass correlation across files, $n=40$, patient bootstrap, gives a ceiling for recovery from a different block.}
+\row{Evaluation design}{Dated specification before any score is computed on the 113. The 113 are read once alone, then combined. Direction label as in the third-cohort specification. ``Separable from distal outside TCGA'' requires, in the stratified joint model, a PT interval excluding 1 and a distal interval including 1, and PT at or below the 2.5th percentile of random sets. Otherwise the specificity sentence in the abstract stands. Flag rule both ways.}
+\row{Anticipated limitations}{Thirty-three reported deaths in CPTAC-3 and 56 with E-MTAB-1980, against 43 for HR 0.65 at power 0.80 in one cohort; separating two correlated terms needs more, and that was not calculated. New to this project does not mean new: Khalil and Hamdan report a related score in CPTAC-3, and which patients they used was not verified. Death counts were seen while writing this plan. No purity table.}
+\row{Supports}{HR below 1 in the 113 and a stratified interval excluding 1, which moves the external RNA statement from imprecise to an association outside TCGA, still not specific unless the separability rule is also met.}
+\row{Weakens or falsifies}{HR at or above 1 in the 113, or a stratified interval including 1, or distal at least as strong: the abstract's specificity sentence stands, and pooled estimates should not be quoted without the prediction interval.}
+\row{Difficulty or burden}{Days. Count files are small (sizes not read). No memory issue. Waits on U7.}
+\end{spec}
+
+\spechead{N3. UT Southwestern microarrays with the frozen image model (rank 9; addition)}
+\begin{spec}
+\row{Claim at stake}{Image findings come from one cohort. Image PT is associated with survival in TCGA (HR, 0.654; 95\% CI, 0.555--0.772; 464 patients, 160 deaths) and adds little discrimination. The benign-tissue caveat applies.}
+\row{Hypothesis}{The frozen TCGA image model carries prognostic information outside TCGA, in tumor cores largely free of benign tissue, on slides not named in the encoder's kidney rows.}
+\row{Required data}{Figshare Plus \code{10.25452/figshare.plus.19324118} \autocite{acosta2022}: TMA1 118 patients, TMA2 365 patients. Jasti et al.\ report 6 patients in common \autocite{jasti2025angio}, so 477 unique by arithmetic. Core maps and survival file in \code{Rajaram-Lab/cancres-2022-intratumoral-heterogeneity-dl-paper}, \code{Data_Files/TMA/}. Phikon-v2 at the named revision.}
+\row{Statistical methodology}{Tile each kept core at 0.5 microns per pixel and embed. Frozen ridge fit on all 510 TCGA patients for PT, grade and purity. Patient score is the mean across cores. Cox for overall survival on image PT per SD, adjusted for grade and for covariates named after reading column headers and before reading outcomes. Reference: 200 frozen R-P targets. Positive control: image grade against recorded nuclear grade, Spearman with patient bootstrap. Image PT against BAP1 loss, descriptive.}
+\row{Evaluation design}{Gate: image-grade lower bound above 0.20, or stop as not interpretable. Then supported if the HR is below 1, its interval excludes 1, and it sits at or below the 2.5th percentile of random targets. One evaluation after the model hash is recorded.}
+\row{Anticipated limitations}{No RNA, so this tests the image score and not recovery of RNA PT. Far fewer tiles per core than the 1,000 per slide in training. One center. Random-target models also carry grade. Survival file contents are unknown.}
+\row{Supports}{HR below 1 beyond random, given grade: the image score carries prognostic information outside TCGA, and benign tissue on the slide is not needed for it.}
+\row{Weakens or falsifies}{Control passes and HR interval includes 1, or lies inside the random range: the TCGA association does not reach this cohort. A failed control says nothing about PT.}
+\row{Difficulty or burden}{13.87 GB, hours of embedding, days overall. Follows I2. Waits on U1 and U7. The larger UTSW WSI cohort (510.4 GB) is held back since no RNA or outcome was verified for it.}
+\end{spec}
+
+\spechead{N4. Frozen sections beside the RNA tissue (rank 10; addition)}
+\begin{spec}
+\row{Claim at stake}{The pre-specified admixture rule returned mixture; the cortical-anchor reading, mostly tumor-intrinsic, is post hoc. The non-PT nephron index cannot detect PT-only admixture, and the manuscript leaves PT-only benign contributions unresolved. This item tests that directly. Cortical-anchor models give benign-attributable shares above one half in 40 of 533 tumors, and the index does not address them.}
+\row{Hypothesis}{Among tumors with a low nephron index, high PT scores reflect benign proximal tubules in the tissue next to the RNA portion.}
+\row{Required data}{GDC, open: frozen sections as in \cref{tab:cohorts}. Mapping: \code{results/remediation_2026-11-05/d02b_slide_records/slide_records_rna_samples.csv}, 1,134 TOP and BOTTOM records for 533 patients, 1,125 matched to the RNA portion. Selection, seed 20261105: lowest-index half (the split behind HR 0.576; 251 complete cases, 78 deaths), flagged tumors removed, the 30 highest and 30 lowest PT scores, frequency-matched on site and ABSOLUTE tertile. Up to 120 sections.}
+\row{Statistical methodology}{Difference in proportion with any benign tubules, exact interval; logistic model with site. Spearman of percent area of proximal-type tubules with PT score, with $f_{\mathrm{cons}}$ and with recorded percent normal cells. TOP against BOTTOM agreement.}
+\row{Evaluation design}{Same reader as I1, blind to group and score, in random order. Rule: ``PT-only benign tissue accounts for high scores'' if tubules appear in at least 40 percent of high-PT tumors and the difference is at least 30 points with interval excluding 0. ``Does not'' if the upper limit of the difference is below 20 points. Otherwise unresolved. Then recompute the PT HR without tumors showing tubules.}
+\row{Anticipated limitations}{A section lies next to the RNA portion and is not the portion. Frozen artifact. Extreme groups inflate contrast. Sixty tumors was chosen for reader time, and its power should be stated in the specification. Well-differentiated tumor and benign tubule can be hard to separate on H\&E.}
+\row{Supports}{Rule reads accounts: high PT scores partly measure sampled benign tubules, which moves the mixture verdict toward its benign component.}
+\row{Weakens or falsifies}{Rule reads does not: the unresolved PT-only component shrinks for visible tubules, and more weight falls on malignant-cell expression.}
+\row{Difficulty or burden}{Pathologist hours. About 21 GB (120 sections at the median, arithmetic). Waits on U3 and U7.}
+\end{spec}
+
+\spechead{N5. Cell source in public single-cell and spatial data (rank 11; module M4)}
+\begin{spec}
+\row{Claim at stake}{Malignant-cell PT scores vary among 7 patients; the within-malignant PT--FAO rule label is not shown (6 of 7 positive is a post hoc reading); malignant-dominant Hallmark genes stay inside random on a 7-patient reference. The hypoxia stage records spatial claims as untested because none exist locally; public spatial data do exist.}
+\row{Hypothesis}{(a) Malignant-cell PT score varies among patients. (b) PT with FAO is positive within malignant cells. (c) Malignant-cell Hallmark score tracks macrophage inflammatory state across patients beyond random.}
+\row{Required data}{Primary set: GSE159115, 7 local, treatment status not checked \autocite{zhang2021pnas}; Li et al., 10 ccRCC of 12 treatment-naive patients, count objects at Mendeley 10.17632/g67bkbnhhg.1 and raw data at EGA EGAD00001008030 \autocite{li2022cancercell}; Obradovic et al., 11 treatment-naive patients, authors' deposit (link not opened) \autocite{obradovic2021}. Together 28. Sensitivity: Bi et al., 8 patients, 3 not exposed to therapy, SCP1288 and dbGaP phs002065.v1.p1 \autocite{bi2021}; Krishna et al., 6 patients, 2 untreated, SRA PRJNA705464 \autocite{krishna2021}; Braun et al., 13 patients, dbGaP phs002252.v1.p1, tumor-cell content not verified \autocite{braun2021cancercell}. Spatial: \cref{tab:cohorts}. Sizes and consent terms not read.}
+\row{Statistical methodology}{Patient is the unit. Malignant-cell pseudobulk PT score with leave-self-out reference and depth matching; 1,000 decile-matched random sets. (a) Range and malignant against same-patient bulk or pseudobulk. (b) Within-patient Spearman across cells with excess over random. (c) Patient-level Spearman with macrophage inflammatory score and SPP1-positive share, bootstrap. Spatial: spot-level PT score by tumor or benign compartment, mixed model with patient intercept. Reference rebuild: rerun the donor-held-out NNLS gate on the larger reference.}
+\row{Evaluation design}{Specification states the patients available before computing. Rule from M4 for (c): supported if the interval excludes 0 and the estimate exceeds matched random scores; excluded if the upper limit is below 0.30. (b): the existing all-patients label stays, with share of positive patients reported beside it. Gate: benign PT Spearman at least 0.8 (now 0.739) before any benign share is reported.}
+\row{Anticipated limitations}{At $n=30$, power for $r=0.40$ is 0.455 on the plan curve. Dissociation stress overlaps Hallmark and myeloid genes. Batch, treatment and ambient RNA. A Visium spot covers several cells. Li et al.\ already map a PT tumor-cell population on Visium sections \autocite{li2022cancercell}, so the question is not new to the field.}
+\row{Supports}{Malignant-cell PT varies and follows bulk; (b) holds in most patients; (c) supported. A tumor-cell contribution then rests on more than 7 patients.}
+\row{Weakens or falsifies}{Upper limit below 0.30 for (c): the bulk hypoxia--myeloid association comes from composition. Malignant PT with no patient-level variation beyond random: bulk variation is not from tumor cells.}
+\row{Difficulty or burden}{Weeks. Downloads need approval and storage. Waits on U7.}
+\end{spec}
+
+\spechead{N6. Exact-slide annotation and the primary H2 analysis (rank 12; inventory \#22, \#26)}
+\begin{spec}
+\row{Claim at stake}{H2, the intended analysis conditioning on directly measured diagnostic-slide purity, could not be performed.}
+\row{Hypothesis}{Image--RNA recovery persists after conditioning on pathologist-measured composition of the same diagnostic slide.}
+\row{Required data}{Review packet in \code{results/hne_pt_morphology/runs/raw_slides_2026-11-05/annotation_methodology/review_packet_v1/}: 25 slides, reviewer GeoJSON holding 0 features in 25 files; \code{prepare_pathology_review.py}, \code{slide_annotations.py}, \code{hne_pipeline/evaluate.py}. CTM shares from I4.}
+\row{Statistical methodology}{Stage 1: tumor, benign nephron and stroma annotated on 25 slides; CTM share against annotation by Spearman and Bland-Altman limits. Stage 2: partial Spearman of image PT with RNA PT given exact-slide tumor and benign share, site-cluster bootstrap 2000, and paired difference from unconditional recovery.}
+\row{Evaluation design}{Reader blind to scores. If CTM normal share reaches Spearman 0.80 against annotation, CTM shares from I4 serve as exact-slide values on all classified slides. Otherwise annotate up to at least 93 slides (plan value for partial $r$ 0.30). Reading as in S2F: composition accounts for recovery if it falls by at least 0.10 with paired interval excluding 0; persists if the partial interval excludes 0 and the paired interval includes 0.}
+\row{Anticipated limitations}{The 25 slides were chosen by earlier project steps. The diagnostic block differs from the RNA tissue, so slide composition is not RNA composition. Blinding as in I1.}
+\row{Supports}{Recovery persists given measured composition, and the limitation is removed from the paper.}
+\row{Weakens or falsifies}{Recovery falls by at least 0.10: much of the image recovery is composition, and the morphological basis narrows.}
+\row{Difficulty or burden}{Pathologist time per slide, 25 then possibly 93. Small compute. Waits on U3.}
+\end{spec}
+
+\spechead{N7. IMmotion150 public RNA table (rank 13; module M3)}
+\begin{spec}
+\row{Claim at stake}{Hallmark Hypoxia associates with the myeloid module given PT (partial $r$ 0.495, 0.627, and 0.372 in E-MTAB-1980), ranks 4 and 5 of 50 Hallmark sets, and has not been examined in treated tumors.}
+\row{Hypothesis}{The association holds in treated metastatic disease beyond random sets, and PT relates to PFS within arm.}
+\row{Required data}{cBioPortal \code{rcc_iatlas_immotion150_2018}: 263 samples, profile \code{rna_seq_mrna}. Attributes read, values not read: \code{PFS_MONTHS}, \code{PFS_STATUS}, \code{ICI_RX}, \code{NON_ICI_RX}, \code{CLINICAL_STAGE}, \code{SAMPLE_TREATMENT}, \code{METASTASIZED}, \code{RESPONSE}. No age, sex or grade attribute. Report 10 lists IMmotion150 as controlled; that holds for EGA raw data and not for this harmonized table.}
+\row{Statistical methodology}{Part C of the hypoxia specification: partial $r$ given a PT spline, arm and stage, patient bootstrap 2000, R-P sets, all 50 Hallmark sets. Cox PFS within arm on PT per SD with stage; PT by arm interaction read as exploratory.}
+\row{Evaluation design}{Specification written after this attribute list and before outcomes. Same sign, interval excluding 0, beyond R-P and top 5 of 50 reads as the same association in treated tumors. No claim about treatment benefit.}
+\row{Anticipated limitations}{Metastatic disease, primary and metastatic tissue, no purity, no age, sex or grade. iAtlas processing differs from the project's. Arm coding is unverified, and PFS events are unread.}
+\row{Supports}{The reading above; at $n=260$, power for $r=0.20$ is 0.892 on the plan curve, so a null is informative.}
+\row{Weakens or falsifies}{Interval inside $(-0.20, 0.20)$: the association does not extend to treated tumors. Rank outside the top 5 of 50: not specific to hypoxia there either.}
+\row{Difficulty or burden}{Days; a small public table. Waits on U7.}
+\end{spec}
+
+\spechead{N8. Exact comparison with published renal-identity scores (rank 8)}
+\begin{spec}
+\row{Claim at stake}{The head-to-head uses a normal-kidney similarity proxy (B\"uttner-inspired, not a verified implementation of the S3 score). The baseline says an exact, externally evaluated comparison remains necessary before claiming replacement or improvement.}
+\row{Hypothesis}{The 10-gene PT score and each published score each add out-of-bag discrimination beyond the other.}
+\row{Required data}{Gene lists and weights from B\"uttner et al.\ \autocite{buttner2015}, ClearCode34 \autocite{brooks2014clearcode34} and the Tissue Memory Score \autocite{khalil2026tms}; none retrieved, and availability not verified. Cohorts: TCGA (483, 164 deaths), E-MTAB-1980 (99, 23 deaths; 63 ccA labels, PT separates ccA from ccB at AUC 0.910), CPTAC or the N2 set.}
+\row{Statistical methodology}{Reciprocal paired out-of-bag $\DC$, 500 patient bootstraps, as in \code{results/remediation_2026-11-05/d18_buttner/}; joint Cox; PT given ccA/ccB; percentile among random 10-gene sets.}
+\row{Evaluation design}{Lists fixed by receipt before scores are computed. Rule from D18: equivalent only if the 90\% interval lies inside $\pm0.01$ in both directions. PT adds if the lower bound of its gain exceeds 0.}
+\row{Anticipated limitations}{If a list cannot be retrieved, that comparison closes with no result and the proxy wording stays. Few external deaths. TCGA was used to prioritize PT. Three comparators need a family correction.}
+\row{Supports}{Interval for PT's gain above 0 in TCGA and same sign outside: PT adds to published scores.}
+\row{Weakens or falsifies}{PT adds nothing given a published score: the paper's survival result restates known renal identity, as its framing already anticipates.}
+\row{Difficulty or burden}{Days once lists exist. Waits on gene-list retrieval.}
+\end{spec}
+
+\subsection{Long-term: independent cohorts, orthogonal assays and experiments}
+
+\spechead{L1. External slides with RNA, outside encoder pretraining (rank 1, second route; module M5)}
+\begin{spec}
+\row{Claim at stake}{The ``within TCGA'' boundary on every image result, and the statement that a cohort absent from pretraining is required. This is the top scientific priority together with N1, and it needs no encoder other than the one in the paper.}
+\row{Hypothesis}{A head frozen on TCGA recovers RNA PT in an external slide and RNA cohort absent from Phikon-v2 pretraining, beyond random targets.}
+\row{Required data}{First choice: UTSeq, 196 samples at UT Southwestern, H\&E flanking punched RNA regions; the data statement requires direct email, institutional permission, ethics compliance and a data user agreement. Second: IMmotion150, 226 slides, RNA by macro-dissection of serial sections \autocite{jasti2025angio}; slides proprietary to Roche, previously shared under agreement. Neither is named in the corpus kidney rows; \cref{tab:cohorts} states the limit of that check.}
+\row{Statistical methodology}{Embed at the named revision with the same tile rule. Frozen ridge and MIL. Spearman with RNA PT, bootstrap by patient. T1, T2 and R-P in the order angiogenesis, Hallmark, HIF targets. Frozen random targets as in N1. Head from N1 as second encoder if available. If outcomes come with the data: frozen Cox model, calibration slope, $\DC$ against clinical variables and decision curves.}
+\row{Evaluation design}{Everything frozen and hashed before data arrive, one evaluation. At least 93 patients (plan value for $r$ 0.30). Rule as in N1. Image claims for other targets need T2 at or above the 97.5th percentile of R-P with an excess interval excluding 0 (report 12). Angiogenesis is the positive control; Jasti et al.\ report 0.77 and 0.73 with a different model.}
+\row{Anticipated limitations}{UTSeq's matched tissue may raise recovery compared with TCGA's separate block, so a higher value is not the same estimand. IMmotion150 is treated, metastatic and mixed in site and procedure. The project's own access draft advises an institutional address and a faculty sponsor. Access may be refused.}
+\row{Supports}{Lower bound above 0.20 and above random targets, with the control passing: image recovery holds outside TCGA and outside pretraining. Only then can wording move beyond ``within TCGA''.}
+\row{Weakens or falsifies}{Upper bound below 0.20 with the control passing: image PT is bound to TCGA. Hallmark T2 inside random removes any image claim for hypoxia.}
+\row{Difficulty or burden}{Months for access, days after. Follows I2 and I5. Waits on U6.}
+\end{spec}
+
+\spechead{L2. Prospective tissue oxygen, the only way to test oxygen (rank 7; module M6)}
+\begin{spec}
+\row{Claim at stake}{Nothing here measures oxygen. The rule fixed tissue oxygen as not currently testable in advance, and pseudohypoxia and true hypoxia cannot be separated. PT-associated expression and hypoxia signatures are statistically separable, though 38 of 50 Hallmark sets pass the same gate, and neither axis is established as what its name implies.}
+\row{Hypothesis}{Among tumors with similar PT scores, low oxygen in tumor regions accounts for differences in myeloid state and histology, and hypoxia signatures report oxygen given VHL state and CA9.}
+\row{Required data}{New prospective cohort of primary ccRCC at nephrectomy. Intravenous pimonidazole before surgery, or $^{18}$F-fluoromisonidazole PET with co-registered sampling; polarographic probe as a reference in a subset. At least 3 regions per tumor including core and margin, with snap-frozen or spatial RNA and adjacent FFPE. Warm and cold ischemia times recorded. Multiplex staining for tracer, CA9, HIF-1 alpha, HIF-2 alpha, CD31, CD68, SPP1 and GPNMB. VHL by sequencing and methylation. No current cohort holds any oxygen, tracer or pimonidazole measure.}
+\row{Statistical methodology}{Region-level linear mixed model of tracer fraction on Hallmark, HIF targets and a data-derived list, given a PT spline, CA9, VHL state, tumor cell content and ischemia time, with tumor as a random intercept. Co-localization of tracer with SPP1 macrophages. A pilot of about 10 tumors estimates the design effect. Independent units: 55 for $r$ 0.40, 93 for 0.30, 202 for 0.20.}
+\row{Evaluation design}{Dated specification, blinded readers, read beyond matched random scores and the 50 Hallmark sets. Second center or the same protocol after the rule is frozen.}
+\row{Anticipated limitations}{Fluoromisonidazole contrast is weak in primary renal tumors: in 17 patients imaged before nephrectomy (11 RCC of 15 with histology), maximum SUV was 1.3 in tumor against 1.1 in contralateral kidney ($P=0.14$), while probes in three RCCs gave median pO$_2$ 9.6 against 37.6 mmHg \autocite{lawrentschuk2005fmiso}. PET has also been used in 53 patients with metastases \autocite{hugonnet2011fmiso}. A PubMed search for pimonidazole with renal cell carcinoma returned 7 records, none of a human nephrectomy study by abstract. A ClinicalTrials.gov search returned two 18F-FAZA studies including RCC (NCT00323076, terminated; NCT03955393, completed, 20 patients). Clinical-grade tracer supply was not verified. VHL loss gives HIF output at normal oxygen, and necrosis, perfusion and ischemia all confound \autocite{spruessel2004ischemia}.}
+\row{Supports}{Region-level $r$ at least 0.40 given VHL and CA9 with interval excluding 0, and co-localization with inflammatory macrophage states.}
+\row{Weakens or falsifies}{Upper limit below 0.20: signatures do not report oxygen in ccRCC. The link appears with ischemia time and disappears when it is held fixed. Absence at the malignant-cell level (N5) falsifies the tumor-cell version.}
+\row{Difficulty or burden}{A year or more: ethics, surgery, imaging, tracer. This cannot be done within this project as it stands. Waits on U8.}
+\end{spec}
+
+\spechead{L3. Treated cohorts, including those under controlled access: PT by treatment arm (rank 14; inventory \#29, E6)}
+\begin{spec}
+\row{Claim at stake}{The baseline makes no treatment-response analysis and does not justify using image PT to guide treatment. No treated-cohort evidence on PT exists in this project.}
+\row{Hypothesis}{PT score modifies benefit between arms, beyond known angiogenesis and myeloid scores \autocite{mcdermott2018,motzer2020cancercell}.}
+\row{Required data}{Step 1, by data statement not needing an application: JAVELIN Renal 101 and CheckMate supplements. Step 2, controlled access: IMmotion151 at EGA, and IMmotion150 EGAD00001004183 (\cref{tab:cohorts}). The draft \code{immotion_access_email.md} names EGAS00001004343 as IMmotion150. The EGA record under that number is a pan-tumor PD-L1 study (366 patients). The IMmotion150 study is EGAS00001002928, per EGA and Jasti et al. Correct this before sending.}
+\row{Statistical methodology}{Frozen 10-gene score. Per trial, Cox PFS (OS where present) on PT per SD, arm, PT by arm and listed stratifiers. Comparator interactions for published angiogenesis and myeloid scores, then PT given those. Percentile of the interaction among random 10-gene sets. Across trials, REML with Hartung-Knapp floored at 1, exploratory because $k$ is at most 3. Benjamini-Hochberg across trials.}
+\row{Evaluation design}{Dated specification before unblinding. JAVELIN and CheckMate 025 first, then IMmotion151 as the second test of the same model. Supported if the interaction interval excludes 1 in the first and has the same direction beyond random in the second.}
+\row{Anticipated limitations}{Metastatic disease; FFPE; different therapies. PT correlates with angiogenesis ($r$ 0.501 and 0.483), so an interaction may restate the known one. Supplements may hold selected genes or lack per-patient arm and PFS. Applications need an institution and a sponsor, as the draft itself notes.}
+\row{Supports}{Interaction beyond random and beyond the angiogenesis score in two trials: PT carries treatment-related information worth a prospective test.}
+\row{Weakens or falsifies}{Interaction interval inside (0.80, 1.25), or nothing beyond angiogenesis: no separate treatment-related role. The paper's existing limit stands.}
+\row{Difficulty or burden}{Days if the supplements hold what the statements say. Months for IMmotion151. Waits on U7, then U6.}
+\end{spec}
+
+\spechead{L4. In situ cell source (rank 17)}
+\begin{spec}
+\row{Claim at stake}{Cellular source and morphological basis are unresolved, and the baseline names spatial or microdissected expression as what would address them.}
+\row{Hypothesis}{Score genes with high ratios against PT-A in malignant profiles (\textit{CDHR5}, \textit{SLC22A5}; median malignant-to-benign ratios 1.02 and 0.98) sit in CA9-positive tumor cells, while \textit{ALDOB} and \textit{SLC34A1} are confined to morphologically benign tubules.}
+\row{Required data}{FFPE sections with matched bulk RNA from a collaborating center. Multiplex RNA in situ hybridization or immunofluorescence for those four genes with CA9 and PAX8. Laser-capture microdissection of tumor and benign regions in a subset.}
+\row{Statistical methodology}{Positive-cell fraction by compartment within pathologist masks; mixed model with region nested in tumor. Spearman of tumor-cell fraction with bulk PT score, patient bootstrap.}
+\row{Evaluation design}{Blind scoring and a second reader. At least 93 tumors for $r$ 0.30. Run against N5's reference of high-ratio genes so that the gene choice is not refit here.}
+\row{Anticipated limitations}{Probe performance, archival quality, sampling; four genes do not stand for the score.}
+\row{Supports}{Tumor-cell fraction tracks bulk PT with interval excluding 0, and benign-dominant genes stay in benign tubules.}
+\row{Weakens or falsifies}{Retained genes near zero in tumor cells, or bulk PT tracks the benign compartment only: PT variation is mostly tissue composition.}
+\row{Difficulty or burden}{Months to a year; a laboratory and a pathologist. Waits on U8.}
+\end{spec}
+
+\spechead{L5. HIF-1 and HIF-2 staining (rank 18; module M5)}
+\begin{spec}
+\row{Claim at stake}{HIF-1 and HIF-2 activity could not be separated: HIF1A protein in 4 of 110 and EPAS1 in 26 of 110 CPTAC patients, and the E-MTAB-1980 HIF-alpha IHC field is positive in all 101.}
+\row{Hypothesis}{Tumors grouped by HIF-alpha expression \autocite{gordan2008} differ in Hallmark, HIF-target and PT scores.}
+\row{Required data}{HIF-1 alpha and HIF-2 alpha staining with VHL genotyping on L1's tumors or a matched set. Expression changes after HIF-2 antagonist treatment \autocite{chen2016hif2}, to build a list not resting on cell-line sentences; retrieval not checked.}
+\row{Statistical methodology}{Score on group, PT and purity, linear model, bootstrap interval; R-P reference.}
+\row{Evaluation design}{Two blind readers; groups fixed before scores are read.}
+\row{Anticipated limitations}{Antibody and scoring variation; the same tissue may be unavailable; group sizes unknown.}
+\row{Supports}{Group difference at least 0.5 SD in Hallmark with interval excluding 0, beyond R-P.}
+\row{Weakens or falsifies}{Interval inside $\pm0.2$ SD: signatures do not distinguish isoform state.}
+\row{Difficulty or burden}{Months; pathology time. Follows L1. Waits on U6 and U8.}
+\end{spec}
+
+\spechead{L6. Functional experiments (rank 19)}
+\begin{spec}
+\row{Claim at stake}{Expression does not establish FAO activity, and no result here establishes a mechanism. Experimental work on HIF and CPT1A addresses a different level of evidence \autocite{du2017cpt1a}.}
+\row{Hypothesis}{PT-high tumors oxidize more fatty acid than PT-low tumors, and oxygen or HIF-2 inhibition changes that independently of VHL state.}
+\row{Required data}{Fresh tumor slices or patient-derived lines chosen by RNA PT, with known VHL state. Labelled palmitate tracing. Controlled oxygen and a HIF-2 antagonist.}
+\row{Statistical methodology}{Labelled fraction compared between groups by mixed model with tumor as random effect; factorial of oxygen by inhibitor in lines. A pilot of 6 high and 6 low tumors sets variance before any size is fixed.}
+\row{Evaluation design}{Group hidden at measurement, a dated specification, and a second model system before any general statement.}
+\row{Anticipated limitations}{Lines may lose PT expression; ex vivo oxygen is not tissue oxygen; few tumors.}
+\row{Supports}{Higher labelled fraction in PT-high tumors, repeated in a second system.}
+\row{Weakens or falsifies}{No difference with adequate tracer labelling: PT--FAO is expression covariation without a flux difference.}
+\row{Difficulty or burden}{A year or more, wet laboratory; conditional on N5 and L2. Waits on U8.}
+\end{spec}
+
+\subsection{Items cut}
+Nothing in \cref{tab:cut} can change a printed claim, for the reason given.
+
+{\small\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}L{5.6cm} L{10.5cm}@{}}
+\caption{\textbf{Items cut.} Each could return later only under the stated condition.}\label{tab:cut}\\
+\toprule
+Item & Reason \\
+\midrule
+\endfirsthead
+\toprule
+Item & Reason \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Pooled estimate with the restricted CPTAC estimate & The pooled estimate is exploratory, its prediction interval is too wide to inform, TCGA carries most of its weight, and the manuscript labels it as using CPTAC on all patients, so no printed claim rests on the choice. Returns only if the user names the 103 tumors primary and the paper keeps a pooled estimate. \\
+Attention MIL refit for hypoxia targets & Mean-pooled ridge nearly matches MIL (paired difference 0.022; $-0.013$ to $0.065$), the Hallmark label already turns on 28 flagged tumors, and memory is limited. Reconsider only if L1 finds T2 beyond R-P. \\
+10,000-permutation MIL null & Permutation $P$ value stays tied to ridge; ten shuffled runs give the MIL check. No wording would change. \\
+MSigDB file downloads & Hallmark came from Enrichr, and Buffa and Winter lists from public cards. The only decision is whether the user accepts that route (U9). \\
+P13, Buffa with new R-P sets & Fifty-gene T2 stays below the 51-gene R-P 97.5th percentile, a post hoc reading. No claim rests on Buffa. \\
+Vuong 2026 Table S5 & A published SPP1 signature could not separate pseudohypoxia from hypoxia; only L2 can. Blocker recorded in Table S13. \\
+Full text of Raval 2005, Gordan 2007, Hu 2003 & Abstract-only sources support small descriptive lists that no claim uses. Needed only if L5 starts. \\
+BayesPrism on the same reference & Same 7 tumors and 3 donors as the NNLS gate that failed. Returns only if N5's reference passes the gate. \\
+E-MTAB-1980 purity from expression & Not independent of the score. \\
+E3 discrete states; new subtype clustering; mediation & The paper claims no discrete state and no new subtype, and cross-sectional data cannot establish mediation. \\
+E4 exact test; E8 network added value; inventory \#8, \#9, \#25 & Secondary co-expression work is closed by the stage 1 benchmark, and these do not appear as claims. \\
+E7 drug layer; E9 pre-registration wrapper & Hypothesis layer with no dependent claim; dated specifications serve instead. \\
+DHMC slides; UTSW WSI cohort for now & No RNA target. The UTSW WSI cohort can return if N3 passes and a link to UTSeq is confirmed. \\
+\end{longtable}}
+
+\subsection{Decisions only the user can make}
+\Cref{tab:decisions} lists them. Together they release I1 to I6. I10 and I11 wait only on a dated specification. The project status report orders these decisions and states what changes under each choice of CPTAC population.
+
+{\small\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}L{0.75cm} L{7.0cm} L{2.9cm} L{5.0cm}@{}}
+\caption{\textbf{User decisions.} No agent acts on these without the user's instruction, and no agent sends the user's email to any service.}\label{tab:decisions}\\
+\toprule
+ID & Decision & Releases & If declined \\
+\midrule
+\endfirsthead
+\toprule
+ID & Decision & Releases & If declined \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+U11 & Name the primary CPTAC population. The coordinator's recommendation, written before the run, is the 103 source-labeled tumors, disclosed as post hoc & Abstract and Results order; I10 & Both estimates stay in the text, and the wording holds under either choice \\
+U1 & Permit the encoder weights download, 1,213,455,560 bytes & I2, N3, part of N1 and L1 & Encoder identity stays unverified in the paper \\
+U2 & Check and back up the external drive, or approve downloaded slide copies instead. It holds personal files; read stalls were recorded before it left the system & I4 & I4 stays at 16 slides, rule label not determined \\
+U3 & Engage a renal pathologist & I1, N4, N6 & Flagged tumors remain unreviewed; H2 stays unperformed \\
+U4 & Commit and release the working tree; decide on the 26 owner-only packet files tracked in git, including any history rewrite & I5 & Availability statement must say nothing is released; submission blocked by that statement \\
+U5 & Provide an institutional Hugging Face account for a gated encoder, or decide not to & N1 & Route N1 closes; L1 remains \\
+U6 & Send data requests to UT Southwestern, Roche and, if needed, Pfizer, with a sponsor. Correct the IMmotion150 accession first & L1, L3 step 2, L5 & L1 closes; N1 and N3 remain the only external image work \\
+U7 & Approve public-data downloads and storage: 9.9 GB is free on the data volume & I3, I6, N1, N2, N3, N4, N5, N7 & Those items wait \\
+U8 & Open a clinical collaboration and ethics application & L2, L4, L5, L6 & Oxygen stays untestable; the paper says so \\
+U9 & Accept or reject the public MSigDB card route for Buffa and Winter lists & No analysis waits & If rejected, those two scores drop; primary score and limb labels unaffected \\
+U10 & Supply author contributions, affiliation, funding, competing interests and the ethics statement & Submission & Manuscript keeps the author-confirmation sentence \\
+\end{longtable}}
+
+\subsection{Disposition of every source item}
+\Cref{tab:disposition} accounts for each entry in the four source lists.
+
+{\small\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}L{9.7cm} L{2.3cm} L{3.9cm}@{}}
+\caption{\textbf{Where each source item went.} O, \capcode{open_items}; N, \capcode{not_tested}; T4, Table 4 of report 10; M, report 12 module.}\label{tab:disposition}\\
+\toprule
+Source item & Source & Goes to \\
+\midrule
+\endfirsthead
+\toprule
+Source item & Source & Goes to \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Encoder identity of the 510 bags & O, T4 & I2 \\
+Independent image cohort; external image validation & O, N, T4, M5 & N1, L1, with N3 \\
+Primary H2 with exact-slide purity & O, T4 & N6 \\
+Pathology review of 38 flagged tumors and TCGA-CW-5591 & O, M1 & I1 \\
+Diagnostic-slide composition at scale; exact-slide composition for morphology & O, N, T4 & I4, N6 \\
+Treated cohorts & O, T4 & L3, N7 (M3) \\
+CPTAC tumor purity; purity in CPTAC and E-MTAB-1980 & O, N, T4 & I6; E-MTAB-1980 cut \\
+MSigDB file downloads & O, T4 & Cut; U9 \\
+Vuong 2026 Table S5; SPP1 signature as published & O, N & Cut \\
+Full text of Raval 2005, Gordan 2007, Hu 2003 & O & Cut \\
+TCGA RNA plate; plate as a source of the global factor & O, N, M2 & I3; blocker lifted \\
+Tissue oxygen; low tissue oxygen & O, N, M6 & L2 \\
+HIF-1 against HIF-2 activity & O, N, M5 & L5 \\
+BayesPrism or other deconvolution & O & Cut; gate in N5 \\
+Not independently confirmed values & O & I5 \\
+Replay and provenance reach & O & I5 \\
+P13, Buffa without ALDOA & O & Cut \\
+User decisions on commit, release, D27 and declarations & O & \cref{tab:decisions}, I5 \\
+Manuscript integration & O & \code{manuscript_revised}, \code{supplementary_methods} (other writers; not verified here) \\
+Paths not verified at stage 4 & O & I5 \\
+Cell-level or spatial immune claims & N & N5 \\
+Attention-based MIL for hypoxia targets & N & Cut \\
+Specimen ischemia & N, M2 & I3 (clamp), L2 (recorded times) \\
+Mediation or mechanism, and any new subtype & N & Cut; L6 for experiments \\
+Normalization and specimen handling & M2 & I3 \\
+Cell source & M4 & N5 \\
+Exact score comparison; in situ localization; functional experiments & Baseline, report 12 & N8, L4, L6 \\
+CPTAC-3 further patients; UTSW microarrays; frozen sections & Added here & N2, N3, N4 \\
+Direct expression-matched FAO and myeloid reference; source-labeled cohorts; filtered comparator & Added at review & I7, I8, I9, done at stage 5 \\
+Admixture rule without flagged tumors & Added at review & Done at stage 5, post hoc; no label derived \\
+Not run at stage 5: filtered comparator on the 103; admixture elements on the TCGA list; pooling with restricted CPTAC & Stage 5 notes & I10; I11; cut \\
+\end{longtable}}
+
+\section{Discussion}
+The order rests on one observation: the paper's strongest statements are internal to TCGA, and the most valuable next result is one that lets those statements leave TCGA or shows that they cannot. Encoder exposure alone would be addressed by re-embedding TCGA with an independent encoder, and domain transfer alone by applying Phikon-v2 to CPTAC. Only the combination, or a cohort absent from pretraining, addresses both, which is why N1 is a factorial and L1 stays a separate route. The check that GDC counts equal the corpus rows raises the importance of this work, since it makes exposure of the analyzed slides harder to dismiss. Downstream results are not discarded: they keep the restricted interpretation of the baseline and stay internal.
+
+The immediate items are ranked just below because they change how later items read. I1 decides which tumors count as ccRCC in every later analysis and costs only reader hours. I2 decides whether any frozen model can be applied to new slides. I3 decides how much of every TCGA score correlation is a table property. I4 decides whether the benign-tissue caveat stays a caveat. None needs a new cohort, and each waits on a person or a permission. I7, I8 and I9 needed less, and they have run. Their results moved the order: the verdict's dependence on flagged tumors raises the value of pathology review, and the comparator result raises the value of a head-to-head with published scores and of more external deaths.
+
+The hypoxia question has its own logic. The rule found hypoxia-associated expression testable and both limbs decided, but the fixed post hoc reading against curated pathways is not specific, because the image rank is 11. PT with HIF targets lies inside random sets, the myeloid association ranks 4 and 5 of 50 Hallmark sets with inflammatory sets above it, and the image label depends on flagged tumors. N5 and N7 can weaken that association cheaply. Only L2 can test the biological statement, and the human precedent is modest, with weak tracer contrast in primary renal tumors. A collaboration proposal is therefore the realistic output for now, with no prognostic hypoxia term claimed in the meantime and no new subtype proposed.
+
+The additions came from reading access statements and not from new analysis. Several open items were written while the only route considered was an external drive or a controlled application. The public UT Southwestern deposits, the open CPTAC-3 RNA beyond the 110 patients, the aliquot barcodes already held locally and the JAVELIN and CheckMate data statements each shift what can be tried first. These are availability findings, and each still has to return a result.
+
+\subsection{Limitations}
+Rank is a judgment. Thresholds are proposals, and sample sizes come from assumed effects for independent units. Availability was checked from metadata and article text, so these remain unverified: identifier-level overlap between any cohort and any encoder corpus; identity of the four private datasets in PANCAN-XL; the UNI or Prov-GigaPath decision for this user, and Prov-GigaPath's conditions, which need a login; per-case TCIA holdings and the TCIA-to-GDC match; clear-cell status of the 113 CPTAC-3 patients; contents of the JAVELIN and CheckMate supplements and of the UT Southwestern survival file; resolution of public Visium images and the Obradovic deposit; retrievability of published gene lists; whether any data holder would share with this project; and clinical-grade tracer supply. Searches of PubMed and ClinicalTrials.gov are weak evidence of absence. Marginal CPTAC-3 death counts were read before the N2 specification. The revised manuscript and supplement were being written in parallel and were not read when this plan was written; a reviser later aligned its wording with them after independent review and added I7 to I9, and a later integrator recorded their results, added I10 and I11 and re-ranked (\code{research_review/phase3_revision_log.md}). Ranks after stage 5 remain a judgment. Not independently re-derived at stage 5: CPTAC Firth, protein and other correlation rows, the CPTAC admixture subsets, and the random 10-gene percentiles.
+
+\section{Conclusions}
+External slide and RNA evaluation outside encoder pretraining is the top scientific priority, and a public route now exists if a gated encoder can be accessed. Three checks on existing tables (I7, I8, I9) have run: FAO keeps its position on the better reference, the TCGA estimate holds on the published list, the CPTAC interval excludes 1 on source-labeled tumors only and post hoc, and the comparator is no weaker outside TCGA without its PT-dominant genes. The admixture elements on the TCGA list (I11) can be run with only a dated specification. Pathology review, encoder verification, a TPM composition retest and slide composition at scale can each change printed claims soon after a named decision. Only prospective tissue oxygen can test oxygen. The code must be committed and released before the paper's availability statement can be true.
+
+\section*{Data and Code Availability}
+Nothing is committed: HEAD is \code{e9af89c}, and this document, its figure and its source tables exist only in the working tree. Stage 5 outputs are in \code{results/remediation_2026-11-06/s5_population_controls/}, with report 14 at \code{research_review/14_population_controls_addendum.pdf}. Availability values and their sources are in \code{research_review/figures/research_roadmap/availability_checks.csv}. The figure script is \code{research_review/figures/scripts/research_roadmap_figures.py}. Added references, with how each was verified, are in \code{research_review/publication/references_extra_research_roadmap.bib}. Sample sizes are read from \code{results/remediation_2026-11-05/hypoxia/power_plan.csv} and \code{power_curve.csv}. External resources are subject to their own access conditions, as stated in \cref{tab:cohorts}.
+
+\printbibliography[title={References}]
+\end{document}

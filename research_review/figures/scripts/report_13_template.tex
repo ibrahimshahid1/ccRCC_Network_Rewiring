@@ -1,0 +1,210 @@
+% Report 13: reproducibility manifest. Assembled from research_review/figures/scripts/report_13_template.tex by report_13_tables.py.
+% Build with: research_review/build_reports.sh 13_reproducibility_manifest
+\documentclass[11pt]{article}
+\usepackage{ccrccreport}
+\addbibresource{08_verified_references.bib}
+\addbibresource{08b_opus_f_references.bib}
+
+\reportnumber{13}
+\reportshorttitle{Reproducibility manifest}
+\reporttitle{The remediation analyses can be rebuilt from hashed inputs and an uncommitted working tree, while every image result rests on stored embeddings whose encoder weights cannot be verified}
+\reportauthors{Ibrahim Shahid}
+\reportpreparedby{\texttt{opus\_f} (Claude Opus), stage 4}
+\reportdate{5 November 2026}
+\reportcommit{e9af89c plus uncommitted working tree; nothing was committed}
+\reportkeywords{clear-cell renal cell carcinoma; reproducibility; provenance; computational pathology; Phikon-v2; negative controls}
+
+\begin{document}
+\makereporttitle
+
+\begin{abstract}
+The analyses behind this project combine public RNA and protein tables, 510 stored whole-slide embedding bags and four stages of statistical remediation, and they have not been committed to version control. We recorded what a reader needs to rebuild them: repository state, environment, every input with a hash, every download with its source, each analysis with command, seed, input hashes, output path and run order, and the executed attention-based multiple-instance learning (MIL) source. HEAD is e9af89c, with %%N:modified_tracked%% tracked files modified and %%N:untracked_paths%% untracked paths. We hashed %%N:code_files%% source files and %%N:output_files%% output files. All %%N:receipt_verified%% of %%N:receipt_files%% receipted downloads matched their SHA-256 today. A refit of one saved MIL fold from the executed source reproduced its predictions with a maximum absolute difference of 0.0, and a replay of the immune analysis agreed in all 40 of 40 columns. An independent recomputation matched %%N:check_exact%% of %%N:check_comparisons%% comparisons exactly at the reported precision and the others within resampling or definition. It found 12 issues, of which we corrected 5 in code, wording or the registry and documented 7 as limitations. Flooring the Hartung-Knapp multiplier widened the within-site MIL interval to 0.474 to 0.638 and the pooled PT hazard ratio interval to 0.495 to 0.876, and the Q-based I squared changed one sensitivity label from high to moderate. Three things cannot be reproduced now: the encoder revision of the stored embeddings, because the extraction call pinned no revision and the bags record none; diagnostic-slide composition beyond 16 slides, because the external drive left the system; and anything needing controlled data or a human reviewer. Image results are therefore conditional on hashed embeddings of unverified origin.
+\end{abstract}
+
+\section{Introduction}
+Clear-cell renal cell carcinoma (ccRCC) has public multi-omic cohorts, including TCGA-KIRC \autocite{tcga2013ccrcc}, CPTAC-3 \autocite{clark2019} and E-MTAB-1980 \autocite{sato2013}, and a single-cell atlas with patient-level annotation \autocite{zhang2021pnas}, so a retrospective analysis can be rebuilt by anyone with the tables. Whole-slide work is harder to rebuild, because slides are large, extraction runs on specific hardware, and a pretrained encoder such as Phikon-v2 \autocite{filiot2024phikonv2} is itself a versioned input. Results also depend on the order in which analyses were specified and run, since a threshold set after a result was read means something different from one set before.
+
+This project was audited, corrected and extended in four stages on 5 November 2026, with an independent recomputation between the third and the fourth. Reports 09 to 12 state the findings. Despite the dated specifications in those stages, no single document had listed the state of the repository, the inputs, the commands and their order, or said which results can be rebuilt and which cannot. To address this gap, this report gives that record and adjudicates the independent check.
+
+\section{Methods}
+\subsection{Inventory}
+\code{ccrcc_analysis/remediation/s4f_manifest.py} walks the working tree and writes the manifest to \code{results/remediation_2026-11-05/s4_manifest/}. It computes the SHA-256 of each source file and each output and figure file, and for each input directory a digest over the sorted lines of relative path and file SHA-256. It parses the command, seed, date and input hashes from every output README, recomputes the hash of every file named in a download receipt and compares it with the receipt, and lists every output directory whose named script was modified after its newest output, using a snapshot of source hashes taken before any edit in stage 4. Nothing outside that directory is written.
+
+\subsection{Verification}
+Four procedures were used. \emph{Replay} reran a script unchanged with its output redirected and compared every column. \emph{Recomputation} rebuilt saved meta-analyses from saved per-site effects and required agreement within $10^{-9}$ or the script stops. \emph{Exact refit} repeated one saved MIL fold with its seed. \emph{Independent check}: another agent wrote its own code from raw inputs, importing nothing from \code{ccrcc_analysis/remediation/}, and listed 27 comparisons and 12 issues (\code{research_review/opus_f_stage23_check.md}, \code{independent_check/comparisons.csv}).
+
+\subsection{Adjudication of the independent check}
+Each issue was verified against the code and the outputs, then fixed, rejected with a reason, or documented. A dated specification, \code{s4_adjudication/SPEC_2026-11-05_S4.md}, was written before any new result and fixes the reading of each post hoc analysis in advance. It changes no threshold of any earlier specification. Where a corrected estimator changes the label of a dated rule, the new label is the result. Superseded values stay in the claims registry with status superseded. Every reported decimal in reports 09 to 13 was compared with the registry by \code{check_report_numbers.py}.
+
+\subsection{Limits on this work}
+No commit, push, branch, stash or reset was made. Existing runs, frozen labels and original outputs were not overwritten. Jobs were capped at 4 workers under about 27 GB of swap, no MIL process ran in stage 4, and new data in stage 4 total under 100 MB. Paths produced by another tool (\code{research_review/publication/}, \code{research_review/internal_audit_archive/}, \code{research_review/manuscript_draft.tex}, \code{tmp/}) and \code{research_review/ccRCC_PT_histology_manuscript.tex} were read and not edited, and their contents are not verified by this report.
+
+\section{Results}
+\subsection{Repository state: nothing is committed}
+The branch is \code{main} at HEAD \code{e9af89c89eceb2eb2af77cbfc9093ff9390deef9} (``Implementation of H\&E Image Pipeline''). Every analysis in reports 09 to 13 runs on the uncommitted working tree: %%N:modified_tracked%% tracked files in \code{ccrcc_analysis/} and \code{run_all.py} are modified, and \code{ccrcc_analysis/remediation/}, \code{ccrcc_analysis/tests/}, \code{research_review/}, \code{results/remediation_2026-11-05/}, \code{results/manuscript_2026-11-05/} and \code{results/hne_pt_morphology/runs/permutation_null_2026-11-05/} are untracked. A checkout of HEAD does not contain these analyses, and it contains the CPTAC linear-scale defect. The last two paths were not written by this role. Git history therefore cannot tie outputs to code, and \code{s4_manifest/code_hashes.csv} does that instead, as a hash of each file at the close of stage 4. READMEs written before stage 4 record input hashes and not code hashes (%%N:readme_with_code_hash%% of them have one). \code{common.write_readme} now records the hash of the running script.
+
+Of the output directories with a named script, only \code{hypoxia/c_immune} had a script newer than its last output, by 10.3 minutes. The replay of that script agreed in all 40 of 40 columns with a largest absolute difference of 0.0, with identical labels, so those outputs are tied to it. This comparison covers named scripts and not the library modules they import. \Cref{tab:changed} lists what stage 4 changed.
+
+%%TABLE:CHANGED%%
+
+\subsection{Environment and versions}
+All stage 1 to 4 analyses ran on one Apple machine with the versions in \cref{tab:env}. The saved image run records the same Python and packages, MIL on CPU with 4 threads (\code{xps_2026-11-04_v1/environment.json}), and its lock check lists no discrepancies. Tiling and embedding ran earlier on a separate machine, an XPS 15, and were not rerun here.
+
+%%TABLE:ENV%%
+
+\subsection{Input datasets and downloads}
+Inputs total %%N:input_gb%% GB by apparent size (\cref{tab:inputs}). The embeddings came from an archive of 1,275,692,023 bytes whose SHA-256, \code{715acecedd6624d82d6ff7b53ee5ebd5295a7a126959af92925b67742fdbd032}, is recorded in \code{xps_2026-11-04_v1/import_summary.json}. Version numbers were not recorded when the TCGA and CPTAC tables were first obtained, so the hashes are their version. Receipted downloads were all public tables under the 200 MB limit (\cref{tab:downloads}): %%N:receipt_files%% files in %%N:receipt_dirs%% directories, %%N:receipt_gb%% GB in total, the largest %%N:receipt_largest_mb%% MB, sent with a generic client name and parsed as tables. Separately, \code{d02b_gdc_slides_raw/} holds the response to the GDC biospecimen query, and the coordinator's disclosed earlier probe of those fields was not saved as a data product. No gene list was typed from memory.
+
+%%TABLE:INPUTS%%
+
+%%TABLE:DOWNLOADS%%
+
+\subsection{Analyses, dependencies and run order}
+The run order has %%N:run_steps%% steps: %%N:run_steps_stage1%% in stage 1, %%N:run_steps_stage2%% in stage 2, %%N:run_steps_stage3%% in stage 3, %%N:run_steps_stage4%% in stage 4, and the independent check (\cref{fig:dependency}, \cref{tab:run}). \Cref{tab:hashes} gives the %%N:analysis_input_rows%% input hashes recorded by %%N:analysis_dirs%% READMEs. The order matters in three places. In stage 1 the nephron index precedes the admixture verdict and everything conditioned on it. In stage 3 the specification and the gene sets precede every score, and the verdict is applied last. Amendments were written after the outputs they respond to and before the outputs they govern, and file times agree with that order, although file times cannot show what was read before writing, so that part rests on the statements in the specifications.
+
+Most scripts write to a fixed output directory, so rerunning one in place overwrites its original output. To rebuild anything, work in a copy of the repository, as \cref{sec:rebuild} states.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/report_13/fig_dependency.pdf}
+\caption{\textbf{Dependency graph and run order.} Schematic, with no data plotted beyond step counts. Boxes are groups of inputs, tables, analyses and documents, and arrows mean that the later group reads the earlier one. Step counts come from \code{s4_manifest/run_order.csv}, and the steps themselves are in \cref{tab:run}.}\label{fig:dependency}
+\end{figure}
+
+%%TABLE:RUN%%
+
+%%TABLE:HASHES%%
+
+\subsection{The executed MIL source and how it was verified}
+\code{hne_pipeline/train_mil.py} at the close of stage 3 is not the source that produced the saved MIL predictions: its SHA-256 begins c0789ceb, and the executed source begins d9120f0b. The executed file was reconstructed by reversing later changes that touched only integrity checks and metadata, and it is kept at \code{xps_2026-11-04_v1/provenance/executed_train_mil.py}. Its SHA-256 (\code{d9120f0b7cf1e3ee28848c421741d8fea5e624d7c63a6fb5595b35201a0f0276}) matched the source digest recorded in each completed run: \code{oof_abmil}, \code{oof_abmil-multi}, \code{oof_abmil_perm0} and \code{oof_ridge} (\code{provenance/training_source_receipt.json}). \code{ccrcc_analysis/remediation/mil_refits.py} imports that file. Refitting saved fold 0 with its seed reproduced the saved predictions with a maximum absolute difference of 0.0 and a mean absolute difference of 0.0 (\code{d09_d11_mil_refits/repro_check.json}), on the same machine and thread count. MIL refits therefore use the executed code, and the verification covers one fold. Fit-level CSV files act as checkpoints; model weights were not saved.
+
+\subsection{The independent check and its adjudication}
+The independent recomputation agreed with the reported values. Of %%N:check_comparisons%% comparisons, %%N:check_exact%% matched exactly at the reported precision, %%N:check_exact_point%% matched in the point estimate with an interval or definition that differed, %%N:check_close%% were close because of a different random draw or decile convention, %%N:check_rounding%% matched within rounding, and %%N:check_pass%% passed as documented. Leakage was not found in the morphology pipeline, whole-site folds held, and the labels of all seven morphology scores followed the written rule when reapplied. \Cref{tab:adjudication} gives each issue with our decision.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{l>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{7.4cm}l}
+\caption{\textbf{Adjudication of the independent check of stages 2 and 3.} Decision: fixed, or documented with a qualifier. No issue was rejected outright, and two descriptions were corrected. Post hoc analyses are P11 to P14 of \code{SPEC_2026-11-05_S4.md}. Source: \code{research_review/opus_f_stage23_check.md}, \code{results/remediation_2026-11-05/s4_adjudication/}.}\label{tab:adjudication}\\
+\toprule
+ID & Issue, as verified & Action and effect & Decision \\
+\midrule\endfirsthead
+\toprule
+ID & Issue, as verified & Action and effect & Decision \\
+\midrule\endhead
+D1 & I squared used the REML tau squared, while the rule cites the Q-based value \autocite{higgins2003inconsistency} & \code{meta_re.i_squared_q} added. Rule applied to it: the covariates-free site HR goes from 0.859, high, to 0.716, moderate; its Firth version from 0.826 to 0.689, also moderate. Primary labels stay low (MIL 0, ridge 0.032, HR 0.116). & Fixed \\
+D2 & Hartung-Knapp multiplier not floored, so intervals were narrower than Wald when q was below 1 & Floor added, as recommended for few studies of varying precision \autocite{rover2015hksj}. MIL 0.500 to 0.618 becomes 0.474 to 0.638; pooled PT 0.586 to 0.740 becomes 0.495 to 0.876; pooled distal 0.532 to 0.879 becomes 0.495 to 0.945; post hoc without CZ, 0.482 to 0.906 becomes 0.435 to 1.004 and now includes 1. No rule label changed, since prediction intervals do not use this multiplier (\cref{fig:floor}). & Fixed \\
+D3 & \code{survival_direction_replicated} and \code{specific_beyond_RP} are true for Hallmark while the TCGA HR is 1.013 (0.864, 1.189) & Confirmed. The specific flag is true because TCGA Hallmark lies below random scores (median 1.054). The flags remain the rule's output. \code{verdict_qualified.json} and report 11 state that neither supports a prognostic term. & Documented \\
+D4 & SUPPORTED reads R-P percentiles, and EXCLUDED treats an excess limit below 0.10 as negligible & Confirmed, with one correction: SUPPORTED does not depend on the upper limit of 0.107, because that branch never reads the excess. The excess of 0.066 ($-$0.045 to 0.107) is below the margin at its point estimate. Label stands; it is EXCLUDED without 28 flagged tumors. Qualifier added. & Documented \\
+D5 & Immune SUPPORTED is not specific to hypoxia, and the JSON did not say so & Confirmed, with one correction. Within 0.02 below Hypoxia in TCGA are IL-2/STAT5 (0.488), complement (0.481) and cholesterol homeostasis (0.481); apoptosis (0.473) lies just outside. The sets above differ by cohort. Qualifier added. & Documented \\
+D6 & Hallmark was declared primary after narrow HIF sets were seen inside random sets & Cannot be undone. P12 measures it: FEASIBLE\_NOW for 3 of 7 scores, one of them negative on both limbs, and PARTIALLY\_TESTABLE for 4, with HIF targets among them. & Documented \\
+D7 & Gate thresholds are slack & Partly confirmed. ``Cannot fail'' is too strong: 12 of 50 Hallmark sets failed, so the reading fixed in advance is that the gate selects among curated sets. But 38 of 50 passed, and 100.0 and 97.0 percent of R-P sets met A1, A2, A3 and A5, so only A4 separates Hallmark from random genes. & Documented \\
+D8 & Report 11 attached the TCGA null mean of 0.038 to CPTAC & Sentence corrected. No number changed. & Fixed \\
+D9 & \code{s3b_immune.py} is 10.3 minutes newer than its outputs, and no code hash exists & Replay tied the outputs: 40 of 40 columns, largest difference 0.0, labels identical. Code hashes now recorded. & Fixed \\
+D10 & Two percentiles for PT with HIF targets circulate & Different baselines: 93.85 and 94.35 from sets matched on size only, and 85.15 and 70.60 also matched on expression. The former are marked superseded and reports 10 and 11 say so. & Fixed \\
+D11 & \code{buffa_metagene} is the 50-gene card plus ALDOA & P13: scores correlate at 0.9986 or higher, but T2 moves from 0.232 to 0.255 and the E-MTAB-1980 partial r from 0.067 to 0.081, so the reading fixed in advance is material. Disclosed; no R-P sets rebuilt. & Documented \\
+D12 & PT stayed linear at P 0.0117 against the limit of 0.01 & P14: with a spline for PT the Hallmark interaction is 0.857 (0.735 to 0.999), q 0.085. The specified reading of no interaction stands. & Documented \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/report_13/fig_floor.pdf}
+\caption{\textbf{Intervals changed by flooring the Hartung-Knapp multiplier.} REML rows where the multiplier was below 1, in TCGA sites and across TCGA, CPTAC and E-MTAB-1980. Points: estimate, unchanged. Orange: interval as first reported. Blue: interval with the multiplier floored at 1, on the same degrees of freedom. Source: \code{s4_adjudication/meta_recomputed.csv}, \code{pooled_recomputed.csv}.}\label{fig:floor}
+\end{figure}
+
+Three further corrections came from this stage. The all-patient ridge null mean is $-$0.05748, so report 09 now gives $-$0.057 and not $-$0.058. \code{s3_common.matched_pt} reported a tolerance of 0.05 for gate reference sets that had all been found at 0.03, because of a test on a fixed count of 500; the drawn sets do not depend on the line that was fixed, so only the \code{RP_tolerance} column in \code{gate_scores.csv} and \code{curated_gate_rows.csv} is misleading, and both stay as written. The first recomputation of the site meta-analysis stopped at its tolerance, because saved values differed by about $10^{-9}$. The cause was the CSV parser, which changes the last bit of a float and moves the REML search. Reading each table as the original script did gave a difference of 0.0, so the tolerance was not changed.
+
+\subsection{What can and cannot be reproduced}
+\Cref{tab:repro} sets this out. Image results are conditional on the stored bags in two ways. The extraction called \code{AutoModel.from_pretrained(C.ENCODER_MODEL[C.ENCODER])} with no revision, all 510 bags lack revision and weight metadata (\code{misc_verification/d05_d06_provenance.json}), and \code{hne_pipeline/config.py} has since been pinned to revision \code{2ae989a9c40cffaa27f0a6cb29cc94d1d6f9a5fd} for future runs, which does not show what was used. Downstream results can be rebuilt exactly from the bags, whose digest is in \cref{tab:inputs}. The encoder's pretraining corpus also includes TCGA-KIRC imagery \autocite{filiot2024phikonv2}, which is a separate limit on independence and is unaffected by provenance.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{\textbf{What can and cannot be reproduced.} Scope of each statement and the reason.}\label{tab:repro}
+\begin{tabularx}{\linewidth}{L{4.2cm} L{1.9cm} Y}
+\toprule
+Item & Status & Why \\
+\midrule
+Part C immune analysis & Replayed & All 40 columns identical to the saved outputs, with the same seeds and code \\
+Stage 2 meta-analyses & Recomputed & Saved limits reproduced with a difference of 0.0 from saved per-site effects \\
+One MIL fold & Refit & Executed source and seed; predictions identical \\
+Headline stage 2 and 3 values & Independently recomputed & Separate code from raw inputs; \code{independent_check/comparisons.csv} \\
+All other stage 1 to 3 outputs & Rerunnable, not replayed & Fixed seeds and hashed inputs, deterministic on this machine as far as tested. Not rerun in stage 4. Thread count and device may change the last digits. \\
+Permutation nulls, R-PC sets, excess intervals, Part E, Part F, tile clusters, cell-source splits, Firth models, frozen TCGA transport & Not independently confirmed & The independent check did not reach them; values rest on my code and its tests \\
+Registry & Rebuilt from outputs & \code{build_claims.py} regenerates every row; no earlier value changed in this stage \\
+510 embedding bags & Not reproducible now & Encoder revision unrecorded; weights exceed the download limit; XPS extraction not repeated \\
+Saved MIL predictions & Reproducible given the bags & Executed source is kept; exact refit verified on one fold \\
+Slide composition (CTM) & Partial & 16 slides done; the drive left the system; analysis is written and resumable if slides are readable \\
+Public downloads & Stored copies only & Web resources can change; the receipted bytes are the version used \\
+Reports 01 to 08, manuscripts, \code{publication/}, \code{tmp/} & Not covered & Written by other roles or another tool; contents unverified here. Impacts are listed for the integration stage. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Hard limits and blockers}
+The operating limits were one local machine with 18 GB of RAM and 11 cores, jobs capped at 8 workers and later 4, one MIL process at a time, new data under 2 GB in total and under 1 GB per later stage, no download over 200 MB, no cloud job, no paid service, and no user email sent to any service. \Cref{tab:blockers} lists what these and other conditions blocked. None of the blocked items was executed.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{4.3cm}}
+\caption{\textbf{Blocked items and exact blockers.}}\label{tab:blockers}\\
+\toprule
+Item & Exact blocker & What would unblock it \\
+\midrule\endfirsthead
+\toprule
+Item & Exact blocker & What would unblock it \\
+\midrule\endhead
+Encoder identity of the 510 bags & Weights of about 1.2 GB exceed the 200 MB download limit; revision unrecorded in the bags & User allows the download; re-embed about 20 slides at the pinned revision and compare per-tile cosine \\
+Image cohort outside encoder pretraining & None is local; each slide file commonly exceeds 200 MB; CPTAC H\&E is in the corpus & A new cohort, or an encoder pretrained without TCGA \\
+Primary H2 with exact-slide purity & No validated slide purity; reviewer GeoJSON holds 0 features in 25 files & Renal pathologist annotation of the review packet \\
+Diagnostic-slide composition at scale & \code{/Volumes/DATA} left the system during a read after 9 slides and was not remounted & A readable copy of the slides; \code{s2f_slide_texture.py} resumes \\
+Review of 30 TCGA and 8 CPTAC flagged tumors, and TCGA-CW-5591 & No pathologist has seen them & Pathology review; 28 of the 30 TCGA tumors are in the image cohort, and CW-5591 is not \\
+Treated cohorts for a predictive test (IMmotion151, JAVELIN) & Controlled access; an application is out of scope; a treatment interaction needs randomized arms & Approved access request \\
+CPTAC tumor purity & cell.com returned 403; PMC article files a 1817-byte HTML page; Europe PMC a 190-byte zip with an empty file & Local copy of the Clark 2019 supplement \\
+MSigDB files & Download redirects to a login, and no email may be sent & Used Enrichr and public cards instead; the user could download under their own account \\
+Vuong 2026 Table S5 & 1817-byte HTML page and a 297-byte XML error & Local copy of the supplement \\
+Full text of Raval 2005, Gordan 2007, Hu 2003 & Retrievable record holds the abstract only & Library access \\
+TCGA RNA plate as a covariate & Local barcodes stop at the 16-character sample field & Full aliquot barcodes from GDC metadata \\
+Tissue oxygen & No oxygen, pimonidazole or tracer measure in any cohort; label fixed in advance & A prospective cohort (report 12, module M6) \\
+HIF-1 against HIF-2 activity & HIF1A protein in 4 of 110 and EPAS1 in 26 of 110; the E-MTAB-1980 IHC field is positive in all 101 & Targeted proteomics or IHC scoring (report 12) \\
+BayesPrism or other deconvolution & Not installed, by instruction; NNLS failed its gate (benign PT Spearman 0.739) & A dated specification and an install \\
+Committing this work & User decision; agents may not commit & User review of the working tree \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\subsection{How to rebuild every report and figure}\label{sec:rebuild}
+Work in a copy of the repository with \code{data/} and \code{ccrcc_data/} in place, because scripts write to fixed directories. Create the environment from \code{s4_manifest/environment_freeze.txt}. Run \cref{tab:run} in order. Then run \code{.venv/bin/python ccrcc_analysis/remediation/build_claims.py} and the commands in \cref{tab:rebuild}. Each report builds with \code{research_review/build_reports.sh STEM}, which prints \code{OK} with \code{undefined=0} and \code{missing_bib=0}. Tests run with explicit paths, because plain \code{pytest} from the root collects a file that exits at import: \code{.venv/bin/python -m pytest -q tests hne_pipeline/tests ccrcc_analysis/tests}. The last run printed \code{%%PYTEST%%}. Reports 10, 11 and 13 are assembled from templates, so edit \code{research_review/figures/scripts/report_NN_template.tex} and not the assembled file. Stages 2, 3 and 4 carry mutation checks that show each guard test fails when its bug is reintroduced (\code{s2_tests}, \code{hypoxia/tests}, \code{s4_adjudication/tests}; in stage 4, 6 of 6).
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{\textbf{Rebuilding figures and reports.} Scripts are in \code{research_review/figures/scripts/}; run them with \code{.venv/bin/python} before the build. Number check: \code{.venv/bin/python -I ccrcc_analysis/remediation/check_report_numbers.py research_review/STEM.tex}.}\label{tab:rebuild}
+\begin{tabularx}{\linewidth}{L{3.9cm} Y}
+\toprule
+Report & Figure and table scripts \\
+\midrule
+01 to 04 & \code{fig_report_01.py}, \code{fig_report_02.py}, \code{fig_report_03.py}, \code{fig_report_04.py} \\
+05 to 07 & \code{fig_05_literature.py}, \code{fig_06_novelty.py}, \code{fig_07_phikon.py} \\
+09 & \code{report_09_d01_d19.py}, \code{report_09_d02.py}, \code{report_09_d04_d07.py}, \code{report_09_null_d12.py}, \code{report_09_tables.py} \\
+10 & \code{report_10_third_cohort.py}, \code{report_10_sites.py}, \code{report_10_axes.py}, \code{report_10_flag.py}, \code{report_10_extra.py}, \code{report_10_texture.py}, then \code{report_10_tables.py} \\
+11 & \code{report_11_figures.py}, then \code{report_11_tables.py} \\
+12 & \code{report_12_figures.py} \\
+13 & \code{s4f_manifest.py} in \code{ccrcc_analysis/remediation/}, \code{report_13_figures.py}, then \code{report_13_tables.py} \\
+Manuscripts & \code{manuscript_figures.py}, \code{check_manuscript_numbers.py}; \code{manuscript_draft.tex} uses \code{publication/journalstyle.sty} and is compiled from \code{research_review/} with pdflatex and biber, not \code{build_reports.sh} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Discussion}
+The record supports rebuilding every statistical result from hashed tables and stored embeddings, with commands and seeds, in a stated order. It does not support rebuilding the embeddings themselves. The independent recomputation matched the headline results, and what it found was mostly in how results were labelled and read. Its corrections widened a few intervals and moved one sensitivity label, and they changed no primary label and no verdict.
+
+Two issues are structural and will recur if the manuscript is written from labels alone. Labels from a written rule can read more strongly than their numbers, as FEASIBLE\_NOW, SUPPORTED and direction replicated all do here. The qualifiers belong beside the rule's output, and we kept the rule's output as written. Provenance also depends on the discipline of the run, because file times and README hashes cannot show what an author had read. Dated specifications and hash checks in code reduce that risk and do not remove it.
+
+\subsection{Limitations}
+Nothing is committed, so the code hashes here are the only tie between code and outputs, and they would not survive a careless edit of the working tree. The replay covers one directory and the exact refit one fold. Stage 1 to 3 READMEs have no code hashes, and the late-script check reads named scripts only. Determinism was shown on this machine and thread count. The specification statements about what had been seen before writing cannot be checked from file times. This report does not verify the documents produced by other roles or tools, the permutation null run in \code{results/hne_pt_morphology/runs/}, or the contents of \code{results/manuscript_2026-11-05/}. Dataset versions for TCGA and CPTAC are defined by hash, since no release number was recorded when they were first obtained.
+
+\section{Conclusions}
+Every statistical result can be rebuilt from hashed inputs in a stated order, and the checks that were run agreed. Image results rest on stored embeddings of unverified encoder revision and internal to TCGA. The user's decisions on committing the working tree, allowing an encoder download, and obtaining pathology review would remove the largest remaining limits.
+
+\section{Data and code availability}
+Manifest: \code{results/remediation_2026-11-05/s4_manifest/} (\code{code_hashes.csv}, \code{input_inventory.csv}, \code{download_receipts.csv}, \code{output_inventory.csv}, \code{analysis_manifest.csv}, \code{analysis_inputs.csv}, \code{run_order.csv}, \code{script_after_output.csv}, \code{environment.json}, \code{environment_freeze.txt}, \code{manifest_numbers.csv}). Adjudication: \code{results/remediation_2026-11-05/s4_adjudication/}, with its specification, \code{verdict_qualified.json}, \code{meta_recomputed.csv}, \code{loo_recomputed.csv}, \code{pooled_recomputed.csv}, \code{labels_recomputed.json}, \code{c_immune_replay_summary.json}, \code{p11_gate_calibration/}, \code{p12_rule_per_score.csv}, \code{p13_buffa_without_aldoa.csv} and \code{p14_interaction_spline_pt.csv}. Code: \code{ccrcc_analysis/remediation/s4a_meta_recompute.py} to \code{s4f_manifest.py}, \code{s4_mutation_checks.py}, with tests in \code{ccrcc_analysis/tests/test_stage4.py}. Claims: \code{research_review/claims_registry.csv}. Public data sources are in \cref{tab:downloads}, and access conditions of the source repositories apply. Nothing here has been deposited or released, and no archival identifier exists.
+
+\printbibliography
+\end{document}

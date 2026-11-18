@@ -1,0 +1,694 @@
+{
+  "version": "6.9",
+  "hitCount": 1,
+  "request": {
+    "queryString": "DOI:\"10.1073/pnas.2103240118\"",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 25,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "34099557",
+        "source": "MED",
+        "pmid": "34099557",
+        "pmcid": "PMC8214680",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC8214680"
+          ]
+        },
+        "doi": "10.1073/pnas.2103240118",
+        "title": "Single-cell analyses of renal cell cancers reveal insights into tumor microenvironment, cell of origin, and therapy response.",
+        "authorString": "Zhang Y, Narayanan SP, Mannan R, Raskind G, Wang X, Vats P, Su F, Hosseini N, Cao X, Kumar-Sinha C, Ellison SJ, Giordano TJ, Morgan TM, Pitchiaya S, Alva A, Mehra R, Cieslik M, Dhanasekaran SM, Chinnaiyan AM.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Zhang Y",
+              "lastName": "Zhang",
+              "firstName": "Yuping",
+              "initials": "Y",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Michigan Center for Translational Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Narayanan SP",
+              "lastName": "Narayanan",
+              "firstName": "Sathiya P",
+              "initials": "SP",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Michigan Center for Translational Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Mannan R",
+              "lastName": "Mannan",
+              "firstName": "Rahul",
+              "initials": "R",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-6642-0468"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Michigan Center for Translational Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Raskind G",
+              "lastName": "Raskind",
+              "firstName": "Gregory",
+              "initials": "G",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9940-1984"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Michigan Center for Translational Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Wang X",
+              "lastName": "Wang",
+              "firstName": "Xiaoming",
+              "initials": "X",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-9697-5571"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Michigan Center for Translational Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Vats P",
+              "lastName": "Vats",
+              "firstName": "Pankaj",
+              "initials": "P",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-8441-7732"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Michigan Center for Translational Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Su F",
+              "lastName": "Su",
+              "firstName": "Fengyun",
+              "initials": "F",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Michigan Center for Translational Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Hosseini N",
+              "lastName": "Hosseini",
+              "firstName": "Noshad",
+              "initials": "N",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Michigan Center for Translational Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  },
+                  {
+                    "affiliation": "Department of Computational Medicine and Bioinformatics, University of Michigan, Ann Arbor, MI 48109."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Cao X",
+              "lastName": "Cao",
+              "firstName": "Xuhong",
+              "initials": "X",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Michigan Center for Translational Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  },
+                  {
+                    "affiliation": "Department of Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  },
+                  {
+                    "affiliation": "HHMI, University of Michigan, Ann Arbor, MI 48109."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Kumar-Sinha C",
+              "lastName": "Kumar-Sinha",
+              "firstName": "Chandan",
+              "initials": "C",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Michigan Center for Translational Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  },
+                  {
+                    "affiliation": "Department of Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Ellison SJ",
+              "lastName": "Ellison",
+              "firstName": "Stephanie J",
+              "initials": "SJ",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Michigan Center for Translational Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Giordano TJ",
+              "lastName": "Giordano",
+              "firstName": "Thomas J",
+              "initials": "TJ",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-0641-8873"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Morgan TM",
+              "lastName": "Morgan",
+              "firstName": "Todd M",
+              "initials": "TM",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-1140-0603"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Michigan Center for Translational Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  },
+                  {
+                    "affiliation": "Department of Urology, University of Michigan, Ann Arbor, MI 48109."
+                  },
+                  {
+                    "affiliation": "Rogel Cancer Center, University of Michigan, Ann Arbor, MI 48109."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Pitchiaya S",
+              "lastName": "Pitchiaya",
+              "firstName": "Sethuramasundaram",
+              "initials": "S",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-2529-5186"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Michigan Center for Translational Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  },
+                  {
+                    "affiliation": "Department of Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Alva A",
+              "lastName": "Alva",
+              "firstName": "Ajjai",
+              "initials": "A",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-1898-3522"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Michigan Center for Translational Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  },
+                  {
+                    "affiliation": "Department of Urology, University of Michigan, Ann Arbor, MI 48109."
+                  },
+                  {
+                    "affiliation": "Division of Hematology/Oncology, Department of Internal Medicine, University of Michigan, Ann Arbor, MI 48109."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Mehra R",
+              "lastName": "Mehra",
+              "firstName": "Rohit",
+              "initials": "R",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-6955-8884"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Michigan Center for Translational Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  },
+                  {
+                    "affiliation": "Department of Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  },
+                  {
+                    "affiliation": "Rogel Cancer Center, University of Michigan, Ann Arbor, MI 48109."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Cieslik M",
+              "lastName": "Cieslik",
+              "firstName": "Marcin",
+              "initials": "M",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Michigan Center for Translational Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  },
+                  {
+                    "affiliation": "Department of Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Dhanasekaran SM",
+              "lastName": "Dhanasekaran",
+              "firstName": "Saravana M",
+              "initials": "SM",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Michigan Center for Translational Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  },
+                  {
+                    "affiliation": "Department of Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Chinnaiyan AM",
+              "lastName": "Chinnaiyan",
+              "firstName": "Arul M",
+              "initials": "AM",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Michigan Center for Translational Pathology, University of Michigan, Ann Arbor, MI 48109; arul@umich.edu."
+                  },
+                  {
+                    "affiliation": "Department of Pathology, University of Michigan, Ann Arbor, MI 48109."
+                  },
+                  {
+                    "affiliation": "HHMI, University of Michigan, Ann Arbor, MI 48109."
+                  },
+                  {
+                    "affiliation": "Department of Urology, University of Michigan, Ann Arbor, MI 48109."
+                  },
+                  {
+                    "affiliation": "Rogel Cancer Center, University of Michigan, Ann Arbor, MI 48109."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6307-0493"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-8441-7732"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-9697-5571"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-1140-0603"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-1898-3522"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-6642-0468"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-6955-8884"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9940-1984"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-0641-8873"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2529-5186"
+            },
+            {
+              "type": "ORCID",
+              "value": "0009-0005-6680-900X"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": [
+            "altmetrics",
+            "supporting_data",
+            "related_data"
+          ]
+        },
+        "journalInfo": {
+          "issue": "24",
+          "volume": "118",
+          "journalIssueId": 3175640,
+          "dateOfPublication": "2021 Jun",
+          "monthOfPublication": 6,
+          "yearOfPublication": 2021,
+          "journal": {
+            "medlineAbbreviation": "Proc Natl Acad Sci U S A",
+            "title": "Proceedings of the National Academy of Sciences of the United States of America",
+            "essn": "1091-6490",
+            "issn": "0027-8424",
+            "nlmid": "7505876",
+            "isoabbreviation": "Proc Natl Acad Sci U S A"
+          },
+          "printPublicationDate": "2021-06-01"
+        },
+        "pubYear": "2021",
+        "pageInfo": "e2103240118",
+        "abstractText": "Diverse subtypes of renal cell carcinomas (RCCs) display a wide spectrum of histomorphologies, proteogenomic alterations, immune cell infiltration patterns, and clinical behavior. Delineating the cells of origin for different RCC subtypes will provide mechanistic insights into their diverse pathobiology. Here, we employed single-cell RNA sequencing (scRNA-seq) to develop benign and malignant renal cell atlases. Using a random forest model trained on this cell atlas, we predicted the putative cell of origin for more than 10 RCC subtypes. scRNA-seq also revealed several attributes of the tumor microenvironment in the most common subtype of kidney cancer, clear cell RCC (ccRCC). We elucidated an active role for tumor epithelia in promoting immune cell infiltration, potentially explaining why ccRCC responds to immune checkpoint inhibitors, despite having a low neoantigen burden. In addition, we characterized an association between high endothelial cell types and lack of response to immunotherapy in ccRCC. Taken together, these single-cell analyses of benign kidney and RCC provide insight into the putative cell of origin for RCC subtypes and highlight the important role of the tumor microenvironment in influencing ccRCC biology and response to therapy.",
+        "affiliation": "Michigan Center for Translational Pathology, University of Michigan, Ann Arbor, MI 48109.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print",
+        "pubTypeList": {
+          "pubType": [
+            "Research Support, Non-U.S. Gov't",
+            "research-article",
+            "Journal Article",
+            "Research Support, N.I.H., Extramural"
+          ]
+        },
+        "grantsList": {
+          "grant": [
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA210967",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "R35 CA231996",
+              "orderIn": 0
+            },
+            {
+              "agency": "HHS | NIH | National Cancer Institute",
+              "grantId": "U24CA210967",
+              "orderIn": 0
+            }
+          ]
+        },
+        "meshHeadingList": {
+          "meshHeading": [
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Kidney",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "PA",
+                    "qualifierName": "pathology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Lymphocytes, Tumor-Infiltrating",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "IM",
+                    "qualifierName": "immunology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Endothelial Cells",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "PA",
+                    "qualifierName": "pathology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Epithelial Cells",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "PA",
+                    "qualifierName": "pathology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Myeloid Cells",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "PA",
+                    "qualifierName": "pathology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Humans"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Carcinoma, Renal Cell",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "IM",
+                    "qualifierName": "immunology"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "PA",
+                    "qualifierName": "pathology"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "TH",
+                    "qualifierName": "therapy"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Kidney Neoplasms",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "IM",
+                    "qualifierName": "immunology"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "PA",
+                    "qualifierName": "pathology"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "TH",
+                    "qualifierName": "therapy"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Treatment Outcome"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Immunotherapy"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Cell Survival"
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Single-Cell Analysis"
+            }
+          ]
+        },
+        "keywordList": {
+          "keyword": [
+            "Renal cell carcinoma",
+            "Tumor Microenvironment",
+            "Clear Cell Renal Cell Carcinoma",
+            "Cell Of Origin",
+            "Single-cell Rna Sequencing"
+          ]
+        },
+        "subsetList": {
+          "subset": [
+            {
+              "code": "IM",
+              "name": "Index Medicus"
+            }
+          ]
+        },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "doi",
+              "site": "Unpaywall",
+              "url": "https://doi.org/10.1073/pnas.2103240118"
+            },
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1073/pnas.2103240118"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "html",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC8214680"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "pdf",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC8214680?pdf=render"
+            }
+          ]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 305,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "Y",
+        "dbCrossReferenceList": {
+          "dbName": [
+            "EMBL"
+          ]
+        },
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "Y",
+        "hasLabsLinks": "Y",
+        "hasData": "Y",
+        "license": "cc by-nc-nd",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "Y",
+        "tmAccessionTypeList": {
+          "accessionType": [
+            "doi"
+          ]
+        },
+        "dateOfCompletion": "2021-12-03",
+        "dateOfCreation": "2021-06-08",
+        "dateOfRevision": "2022-07-16",
+        "firstPublicationDate": "2021-06-01",
+        "firstIndexDate": "2021-06-09",
+        "fullTextReceivedDate": "2025-02-04",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}

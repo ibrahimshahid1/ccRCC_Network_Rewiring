@@ -1,0 +1,40 @@
+% SCHEMATIC (not data). Included from 07_phikon_pretraining_assessment.tex inside a figure environment.
+\begin{tikzpicture}[
+  x=1cm,y=1cm,font=\sffamily\scriptsize,
+  hd/.style={draw=rraccent,fill=rraccent,text=white,rounded corners=2pt,align=center,text width=3.9cm,minimum height=1.0cm,inner sep=3pt},
+  rl/.style={align=right,text width=2.2cm,anchor=east},
+  prov/.style={draw=rrgood,fill=rrgood!14,align=center,text width=3.9cm,minimum height=0.95cm,inner sep=3pt,rounded corners=1pt},
+  none/.style={draw=rrbad,fill=rrbad!12,align=center,text width=3.9cm,minimum height=0.95cm,inner sep=3pt,rounded corners=1pt},
+  na/.style={draw=rrneutral,fill=rrneutral!10,align=center,text width=3.9cm,minimum height=0.95cm,inner sep=3pt,rounded corners=1pt},
+  unk/.style={draw=rrwarn,fill=rrwarn!12,align=center,text width=3.9cm,minimum height=0.95cm,inner sep=3pt,rounded corners=1pt},
+  flow/.style={-{Stealth[length=4pt]},draw=rrink,line width=0.8pt}
+]
+\node[hd] (h1) at (3.4,0) {\textbf{1. Encoder pretraining}\\Phikon-v2, frozen, PANCAN-XL};
+\node[hd] (h2) at (7.9,0) {\textbf{2. Head fitting}\\attention MIL, 5$\times$5 CV, whole TSS held out};
+\node[hd] (h3) at (12.4,0) {\textbf{3. Target and evaluation}\\RNA PT score, TCGA-KIRC, n = 510};
+\draw[flow] (h1) -- (h2); \draw[flow] (h2) -- (h3);
+\node[rl] at (1.15,-1.5) {\textbf{Encoder pretraining} vs evaluation images};
+\node[none] (a1) at (3.4,-1.5) {\textbf{NOT PROVIDED}\\TCGA and CPTAC images in corpus; exposure probable};
+\node[na] (a2) at (7.9,-1.5) {\textbf{N/A}\\head is fitted after the encoder};
+\node[na] (a3) at (12.4,-1.5) {\textbf{N/A}\\no label enters self-supervised stage};
+\node[rl] at (1.15,-2.7) {\textbf{Patient}};
+\node[none] at (3.4,-2.7) {\textbf{NOT PROVIDED}\\patient overlap probable};
+\node[prov] at (7.9,-2.7) {\textbf{PROVIDED}\\one bag per patient, CV by patient};
+\node[na] at (12.4,-2.7) {\textbf{N/A}};
+\node[rl] at (1.15,-3.9) {\textbf{Slide}};
+\node[none] at (3.4,-3.9) {\textbf{NOT PROVIDED}\\FFPE 519 vs 510 analysed; unverified};
+\node[prov] at (7.9,-3.9) {\textbf{PROVIDED}\\one diagnostic slide per patient};
+\node[na] at (12.4,-3.9) {\textbf{N/A}};
+\node[rl] at (1.15,-5.1) {\textbf{Site}};
+\node[none] at (3.4,-5.1) {\textbf{NOT PROVIDED}\\encoder saw all sites};
+\node[prov] at (7.9,-5.1) {\textbf{PROVIDED}\\whole-TSS holdout, 18 sites; not new institutions};
+\node[na] at (12.4,-5.1) {\textbf{N/A}};
+\node[rl] at (1.15,-6.3) {\textbf{Cohort}};
+\node[none] at (3.4,-6.3) {\textbf{NOT PROVIDED}\\TCGA-KIRC in corpus};
+\node[none] at (7.9,-6.3) {\textbf{NOT PROVIDED}\\single imaging cohort};
+\node[none] at (12.4,-6.3) {\textbf{NOT PROVIDED}\\CPTAC RNA does not validate images};
+\node[rl] at (1.15,-7.5) {\textbf{Target construction}};
+\node[na] at (3.4,-7.5) {\textbf{N/A}\\images only};
+\node[unk] at (7.9,-7.5) {\textbf{UNAUDITED}\\labels frozen before imaging; fit inside folds per report};
+\node[none] at (12.4,-7.5) {\textbf{NOT INDEPENDENT}\\module score from same patients' RNA};
+\end{tikzpicture}

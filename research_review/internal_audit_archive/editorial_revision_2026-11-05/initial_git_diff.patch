@@ -1,0 +1,614 @@
+diff --git a/ccrcc_analysis/analyze_contrast.py b/ccrcc_analysis/analyze_contrast.py
+index 8032e0e..547cea9 100644
+--- a/ccrcc_analysis/analyze_contrast.py
++++ b/ccrcc_analysis/analyze_contrast.py
+@@ -53,6 +53,8 @@ def main() -> None:
+                     choices=["stage", "grade", "concordant", "tumor_normal"])
+     ap.add_argument("--n-perm", type=int, default=None,
+                     help="override methodology N_PERM for this run")
++    ap.add_argument("--output-dir", type=Path, default=ART,
++                    help="directory for results_<contrast>.csv")
+     args = ap.parse_args()
+ 
+     if args.n_perm:
+@@ -90,7 +92,8 @@ def main() -> None:
+         "silent_shifter": res["call"],
+     }).sort_values("rewiring_score", ascending=False).reset_index(drop=True)
+ 
+-    dest = ART / f"results_{args.contrast}.csv"
++    args.output_dir.mkdir(parents=True, exist_ok=True)
++    dest = args.output_dir / f"results_{args.contrast}.csv"
+     out.to_csv(dest, index=False)
+ 
+     n_ss = int(res["call"].sum())
+diff --git a/ccrcc_analysis/buttner_headtohead.py b/ccrcc_analysis/buttner_headtohead.py
+index 8d7daf2..789b8c1 100644
+--- a/ccrcc_analysis/buttner_headtohead.py
++++ b/ccrcc_analysis/buttner_headtohead.py
+@@ -21,6 +21,7 @@ import pandas as pd
+ warnings.filterwarnings("ignore")
+ HERE = Path(__file__).resolve().parent
+ ART = HERE / "artifacts"
++OUT = ART  # replaced by --output-dir
+ TCGA = HERE.parent / "ccrcc_data" / "tcga_kirc"
+ sys.path.insert(0, str(HERE))
+ import modules as mod  # noqa: E402
+@@ -33,15 +34,15 @@ from scipy import stats  # noqa: E402
+ 
+ def spearman_to_ref(Xtum, ref):
+     """Per-row Spearman correlation of tumor expression to a reference vector."""
+-    rt = Xtum.argsort(1).argsort(1).astype(float)        # row ranks (ties ok at G~2e4)
+-    rr = ref.argsort().argsort().astype(float)
++    rt = stats.rankdata(Xtum, axis=1)                    # average ranks; zeros tie in log2(TPM+1)
++    rr = stats.rankdata(ref)
+     a = rt - rt.mean(1, keepdims=True)
+     b = rr - rr.mean()
+     return (a @ b) / (np.sqrt((a**2).sum(1) * (b**2).sum()) + 1e-12)
+ 
+ 
+ def build_buttner():
+-    cache = ART / "buttner_score.csv"
++    cache = OUT / "buttner_score.csv"
+     if cache.exists():
+         return pd.read_csv(cache, index_col=0)
+     df = pd.read_csv(TCGA / "TCGA-KIRC.star_tpm.tsv.gz", sep="\t", index_col=0)
+@@ -172,11 +173,16 @@ def main():
+                f"p={ru['p']:.2g}, C={mu.concordance_index_:.3f} "
+                f"(replicates Büttner: more PT-like = better survival).")
+ 
+-    (ART / "buttner_headtohead_report.md").write_text("\n".join(rep) + "\n")
+-    d.to_csv(ART / "buttner_headtohead_table.csv")
++    (OUT / "buttner_headtohead_report.md").write_text("\n".join(rep) + "\n")
++    d.to_csv(OUT / "buttner_headtohead_table.csv")
+     print("\n".join(rep))
+-    print(f"\n[wrote] {ART/'buttner_headtohead_report.md'}")
++    print(f"\n[wrote] {OUT/'buttner_headtohead_report.md'}")
+ 
+ 
+ if __name__ == "__main__":
++    import argparse
++    _parser = argparse.ArgumentParser()
++    _parser.add_argument("--output-dir", type=Path, default=ART)
++    OUT = _parser.parse_args().output_dir
++    OUT.mkdir(parents=True, exist_ok=True)
+     main()
+diff --git a/ccrcc_analysis/classifier_states.py b/ccrcc_analysis/classifier_states.py
+index 9a23fa0..3a6d0df 100644
+--- a/ccrcc_analysis/classifier_states.py
++++ b/ccrcc_analysis/classifier_states.py
+@@ -17,6 +17,7 @@ import pandas as pd
+ warnings.filterwarnings("ignore")
+ HERE = Path(__file__).resolve().parent
+ ART = HERE / "artifacts"
++OUT = ART  # replaced by --output-dir
+ CPTAC = HERE.parent / "ccrcc_data" / "cptac_ccrcc"
+ sys.path.insert(0, str(HERE))
+ import modules as mod  # noqa: E402
+@@ -111,24 +112,21 @@ def run_tcga():
+     L += ["### Cluster centroids (amplitude-controlled z)", cent.round(2).to_markdown(index=True), ""]
+ 
+     out = sc.copy(); out["pt_ac"] = Zac_df["pt"].to_numpy(); out["state_k"] = lab; out["silhouette"] = sil
+-    out.to_csv(ART / "classifier_states_labels.csv")
+-    np.savez(ART / "_states_tcga.npz", centroids=km.cluster_centers_, kstar=kstar,
++    out.to_csv(OUT / "classifier_states_labels.csv")
++    np.savez(OUT / "_states_tcga.npz", centroids=km.cluster_centers_, kstar=kstar,
+              pac=best[kstar][0], sil=best[kstar][1], mixed=mixed)
+-    (ART / "classifier_states_report.md").write_text("\n".join(L) + "\n")
++    (OUT / "classifier_states_report.md").write_text("\n".join(L) + "\n")
+     print("\n".join(L)); print("[tcga phase done]")
+ 
+ 
+ def run_cptac():
+-    d = np.load(ART / "_states_tcga.npz")
++    d = np.load(OUT / "_states_tcga.npz")
+     cent, kstar = d["centroids"], int(d["kstar"])
+     pac, sil, mixed = float(d["pac"]), float(d["sil"]), float(d["mixed"])
+     L = ["\n## TCGA -> CPTAC replication"]
+     genes = sorted({g for a in AXES for g in ({**mod.MODULES, **mod.THERAPEUTIC}[a])} | set(mod.PT_IDENTITY))
+-    allc = pd.read_csv(CPTAC / "transcriptomics.csv", nrows=0).columns
+-    first = allc[0]; cols = [g for g in genes if g in allc]
+-    cx = pd.read_csv(CPTAC / "transcriptomics.csv", usecols=[first] + cols, index_col=first)
+-    cx = cx.drop(index=[r for r in ("Database_ID", "Patient_ID") if r in cx.index]).apply(pd.to_numeric, errors="coerce")
+-    cx = cx.loc[[s for s in cx.index if not str(s).endswith(".N")]]  # tumors only (drop 75 normal-adjacent .N)
++    from cptac_io import load_omic
++    cx = load_omic("transcriptomics.csv", genes, root=CPTAC)[0]  # tumors only, log2(TPM+1)
+     scc = score_matrix(cx)
+     Zc_df, _ = amplitude_control(scc)
+     Zc = Zc_df[AXES].to_numpy()
+@@ -153,10 +151,13 @@ def run_cptac():
+                  f"as primary. The reproducible structure is the PT-high (VEGF-ligand/oxidative) "
+                  f"vs PT-low (myeloid/EMT) POLE, not k discrete clusters — consistent with the "
+                  f"CPTAC pole check above and the prognostic 2-axis model in pt_state_classifier.py.")
+-    with open(ART / "classifier_states_report.md", "a") as f:
++    with open(OUT / "classifier_states_report.md", "a") as f:
+         f.write("\n".join(L) + "\n")
+     print("\n".join(L)); print("[cptac phase done]")
+ 
+ 
+ if __name__ == "__main__":
++    if len(sys.argv) > 2:
++        OUT = Path(sys.argv[2])
++        OUT.mkdir(parents=True, exist_ok=True)
+     {"tcga": run_tcga, "cptac": run_cptac}[sys.argv[1]]()
+diff --git a/ccrcc_analysis/cptac_external.py b/ccrcc_analysis/cptac_external.py
+index cf67ce5..d93ad5a 100644
+--- a/ccrcc_analysis/cptac_external.py
++++ b/ccrcc_analysis/cptac_external.py
+@@ -17,6 +17,7 @@ import pandas as pd
+ warnings.filterwarnings("ignore")
+ HERE = Path(__file__).resolve().parent
+ ART = HERE / "artifacts"
++OUT = ART  # replaced by --output-dir
+ CPTAC = HERE.parent / "ccrcc_data" / "cptac_ccrcc"
+ sys.path.insert(0, str(HERE))
+ import modules as mod  # noqa: E402
+@@ -118,11 +119,16 @@ def main():
+     rep.append(f"- mean pairwise protein correlation = {C[iu].mean():+.3f} "
+                f"({len(present)} proteins)")
+ 
+-    (ART / "cptac_external_report.md").write_text("\n".join(rep) + "\n")
+-    df.to_csv(ART / "cptac_external_table.csv")
++    (OUT / "cptac_external_report.md").write_text("\n".join(rep) + "\n")
++    df.to_csv(OUT / "cptac_external_table.csv")
+     print("\n".join(rep))
+-    print(f"\n[wrote] {ART/'cptac_external_report.md'}")
++    print(f"\n[wrote] {OUT/'cptac_external_report.md'}")
+ 
+ 
+ if __name__ == "__main__":
++    import argparse
++    _parser = argparse.ArgumentParser()
++    _parser.add_argument("--output-dir", type=Path, default=ART)
++    OUT = _parser.parse_args().output_dir
++    OUT.mkdir(parents=True, exist_ok=True)
+     main()
+diff --git a/ccrcc_analysis/cptac_io.py b/ccrcc_analysis/cptac_io.py
+index affd133..23f11c6 100644
+--- a/ccrcc_analysis/cptac_io.py
++++ b/ccrcc_analysis/cptac_io.py
+@@ -1,5 +1,11 @@
+-"""Shared CPTAC assay loader: tumor samples only, before any normalization."""
++"""Shared CPTAC assay loader: tumor samples only, before any normalization.
++
++The transcriptomics file is linear (per-sample totals near 5e5). TCGA module scores are built from
++log2(TPM+1), so RNA is rescaled to per-sample totals of 1e6 and logged here. Before this fix every CPTAC RNA
++module z-scored the linear values (defect D30 in research_review/09_statistical_remediation).
++"""
+ from pathlib import Path
++import numpy as np
+ import pandas as pd
+ 
+ CPTAC = Path(__file__).resolve().parents[1] / "ccrcc_data" / "cptac_ccrcc"
+@@ -13,8 +19,22 @@ def tumor_rows(frame):
+     return result.apply(pd.to_numeric, errors="coerce")
+ 
+ 
+-def load_omic(filename, genes, root=CPTAC):
+-    columns = pd.read_csv(Path(root) / filename, nrows=0).columns
++def rna_totals(path):
++    """Per-sample totals over every RNA column of the file."""
++    whole = pd.read_csv(path, index_col=0, low_memory=False)
++    whole = whole.loc[~whole.index.astype(str).isin(["Database_ID", "Patient_ID"])]
++    return whole.apply(pd.to_numeric, errors="coerce").sum(axis=1)
++
++
++def load_omic(filename, genes, root=CPTAC, rna_scale="log2_tpm"):
++    path = Path(root) / filename
++    columns = pd.read_csv(path, nrows=0).columns
+     present = [gene for gene in genes if gene in columns]
+-    frame = pd.read_csv(Path(root) / filename, usecols=[columns[0]] + present, index_col=0)
+-    return tumor_rows(frame), present
++    frame = pd.read_csv(path, usecols=[columns[0]] + present, index_col=0)
++    result = tumor_rows(frame)
++    if filename.startswith("transcriptomics") and rna_scale == "log2_tpm":
++        totals = rna_totals(path).reindex(result.index)
++        result = np.log2(result.div(totals, axis=0) * 1e6 + 1)
++    elif rna_scale not in ("log2_tpm", "linear"):
++        raise ValueError(f"Unknown RNA scale: {rna_scale}")
++    return result, present
+diff --git a/ccrcc_analysis/module_axes.py b/ccrcc_analysis/module_axes.py
+index 7c2b829..e4bc601 100644
+--- a/ccrcc_analysis/module_axes.py
++++ b/ccrcc_analysis/module_axes.py
+@@ -21,6 +21,7 @@ from scipy import stats
+ 
+ HERE = Path(__file__).resolve().parent
+ ART = HERE / "artifacts"
++OUT = ART  # replaced by --output-dir
+ sys.path.insert(0, str(HERE))
+ import modules as mod  # noqa: E402
+ 
+@@ -42,6 +43,28 @@ def bh(p):
+     out = np.empty(n); out[o] = np.clip(q, 0, 1); return out
+ 
+ 
++def infiltration_covariate(scores, axis):
++    """Adjustment covariate for one axis. The score is the mean of z(immune) and z(stromal), so residualizing
++    either component on it returns the negative of the other (defect D15). Those two axes adjust for the other
++    component alone."""
++    if axis == "immune":
++        return z(scores["stromal"])
++    if axis == "stromal":
++        return z(scores["immune"])
++    return scores["immune_stromal_infiltration_score"]
++
++
++def leave_out_amplitude(expr, module_defs, axis):
++    """Metabolic amplitude rebuilt without any gene of the tested axis (defect D15)."""
++    banned = set(module_defs[axis])
++    columns = {}
++    for name in AMPLITUDE_AXES:
++        kept = [g for g in module_defs[name] if g not in banned]
++        if kept:
++            columns[name] = z(mod.module_score(expr, kept))
++    return pd.DataFrame(columns).mean(axis=1)
++
++
+ def partial_corr(a, b, Z):
+     """Pearson correlation of a,b after linearly removing covariates Z."""
+     C = np.column_stack([np.ones(len(Z)), Z])
+@@ -80,27 +103,41 @@ def main():
+             d_amp["pt"].to_numpy(), d_amp["ax"].to_numpy(),
+             d_amp[["age", "sex_male", "grade_high", "stage_high",
+                    "immune_stromal_infiltration_score", "metabolic_amplitude"]].to_numpy())
++        # Corrected versions: no algebraic mirror, and no gene of the tested axis in the amplitude covariate.
++        base = ["age", "sex_male", "grade_high", "stage_high"]
++        d_fix = pd.concat([pt.rename("pt"), scores[ax].rename("ax"), cov[base],
++                           infiltration_covariate(scores, ax).rename("infiltration"),
++                           leave_out_amplitude(expr, module_defs, ax).rename("amp_leave_out")], axis=1).dropna()
++        r_fix, p_fix = partial_corr(d_fix["pt"].to_numpy(), d_fix["ax"].to_numpy(), d_fix[base + ["infiltration"]].to_numpy())
++        r_fix_amp, p_fix_amp = partial_corr(d_fix["pt"].to_numpy(), d_fix["ax"].to_numpy(), d_fix[base + ["infiltration", "amp_leave_out"]].to_numpy())
+         rows.append({"axis": ax, "r_unadj": r_u, "p_unadj": p_u,
+                      "r_adj": r_a, "p_adj": p_a,
+                      "r_adj_amplitude": r_amp, "p_adj_amplitude": p_amp,
++                     "r_adj_fixed": r_fix, "p_adj_fixed": p_fix,
++                     "r_adj_amplitude_leave_out": r_fix_amp, "p_adj_amplitude_leave_out": p_fix_amp,
+                      "n": len(d)})
+     tab = pd.DataFrame(rows)
+     # Family-wide BH across all axis tests (unadjusted + adjusted together).
+-    allp = np.concatenate([tab["p_unadj"].to_numpy(), tab["p_adj"].to_numpy()])
++    allp = np.concatenate([tab["p_unadj"].to_numpy(), tab["p_adj_fixed"].to_numpy()])
+     allq = bh(allp)
+     tab["q_unadj"] = allq[:len(tab)]
+     tab["q_adj"] = allq[len(tab):]
++    # Gene sets overlap (glycolysis is a subset of hypoxia_glycolysis), so the BY step-up is reported as well.
++    harmonic = (1.0 / np.arange(1, allp.size + 1)).sum()
++    allq_by = np.clip(allq * harmonic, 0, 1)
++    tab["q_unadj_by"] = allq_by[:len(tab)]
++    tab["q_adj_by"] = allq_by[len(tab):]
+ 
+     rep = ["# Aim-1: PT-identity vs differentiation-metabolism axes (TCGA KIRC)", "",
+            f"n = {tab['n'].iloc[0]} tumors. Family-wide BH across "
+            f"{2*len(tab)} tests (concern 8). PT-identity correlation with each axis:",
+            "",
+-           "| axis | r (unadj) | q (unadj) | r (adj: infiltration+grade+stage+age+sex) | q (adj) | r (adj + metabolic amplitude) |",
+-           "|---|--:|--:|--:|--:|--:|"]
++           "| axis | r (unadj) | q (unadj) | r (adj: infiltration+grade+stage+age+sex, no mirror) | q (adj) | r (adj + leave-axis-out amplitude) | r (adj + self-inclusive amplitude, superseded) |",
++           "|---|--:|--:|--:|--:|--:|--:|"]
+     for _, x in tab.iterrows():
+         rep.append(f"| {x['axis']} | {x['r_unadj']:+.3f} | {x['q_unadj']:.1e} "
+-                   f"| {x['r_adj']:+.3f} | {x['q_adj']:.1e} | "
+-                   f"{x['r_adj_amplitude']:+.3f} |")
++                   f"| {x['r_adj_fixed']:+.3f} | {x['q_adj']:.1e} | "
++                   f"{x['r_adj_amplitude_leave_out']:+.3f} | {x['r_adj_amplitude']:+.3f} |")
+     rep.append("")
+     r_fbp1, p_fbp1 = stats.pearsonr(scores["pt_identity"].dropna(),
+                                     scores["fbp1"].reindex(scores["pt_identity"].dropna().index))
+@@ -126,11 +163,9 @@ def main():
+                "using PT_identity_no_FBP1 gives adjusted correlations of "
+                + ", ".join(no_fbp1) + ".")
+     rep.append("- The old claim that PT-identity should anticorrelate with HIF/glycolysis/"
+-               "angiogenesis is rejected in this bulk module-score analysis. Glycolysis is "
+-               "mostly a same-sign tumor-metabolic-amplitude effect, while HIF/angiogenesis "
+-               "remain modestly PT-high after amplitude control; the PT-low signal in this "
+-               "family is stromal/EMT, with myeloid handled by the refined therapeutic-axis "
+-               "analysis.")
++               "angiogenesis is rejected in this bulk module-score analysis. The amplitude column "
++               "above excludes the tested axis's genes; a covariate built from those genes cannot "
++               "show that an axis is an amplitude effect.")
+     module_lengths = {
+         "PT-identity": len(mod.PT_IDENTITY),
+         "HIF-target": len(mod.HIF_TARGET),
+@@ -144,11 +179,16 @@ def main():
+                f"leave-one-out PT score (pt_no_fbp1) is used for the axis correlations here. "
+                f"The survival ladder fits pt_identity (M3, M5, M7) and pt_no_fbp1 (M3b) separately.")
+ 
+-    tab.to_csv(ART / "module_axes.csv", index=False)
+-    (ART / "module_axes_report.md").write_text("\n".join(rep) + "\n")
++    tab.to_csv(OUT / "module_axes.csv", index=False)
++    (OUT / "module_axes_report.md").write_text("\n".join(rep) + "\n")
+     print("\n".join(rep))
+-    print(f"\n[wrote] {ART/'module_axes_report.md'}")
++    print(f"\n[wrote] {OUT/'module_axes_report.md'}")
+ 
+ 
+ if __name__ == "__main__":
++    import argparse
++    _parser = argparse.ArgumentParser()
++    _parser.add_argument("--output-dir", type=Path, default=ART)
++    OUT = _parser.parse_args().output_dir
++    OUT.mkdir(parents=True, exist_ok=True)
+     main()
+diff --git a/ccrcc_analysis/modules.py b/ccrcc_analysis/modules.py
+index dd273e3..26225d5 100644
+--- a/ccrcc_analysis/modules.py
++++ b/ccrcc_analysis/modules.py
+@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
+ ART = HERE / "artifacts"
+ TCGA = HERE.parent / "ccrcc_data" / "tcga_kirc"
+ 
+-# ---- A-priori modules (literature-curated; frozen before TCGA outcomes) ----
++# ---- Curated modules. PT_IDENTITY came from a single-cell comparison and was tested in TCGA the same day (D03); not pre-registered ----
+ PT_IDENTITY = ["LRP2", "CDHR5", "SLC22A5", "FBP1", "GATM", "GLYAT", "MIOX",
+                "CUBN", "SLC34A1", "ALDOB", "PCK1"]
+ PT_DIFFERENTIATION_FULL = tuple(PT_IDENTITY)
+diff --git a/ccrcc_analysis/pt_state_classifier.py b/ccrcc_analysis/pt_state_classifier.py
+index 7e60354..c7c5688 100644
+--- a/ccrcc_analysis/pt_state_classifier.py
++++ b/ccrcc_analysis/pt_state_classifier.py
+@@ -26,6 +26,7 @@ from scipy import stats
+ warnings.filterwarnings("ignore")
+ HERE = Path(__file__).resolve().parent
+ ART = HERE / "artifacts"
++OUT = ART  # replaced by --output-dir
+ sys.path.insert(0, str(HERE))
+ import modules as mod  # noqa: E402
+ from lifelines import CoxPHFitter  # noqa: E402
+@@ -129,11 +130,16 @@ def main():
+ 
+     df_out = df[["pt", "vegf_ligand_hypoxia", "myeloid_inflammation", "emt", "state",
+                  "os_time", "os_event"]]
+-    df_out.to_csv(ART / "pt_state_table.csv")
+-    (ART / "pt_state_report.md").write_text("\n".join(rep) + "\n")
++    df_out.to_csv(OUT / "pt_state_table.csv")
++    (OUT / "pt_state_report.md").write_text("\n".join(rep) + "\n")
+     print("\n".join(rep))
+-    print(f"\n[wrote] {ART/'pt_state_report.md'}")
++    print(f"\n[wrote] {OUT/'pt_state_report.md'}")
+ 
+ 
+ if __name__ == "__main__":
++    import argparse
++    _parser = argparse.ArgumentParser()
++    _parser.add_argument("--output-dir", type=Path, default=ART)
++    OUT = _parser.parse_args().output_dir
++    OUT.mkdir(parents=True, exist_ok=True)
+     main()
+diff --git a/ccrcc_analysis/published_signature_alignment.py b/ccrcc_analysis/published_signature_alignment.py
+index cc475de..6490959 100644
+--- a/ccrcc_analysis/published_signature_alignment.py
++++ b/ccrcc_analysis/published_signature_alignment.py
+@@ -20,6 +20,7 @@ from scipy import stats
+ warnings.filterwarnings("ignore")
+ HERE = Path(__file__).resolve().parent
+ ART = HERE / "artifacts"
++OUT = ART  # replaced by --output-dir
+ CPTAC = HERE.parent / "ccrcc_data" / "cptac_ccrcc"
+ sys.path.insert(0, str(HERE))
+ import modules as mod  # noqa: E402
+@@ -111,10 +112,15 @@ def main():
+         r, p = pcorr(d["pt"].to_numpy(), d["s"].to_numpy(), d[["age", "sex_male", "grade_high"]].to_numpy())
+         rep.append(f"- PT vs {s}: r={r:+.3f} (p={p:.2g}, n={len(d)})")
+ 
+-    (ART / "published_alignment_report.md").write_text("\n".join(rep) + "\n")
++    (OUT / "published_alignment_report.md").write_text("\n".join(rep) + "\n")
+     print("\n".join(rep))
+-    print(f"\n[wrote] {ART/'published_alignment_report.md'}")
++    print(f"\n[wrote] {OUT/'published_alignment_report.md'}")
+ 
+ 
+ if __name__ == "__main__":
++    import argparse
++    _parser = argparse.ArgumentParser()
++    _parser.add_argument("--output-dir", type=Path, default=ART)
++    OUT = _parser.parse_args().output_dir
++    OUT.mkdir(parents=True, exist_ok=True)
+     main()
+diff --git a/ccrcc_analysis/scrna_panel_split.py b/ccrcc_analysis/scrna_panel_split.py
+index 6eae555..7894d5d 100644
+--- a/ccrcc_analysis/scrna_panel_split.py
++++ b/ccrcc_analysis/scrna_panel_split.py
+@@ -3,8 +3,8 @@
+ Two arguments that the single-cell findings are not artifacts of selecting genes
+ by pooled variance:
+ 
+-  1. Confirmatory module tests (glycolysis, PT-identity coordination) use a-priori
+-     literature gene sets, so they are not conditional on the variance panel.
++  1. Module tests use curated gene sets, but only the members inside the variance panel.
++     They are therefore conditional on the panel (10 of 21 glycolysis genes; see D19).
+   2. For the genome-wide patient-level rewired fraction, we split cells into a
+      SELECTION half (choose the variable panel) and a disjoint INFERENCE half
+      (test rewiring). If the fraction on held-out cells matches the naive
+@@ -20,8 +20,11 @@ from scipy import stats
+ 
+ HERE = Path(__file__).resolve().parent
+ ART = HERE / "artifacts"
++OUT = ART  # replaced by --output-dir
+ sys.path.insert(0, str(HERE.parent / "methodology_benchmark"))
++sys.path.insert(0, str(HERE / "remediation"))
+ import methodology as M  # noqa: E402
++import sc_reference as SR  # noqa: E402
+ 
+ GLYCOLYSIS = ["HK1", "HK2", "GPI", "PFKL", "PFKP", "ALDOA", "ALDOC", "TPI1",
+               "GAPDH", "PGK1", "PGAM1", "ENO1", "PKM", "LDHA", "SLC2A1", "SLC16A3"]
+@@ -42,19 +45,14 @@ def half_mask(pat, rng):
+     return A
+ 
+ 
+-def patient_rewired_fraction(Xn_r, Xm_r, pn, pm, gene_idx):
++def patient_rewired_fraction(Xn_r, Xm_r, pn, pm, gene_idx, reference_mode="leave_self_out"):
+     """Patient-level rewired fraction over a given gene-index subset."""
+     Xn_s, Xm_s = Xn_r[:, gene_idx], Xm_r[:, gene_idx]
+     mu = [p for p in np.unique(pm) if (pm == p).sum() >= MIN_CELLS]
+     nu = [d for d in np.unique(pn) if (pn == d).sum() >= MIN_CELLS]
+-    Cpool = M.corr_matrix(Xn_s)
+-    Zpool = M.fisher_z(Cpool)
+     skel = M.build_skeleton(M.corr_matrix(np.vstack([Xn_s, Xm_s])), 120)
+-
+-    def rew(C):
+-        D = np.abs(M.fisher_z(C) - Zpool); D[~skel] = 0.0; return D.sum(1)
+-    Rm = np.array([rew(M.corr_matrix(Xm_s[pm == p])) for p in mu])
+-    Rn = np.array([rew(M.corr_matrix(Xn_s[pn == d])) for d in nu])
++    # Own donor excluded from every unit's reference (D01). Pass reference_mode="self_inclusive" only to reproduce the old value.
++    Rm, Rn, _, _ = SR.rewiring_matrix(Xm_s, pm, Xn_s, pn, skel, malignant_mode=reference_mode, normal_mode=reference_mode, min_cells=MIN_CELLS)
+     p = np.array([stats.mannwhitneyu(Rm[:, g], Rn[:, g], alternative="greater",
+                   method="exact").pvalue for g in range(len(gene_idx))])
+     return float((M.bh_fdr(p) <= 0.10).mean()), mu, nu
+@@ -100,11 +98,11 @@ def main():
+     # (1) a-priori glycolysis coordination on full data and on held-out inference half
+     n0, m0, p0 = glyco_coord_mwu(Xn_r, Xm_r, pn, pm, genes_all)
+     nI, mI, pI = glyco_coord_mwu(Xn_r[~An], Xm_r[~Am], pn[~An], pm[~Am], genes_all)
+-    rep.append("## A-priori glycolysis coordination (selection-free by construction)")
++    rep.append("## Curated glycolysis coordination, restricted to genes inside the variance panel")
+     rep.append(f"- full data:           normal {n0:.3f} -> malignant {m0:.3f}, MWU p={p0:.4f}")
+     rep.append(f"- inference half only:  normal {nI:.3f} -> malignant {mI:.3f}, MWU p={pI:.4f}")
+-    rep.append("- glycolysis genes are fixed a-priori, so this test never depends on "
+-               "the variance panel; it replicates on held-out cells.")
++    rep.append("- the gene list is curated but this test uses only its members inside the variance panel, "
++               "so it depends on that panel; all-gene and depth-matched versions are in the D19 output.")
+ 
+     # (2) genome-wide patient-level rewired fraction: naive vs split selection
+     naive_idx = np.argsort(-Xr.var(0))[:K]
+@@ -118,10 +116,15 @@ def main():
+     rep.append("- a similar fraction under an honest selection/inference split indicates "
+                "the panel selection is not what creates the rewiring signal (concern 5).")
+ 
+-    (ART / "scrna_panel_split_report.md").write_text("\n".join(rep) + "\n")
++    (OUT / "scrna_panel_split_report.md").write_text("\n".join(rep) + "\n")
+     print("\n".join(rep))
+-    print(f"\n[wrote] {ART/'scrna_panel_split_report.md'}")
++    print(f"\n[wrote] {OUT/'scrna_panel_split_report.md'}")
+ 
+ 
+ if __name__ == "__main__":
++    import argparse
++    _parser = argparse.ArgumentParser()
++    _parser.add_argument("--output-dir", type=Path, default=ART)
++    OUT = _parser.parse_args().output_dir
++    OUT.mkdir(parents=True, exist_ok=True)
+     main()
+diff --git a/ccrcc_analysis/scrna_patient_level.py b/ccrcc_analysis/scrna_patient_level.py
+index a770634..66d62c3 100644
+--- a/ccrcc_analysis/scrna_patient_level.py
++++ b/ccrcc_analysis/scrna_patient_level.py
+@@ -11,11 +11,10 @@ the malignant-transformation analysis with the PATIENT/DONOR as the unit:
+      paired delta for the two donors (SS_2017, SS_2022) that contribute both
+      malignant and normal cells.
+ 
+-  B. Genome-wide per-gene rewiring is tested at the patient level: each gene's
+-     neighborhood-change-vs-pooled-normal is computed per malignant patient (7)
+-     and per normal donor (3, as a donor-variability null), compared with an
+-     exact Mann-Whitney + BH. The count of patient-level-rewired genes is
+-     contrasted with the inflated cell-level fraction to show calibration.
++  B. Genome-wide per-gene rewiring per malignant patient (7) and per normal donor (3).
++     No unit's own donor is in its reference (defect D01). The count stays descriptive:
++     it depends on reference size and depth, and research_review/09_statistical_remediation
++     shows that it reduces to one unit-level shift. It is not a calibrated estimate.
+ 
+ Units (scrna_panel.npz): 7 malignant patients; 3 usable normal donors
+ (SS_2014/2017/2022; SS_2007 has 3 normal cells and is dropped).
+@@ -31,8 +30,11 @@ from scipy import stats
+ 
+ HERE = Path(__file__).resolve().parent
+ ART = HERE / "artifacts"
++OUT = ART  # replaced by --output-dir
+ sys.path.insert(0, str(HERE.parent / "methodology_benchmark"))
++sys.path.insert(0, str(HERE / "remediation"))
+ import methodology as M  # noqa: E402
++import sc_reference as SR  # noqa: E402
+ 
+ PANEL = 800
+ TOPK = 120              # skeleton neighbours for the per-gene rewiring sum
+@@ -170,8 +172,8 @@ def main() -> None:
+         D[~skel] = 0.0
+         return D.sum(axis=1)
+ 
+-    R_malig = np.array([rewiring_vs_pool(Cm[p]) for p in malig_units])   # 7 x G
+-    R_norm = np.array([rewiring_vs_pool(Cn[d]) for d in norm_units])     # 3 x G  (null scale)
++    # Leave-self-out: the unit's own donor never contributes to its reference (D01).
++    R_malig, R_norm, _, _ = SR.rewiring_matrix(Xm_r, pm, Xn_r, pn, skel, min_cells=MIN_CELLS)
+ 
+     pat_p = np.array([exact_mwu_greater(R_malig[:, g], R_norm[:, g])[1]
+                       for g in range(len(genes))])
+@@ -193,8 +195,8 @@ def main() -> None:
+                f"**{int(cell_rewired.sum())}/{len(genes)}** genes 'rewired' (inflated null).")
+     rep.append(f"- patient-level (7 malignant vs 3 normal donors per gene, exact MWU, BH<=0.10): "
+                f"**{int(pat_rewired.sum())}/{len(genes)}** genes rewired.")
+-    rep.append(f"- the patient-level fraction is the calibrated estimate; the cell-level "
+-               f"fraction is overpowered by pseudo-replication (concern 6).")
++    rep.append("- the patient-level count is descriptive, not a calibrated estimate: it moves from 0 to 507 "
++               "with reference size and depth, and is 0 after removing the unit-level shift (D01).")
+ 
+     # Which curated programs the patient-level rewired genes fall into.
+     rep.append("")
+@@ -211,15 +213,20 @@ def main() -> None:
+                         "mean_malig_rewiring": R_malig.mean(0),
+                         "mean_norm_rewiring": R_norm.mean(0)})
+     out.sort_values("patient_level_q").to_csv(
+-        ART / "scrna_patient_level_genes.csv", index=False)
+-    pd.DataFrame(coh_rows).to_csv(ART / "scrna_patient_level_coherence.csv", index=False)
++        OUT / "scrna_patient_level_genes.csv", index=False)
++    pd.DataFrame(coh_rows).to_csv(OUT / "scrna_patient_level_coherence.csv", index=False)
+ 
+-    (ART / "scrna_patient_level_report.md").write_text("\n".join(rep) + "\n")
++    (OUT / "scrna_patient_level_report.md").write_text("\n".join(rep) + "\n")
+     print("\n".join(rep))
+-    print(f"\n[wrote] {ART/'scrna_patient_level_report.md'}")
+-    print(f"[wrote] {ART/'scrna_patient_level_genes.csv'}")
+-    print(f"[wrote] {ART/'scrna_patient_level_coherence.csv'}")
++    print(f"\n[wrote] {OUT/'scrna_patient_level_report.md'}")
++    print(f"[wrote] {OUT/'scrna_patient_level_genes.csv'}")
++    print(f"[wrote] {OUT/'scrna_patient_level_coherence.csv'}")
+ 
+ 
+ if __name__ == "__main__":
++    import argparse
++    _parser = argparse.ArgumentParser()
++    _parser.add_argument("--output-dir", type=Path, default=ART)
++    OUT = _parser.parse_args().output_dir
++    OUT.mkdir(parents=True, exist_ok=True)
+     main()
+diff --git a/ccrcc_analysis/therapeutic_axes.py b/ccrcc_analysis/therapeutic_axes.py
+index 2d99bdc..9565841 100644
+--- a/ccrcc_analysis/therapeutic_axes.py
++++ b/ccrcc_analysis/therapeutic_axes.py
+@@ -19,6 +19,7 @@ from scipy import stats
+ warnings.filterwarnings("ignore")
+ HERE = Path(__file__).resolve().parent
+ ART = HERE / "artifacts"
++OUT = ART  # replaced by --output-dir
+ CPTAC = HERE.parent / "ccrcc_data" / "cptac_ccrcc"
+ sys.path.insert(0, str(HERE))
+ import modules as mod  # noqa: E402
+@@ -132,11 +133,16 @@ def main():
+         r, p = pcorr(d["pt"].to_numpy(), d["ax"].to_numpy(), d[["age", "sex_male", "grade_high"]].to_numpy())
+         rep.append(f"- PT vs {ax}: r={r:+.3f} (p={p:.2g}, n={len(d)})")
+ 
+-    tab.to_csv(ART / "therapeutic_axes.csv", index=False)
+-    (ART / "therapeutic_axes_report.md").write_text("\n".join(rep) + "\n")
++    tab.to_csv(OUT / "therapeutic_axes.csv", index=False)
++    (OUT / "therapeutic_axes_report.md").write_text("\n".join(rep) + "\n")
+     print("\n".join(rep))
+-    print(f"\n[wrote] {ART/'therapeutic_axes_report.md'}")
++    print(f"\n[wrote] {OUT/'therapeutic_axes_report.md'}")
+ 
+ 
+ if __name__ == "__main__":
++    import argparse
++    _parser = argparse.ArgumentParser()
++    _parser.add_argument("--output-dir", type=Path, default=ART)
++    OUT = _parser.parse_args().output_dir
++    OUT.mkdir(parents=True, exist_ok=True)
+     main()
+diff --git a/run_all.py b/run_all.py
+index 0a4ac2b..4197781 100644
+--- a/run_all.py
++++ b/run_all.py
+@@ -46,6 +46,7 @@ STEPS = [
+         ["results_tumor_normal.csv"]),
+     ("aggregate",            [PY, str(ANALYSIS / "aggregate_aggressiveness.py")],
+         ["silent_shifters_aggressiveness.csv"]),
++    # Legacy network-score analysis, superseded by survival_full. Kept only because survival_table.csv feeds survival_full.
+     ("survival_legacy",      [PY, str(ANALYSIS / "survival_analysis.py")],
+         ["survival_table.csv", "survival_report.txt", "km_overall_survival.png"]),
+     ("patient_level",        [PY, str(ANALYSIS / "scrna_patient_level.py")],

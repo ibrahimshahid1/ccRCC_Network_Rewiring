@@ -1,0 +1,552 @@
+{
+  "version": "6.9",
+  "hitCount": 1,
+  "request": {
+    "queryString": "DOI:\"10.1038/nbt.2203\"",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 25,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "22544022",
+        "source": "MED",
+        "pmid": "22544022",
+        "pmcid": "PMC4383288",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC4383288"
+          ]
+        },
+        "doi": "10.1038/nbt.2203",
+        "title": "Absolute quantification of somatic DNA alterations in human cancer.",
+        "authorString": "Carter SL, Cibulskis K, Helman E, McKenna A, Shen H, Zack T, Laird PW, Onofrio RC, Winckler W, Weir BA, Beroukhim R, Pellman D, Levine DA, Lander ES, Meyerson M, Getz G.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Carter SL",
+              "lastName": "Carter",
+              "firstName": "Scott L",
+              "initials": "SL",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "The Broad Institute of Harvard and MIT, Cambridge, Massachusetts, USA. scarter@broadinstitute.org"
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Cibulskis K",
+              "lastName": "Cibulskis",
+              "firstName": "Kristian",
+              "initials": "K",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-1343-1582"
+              }
+            },
+            {
+              "fullName": "Helman E",
+              "lastName": "Helman",
+              "firstName": "Elena",
+              "initials": "E"
+            },
+            {
+              "fullName": "McKenna A",
+              "lastName": "McKenna",
+              "firstName": "Aaron",
+              "initials": "A"
+            },
+            {
+              "fullName": "Shen H",
+              "lastName": "Shen",
+              "firstName": "Hui",
+              "initials": "H"
+            },
+            {
+              "fullName": "Zack T",
+              "lastName": "Zack",
+              "firstName": "Travis",
+              "initials": "T",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-1620-6455"
+              }
+            },
+            {
+              "fullName": "Laird PW",
+              "lastName": "Laird",
+              "firstName": "Peter W",
+              "initials": "PW"
+            },
+            {
+              "fullName": "Onofrio RC",
+              "lastName": "Onofrio",
+              "firstName": "Robert C",
+              "initials": "RC"
+            },
+            {
+              "fullName": "Winckler W",
+              "lastName": "Winckler",
+              "firstName": "Wendy",
+              "initials": "W"
+            },
+            {
+              "fullName": "Weir BA",
+              "lastName": "Weir",
+              "firstName": "Barbara A",
+              "initials": "BA"
+            },
+            {
+              "fullName": "Beroukhim R",
+              "lastName": "Beroukhim",
+              "firstName": "Rameen",
+              "initials": "R"
+            },
+            {
+              "fullName": "Pellman D",
+              "lastName": "Pellman",
+              "firstName": "David",
+              "initials": "D"
+            },
+            {
+              "fullName": "Levine DA",
+              "lastName": "Levine",
+              "firstName": "Douglas A",
+              "initials": "DA"
+            },
+            {
+              "fullName": "Lander ES",
+              "lastName": "Lander",
+              "firstName": "Eric S",
+              "initials": "ES"
+            },
+            {
+              "fullName": "Meyerson M",
+              "lastName": "Meyerson",
+              "firstName": "Matthew",
+              "initials": "M",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9133-8108"
+              }
+            },
+            {
+              "fullName": "Getz G",
+              "lastName": "Getz",
+              "firstName": "Gad",
+              "initials": "G"
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6303-3609"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-1620-6455"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9133-8108"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-1343-1582"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": [
+            "altmetrics"
+          ]
+        },
+        "journalInfo": {
+          "issue": "5",
+          "volume": "30",
+          "journalIssueId": 1941919,
+          "dateOfPublication": "2012 May",
+          "monthOfPublication": 5,
+          "yearOfPublication": 2012,
+          "journal": {
+            "medlineAbbreviation": "Nat Biotechnol",
+            "title": "Nature biotechnology",
+            "essn": "1546-1696",
+            "issn": "1087-0156",
+            "isoabbreviation": "Nat Biotechnol",
+            "nlmid": "9604648"
+          },
+          "printPublicationDate": "2012-05-01"
+        },
+        "pubYear": "2012",
+        "pageInfo": "413-421",
+        "abstractText": "We describe a computational method that infers tumor purity and malignant cell ploidy directly from analysis of somatic DNA alterations. The method, named ABSOLUTE, can detect subclonal heterogeneity and somatic homozygosity, and it can calculate statistical sensitivity for detection of specific aberrations. We used ABSOLUTE to analyze exome sequencing data from 214 ovarian carcinoma tumor-normal pairs. This analysis identified both pervasive subclonal somatic point-mutations and a small subset of predominantly clonal and homozygous mutations, which were overrepresented in the tumor suppressor genes TP53 and NF1 and in a candidate tumor suppressor gene CDK12. We also used ABSOLUTE to infer absolute allelic copy-number profiles from 3,155 diverse cancer specimens, revealing that genome-doubling events are common in human cancer, likely occur in cells that are already aneuploid, and influence pathways of tumor progression (for example, with recessive inactivation of NF1 being less common after genome doubling). ABSOLUTE will facilitate the design of clinical sequencing studies and studies of cancer genome evolution and intra-tumor heterogeneity.",
+        "affiliation": "The Broad Institute of Harvard and MIT, Cambridge, Massachusetts, USA. scarter@broadinstitute.org",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print",
+        "pubTypeList": {
+          "pubType": [
+            "research-article",
+            "Journal Article",
+            "Research Support, N.I.H., Extramural"
+          ]
+        },
+        "grantsList": {
+          "grant": [
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U54 CA143798",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "F32CA113126",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA143882",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24CA143867",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U54CA143798",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24CA143845",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "K08CA122833",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24CA126546",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIGMS NIH HHS",
+              "acronym": "GM",
+              "grantId": "5R01 GM083299-14",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "K08 CA122833",
+              "orderIn": 0
+            },
+            {
+              "agency": "NHGRI NIH HHS",
+              "acronym": "HG",
+              "grantId": "U54 HG003067",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIGMS NIH HHS",
+              "acronym": "GM",
+              "grantId": "5 T32 GM008313",
+              "orderIn": 0
+            }
+          ]
+        },
+        "meshHeadingList": {
+          "meshHeading": [
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Cell Line, Tumor"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Humans"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Neoplasms",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Ovarian Neoplasms",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Aneuploidy"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Disease Progression"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Cyclin-Dependent Kinases",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Neurofibromin 1",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "DNA",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Flow Cytometry"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Cell Separation"
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Genetic Techniques"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "DNA Mutational Analysis",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "MT",
+                    "qualifierName": "methods"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Biotechnology",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "MT",
+                    "qualifierName": "methods"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Gene Dosage"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Homozygote"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Ploidies"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Point Mutation"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Alleles"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Genome, Human"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Female"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Male"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Tumor Suppressor Protein p53",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "chemicalList": {
+          "chemical": [
+            {
+              "name": "DNA",
+              "registryNumber": "9007-49-2"
+            },
+            {
+              "name": "Neurofibromin 1",
+              "registryNumber": "0"
+            },
+            {
+              "name": "Tumor Suppressor Protein p53",
+              "registryNumber": "0"
+            },
+            {
+              "name": "TP53 protein, human",
+              "registryNumber": "0"
+            },
+            {
+              "name": "Cyclin-Dependent Kinases",
+              "registryNumber": "EC 2.7.11.22"
+            },
+            {
+              "name": "CDK12 protein, human",
+              "registryNumber": "EC 2.7.11.22"
+            }
+          ]
+        },
+        "subsetList": {
+          "subset": [
+            {
+              "code": "IM",
+              "name": "Index Medicus"
+            }
+          ]
+        },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1038/nbt.2203"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "html",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC4383288"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "pdf",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC4383288?pdf=render"
+            }
+          ]
+        },
+        "commentCorrectionList": {
+          "commentCorrection": [
+            {
+              "source": "MED",
+              "id": "22585000",
+              "reference": "Nat Rev Clin Oncol. 2012 May 15;9(7):370. doi: 10.1038/nrclinonc.2012.86.",
+              "type": "Comment in",
+              "orderIn": 1
+            },
+            {
+              "source": "MED",
+              "id": "22781683",
+              "reference": "Nat Biotechnol. 2012 Jul 10;30(7):620-1. doi: 10.1038/nbt.2293.",
+              "type": "Comment in",
+              "orderIn": 2
+            }
+          ]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 1809,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "Y",
+        "hasLabsLinks": "Y",
+        "hasData": "Y",
+        "authMan": "Y",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "Y",
+        "manuscriptId": "NIHMS368579",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCompletion": "2012-09-05",
+        "dateOfCreation": "2012-05-01",
+        "dateOfRevision": "2026-11-02",
+        "firstPublicationDate": "2012-05-01",
+        "firstIndexDate": "2012-05-01",
+        "fullTextReceivedDate": "2025-02-05",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}

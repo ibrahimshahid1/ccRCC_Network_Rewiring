@@ -1,0 +1,1151 @@
+{
+  "version": "6.9",
+  "hitCount": 1,
+  "request": {
+    "queryString": "DOI:\"10.1126/science.aat1699\"",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 25,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "30093597",
+        "source": "MED",
+        "pmid": "30093597",
+        "pmcid": "PMC6104812",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC6104812"
+          ]
+        },
+        "doi": "10.1126/science.aat1699",
+        "title": "Single-cell transcriptomes from human kidneys reveal the cellular identity of renal tumors.",
+        "authorString": "Young MD, Mitchell TJ, Vieira Braga FA, Tran MGB, Stewart BJ, Ferdinand JR, Collord G, Botting RA, Popescu DM, Loudon KW, Vento-Tormo R, Stephenson E, Cagan A, Farndon SJ, Del Castillo Velasco-Herrera M, Guzzo C, Richoz N, Mamanova L, Aho T, Armitage JN, Riddick ACP, Mushtaq I, Farrell S, Rampling D, Nicholson J, Filby A, Burge J, Lisgo S, Maxwell PH, Lindsay S, Warren AY, Stewart GD, Sebire N, Coleman N, Haniffa M, Teichmann SA, Clatworthy M, Behjati S.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Young MD",
+              "lastName": "Young",
+              "firstName": "Matthew D",
+              "initials": "MD",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-0937-5290"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Wellcome Sanger Institute, Hinxton CB10 1SA, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Mitchell TJ",
+              "lastName": "Mitchell",
+              "firstName": "Thomas J",
+              "initials": "TJ",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-0761-9503"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Wellcome Sanger Institute, Hinxton CB10 1SA, UK."
+                  },
+                  {
+                    "affiliation": "Cambridge University Hospitals NHS Foundation Trust, Cambridge CB2 0QQ, UK."
+                  },
+                  {
+                    "affiliation": "Department of Surgery, University of Cambridge, Cambridge CB2 0QQ, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Vieira Braga FA",
+              "lastName": "Vieira Braga",
+              "firstName": "Felipe A",
+              "initials": "FA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-0206-9258"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Wellcome Sanger Institute, Hinxton CB10 1SA, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Tran MGB",
+              "lastName": "Tran",
+              "firstName": "Maxine G B",
+              "initials": "MGB",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-6034-4433"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "UCL Division of Surgery and Interventional Science, Royal Free Hospital, London NW3 2PS, UK."
+                  },
+                  {
+                    "affiliation": "Specialist Centre for Kidney Cancer, Royal Free Hospital, London NW3 2PS, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Stewart BJ",
+              "lastName": "Stewart",
+              "firstName": "Benjamin J",
+              "initials": "BJ",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-4522-0085"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Molecular Immunity Unit, Department of Medicine, University of Cambridge, MRC Laboratory of Molecular Biology, Cambridge CB2 0QQ, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Ferdinand JR",
+              "lastName": "Ferdinand",
+              "firstName": "John R",
+              "initials": "JR",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-0936-0128"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Molecular Immunity Unit, Department of Medicine, University of Cambridge, MRC Laboratory of Molecular Biology, Cambridge CB2 0QQ, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Collord G",
+              "lastName": "Collord",
+              "firstName": "Grace",
+              "initials": "G",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-1924-4411"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Wellcome Sanger Institute, Hinxton CB10 1SA, UK."
+                  },
+                  {
+                    "affiliation": "Cambridge University Hospitals NHS Foundation Trust, Cambridge CB2 0QQ, UK."
+                  },
+                  {
+                    "affiliation": "Department of Paediatrics, University of Cambridge, Cambridge CB2 0QQ, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Botting RA",
+              "lastName": "Botting",
+              "firstName": "Rachel A",
+              "initials": "RA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-9595-4605"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Institute of Cellular Medicine, Newcastle University, Newcastle upon Tyne NE2 4HH, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Popescu DM",
+              "lastName": "Popescu",
+              "firstName": "Dorin-Mirel",
+              "initials": "DM",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Institute of Cellular Medicine, Newcastle University, Newcastle upon Tyne NE2 4HH, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Loudon KW",
+              "lastName": "Loudon",
+              "firstName": "Kevin W",
+              "initials": "KW",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Molecular Immunity Unit, Department of Medicine, University of Cambridge, MRC Laboratory of Molecular Biology, Cambridge CB2 0QQ, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Vento-Tormo R",
+              "lastName": "Vento-Tormo",
+              "firstName": "Roser",
+              "initials": "R",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Wellcome Sanger Institute, Hinxton CB10 1SA, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Stephenson E",
+              "lastName": "Stephenson",
+              "firstName": "Emily",
+              "initials": "E",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-4244-4019"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Institute of Cellular Medicine, Newcastle University, Newcastle upon Tyne NE2 4HH, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Cagan A",
+              "lastName": "Cagan",
+              "firstName": "Alex",
+              "initials": "A",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Wellcome Sanger Institute, Hinxton CB10 1SA, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Farndon SJ",
+              "lastName": "Farndon",
+              "firstName": "Sarah J",
+              "initials": "SJ",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-6024-4267"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Wellcome Sanger Institute, Hinxton CB10 1SA, UK."
+                  },
+                  {
+                    "affiliation": "Great Ormond Street Hospital for Children NHS Foundation Trust, London WC1N 3JH, UK."
+                  },
+                  {
+                    "affiliation": "UCL Great Ormond Street Hospital Institute of Child Health, London WC1N 1E, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Del Castillo Velasco-Herrera M",
+              "lastName": "Del Castillo Velasco-Herrera",
+              "firstName": "Martin",
+              "initials": "M",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5956-0211"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Wellcome Sanger Institute, Hinxton CB10 1SA, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Guzzo C",
+              "lastName": "Guzzo",
+              "firstName": "Charlotte",
+              "initials": "C",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-3742-5961"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Wellcome Sanger Institute, Hinxton CB10 1SA, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Richoz N",
+              "lastName": "Richoz",
+              "firstName": "Nathan",
+              "initials": "N",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Molecular Immunity Unit, Department of Medicine, University of Cambridge, MRC Laboratory of Molecular Biology, Cambridge CB2 0QQ, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Mamanova L",
+              "lastName": "Mamanova",
+              "firstName": "Lira",
+              "initials": "L",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-1463-8622"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Wellcome Sanger Institute, Hinxton CB10 1SA, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Aho T",
+              "lastName": "Aho",
+              "firstName": "Tevita",
+              "initials": "T",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Cambridge University Hospitals NHS Foundation Trust, Cambridge CB2 0QQ, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Armitage JN",
+              "lastName": "Armitage",
+              "firstName": "James N",
+              "initials": "JN",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Surgery, University of Cambridge, Cambridge CB2 0QQ, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Riddick ACP",
+              "lastName": "Riddick",
+              "firstName": "Antony C P",
+              "initials": "ACP",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Surgery, University of Cambridge, Cambridge CB2 0QQ, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Mushtaq I",
+              "lastName": "Mushtaq",
+              "firstName": "Imran",
+              "initials": "I",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Great Ormond Street Hospital for Children NHS Foundation Trust, London WC1N 3JH, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Farrell S",
+              "lastName": "Farrell",
+              "firstName": "Stephen",
+              "initials": "S",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Cambridge University Hospitals NHS Foundation Trust, Cambridge CB2 0QQ, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Rampling D",
+              "lastName": "Rampling",
+              "firstName": "Dyanne",
+              "initials": "D",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Great Ormond Street Hospital for Children NHS Foundation Trust, London WC1N 3JH, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Nicholson J",
+              "lastName": "Nicholson",
+              "firstName": "James",
+              "initials": "J",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Cambridge University Hospitals NHS Foundation Trust, Cambridge CB2 0QQ, UK."
+                  },
+                  {
+                    "affiliation": "Department of Paediatrics, University of Cambridge, Cambridge CB2 0QQ, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Filby A",
+              "lastName": "Filby",
+              "firstName": "Andrew",
+              "initials": "A",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-9078-4360"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Institute of Cellular Medicine, Newcastle University, Newcastle upon Tyne NE2 4HH, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Burge J",
+              "lastName": "Burge",
+              "firstName": "Johanna",
+              "initials": "J",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Cambridge University Hospitals NHS Foundation Trust, Cambridge CB2 0QQ, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Lisgo S",
+              "lastName": "Lisgo",
+              "firstName": "Steven",
+              "initials": "S",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5186-3971"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Human Developmental Biology Resource, Institute of Genetic Medicine, Newcastle University, Newcastle upon Tyne NE1 3BZ, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Maxwell PH",
+              "lastName": "Maxwell",
+              "firstName": "Patrick H",
+              "initials": "PH",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-0338-2679"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Cambridge Institute for Medical Research, University of Cambridge, Cambridge CB2 0XY, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Lindsay S",
+              "lastName": "Lindsay",
+              "firstName": "Susan",
+              "initials": "S",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-2980-4582"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Human Developmental Biology Resource, Institute of Genetic Medicine, Newcastle University, Newcastle upon Tyne NE1 3BZ, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Warren AY",
+              "lastName": "Warren",
+              "firstName": "Anne Y",
+              "initials": "AY",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-1170-7867"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Cambridge University Hospitals NHS Foundation Trust, Cambridge CB2 0QQ, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Stewart GD",
+              "lastName": "Stewart",
+              "firstName": "Grant D",
+              "initials": "GD",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-3188-9140"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Cambridge University Hospitals NHS Foundation Trust, Cambridge CB2 0QQ, UK."
+                  },
+                  {
+                    "affiliation": "Department of Surgery, University of Cambridge, Cambridge CB2 0QQ, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Sebire N",
+              "lastName": "Sebire",
+              "firstName": "Neil",
+              "initials": "N",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-5348-9063"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Great Ormond Street Hospital for Children NHS Foundation Trust, London WC1N 3JH, UK."
+                  },
+                  {
+                    "affiliation": "UCL Great Ormond Street Hospital Institute of Child Health, London WC1N 1E, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Coleman N",
+              "lastName": "Coleman",
+              "firstName": "Nicholas",
+              "initials": "N",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Cambridge University Hospitals NHS Foundation Trust, Cambridge CB2 0QQ, UK."
+                  },
+                  {
+                    "affiliation": "Department of Pathology, University of Cambridge, Cambridge CB2 1QP, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Haniffa M",
+              "lastName": "Haniffa",
+              "firstName": "Muzlifah",
+              "initials": "M",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-3927-2084"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Institute of Cellular Medicine, Newcastle University, Newcastle upon Tyne NE2 4HH, UK. sb31@sanger.ac.uk mrc38@medschl.cam.ac.uk st9@sanger.ac.uk m.a.haniffa@newcastle.ac.uk."
+                  },
+                  {
+                    "affiliation": "Department of Dermatology, Royal Victoria Infirmary, Newcastle Hospitals NHS Foundation Trust, Newcastle upon Tyne NE1 4LP, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Teichmann SA",
+              "lastName": "Teichmann",
+              "firstName": "Sarah A",
+              "initials": "SA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-6294-6366"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Wellcome Sanger Institute, Hinxton CB10 1SA, UK. sb31@sanger.ac.uk mrc38@medschl.cam.ac.uk st9@sanger.ac.uk m.a.haniffa@newcastle.ac.uk."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Clatworthy M",
+              "lastName": "Clatworthy",
+              "firstName": "Menna",
+              "initials": "M",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-3340-9828"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Cambridge University Hospitals NHS Foundation Trust, Cambridge CB2 0QQ, UK. sb31@sanger.ac.uk mrc38@medschl.cam.ac.uk st9@sanger.ac.uk m.a.haniffa@newcastle.ac.uk."
+                  },
+                  {
+                    "affiliation": "Molecular Immunity Unit, Department of Medicine, University of Cambridge, MRC Laboratory of Molecular Biology, Cambridge CB2 0QQ, UK."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Behjati S",
+              "lastName": "Behjati",
+              "firstName": "Sam",
+              "initials": "S",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-6600-7665"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Wellcome Sanger Institute, Hinxton CB10 1SA, UK. sb31@sanger.ac.uk mrc38@medschl.cam.ac.uk st9@sanger.ac.uk m.a.haniffa@newcastle.ac.uk."
+                  },
+                  {
+                    "affiliation": "Cambridge University Hospitals NHS Foundation Trust, Cambridge CB2 0QQ, UK."
+                  },
+                  {
+                    "affiliation": "Department of Paediatrics, University of Cambridge, Cambridge CB2 0QQ, UK."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5186-3971"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5348-9063"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5956-0211"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6024-4267"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-9078-4360"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-9595-4605"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-0338-2679"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-1170-7867"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-3340-9828"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-3927-2084"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-4244-4019"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-6034-4433"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-6294-6366"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-6600-7665"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-0206-9258"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-0761-9503"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-0936-0128"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-0937-5290"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-1463-8622"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-1924-4411"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2980-4582"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-3188-9140"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-3742-5961"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-4522-0085"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": [
+            "altmetrics",
+            "supporting_data",
+            "wikipedia"
+          ]
+        },
+        "journalInfo": {
+          "issue": "6402",
+          "volume": "361",
+          "journalIssueId": 2715586,
+          "dateOfPublication": "2018 Aug",
+          "monthOfPublication": 8,
+          "yearOfPublication": 2018,
+          "journal": {
+            "medlineAbbreviation": "Science",
+            "title": "Science (New York, N.Y.)",
+            "essn": "1095-9203",
+            "issn": "0036-8075",
+            "isoabbreviation": "Science",
+            "nlmid": "0404511"
+          },
+          "printPublicationDate": "2018-08-01"
+        },
+        "pubYear": "2018",
+        "pageInfo": "594-599",
+        "abstractText": "Messenger RNA encodes cellular function and phenotype. In the context of human cancer, it defines the identities of malignant cells and the diversity of tumor tissue. We studied 72,501 single-cell transcriptomes of human renal tumors and normal tissue from fetal, pediatric, and adult kidneys. We matched childhood Wilms tumor with specific fetal cell types, thus providing evidence for the hypothesis that Wilms tumor cells are aberrant fetal cells. In adult renal cell carcinoma, we identified a canonical cancer transcriptome that matched a little-known subtype of proximal convoluted tubular cell. Analyses of the tumor composition defined cancer-associated normal cells and delineated a complex vascular endothelial growth factor (VEGF) signaling circuit. Our findings reveal the precise cellular identities and compositions of human kidney tumors.",
+        "affiliation": "Wellcome Sanger Institute, Hinxton CB10 1SA, UK.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print",
+        "pubTypeList": {
+          "pubType": [
+            "Research Support, Non-U.S. Gov't",
+            "research-article",
+            "Journal Article"
+          ]
+        },
+        "grantsList": {
+          "grant": [
+            {
+              "agency": "Medical Research Council",
+              "acronym": "MRC_",
+              "grantId": "MR/N024907/1",
+              "orderIn": 0
+            },
+            {
+              "agency": "Kidney Cancer UK",
+              "grantId": "Nick Maude Memorial Fund",
+              "orderIn": 0
+            },
+            {
+              "agency": "Wellcome Trust",
+              "acronym": "WT",
+              "grantId": "110104/Z/15/Z",
+              "orderIn": 0
+            },
+            {
+              "agency": "Arthritis UK",
+              "acronym": "VAC_",
+              "grantId": "21777",
+              "orderIn": 0
+            },
+            {
+              "agency": "Wellcome Trust",
+              "acronym": "WT",
+              "grantId": "107931/Z/15/Z",
+              "orderIn": 0
+            },
+            {
+              "agency": "Medical Research Council",
+              "acronym": "MRC_",
+              "grantId": "G0700089",
+              "orderIn": 0
+            },
+            {
+              "agency": "Medical Research Council",
+              "acronym": "MRC_",
+              "grantId": "MR/K023934/1",
+              "orderIn": 0
+            },
+            {
+              "agency": "Kidney Research UK",
+              "grantId": "TF_013_20171124",
+              "orderIn": 0
+            },
+            {
+              "agency": "Wellcome Trust",
+              "acronym": "WT",
+              "grantId": "WT107931/Z/15/Z",
+              "orderIn": 0
+            },
+            {
+              "agency": "Versus Arthritis",
+              "grantId": "21777",
+              "orderIn": 0
+            },
+            {
+              "agency": "Cancer Research UK",
+              "acronym": "CRUK_",
+              "grantId": "Core Infrastructure",
+              "orderIn": 0
+            },
+            {
+              "agency": "Wellcome Trust",
+              "acronym": "WT",
+              "grantId": "Studentship",
+              "orderIn": 0
+            },
+            {
+              "agency": "Wellcome Trust",
+              "acronym": "WT_",
+              "grantId": "206194",
+              "orderIn": 0
+            },
+            {
+              "agency": "EMBO",
+              "grantId": "Long-Term Fellowship",
+              "orderIn": 0
+            },
+            {
+              "agency": "Cambridge Biomedical Research Campus",
+              "grantId": "MR/N024907/1",
+              "orderIn": 0
+            },
+            {
+              "agency": "St Baldrick\u2019s Foundation",
+              "grantId": "Robert J Arceci International Award",
+              "orderIn": 0
+            },
+            {
+              "agency": "Lister Institute of Preventive Medicine",
+              "orderIn": 0
+            },
+            {
+              "agency": "Wellcome Trust",
+              "acronym": "WT",
+              "grantId": "099175/Z/12/Z",
+              "orderIn": 0
+            },
+            {
+              "agency": "Children with Cancer UK",
+              "grantId": "16-231",
+              "orderIn": 0
+            },
+            {
+              "agency": "Cambridge Biomedical Research Campus",
+              "grantId": "Core Infrastructure",
+              "orderIn": 0
+            },
+            {
+              "agency": "National Institute for Health Research (NIHR)",
+              "grantId": "NF-SI-0513-10046",
+              "orderIn": 0
+            },
+            {
+              "agency": "National Institute for Health Research (NIHR)",
+              "grantId": "NF-SI-0514-10122",
+              "orderIn": 0
+            },
+            {
+              "agency": "Wellcome Trust",
+              "acronym": "WT",
+              "grantId": "096956/Z/11/Z",
+              "orderIn": 0
+            },
+            {
+              "agency": "National Institute for Health Research (NIHR)",
+              "grantId": "ACF-2016-14-007",
+              "orderIn": 0
+            },
+            {
+              "agency": "National Institute for Health Research (NIHR)",
+              "grantId": "CL-2014-14-004",
+              "orderIn": 0
+            },
+            {
+              "agency": "Human Frontier Science Program",
+              "grantId": "Long-Term Fellowship",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIHR and Newcastle-Biomedical Research Centre",
+              "orderIn": 0
+            },
+            {
+              "agency": "Medical Research Council",
+              "acronym": "MRC_",
+              "grantId": "MR/M008975/1",
+              "orderIn": 0
+            },
+            {
+              "agency": "Facing up 2 Kidney Cancer",
+              "orderIn": 0
+            }
+          ]
+        },
+        "meshHeadingList": {
+          "meshHeading": [
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Kidney",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "EM",
+                    "qualifierName": "embryology"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "ME",
+                    "qualifierName": "metabolism"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Humans"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Carcinoma, Renal Cell",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "CL",
+                    "qualifierName": "classification"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "PA",
+                    "qualifierName": "pathology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Kidney Neoplasms",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "CL",
+                    "qualifierName": "classification"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "PA",
+                    "qualifierName": "pathology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Adult"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Child"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Wilms Tumor",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "CL",
+                    "qualifierName": "classification"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "PA",
+                    "qualifierName": "pathology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Genetic Variation"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Single-Cell Analysis"
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Transcriptome"
+            }
+          ]
+        },
+        "subsetList": {
+          "subset": [
+            {
+              "code": "IM",
+              "name": "Index Medicus"
+            }
+          ]
+        },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1126/science.aat1699"
+            },
+            {
+              "availability": "Free",
+              "availabilityCode": "F",
+              "documentStyle": "html",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC6104812"
+            },
+            {
+              "availability": "Free",
+              "availabilityCode": "F",
+              "documentStyle": "pdf",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC6104812?pdf=render"
+            },
+            {
+              "availability": "Free",
+              "availabilityCode": "F",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1126/science.aat1699"
+            }
+          ]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 670,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "Y",
+        "hasLabsLinks": "Y",
+        "hasData": "Y",
+        "authMan": "Y",
+        "epmcAuthMan": "Y",
+        "nihAuthMan": "N",
+        "manuscriptId": "EMS78997",
+        "hasTMAccessionNumbers": "Y",
+        "tmAccessionTypeList": {
+          "accessionType": [
+            "ega"
+          ]
+        },
+        "dateOfCompletion": "2018-09-05",
+        "dateOfCreation": "2018-08-11",
+        "dateOfRevision": "2025-05-30",
+        "firstPublicationDate": "2018-08-01",
+        "firstIndexDate": "2018-08-10",
+        "fullTextReceivedDate": "2025-11-23",
+        "embargoDate": "2019-02-10",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}

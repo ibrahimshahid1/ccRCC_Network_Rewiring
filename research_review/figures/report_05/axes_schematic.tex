@@ -1,0 +1,33 @@
+% SCHEMATIC (not data). Included from 05_literature_review.tex inside a figure environment.
+\begin{tikzpicture}[
+  x=1cm,y=1cm,font=\sffamily\scriptsize,
+  box/.style={draw=rraccent,fill=rrpanel,rounded corners=2pt,align=center,inner sep=3pt,minimum height=0.85cm,text width=2.9cm},
+  open/.style={draw=rrneutral,fill=white,rounded corners=2pt,align=center,inner sep=3pt,minimum height=0.85cm,text width=2.9cm},
+  arr/.style={-{Stealth[length=4pt]},draw=rrink,line width=0.7pt},
+  contested/.style={-{Stealth[length=4pt]},draw=rrwarn,line width=0.7pt,dotted},
+  gap/.style={-{Stealth[length=4pt]},draw=rrneutral,line width=0.7pt,dashed},
+  lab/.style={fill=white,inner sep=1pt,align=center,text=rrink}
+]
+\node[box] (vhl) at (0,7) {\textbf{VHL loss}\\biallelic};
+\node[box] (hif) at (6.3,7) {\textbf{HIF-1$\alpha$ and HIF-2$\alpha$}\\accumulate (pseudohypoxia)};
+\node[box] (fao) at (12.6,7) {\textbf{CPT1A repressed}\\FAO falls, lipid droplets};
+\node[box] (q14) at (0,4.2) {\textbf{14q loss}\\HIF1A lowered};
+\node[box] (myc) at (6.3,4.2) {\textbf{HIF-2$\alpha$-only tumours}\\higher c-Myc activity};
+\node[box] (spp) at (12.6,4.2) {\textbf{SPP1+ TAMs}\\track hypoxia};
+\node[box] (pt) at (0,0.8) {\textbf{PT identity}\\continuous, bulk and single cell};
+\node[box] (grade) at (6.3,0.8) {\textbf{Higher grade, worse survival}\\BAP1 lower, PBRM1 higher};
+\node[box] (mye) at (12.6,0.8) {\textbf{M2-like macrophages}\\rise with stage};
+\node[box] (ox) at (0,-2.2) {\textbf{Oxidative metabolism}\\TCA cycle and FAO genes};
+\node[open] (hyp) at (6.3,-2.2) {\textbf{Hypoxia signalling}\\conditional on PT identity};
+\draw[arr] (vhl) -- node[lab,above=1pt]{Liao 2024 \cite{liao2024}} (hif);
+\draw[arr] (hif) -- node[lab,above=1pt]{Du 2017 \cite{du2017cpt1a}} (fao);
+\draw[arr] (hif) -- node[lab,right=1pt]{Gordan 2007, 2008 \cite{gordan2007,gordan2008}} (myc);
+\draw[arr] (q14.north east) -- node[lab,pos=0.35,below=2pt]{Shen 2011, Monzon 2011\\\cite{shen2011,monzon2011}} (hif.south west);
+\draw[arr] (hif.south east) -- node[lab,pos=0.55,above right=1pt]{Vuong 2026 \cite{vuong2026}} (spp.north west);
+\node[text=rrwarn,align=center,font=\sffamily\scriptsize] at (0,3.2) {HIF1A role contested:\\Shenoy 2020 \cite{shenoy2020}};
+\draw[arr] (pt) -- node[lab,above=1pt]{B\"uttner 2015,\\Khalil 2026,\\Young 2018 \cite{buttner2015,khalil2026tms,young2018}} (grade);
+\draw[arr] (grade) -- node[lab,above=1pt]{Braun 2021 \cite{braun2021cancercell}} (mye);
+\draw[arr] (pt) -- node[lab,right=1pt]{Hakimi 2016,\\Wettersten 2015,\\TCGA 2013 \cite{hakimi2016,wettersten2015,tcga2013ccrcc}} (ox);
+\draw[gap] (pt.south east) -- node[lab,pos=0.62,right=2pt]{no precedent found} (hyp.north west);
+\draw[gap] (ox.south) -- ++(0,-0.8) -| node[lab,pos=0.25,below=1pt]{FAO to myeloid as tumour-intrinsic program: none found} (mye.south);
+\end{tikzpicture}

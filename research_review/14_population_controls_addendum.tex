@@ -1,0 +1,207 @@
+% Report 14: population controls addendum. Assembled from research_review/figures/scripts/report_14_template.tex by report_14_tables.py.
+% Build with: research_review/build_reports.sh 14_population_controls_addendum
+\documentclass[11pt]{article}
+\usepackage{ccrccreport}
+\addbibresource{08_verified_references.bib}
+\addbibresource{08b_opus_f_references.bib}
+
+\reportnumber{14}
+\reportshorttitle{Population controls}
+\reporttitle{Restriction to source-labeled ccRCC moves the CPTAC interval below 1 and leaves TCGA unchanged, FAO stays above expression-matched random sets, and a filtered comparator stays as strong as PT outside TCGA}
+\reportauthors{Ibrahim Shahid}
+\reportpreparedby{\texttt{opus\_f} (Claude Opus), stage 5}
+\reportdate{6 November 2026}
+\reportcommit{e9af89c plus uncommitted working tree; nothing was committed}
+\reportkeywords{clear-cell renal cell carcinoma; proximal tubule; source-labeled histology; negative controls; admixture; sensitivity analysis}
+
+\begin{document}
+\makereporttitle
+
+\begin{abstract}
+Public clear-cell renal cell carcinoma (ccRCC) cohorts hold tumors that their source studies later reclassified, and three analyses bearing on printed claims had been deferred. Under a dated specification we computed the direct expression-matched reference for FAO and myeloid inflammation, estimates on source-labeled ccRCC, a filtered distal comparator, and the admixture rule elements on subsets. All are post hoc. On the 103 CPTAC tumors labeled clear-cell the PT estimate was HR, 0.588; 95\% CI, 0.393--0.881; 97 patients, 20 deaths, beside HR, 0.732; 95\% CI, 0.496--1.080; 104 patients, 21 deaths on all tumors, and the stage 2 rule reads it sensitive because the interval now excludes 1. This estimate was expected once the flag-excluded result was known, so it does not count as replication, and the user decides which is primary. On the published TCGA list of 485 tumors the estimate was HR, 0.646; 95\% CI, 0.555--0.752; 445 patients, 150 deaths, read robust. FAO exceeded the 97.5th percentile of expression-matched sets in TCGA and CPTAC (percentiles 100.00 and 99.60), and myeloid lay under the 2.5th percentile in both, although given the global factor it did not (11.20 and 6.00). The filtered comparator of 64 genes gave HRs of 0.594 and 0.515 outside TCGA, and joint-model labels did not change. Without flagged tumors the two rule elements behind the TCGA reading changed; the verdict of record stays mixture.
+\end{abstract}
+
+\section{Introduction}
+Clear-cell renal cell carcinoma is defined histologically, and molecular studies of kidney cancer have moved a share of submitted cases to other classes. TCGA-KIRC \autocite{tcga2013ccrcc} is the largest public RNA cohort for this tumor, and a pan-kidney re-review kept 488 of 537 submitted samples as ccRCC \autocite{ricketts2018}, with a separate genomic taxonomy also moving cases \autocite{chen2016taxonomy}. CPTAC \autocite{clark2019} annotated 7 of its 110 tumors as non-ccRCC after genomic review. Earlier reports in this project kept these tumors, and a proximal-tubule-associated (PT) expression score was associated with longer survival in TCGA, with directionally consistent but imprecise estimates in CPTAC and E-MTAB-1980 \autocite{sato2013}.
+
+Three questions stayed open because the write-up phase allowed no new statistics. The FAO claim rested on size-matched random sets, while expression matching had already moved HIF targets inside the random range. The external estimates had not been computed on ccRCC alone. The specificity statement rested on a PanglaoDB comparator \autocite{franzen2019panglaodb} that holds PT-dominant genes. To address these gaps, we ran the three analyses and re-evaluated the admixture rule elements on subsets, reporting each beside the unchanged result of record.
+
+\section{Methods}
+\subsection{Specification}
+\code{results/remediation_2026-11-06/s5_population_controls/SPEC_2026-11-06_S5.md} was written at 03:39 EST on 6 November 2026, before any stage 5 quantity was computed, and its SHA-256 (36da64004e14) is in the ledger. It records what was already known, including the flag-excluded CPTAC estimate, and it holds this note:
+
+\begin{provenancebox}
+Coordinator note, written before any stage 5 result was computed. For a paper about clear-cell renal cell carcinoma, the source-labeled clear-cell set is the right population for the external CPTAC estimate, whichever way it moves, because the label comes from the source study and does not depend on our genes. However, this issue was found after results were seen: the flag-excluded estimate of 0.535 (0.348 to 0.821; 96 patients, 20 deaths) is known, and it excludes 6 of the 7 annotated tumors, so the restricted estimate is expected to be close to it and its interval may exclude 1. It therefore cannot count as a pre-specified replication. The estimate on all 104 patients stays on record and is reported beside the restricted estimate. The user decides which is primary.
+\end{provenancebox}
+
+\subsection{Populations and standardizations}
+CPTAC tumors were selected by an exact match on the source label in \code{ccrcc_data/cptac_ccrcc/clinical.csv}. Sets were all tumors (the reference), flagged excluded, labeled clear-cell, and labeled clear-cell with flagged tumors excluded. We name two standardizations throughout. With \emph{gene z-scores rebuilt in the subset}, gene means and SDs come from the subset, as in \code{s2d_flag_swap.py}, which gives 0.535. With \emph{all-tumor gene z-scores}, they come from all tumors of the cohort, as in \code{d02a_conditional.py}, which gives 0.528. Both code paths standardize the final score again in the complete cases, so they differ only at the gene level. Each result was read by the stage 2 rule against the all-tumor reference: robust if the estimate lies inside the reference interval with unchanged status against the null, otherwise sensitive.
+
+The TCGA list was Table S1 of Ricketts et al.\ \autocite{ricketts2018}, field \emph{PanKidney Pathology}, value ccRCC. It was joined to our 533 tumors, and the adjusted and no-purity models were refit on listed cases.
+
+\subsection{Random gene sets, comparator filter and rule elements}
+For FAO and myeloid inflammation we called the unchanged \code{s3a_axes.calibration} with the same pool and seeds, appending the two scores after the 11 saved scores so that the random stream of those scores was untouched. Reference sets were 2,000 sets matched on size and expression decile (R-E) and 2,000 also matched on SD tercile (R-ES). The rule, fixed in advance: FAO is above random if observed r exceeds the 97.5th percentile of R-E in both TCGA and CPTAC, and myeloid is below random if observed r is under the 2.5th percentile in both. E-MTAB-1980, on its own pool, is descriptive.
+
+The comparator filter used normal GSE159115 donor means with at least 20 cells \autocite{zhang2021pnas}: a gene was kept if its highest cell type was DCT, CNT, TAL, a principal cell or an intercalated cell, and if it was not in the PT panel. The DCT and CNT only list is the one declared sensitivity. Marginal and joint Cox models used the no-purity form in all three cohorts, with the dated specificity rule unchanged: PT favored only if the PT interval excludes 1 and the comparator interval includes 1. Random 10-gene percentiles used the unchanged function of \code{s2a_third_cohort.py}. We stated before the run that deaths of 21 and 23 cannot separate two correlated scores, so an unchanged label is likely either way.
+
+Admixture rule elements came from \code{d02a_conditional.run_cohort} and \code{d02a_validate_index.validate}, unchanged, with tumor tables restricted to the set. PT, FAO, myeloid and index z-scores and the tumor background term were rebuilt in each set; normal anchors and thresholds did not change. This analysis is post hoc, it never replaces the verdict of record, mixture, and no label was derived from it.
+
+\subsection{Checks}
+Each script first reproduced saved values through the same code path. S5-A reproduced 33 saved rows (726 values, largest difference below $10^{-13}$). S5-B passed 45 value checks. S5-C reproduced the printed comparator composition, the saved marginal and joint rows, and the stored E-MTAB-1980 random hazard ratios. S5-D reproduced 56 saved values, and its element evaluator returned every \emph{met} value of the saved decision table. Ten injected bugs, including a substring selection that takes the non-clear-cell label and a filter that keeps PT-dominant genes, each failed their guard in \code{ccrcc_analysis/tests/test_stage5.py}.
+
+\section{Results}
+\subsection{FAO and myeloid inflammation against expression-matched sets}
+FAO was above random and myeloid inflammation below random by the fixed rule (\cref{fig:reference}a). PT--FAO gave r of 0.725 in TCGA and 0.745 in CPTAC, against R-E 97.5th percentiles of 0.597 and 0.640 (percentiles 100.00 and 99.60), and R-ES percentiles of 99.95 and 99.95. Among the 13 scores calibrated in this way, FAO is the only one above the range in both cohorts; Hallmark Hypoxia, Buffa, Winter and Ragnum lie below it. In E-MTAB-1980, FAO gave 0.761, at the 99.95 percentile. The unchanged simultaneous-interval label for FAO is stable in both cohorts, replicates. Given the global factor $G$, FAO stayed beyond the random range (99.90 and 99.50). This supports dropping the size-matched qualifier and does not measure FAO activity.
+
+PT with myeloid inflammation gave r of $-$0.132 and $-$0.305, under R-E 2.5th percentiles of 0.163 and $-$0.107, with R-E percentiles of 0.00 and 0.00 and R-ES percentiles of 0.05 and 0.20. This reading sits beside the unchanged simultaneous-interval label, no association, which compares the same r with 0. The two differ because random sets correlate positively with PT (R-E medians 0.360 and 0.198). Given $G$, myeloid lay inside the random range in TCGA and CPTAC (partial r $-$0.272 and $-$0.372; percentiles 11.20 and 6.00). In E-MTAB-1980 it was at the 2.85 percentile of R-E, inside the range. All 9 FAO genes and all 13 myeloid genes passed the mean floor in TCGA and CPTAC, so the procedure's r equals the printed r.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{report_14/reference_and_comparator.pdf}
+  \caption{\textbf{Expression-matched reference and filtered comparator.} (a) Pearson r of the PT score with FAO and myeloid inflammation (marks) against 2,000 random sets matched on size and expression decile: the bar is the central 95 percent and the tick is the median. TCGA $n=533$, CPTAC $n=110$, E-MTAB-1980 $n=101$ on its own pool, descriptive. (b) Adjusted HRs per score SD with 95\% CIs in the no-purity form: TCGA 518 patients, 171 deaths; CPTAC 104, 21; E-MTAB-1980 99, 23. (c) PT (circles) and filtered comparator (triangles) entered jointly in the same patients. Sources: \code{s5a_reference/calibration_fao_myeloid.csv}, \code{s5c_comparator/marginal_models.csv}, \code{s5c_comparator/joint_models.csv}.}
+  \label{fig:reference}
+\end{figure}
+
+\subsection{CPTAC on source-labeled ccRCC}
+The label counts were 103 and 7, all 7 annotated tumors were in the 104-patient model with 1 death, and 2 flagged tumors were labeled clear-cell (C3N-00315 and C3N-01648). On the 103 tumors, the PT estimate was HR, 0.588; 95\% CI, 0.393--0.881; 97 patients, 20 deaths with gene z-scores rebuilt in the subset, and HR, 0.586; 95\% CI, 0.390--0.881 with all-tumor gene z-scores (\cref{tab:cptac}, \cref{fig:population}a). Each lies inside the all-tumor interval, and the rule reads each sensitive because the status against 1 changed. Firth estimates were 0.587 (0.400--0.884) and 0.585 (0.397--0.884), and the protein-level estimate moved from 0.683 (0.397--1.173) to 0.513 (0.295--0.895). Removing the 2 flagged tumors labeled clear-cell gave HR, 0.541; 95\% CI, 0.356--0.823; 95 patients, 20 deaths, read robust against the restricted estimate. The annotated tumors had a low mean PT score ($-$0.810, against 0.055) and contributed 1 of 21 deaths, which is consistent with the direction of the move.
+
+\begin{keyfinding}
+The estimate on all 104 patients stays on record at HR, 0.732; 95\% CI, 0.496--1.080; 104 patients, 21 deaths, and the estimate on the source-labeled population is HR, 0.588; 95\% CI, 0.393--0.881; 97 patients, 20 deaths. The result was expected once the flag-excluded estimate was known, so it is not a pre-specified replication. The user decides which is primary.
+\end{keyfinding}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{report_14/population_estimates.pdf}
+  \caption{\textbf{PT hazard ratios on source-labeled populations.} Adjusted HRs per score SD with 95\% CIs on a log scale, by set and standardization. The shaded band is the all-tumor interval and the vertical line marks 1. (a) CPTAC, four covariates. (b) TCGA, with and without purity, on all tumors and on the cases Ricketts et al.\ list as ccRCC. Post hoc; the all-tumor estimates stay on record. Sources: \code{s5b_cptac/cptac_results.csv}, \code{s5b_tcga/tcga_results.csv}.}
+  \label{fig:population}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{CPTAC results by set and standardization.} Hazard ratios with 95\% CIs and Pearson or Spearman coefficients with patient bootstrap percentile intervals. Rebuilt: gene z-scores rebuilt in the subset. All-tumor: all-tumor gene z-scores. No flag: labeled clear-cell with the 2 flagged tumors excluded. Superscript s: read sensitive against the all-tumor reference by the stage 2 rule; all others read robust. Post hoc. Source: \code{s5b_cptac/cptac_results.csv}.}
+  \label{tab:cptac}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm} *{5}{>{\raggedright\arraybackslash}X}}
+    \toprule
+    & All tumors & Clear-cell, rebuilt & Clear-cell, all-tumor & No flag, rebuilt & No flag, all-tumor \\
+    \midrule
+    Patients, deaths in Cox & 104, 21 & 97, 20 & 97, 20 & 95, 20 & 95, 20 \\
+    Tumors in correlations & 110 & 103 & 103 & 101 & 101 \\
+    \midrule
+    PT HR, Cox & 0.732 (0.496--1.080) & 0.588 (0.393--0.881)\textsuperscript{s} & 0.586 (0.390--0.881)\textsuperscript{s} & 0.541 (0.356--0.823)\textsuperscript{s} & 0.534 (0.347--0.822)\textsuperscript{s} \\
+    PT HR, Firth & 0.724 (0.502--1.080) & 0.587 (0.400--0.884)\textsuperscript{s} & 0.585 (0.397--0.884)\textsuperscript{s} & 0.547 (0.362--0.826)\textsuperscript{s} & 0.541 (0.353--0.823)\textsuperscript{s} \\
+    Protein PT HR & 0.683 (0.397--1.173) & 0.513 (0.295--0.895)\textsuperscript{s} & 0.514 (0.294--0.896)\textsuperscript{s} & 0.499 (0.288--0.866)\textsuperscript{s} & 0.499 (0.287--0.868)\textsuperscript{s} \\
+    PT with FAO & 0.745 (0.658--0.814) & 0.759 (0.654--0.833) & 0.759 (0.647--0.836) & 0.722 (0.625--0.802) & 0.719 (0.614--0.805) \\
+    PT with myeloid & $-$0.305 ($-$0.491 to $-$0.093) & $-$0.381 ($-$0.557 to $-$0.163) & $-$0.381 ($-$0.561 to $-$0.156) & $-$0.449 ($-$0.619 to $-$0.219) & $-$0.446 ($-$0.621 to $-$0.211) \\
+    PT with HIF targets & 0.453 (0.176--0.668) & 0.388 ($-$0.026 to 0.633)\textsuperscript{s} & 0.375 ($-$0.050 to 0.632)\textsuperscript{s} & 0.070 ($-$0.140 to 0.295)\textsuperscript{s} & 0.050 ($-$0.165 to 0.282)\textsuperscript{s} \\
+    PT with glycolysis & 0.353 (0.058--0.577) & 0.224 ($-$0.112 to 0.502)\textsuperscript{s} & 0.212 ($-$0.141 to 0.508)\textsuperscript{s} & $-$0.021 ($-$0.216 to 0.196)\textsuperscript{s} & $-$0.040 ($-$0.244 to 0.186)\textsuperscript{s} \\
+    PT with angiogenesis & 0.483 (0.230--0.678) & 0.498 (0.148--0.682) & 0.495 (0.165--0.687) & 0.321 ($-$0.021 to 0.556)\textsuperscript{s} & 0.333 ($-$0.001 to 0.563)\textsuperscript{s} \\
+    PT with non-PT index, $\rho$ & 0.038 ($-$0.156 to 0.216) & 0.087 ($-$0.115 to 0.267) & 0.118 ($-$0.085 to 0.297) & 0.073 ($-$0.123 to 0.271) & 0.107 ($-$0.091 to 0.294) \\
+    Comparator, marginal & 0.608 (0.379--0.974) & 0.617 (0.371--1.026)\textsuperscript{s} & 0.629 (0.390--1.015)\textsuperscript{s} & 0.571 (0.338--0.965) & 0.582 (0.351--0.963) \\
+    Joint, PT & 0.834 (0.528--1.318) & 0.581 (0.309--1.091) & 0.568 (0.292--1.105) & 0.551 (0.303--1.000)\textsuperscript{s} & 0.540 (0.291--1.002) \\
+    Joint, comparator & 0.685 (0.406--1.157) & 1.018 (0.501--2.068) & 1.044 (0.509--2.140) & 0.973 (0.491--1.927) & 0.984 (0.499--1.941) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+On the 103 tumors, correlations with FAO, myeloid and angiogenesis read robust; those with HIF targets and glycolysis read sensitive, since their intervals now include 0 (\cref{tab:cptac}). The index correlation stayed near zero. The unfiltered comparator moved: on the 103 tumors its marginal estimate was HR, 0.617; 95\% CI, 0.371--1.026, with an interval now including 1, and in the joint model PT gave 0.581 (0.309--1.091) and the comparator 1.018 (0.501--2.068). The joint label stays not separable, so the rule does not favor PT, though the statement that the comparator is at least as strong in CPTAC does not hold on these tumors. Inside the flag-excluded restricted set the label reads specific to PT with rebuilt z-scores (upper limit 0.9998) and not separable with all-tumor z-scores (1.0016), a difference in the fourth decimal that carries no meaning.
+
+Of the normals, 2 of our 75 are paired with annotated tumors (C3N-00435 and C3N-01175), and the largest CA9 among the 75 is 1.35 TPM. No local table lists the source study's excluded normals by identifier, so whether any of our 75 is the normal with histological evidence of tumor was not checked.
+
+\subsection{TCGA on the published ccRCC list}
+The list was retrieved. PMC viewer links returned a 1,814-byte download page holding a proof-of-work script, which we did not run, and Europe PMC returned a 150-byte archive for Ricketts et al.\ and a not-open-access error for Chen et al.; the National Library of Medicine open data copy of the PMC article served Table S1, with its MD5 matching the listing. The other routes were not needed. The table holds 843 tumors, with exactly 488 ccRCC.
+
+Of our 533 tumors, 485 are listed ccRCC, 15 are listed chromophobe, and 33 are absent; 3 listed ccRCC cases are not among our tumors. The adjusted estimate on the list was HR, 0.646; 95\% CI, 0.555--0.752; 445 patients, 150 deaths (HR, 0.644; 95\% CI, 0.552--0.751 with all-tumor gene z-scores), against HR, 0.637; 95\% CI, 0.551--0.736; 483 patients, 164 deaths. The no-purity estimate was HR, 0.661; 95\% CI, 0.569--0.767; 476 patients, 156 deaths, against HR, 0.648; 95\% CI, 0.560--0.749; 518 patients, 171 deaths. All four read robust (\cref{fig:population}b), so the TCGA reading does not depend on the reclassified cases.
+
+Of the 30 flagged TCGA barcodes, 10 are listed ccRCC, 11 are listed chromophobe, and 9 are absent. Among the 503 unflagged tumors the counts are 475, 4 and 24. The flag therefore finds 20 of the 48 off-list tumors and marks 10 listed tumors, so it is a screen and not a list. TCGA-CW-5591, the possible tumor and normal swap, is listed ccRCC.
+
+\subsection{Comparator with PT-dominant genes removed}
+The filter kept 64 of 137 genes (26 DCT, 11 CNT, 11 IC-A, 7 PC, 6 TAL, 3 IC-PC); 37 are DCT or CNT, 42 reach 1 CP10K, and 8 are shared with the non-PT index. All 34 genes highest in a PT state left, including \textit{PCK1}. Cohorts measured 64, 62 and 60 of the 64 genes.
+
+By point estimate the filtered comparator stayed at least as strong as PT outside TCGA and weakened in TCGA (\cref{tab:comparator}, \cref{fig:reference}b); its CPTAC interval now includes 1. Marginal estimates were HR, 0.793; 95\% CI, 0.653--0.962; 518 patients, 171 deaths in TCGA, HR, 0.594; 95\% CI, 0.293--1.205; 104 patients, 21 deaths in CPTAC and HR, 0.515; 95\% CI, 0.276--0.962; 99 patients, 23 deaths in E-MTAB-1980. Joint-model labels did not change in any cohort, under either list, as stated before the run: PT favored in TCGA, not separable in CPTAC and E-MTAB-1980 (\cref{fig:reference}c). By the roadmap reading, renal gene content beyond PT remains the stronger reading outside TCGA, and PT still names only the panel.
+
+The filtered score is weakly correlated with PT by Pearson r in TCGA and CPTAC (0.119 and 0.113; intervals 0.010--0.240 and $-$0.199 to 0.422), moderately in E-MTAB-1980 (0.393), and its Spearman correlations are higher (0.368, 0.327, 0.386), which is consistent with a few tumors of high distal expression weighing on the Pearson value. The Pearson interval includes 0 only in CPTAC. It correlates with the non-PT index more than the unfiltered list does (\cref{tab:comparator}), so part of what it measures may be benign distal nephron content.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Filtered comparator in three cohorts.} Cox models in the no-purity form; HRs per SD with 95\% CIs. Percentiles are among 2,000 random 10-gene hazard ratios from \code{s2a_third_cohort.random_sets}, not size matched to the filtered list. Post hoc. Sources: \code{s5c_comparator/} \code{marginal_models.csv}, \code{joint_models.csv}, \code{score_relations.csv}, \code{random_10_gene_percentiles.csv}.}
+  \label{tab:comparator}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.6cm} *{3}{>{\raggedright\arraybackslash}X}}
+    \toprule
+    & TCGA & CPTAC & E-MTAB-1980 \\
+    \midrule
+    Filtered genes measured, of 64 & 64 & 62 & 60 \\
+    Patients, deaths & 518, 171 & 104, 21 & 99, 23 \\
+    \midrule
+    PT score, marginal & 0.648 (0.560--0.749) & 0.732 (0.496--1.080) & 0.670 (0.436--1.029) \\
+    Comparator, 137 genes, marginal & 0.712 (0.604--0.840) & 0.608 (0.379--0.974) & 0.561 (0.357--0.882) \\
+    Comparator, filtered, marginal & 0.793 (0.653--0.962) & 0.594 (0.293--1.205) & 0.515 (0.276--0.962) \\
+    DCT and CNT only, marginal & 0.794 (0.664--0.951) & 0.581 (0.307--1.098) & 0.571 (0.272--1.199) \\
+    Non-PT index, marginal & 0.992 (0.828--1.187) & 0.603 (0.230--1.581) & 0.592 (0.185--1.895) \\
+    \midrule
+    Joint, filtered: PT & 0.655 (0.564--0.762) & 0.716 (0.479--1.069) & 0.753 (0.473--1.197) \\
+    Joint, filtered: comparator & 0.915 (0.775--1.081) & 0.668 (0.394--1.134) & 0.611 (0.308--1.213) \\
+    Joint, filtered: rule label & PT favored & not separable & not separable \\
+    Joint, DCT and CNT only: PT & 0.657 (0.565--0.765) & 0.736 (0.492--1.099) & 0.711 (0.456--1.109) \\
+    Joint, DCT and CNT only: comparator & 0.928 (0.786--1.096) & 0.659 (0.393--1.104) & 0.685 (0.318--1.476) \\
+    Joint, DCT and CNT only: rule label & PT favored & not separable & not separable \\
+    \midrule
+    Percentile, PT & 0.00 & 5.95 & 5.65 \\
+    Percentile, comparator, 137 genes & 0.00 & 1.05 & 1.60 \\
+    Percentile, comparator, filtered & 0.35 & 0.85 & 0.80 \\
+    \midrule
+    PT with filtered score, r & 0.119 (0.010--0.240) & 0.113 ($-$0.199 to 0.422) & 0.393 (0.248--0.521) \\
+    PT with filtered score, $\rho$ & 0.368 & 0.327 & 0.386 \\
+    Index with filtered score, $\rho$ & 0.580 & 0.581 & 0.385 \\
+    Index with 137-gene score, $\rho$ & 0.448 & 0.518 & 0.228 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Admixture rule elements on subsets}
+Two elements changed, and both are the ones behind the TCGA reading (\cref{tab:elements}). Without flagged tumors in TCGA, A3 went from a miss at 0.141 and 0.540 to met at 0.134 and 0.420, and the subset element went from firing at 0.111 to not firing at 0.078 (39 of 503 tumors). No CPTAC element changed status in either subset, all gates passed in all sets, and no element for substantial admixture was met in any set. In the pairing of flagged excluded in both cohorts, A3 and the subset element change; in the pairing of TCGA all tumors with the 103 CPTAC tumors, nothing changes. Rebuilding the background term moved the TCGA 90th percentile from 0.4209 to 0.4205, with the same count above one half, so the removed partial values were close. This never replaces the verdict of record, mixture, and we derive no label from these elements.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Admixture rule elements by set, with the tumor background term rebuilt in each set.} Value then whether the element is met, with thresholds from the saved decision table. A1 and E1 share the spline $R^2$; A2 and E2 share the attenuation, and they apply to TCGA only. Gates G1 to G3 passed in every set. Post hoc: this never replaces the verdict of record, mixture, and no label is derived. Source: \code{s5d_admixture/elements_by_set.csv}.}
+  \label{tab:elements}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.0cm} *{5}{>{\raggedright\arraybackslash}X}}
+    \toprule
+    & TCGA all & TCGA no flag & CPTAC all & CPTAC no flag & CPTAC clear-cell \\
+    \midrule
+    E1: $R^2$ at least 0.30 & 0.006; no & $-$0.022; no & $-$1.438; no & $-$85.474; no & $-$2869.711; no \\
+    E3: median share at least 0.50 & 0.029; no & 0.027; no & 0.104; no & 0.095; no & 0.097; no \\
+    E4: cosine at least 0.95 & 0.655; no & 0.655; no & 0.635; no & 0.618; no & 0.622; no \\
+    A1: $R^2$ at most 0.10, upper at most 0.20 & 0.006 (upper 0.063); met & $-$0.022 (upper 0.011); met & $-$1.438 (upper 0.165); met & $-$85.474 (upper 0.052); met & $-$2869.711 (upper 0.071); met \\
+    A2: attenuation at most 0.20 & $-$0.038; met & $-$0.002; met & -- & -- & -- \\
+    E2: attenuation at least 0.50 & $-$0.038; no & $-$0.002; no & -- & -- & -- \\
+    A3: median at most 0.20, p90 at most 0.50 & 0.141, 0.540; no & 0.134, 0.420; met & 0.121, 0.365; met & 0.118, 0.331; met & 0.118, 0.332; met \\
+    A4: SD ratio at least 0.8, HR below 1 & 0.857; HR 0.576; met & 0.941; HR 0.617; met & 0.884; HR 0.520; met & 0.923; HR 0.484; met & 1.032; HR 0.491; met \\
+    A5: fold spread at least 3 & 314.0; met & 327.0; met & 303.4; met & 307.0; met & 312.4; met \\
+    Subset: share above 0.5 at least 0.10 & 0.111; met & 0.078; no & 0.073; no & 0.049; no & 0.039; no \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Discussion}
+Two printed readings now depend on a population choice. The statement that neither external interval excludes 1 holds for all CPTAC patients and does not hold for the source-labeled tumors, and the statement that the comparator is at least as strong in CPTAC behaves the same way. The estimate moved toward the TCGA value, as expected if the annotated tumors, which have low PT and few deaths, weakened the association. It remains a post hoc estimate on 20 deaths, E-MTAB-1980 is unchanged, and the pooled estimate was not recomputed. The TCGA estimate is unchanged by the published list, so the association in TCGA holds on clear-cell tumors as that study defined them.
+
+FAO now has the same class of reference as the HIF result it is contrasted with, and it passed where HIF targets did not, so the objection that FAO rested on a weaker reference no longer applies. The axis still was not shown within malignant cells. The association with FAO expression remains compatible with grade-related loss of FAO \autocite{wettersten2015}, and transcript levels do not establish flux \autocite{hakimi2016}. The myeloid reading depends on the reference: beyond random in raw r, inside it given $G$, and no association by the simultaneous interval.
+
+The filter did not establish specificity. The external comparator estimates did not depend on PT-dominant genes, so renal gene content beyond PT remains the stronger reading outside TCGA. The two elements that produced the verdict of record in TCGA change when flagged tumors are excluded, and 20 of 30 flagged tumors are off the published list. We derive no label from this, and the verdict of record does not change.
+
+\subsection{Limitations}
+Every analysis is post hoc and followed sight of related results, and each was specified knowing the flag-excluded estimate. CPTAC has 20 deaths in the restricted model, 5 parameters and no purity term. The published lists reflect their own review criteria, and Table S1 lists approved tumors without stating why others are absent. The admixture elements were not run on the TCGA list, since the specification did not name it, the filtered comparator was not run on the 103 CPTAC tumors, and the pooled estimate was not recomputed. The filter rests on at most 5 normal donors per cell type. No donor has 20 Podo cells, so podocyte-dominant genes cannot be identified directly: the keep rule removes one only if its highest type in the table is outside the distal set, and one kept gene (\textit{CMYA5}) has a below-threshold Podo mean above its table value. The spline $R^2$ in CPTAC is numerically unstable ($-$1.438, $-$85.474 and $-$2869.711) because index outliers extrapolate out of bag, so A1 and E1 in CPTAC carry little information beyond the upper bound. Percentiles of 10-gene sets are not size matched to the filtered list. No pathologist reviewed any tumor for this study.
+
+\section{Conclusions}
+The FAO claim no longer needs its size-matched qualifier, and the PT association in TCGA holds on the published ccRCC list. The CPTAC estimate on source-labeled ccRCC has an interval excluding 1, read sensitive and not a replication, and it stands beside the estimate on all 104 patients until the user decides which is primary. Specificity to PT genes remains not established outside TCGA, now with a comparator free of PT-dominant genes. The admixture verdict of record stays mixture, with the two elements behind it changing when flagged tumors are excluded.
+
+\section{Data and code availability}
+Outputs and \code{README.md} with code hashes: \code{results/remediation_2026-11-06/s5_population_controls/}. Scripts: \code{ccrcc_analysis/remediation/s5_common.py}, \code{s5a_reference.py}, \code{s5b_cptac.py}, \code{s5b_tcga_fetch.py}, \code{s5b_tcga.py}, \code{s5c_comparator.py}, \code{s5d_admixture.py}, \code{s5_claims.py}, \code{s5_mutation_checks.py}. Tests: \code{ccrcc_analysis/tests/test_stage5.py}. Published table with URL and SHA-256 receipts: \code{data/external/tcga_ccrcc_list_2026-11-06/}. Figures: \code{research_review/figures/scripts/report_14_figures.py}. Nothing was committed.
+
+\printbibliography
+\end{document}

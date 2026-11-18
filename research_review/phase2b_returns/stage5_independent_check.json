@@ -1,0 +1,168 @@
+{
+ "reproduced": [
+  {
+   "claim": "CPTAC labels 103 clear-cell and 7 non-clear-cell; all 7 in model with 1 death",
+   "opus_value": "103 / 7; 7 in 104-patient model, 1 death",
+   "my_value": "103 / 7; 7 in model, 1 death; 2 of 75 normals paired with annotated",
+   "match": "exact",
+   "note": "Exact string equality; substring would give 110."
+  },
+  {
+   "claim": "CPTAC reference and flagged-excluded gates",
+   "opus_value": "0.732 (0.496-1.080) 104/21; 0.5346 rebuilt, 0.5279 all-tumor, 96/20",
+   "my_value": "0.7315 (0.4955-1.0799) 104/21; 0.5346, 0.5279, 96/20",
+   "match": "exact",
+   "note": ""
+  },
+  {
+   "claim": "CPTAC clear-cell Cox HR (97 pts, 20 deaths), rebuilt and all-tumor z-scores",
+   "opus_value": "0.588 (0.393-0.881); 0.586 (0.390-0.881)",
+   "my_value": "0.5882 (0.3927-0.8810); 0.5859 (0.3896-0.8810)",
+   "match": "exact",
+   "note": ""
+  },
+  {
+   "claim": "CPTAC clear-cell without flagged (95/20)",
+   "opus_value": "0.541 (0.356-0.823); 0.534 (0.347-0.822)",
+   "my_value": "0.5412 (0.3557-0.8234); 0.5343 (0.3475-0.8216)",
+   "match": "exact",
+   "note": ""
+  },
+  {
+   "claim": "CPTAC comparator marginal and joint on 103 clear-cell, rebuilt",
+   "opus_value": "0.617 (0.371-1.026); joint PT 0.581 (0.309-1.091), comparator 1.018 (0.501-2.068)",
+   "my_value": "0.617 (0.371-1.026); 0.581 (0.309-1.091); 1.018 (0.501-2.068)",
+   "match": "exact",
+   "note": "Without flagged rebuilt joint PT upper 0.9998, all-tumor 1.0016, as agent reports."
+  },
+  {
+   "claim": "FAO R-E percentile and limits, TCGA and CPTAC",
+   "opus_value": "100.00 (0.191-0.597); 99.60 (-0.001-0.640)",
+   "my_value": "99.90 (0.191-0.605); 99.90 (0.006-0.639)",
+   "match": "close",
+   "note": "Own pool and seeds, 2000 sets. Draw noise only; label above random in both cohorts, no flip."
+  },
+  {
+   "claim": "Myeloid R-E percentile and limits, TCGA and CPTAC",
+   "opus_value": "0.00 (0.163-0.562); 0.00 (-0.107-0.509)",
+   "my_value": "0.00 (0.161-0.545); 0.05 (-0.095-0.507)",
+   "match": "close",
+   "note": "Label below random in both cohorts, no flip."
+  },
+  {
+   "claim": "R-ES percentiles",
+   "opus_value": "FAO 99.95, 99.95; myeloid 0.05, 0.20",
+   "my_value": "FAO 99.9, 99.7; myeloid 0.0, 0.1",
+   "match": "close",
+   "note": "Same reading."
+  },
+  {
+   "claim": "Given G (partial r and percentile)",
+   "opus_value": "FAO 99.90, 99.50 beyond; myeloid 11.20, 6.00 inside",
+   "my_value": "FAO 0.670/99.8, 0.721/99.6 beyond; myeloid -0.272/10.2, -0.372/3.7 inside",
+   "match": "close",
+   "note": "Same reading, extra check."
+  },
+  {
+   "claim": "Filtered comparator gene list",
+   "opus_value": "64 kept; 37 DCT/CNT only; composition 37/34/22/21/19/4, 74, 16",
+   "my_value": "64 kept; 37; composition 37/34/22/21/19/4, 74, 16; symmetric difference 0 and 0; highest type agrees for 137 genes",
+   "match": "exact",
+   "note": "42 of 64 reach 1 CP10K; measured 64/62/60."
+  },
+  {
+   "claim": "Marginal HR, filtered, TCGA/CPTAC/E-MTAB-1980",
+   "opus_value": "0.793 (0.653-0.962); 0.594 (0.293-1.205); 0.515 (0.276-0.962)",
+   "my_value": "0.7927 (0.6531-0.9622); 0.5940 (0.2929-1.2046); 0.5150 (0.2757-0.9621)",
+   "match": "exact",
+   "note": "Unfiltered, PT, index and DCT/CNT rows also exact."
+  },
+  {
+   "claim": "Joint filtered models and rule labels",
+   "opus_value": "TCGA PT favored 0.655/0.915; CPTAC not separable 0.716/0.668; E-MTAB not separable 0.753/0.611",
+   "my_value": "identical to printed digit; same three labels; DCT/CNT only same labels",
+   "match": "exact",
+   "note": ""
+  },
+  {
+   "claim": "S5-D TCGA all tumors (gate)",
+   "opus_value": "A3 0.141/0.540, subset 0.111",
+   "my_value": "A3 0.1409/0.5398, subset 0.1107, A5 314.0, A4 0.857 HR 0.576, A2 -0.038, A1 0.006 (0.063)",
+   "match": "exact",
+   "note": "Own re-implementation of A1-A5, subset, E1-E3."
+  },
+  {
+   "claim": "S5-D TCGA without flagged (503)",
+   "opus_value": "A3 0.134/0.420 met; subset 0.078 not fired; A1 -0.022 (0.011); A2 -0.002; A4 0.941 HR 0.617; A5 327.0",
+   "my_value": "A3 0.1336/0.4205 met; subset 0.0775 (39/503) not fired; A1 -0.0221 (0.0110); A2 -0.0017; A4 0.9414 HR 0.6171; A5 327.0",
+   "match": "exact",
+   "note": "Only A3 and subset change."
+  },
+  {
+   "claim": "TCGA list join",
+   "opus_value": "485 ccRCC, 15 ChRCC, 33 absent; 3 listed not ours; flagged 10/11/9; unflagged 475/4/24",
+   "my_value": "identical; SHA-256 972d2d8f...ffe recomputed and matches receipt",
+   "match": "exact",
+   "note": "Sheet has 843 tumor rows plus 12 empty rows."
+  },
+  {
+   "claim": "TCGA HR on list (adjusted 445/150; no purity 476/156)",
+   "opus_value": "0.646 (0.555-0.752); 0.644 (0.552-0.751); 0.661 (0.569-0.767); 0.660 (0.567-0.767)",
+   "my_value": "0.6460 (0.5549-0.7520); 0.6439 (0.5518-0.7514); 0.6608 (0.5692-0.7671); 0.6597 (0.5672-0.7673)",
+   "match": "exact",
+   "note": "Robust under stage 2 rule in all four."
+  }
+ ],
+ "defects": [
+  {
+   "id": "D1",
+   "severity": "low",
+   "issue": "Label sits at the fourth decimal: clear-cell without flagged, joint PT upper limit 0.9998 (rebuilt) against 1.0016 (all-tumor) flips 'specific to PT' to 'not separable'.",
+   "consequence": "Agent already flags it as meaningless; no manuscript sentence should rest on that cell."
+  },
+  {
+   "id": "D2",
+   "severity": "low",
+   "issue": "retrieval_log.csv marks three proof-of-work HTML pages (1,814 and 1,817 bytes, two named .xlsx) as outcome 'retrieved'.",
+   "consequence": "Misleading in the log's outcome column; RECEIPT.csv shows content type text/html. Nothing was executed or analyzed from them."
+  },
+  {
+   "id": "D3",
+   "severity": "low",
+   "issue": "Agent said the Chen open-data listing's three keys were not read. They are JSON, TXT and XML of the article only, with no supplement.",
+   "consequence": "Chen tables are not available on that route; the gap closes, and Chen remains unretrieved."
+  },
+  {
+   "id": "D4",
+   "severity": "low",
+   "issue": "Counting the PMC Open Data S3 bucket as route 1 (PMC) is a judgment call, not the PMC viewer or Europe PMC.",
+   "consequence": "Defensible; no downstream result depends on it, but the user may treat it as a different route."
+  },
+  {
+   "id": "D5",
+   "severity": "medium",
+   "issue": "Interpretation not written into the proposed text: in TCGA without flagged tumors both elements that produced the verdict of record flip (A3 met, subset not fired), CPTAC already met both; the earlier verdict.json already carries an amended label of 'mostly tumor-intrinsic'.",
+   "consequence": "The 'mixture' verdict depends on the 30 flagged TCGA tumors. The agent derived no label as the spec requires; the user should be told this plainly."
+  },
+  {
+   "id": "D6",
+   "severity": "medium",
+   "issue": "Myeloid 'below random' is reference-dependent: below the R-E range, inside the range given G in both cohorts (my 10.2 and 3.7 percentiles).",
+   "consequence": "Do not use 'below random' alone in the abstract or conclusion without the given-G clause."
+  },
+  {
+   "id": "D7",
+   "severity": "low",
+   "issue": "The 33 TCGA cases absent from Ricketts Table S1 are dropped together with the 15 ChRCC, although the table does not say why they are absent.",
+   "consequence": "The restricted estimate is conservative; wording 'the 485 of our 533 tumors on that list' is correct."
+  },
+  {
+   "id": "D8",
+   "severity": "low",
+   "issue": "Spec mtime precedes outputs, but S5-A, S5-B CPTAC and S5-C files were rerun, so current mtimes cannot show order.",
+   "consequence": "Ordering rests on the ledger entry with the spec time and SHA-256, plus the retrieval log at 03:46:37; the coordinator note could not be compared with an independent original."
+  }
+ ],
+ "spec_order_verified": "Spec mtime 2026-11-06 03:39:09 and SHA-256 36da64004e1409d9f34ce9ef6a92217d0ace08c67c2dad8c98711d9e25402c6f recomputed and match the ledger line. The earliest output not rerun is retrieval_log.csv at 03:46:37. The agent's 03:44:45 first-output time for S5-A cannot be confirmed from current mtimes because those files were rerun. The coordinator note is present in the spec in full, and its numbers (0.535, 0.348 to 0.821, 96/20, 6 of 7) reproduce, but no independent original exists to compare it with. No file under results/remediation_2026-11-05, results/hne_pt_morphology, ccrcc_data or data/external (apart from the new directory) is newer than the spec. gene_sets.json and frozen_nephron_genes.json hashes match their recorded values. No earlier ccrcc_analysis .py is newer than the spec; only the stage 5 scripts and the two test files are.",
+ "overall": "Every quantity I re-derived from raw inputs with my own code matches the agent's output: exactly for the CPTAC Cox, comparator, S5-D and TCGA-list numbers, and within draw noise with identical rule labels for the random-set percentiles. I found no arithmetic error, no leakage and no off-by-one in subset selection (exact equality gives 103 and 7; set sizes 103, 102, 101, 95 and 503). The defects are about interpretation and bookkeeping: the 4th-decimal label edge, the misleading 'retrieved' log label, the reference-dependent myeloid reading, and the fact that the 'mixture' verdict depends on the 30 flagged TCGA tumors. Not independently re-derived: CPTAC Firth, protein and other axis rows, S5-D CPTAC sets, the random 10-gene percentiles, the claims registry, the tests and report build. Written to research_review/opus_f_stage5_check.md, with my code and outputs in results/remediation_2026-11-06/independent_check/."
+}

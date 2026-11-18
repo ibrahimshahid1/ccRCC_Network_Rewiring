@@ -1,0 +1,958 @@
+% Assembled by figures/scripts/supplementary_tables.py. Edit the template, not supplementary_methods.tex.
+\documentclass[11pt]{article}
+\usepackage{publication/journalstyle}
+\addbibresource{publication/references_revised.bib}
+\title{Proximal-tubule-associated transcriptional variation in clear-cell renal cell carcinoma: benign renal admixture and prediction from diagnostic histology\\[0.5em]\large Supplementary Methods, Results, Tables and Figures}
+\author{Ibrahim Shahid}
+\date{}
+\hypersetup{pdftitle={Supplementary Methods: Proximal-tubule-associated transcriptional variation in clear-cell renal cell carcinoma},pdfauthor={Ibrahim Shahid}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\addto\captionsenglish{\renewcommand{\tablename}{Supplementary Table}\renewcommand{\figurename}{Supplementary Figure}}
+\crefname{table}{Supplementary Table}{Supplementary Tables}
+\Crefname{table}{Supplementary Table}{Supplementary Tables}
+\crefname{figure}{Supplementary Figure}{Supplementary Figures}
+\Crefname{figure}{Supplementary Figure}{Supplementary Figures}
+\AtBeginDocument{\setlength{\LTcapwidth}{\textwidth}}
+\setlength{\LTpre}{0.6em}
+\setlength{\LTpost}{0.8em}
+\begin{document}
+\maketitle
+\vspace{-2em}
+
+\section{Scope and conventions}
+This supplement gives the analytical methods, validation design, sensitivity analyses, secondary analyses and reproducibility details behind the main paper. Numbering is fixed. Supplementary Tables S1 to S13 appear in order inside the sections that use them, and Supplementary Figures S1 to S8 follow together in \cref{sec:figures}. The main paper cites these items by number, and Supplementary Figure~\ref{fig:S2} and Supplementary Table~\ref{tab:S5} are the items it cites for malignant-cell PT scores by patient and for the identical-case comparison of MIL and baselines.
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+Table & Content & Figure & Content \\
+\midrule
+\ref{tab:S1} & Cohorts, sources, receipts & \ref{fig:S1} & PT score, tumor and adjacent normal \\
+\ref{tab:S2} & Admixture decision table, verdict of record & \ref{fig:S2} & Malignant-cell PT scores by patient \\
+\ref{tab:S3} & Gene sets & \ref{fig:S3} & Random 10-gene HR distributions \\
+\ref{tab:S4} & Survival robustness & \ref{fig:S4} & Recovery and HR by tissue source site \\
+\ref{tab:S5} & Identical-case comparison, 464 patients & \ref{fig:S5} & Image-predictor coupling control \\
+\ref{tab:S6} & PT correlations with random calibration & \ref{fig:S6} & Global expression factor \\
+\ref{tab:S7} & Site random-effects summaries & \ref{fig:S7} & Secondary co-expression analyses \\
+\ref{tab:S8} & Phenotype flag and possible swap & \ref{fig:S8} & Hypoxia survival and sensitivity \\
+\ref{tab:S9} & Hypoxia-associated expression & & \\
+\ref{tab:S10} & Secondary co-expression record & & \\
+\ref{tab:S11} & Phikon-v2 exposure & & \\
+\ref{tab:S12} & Multiplicity families & & \\
+\ref{tab:S13} & Analyses not run or blocked & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Status of each analysis}\label{sec:status}
+No analysis was prospectively registered, and all data are public and retrospective. We use four status words. \emph{Pre-specified} means that a dated specification fixed the rule, thresholds and reading before the outcome of that analysis was read. It does not mean confirmatory: each specification states what had already been seen. \emph{Post hoc} means the analysis or reading was added after outputs were seen; a post hoc result is printed beside the rule's result and does not replace it. \emph{Data-informed} applies to the 10-gene PT score, whose prioritization followed TCGA results. \emph{Descriptive} marks a summary with no inferential claim.
+
+All specifications are dated 5 November 2026 except the population-controls specification, dated 6 November 2026. The list below gives each one with its local file time and what was disclosed as already known. A separately written automated recomputation, not an external party, checked file order for the third-cohort through hypoxia specifications and found each to precede the outputs it governs; a second recomputation confirmed the file time and hash of the population-controls specification, although later reruns mean that the record of its order rests on a dated log. File times cannot show what had been read before writing, so that part rests on the statements in the specifications.
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}p{4.5cm}p{1.15cm}p{10cm}@{}}
+\toprule
+Specification & Time & Known when written; what followed \\
+\midrule
+Image-prediction run & 10:01 & An archived shuffled-label run had been inspected; real-label predictions had not. Sensitivity analyses were added later and are labeled. \\
+Non-PT index and admixture rule & 17:33 & Gene list frozen at 17:32 from GSE159115 only. Earlier project figures were known: the CPTAC separation of normals on the earlier scale, a first-order mixing bound of 0.11, and PT--FAO correlations. First index gates at 17:35. Post hoc amendment at 17:42. \\
+Proxy equivalence margin & 18:13 & Absolute $\DC$ margin of 0.01, chosen before computing. \\
+Image-predictor coupling & 18:41 & Random sets raised from 300 to 2,000 before any MIL head was read. \\
+Bulk recount and immune enrichment & 19:14 & Earlier contrast tables known. \\
+PT definitions & 19:20 & File time of the post hoc random-set addition, written after random scores were seen to correlate with PT at mean r 0.35. \\
+Third cohort & 20:22 & Written before any survival value was read; expression and non-outcome clinical fields had been read. A related published use of this cohort was known. \\
+Site heterogeneity & 20:28 & Patient and death counts per site, and seven single-site Spearman values. Post hoc amendment at 20:51. \\
+Module axes & 20:28 & Many point estimates known; the purpose was intervals, adjustment and multiplicity. \\
+Flag and possible swap & 20:28 & The flag itself is post hoc, so this analysis is exploratory. \\
+Protein, malignant cells, covariates, endpoints & 20:28 & Written before these were computed. \\
+Slide texture & 20:40 & Seven slides seen earlier under another sampling frame. Exploratory throughout. \\
+Hypoxia-associated expression & 22:01 & Gene sets and overlaps seen; PT with HIF, VEGF ligand, angiogenesis, endothelial and glycolysis scores inside random sets; image recovery of HIF-target and VEGF-ligand scores. No conditional result computed in this analysis. Post hoc amendments at 22:23 and 22:30. \\
+Review of the recomputation & 23:20 & Post hoc throughout. It changes no threshold or rule label. \\
+Population controls, 6 November & 03:39 & Post hoc throughout. The flag-excluded CPTAC estimate, size-matched FAO and myeloid percentiles, comparator composition and the likely change in two admixture elements were known, and the specification says so. It records that the CPTAC estimate on labeled clear-cell tumors was expected to lie near the flag-excluded estimate, so it cannot count as a pre-specified replication. It changes no dated rule, gene list or threshold. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Named intervals}\label{sec:intervals}
+Each interval is named for what it estimates, and these names are not interchangeable.
+\begin{description}[leftmargin=1.2em,itemsep=0.1em]
+\item[Wald 95\% CI.] Cox model standard error, conditional on the model and, for image scores, on saved predictions.
+\item[Profile-likelihood interval.] Firth-penalized Cox models with few events.
+\item[Patient bootstrap percentile interval.] Patients resampled, with gene z-scores and covariates recomputed inside each resample.
+\item[Simultaneous interval.] Family-wide bootstrap interval from the 95th percentile of the maximum absolute studentized deviation across a family.
+\item[Conditional site-cluster interval.] Whole sites resampled with saved out-of-fold predictions held fixed. It omits training-sample and refit variation.
+\item[Seed range.] Spread of the ensemble correlation over MIL initialization seeds on the same folds.
+\item[Partition percentile.] 2.5th to 97.5th percentiles across 400 alternative site-to-fold assignments for ridge.
+\item[Refit interval.] Percentile interval from 800 ridge site bootstraps with complete downstream refitting. It belongs to ridge.
+\item[Floored Hartung--Knapp interval.] Random-effects mean with a REML $\tau^2$ and a variance multiplier floored at 1 \autocite{inthout2014hksj,rover2015hksj}. The modification is recommended when studies are few and vary in precision \autocite{rover2015hksj}.
+\item[Prediction interval.] Range expected for a new site, on $k-2$ degrees of freedom \autocite{higgins2009reevaluation}.
+\item[Out-of-bag percentile interval.] Paired change in C index, fitted in bootstrap samples and evaluated in out-of-bag patients.
+\item[Cell-level bootstrap interval.] Sampling of cells within one patient. It says nothing about variation between patients.
+\item[Random-set range.] Central 95 percent of a statistic across random gene sets. It is a reference distribution, not a confidence interval.
+\end{description}
+
+\subsection{Terms}
+\enquote{PT} names a gene panel, and PT-associated expression is not established as differentiation. Specificity to PT genes is not established outside TCGA (\cref{sec:survival}). The negative-control panel is the non-PT nephron index. A modeled benign-attributable share is a model-based estimate under a stated anchor, not a measured tissue fraction. The normal-kidney similarity proxy is B\"uttner-inspired and is not a verified implementation of the S3 score \autocite{buttner2015}: it is the genome-wide Spearman correlation of a tumor profile with the mean adjacent-normal profile. Image PT means a site-held-out prediction by MIL or mean-pooled ridge, within TCGA. $G$ is the mean z-score over a pool of expressed genes that excludes PT, FBP1, FAO and every declared score gene. R-E, R-ES, R-P and R-PC name random gene sets matched on size and expression decile (R-E), also on SD tercile (R-ES), on size, expression decile and correlation with PT within 0.03 (R-P), and also on coherence within 0.02 (R-PC). Most random signatures associate with outcome in breast cancer \autocite{venet2011random}, which is one reason for these controls.
+
+\section{Cohorts, data sources and receipts}
+\Cref{tab:S1} lists each source, its use, its units and its receipt. Patients were the units for clinical and image analyses, and cells were never treated as independent units for inference. TCGA retained one primary tumor profile per patient. CPTAC transcript abundances were rescaled to a per-sample total of $10^6$ before the logarithm. On that scale the adjusted PT HR is 0.732 (0.496--1.080). An earlier linear scale gave a smaller HR with an interval excluding 1, and that value is superseded because the scale was wrong (\cref{tab:S4}).
+
+Cohort labels are not all clear-cell carcinoma on later review. In CPTAC, each case had pathologist review, after which the source study annotated 7 of 110 tumors as non-ccRCC on genomic grounds and excluded them from its ccRCC cohort \autocite{clark2019}; the local clinical table carries that label (103 clear-cell, 7 non-clear-cell). All 7 are among the 104 patients of the survival model, with 1 death. We report both populations, and neither replaces the other: on all patients the estimate is 0.732 (0.496--1.080); 104 patients, 21 deaths, and on the 103 labeled tumors it is 0.588 (0.393--0.881); 97 patients, 20 deaths, post hoc (\cref{tab:S4}). The source study also excluded one adjacent normal with histological evidence of tumor and three normals paired with non-ccRCC tumors; 2 of our 75 normals are paired with annotated tumors (C3N-00435 and C3N-01175), and no local table identifies the normal with histological evidence of tumor, so that one was not checked. In TCGA-KIRC, expert re-review kept 488 of 537 submitted samples as ccRCC and reclassified 15 as chromophobe \autocite{ricketts2018}, and a genomic taxonomy also moved KIRC cases \autocite{chen2016taxonomy}. In Table S1 of that re-review, 485 of our 533 tumors are listed ccRCC, 15 chromophobe, and 33 are absent. On the listed tumors the adjusted estimate is 0.646 (0.555--0.752); 445 patients, 150 deaths, read robust, and 0.637 stays the TCGA estimate. The 33 absent tumors are dropped with the 15 chromophobe, and the table does not say why they are absent. Chen et al. tables were not retrieved (\cref{tab:S13}).
+
+E-MTAB-1980 was added under a dated specification. We averaged replicate features and kept the highest-mean probe per gene, without reference to outcome, and scored the panel with gene-wise z-scores across all 101 tumors, as in TCGA and CPTAC. Covariates were age, sex, grade 3 or 4 against grade 1 or 2, and a stage rule from TNM strings that gives stage I or II against III or IV under the 6th and 7th AJCC editions for every string in the table. Two tumors of undetermined grade were excluded, leaving 99 complete cases and all 23 deaths. Median follow-up among living patients was 61 months. The specification required sex inferred from \textit{XIST} and \textit{RPS4Y1} to agree with clinical sex in at least 95 percent of tumors before outcomes were read. The analysis record gives 101 of 101, and no output table for that check was saved. The specification also recorded, before the outcome was read, that a label of \emph{direction concordant, interval includes 1} was an expected result at about 20 to 25 deaths even if the TCGA effect were true.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{4.1cm}}
+\caption{\textbf{Cohorts, data sources and receipts.} Digest: first 12 characters of the SHA-256 of the file, or of the sorted file hashes for a directory-level dataset. Retrieval dates are local. Each retrieved public table has a stored receipt with URL, byte count and HTTP status. Source: study manifest.}\label{tab:S1}\\
+\toprule
+Source & Content and use & Units & Receipt \\
+\midrule\endfirsthead
+\multicolumn{4}{l}{\textit{(continued)}}\\
+\toprule
+Source & Content and use & Units & Receipt \\
+\midrule\endhead
+\bottomrule
+\endlastfoot
+TCGA-KIRC RNA, clinical matrix, somatic calls \autocite{tcga2013ccrcc,goldman2020xena} & STAR TPM on the $\log_2(\mathrm{TPM}+1)$ scale. Molecular, admixture and survival analyses; one primary tumor per patient. & 533 tumors, 72 adjacent normals; survival populations as in the main paper & UCSC Xena GDC hub. No release number was recorded when the tables were obtained, so the file hashes define the version. Digest \texttt{feef57649481} \\
+TCGA Clinical Data Resource \autocite{liu2018cdr} & Curated OS, DSS and PFI. Check of the OS table used in all TCGA models and source of the DSS and PFI models. & 529 patients. OS events agreed in all (proportion 1.000); OS times within 30 days in proportion 0.991 & NCI GDC API, retrieved 5 November 2026. Digest \texttt{ea594c0fbb67} \\
+ABSOLUTE purity calls and Aran CPE \autocite{carter2012absolute,aran2015} & Purity adjustment and sensitivity analyses in TCGA. & 35 of 529 survival patients lack ABSOLUTE & Public tables with provenance files. Digest \texttt{54894613d947} \\
+GDC biospecimen slide records & Percent normal, tumor nuclei, stroma and necrosis fields of the sections flanking RNA tissue. Exploratory. & 1134 rows, 533 patients & NCI GDC biospecimen query with stored response. \\
+TCGA diagnostic slides and Phikon-v2 bags \autocite{filiot2024phikonv2} & Up to 1,000 tiles, 1,024 dimensions. Image prediction. & 510 patients, 18 sites; 509 DX1 slides and one DX2 slide & Embedding run of 4 November 2026, stored as an archive with a recorded hash. Encoder revision not recorded. Digest \texttt{2e87b12ae92e} \\
+CTM tissue texture model; GrandQC masks \autocite{brummer2023ctm,weng2024grandqc} & Exploratory slide composition; 76-case tile-exclusion sensitivity. & 16 slides classified; 76 cases & Published checkpoint, digest \texttt{a63c7ed4db75}; Zenodo record 14041578, digest \texttt{09613a5cd5c6} \\
+CPTAC ccRCC RNA, protein, clinical \autocite{clark2019} & RNA rescaled to a per-sample total of $10^6$ and logged; external molecular comparison; protein scores. & 110 tumors, 75 adjacent normals; 104 patients, 21 deaths in adjusted models & Tables from Clark et al.; file hashes define the version. Digest \texttt{8a3fa657a8f8} \\
+E-MTAB-1980 expression \autocite{sato2013} & Agilent 4x44K v2, log quantile-normalized. Third RNA cohort, previously used for a related score \autocite{khalil2026tms}. & 101 tumors; 99 complete cases, 23 deaths. Measured: PT 10 of 10, distal 129 of 137, FAO 9 of 9, myeloid 12 of 13, nephron index 16 of 16 & ArrayExpress/BioStudies, retrieved 5 November 2026. Digest \texttt{fc55279b2f82}; array annotation A-MEXP-2183, digest \texttt{53ebeec0067a} \\
+E-MTAB-1980 clinical data: cBioPortal \texttt{ccrcc\_utokyo\_2013}, checked against Sato 2013 \autocite{sato2013} & The deposit holds sex but no age, grade, stage or outcome, so clinical data come from a curated copy, one step removed. Checked against Supplementary Table 1 of the paper. & 106 samples. Differences: sex 0, age 0, TNM 0, outcome 0, follow-up 0, cluster 0, grade 2 (letter case only) & cBioPortal API, digests \texttt{989ec11a931b} and \texttt{3ff58da59b59}; supplement, digest \texttt{95e2acd59821} \\
+GSE159115 single-cell RNA \autocite{zhang2021pnas} & Non-PT nephron gene selection, malignant-cell expression, secondary co-expression analyses. & 7 ccRCC patients; 6 normal-kidney samples from 5 people, 3 donors with at least 100 PT-A cells; 2 people contribute to both groups & NCBI GEO. Digest \texttt{e786a9cf966a} \\
+Thorsson 2018 leukocyte fraction and CIBERSORT \autocite{thorsson2018immune,newman2015cibersort} & TCGA-only immune outcomes in the hypoxia analysis. Bulk inferences, not measured cell populations. & Up to 483 TCGA patients & NCI GDC API, digests \texttt{5a8268caedbf} and \texttt{8bf3d2cb511d} \\
+Taylor 2018 arm calls; Xena GISTIC \autocite{taylor2018aneuploidy,goldman2020xena} & Exploratory 3p, 14q and focal copy-number terms. & TCGA; 250 complete cases in the joint genetic model & Digests \texttt{c8a7f3dd059a} and \texttt{a46c024d9d63} \\
+cBioPortal \texttt{rcc\_cptac\_gdc} & CPTAC mutation calls and discrete copy number. Exploratory. & 110 tumors & cBioPortal API, digests \texttt{96a9600def87} and \texttt{3918842c1390} \\
+Ricketts 2018 Table S1 \autocite{ricketts2018} & Case-level pan-kidney re-review, field PanKidney Pathology. Post hoc sensitivity on the listed TCGA ccRCC tumors and cross-tabulation of flagged tumors. No expression or outcome entered the list. & 843 tumors, 488 ccRCC. Of our 533: 485 ccRCC, 15 chromophobe, 33 absent & PMC Open Data bucket, retrieved 6 November 2026, 208,953 bytes: \url{https://pmc-oa-opendata.s3.amazonaws.com/PMC6075733.1/NIHMS958988-supplement-2.xlsx}. SHA-256 \texttt{972d2d8fe2a06487\allowbreak 4d18087296a1688e\allowbreak b29c73b1781ca81e\allowbreak 22c5b4ac7167fffe}. Chen et al. tables were not retrieved. \\
+TCGA-KIRC characteristics & Descriptive summary of the saved patient table used in the survival models. High grade is G3 or G4; high stage is III or IV. & 533 tumors; median age 61 years; male 344; high grade 280 of 521; high stage 206 of 526; deaths 173 among 529 & Project patient table built from the sources above. \\
+CPTAC characteristics & Descriptive summary of the saved patient table used in the survival models. High grade is G3 or G4; high stage is III or IV. & 110 tumors; median age 60 years; male 80; high grade 50 of 110; high stage 45 of 110; deaths 21 among 105 & Project patient table built from the sources above. \\
+E-MTAB-1980 characteristics & Descriptive summary of the saved patient table used in the survival models. High grade is G3 or G4; high stage is III or IV. & 101 tumors; median age 64 years; male 77; high grade 27 of 99; high stage 25 of 101; deaths 23 among 101 & Project patient table built from the sources above. \\
+Gene-set sources \autocite{liberzon2015hallmark,franzen2019panglaodb,buffa2010,winter2007,ragnum2015,mcdermott2018} & Hallmark and PanglaoDB libraries through Enrichr; Buffa and Winter lists from public MSigDB gene-set card pages, read without login or file download; other lists from primary papers. See Supplementary Table S3. & Not applicable & Digests: Hallmark \texttt{4275592957a1}; Buffa card \texttt{d671ab62b642}; Winter card \texttt{5a028b3592ee} \\
+\end{longtable}
+\endgroup
+
+
+\section{Benign renal admixture}\label{sec:admixture}
+\subsection{Negative-control panel and index}
+The non-PT nephron panel was selected from donor-level GSE159115 profiles alone and frozen before any TCGA or CPTAC value was read for this test. Selection required a mean of at least 3 CP10K in the target segment, across at least 3 donors, with detection in at least 30 percent of target cells in the median donor. Relative to the target level, expression had to stay at or below 2 percent in every malignant patient, with detection at or below 5 percent, at or below 2 percent in other cell types of tumor samples, at or below 10 percent in benign PT, and at or below 15 percent in non-nephron types of normal samples. At most 8 genes were kept per segment. This gave 16 genes in five segments (\cref{tab:S3}). Podocyte genes could not be selected, because the data hold 6 annotated podocytes from 2 donors.
+
+The index was the mean z-score of these genes, with adjacent normals placed on the tumor scale. Simulated adjacent-normal mixtures used 1,000 draws per fraction, and detection meant an index above the 95th percentile of the unmixed reference in at least 90 percent of mixtures. The index met its gates: normal against tumor AUC 0.989 in TCGA and 0.999 in CPTAC, a pooled normal-to-tumor ratio of 1784 and 468, a detection limit of 0.5 percent simulated admixture, and mean pairwise Spearman among segment sub-indices of 0.412 and 0.380. Two estimators of benign content were compared on in-silico mixtures before PT, outcomes or images were read. The median-ratio estimator had lower root mean square error (0.045 against 0.083 in TCGA, 0.028 against 0.048 in CPTAC) and became the primary estimator.
+
+\subsection{Verdict of record}
+The pre-specified admixture rule returned \textbf{mixture}, and this is the verdict of record (\cref{tab:S2}). All three gates passed. No criterion for substantial admixture held (E1 to E4). Four of the five criteria against it held (A1, A2, A4, A5). A3 missed in TCGA only: under the cortex-rich anchor the median attributable share was 0.141, within its limit of 0.20, while the 90th percentile was 0.540 against a limit of 0.50. The mostly tumor-intrinsic label requires A3, so it was not returned. The subset clause then applied, because 11.1 percent of TCGA tumors exceeded an attributable share of 0.5 under that anchor, against a threshold of 10 percent. The same share was 4.7 percent in TCGA under the median anchor, and 6.4 and 7.3 percent in CPTAC under the two anchors. Post hoc and descriptively, these are mostly low-PT tumors and not high-PT tumors with benign-raised scores: the share has observed PT transcript as its denominator, so it is high where PT is nearly absent, and flagged, high-purity tumors are enriched among them (\cref{tab:S2}). The two elements that produced the verdict changed status when the 30 flagged TCGA tumors were removed, post hoc, with the tumor background term rebuilt: the 90th percentile under the cortex-rich anchor fell from 0.540 to 0.420 against the limit of 0.50 (median 0.134), and the share above one half fell from 11.1 to 7.8 percent (39 of 503 tumors) against the limit of 10 percent. No CPTAC element changed, either without flagged tumors or on the 103 tumors labeled clear-cell (\cref{tab:S2}). The verdict of record therefore depends on those tumors. It stays mixture, and no label is derived from this result.
+
+E4 could not contribute. Its positive control under simulated pure admixture reached a cosine of only 0.703 and 0.652, so the 0.95 threshold was unreachable and the criterion was uninformative as specified. This was found after the rule was fixed and is recorded in the note to \cref{tab:S2}.
+
+\subsection{How the thresholds were dated}
+The thresholds are in a specification dated 5 November 2026, with file time 17:33. The frozen gene list has file time 17:32 and the first index gates 17:35. The specification states that it was written after the gene list and before any TCGA or CPTAC expression value was read for this test, and it discloses prior exposure: earlier project reports, including the separation of CPTAC normals from tumors on the earlier scale, a first-order mixing bound of 0.11, PT--FAO correlations, and the literature. Crude correlations with GDC slide-record fields had been inspected earlier; the values were not available when the rule was written, and the slide-record analyses are exploratory for that reason. These thresholds therefore follow the first look at the PT survival association by more than five months. They were fixed before the bulk-index analyses and are not prospective in any stronger sense.
+
+\subsection{Post hoc cortical-anchor reading}
+A separately labeled amendment was written after the first conditional run. Five observations prompted it. Tumors with the highest estimate did not look benign: their index came from intercalated-cell genes, in samples with low CA9. TCGA adjacent normals were bimodal in expression, with a group near zero for SLC12A3 and ALDOB and high for UMOD and AQP2, the expression pattern of medulla. One normal sample looked mislabeled (\cref{sec:flag}). E4 could not reach its threshold. The specified semi-synthetic step added admixture on top of tumors that kept all their observed PT variance.
+
+The amendment defined a cortical anchor from adjacent normals with SLC12A3 at least 100 TPM and CA9 below 20 TPM (41 of 72 in TCGA and 58 of 75 in CPTAC; \cref{fig:S1}) and a segment-balanced estimator $f_{\mathrm{cons}}$, the median across five segments of each segment's median gene ratio. Under this anchor the median and 90th percentile fall within the A3 limits, and the share above 0.5 is below 10 percent in both cohorts (\cref{tab:S2}). The label that would follow is \emph{mostly tumor-intrinsic}. It is post hoc and does not replace the verdict of record. The amendment states the direction of possible bias: the cortical anchor raises PT per unit of nephron expression in TCGA, which works against a tumor-intrinsic reading, and $f_{\mathrm{cons}}$ lowers the estimate for lineage-outlier tumors, which works toward it.
+
+\subsection{What the analysis could have detected}
+The rule requires a no-evidence statement to quote the effect that could have been detected. In the pre-specified semi-synthetic step, adding half-normal admixture with $\sigma=0.11$ to observed tumors gave an expected Spearman of PT with the index of 0.170 in TCGA and 0.483 in CPTAC. The observed values were $-$0.039 ($-$0.125 to 0.050) and 0.038 ($-$0.156 to 0.216), with patient bootstrap intervals. In the post hoc simulation, an added $\sigma$ of 0.005 in TCGA and 0.020 in CPTAC would have exceeded the upper bound of the observed correlation (0.050, 0.216), at a share of PT variance of 0.008 and 0.073. A scenario in which background PT is shrunk fully toward the low-PT profile and PT variation comes from admixture implies a Spearman of 0.603 and 0.852 at the largest $\sigma$ simulated. E-MTAB-1980 gave 0.020 ($-$0.183 to 0.221) and a log-HR attenuation of 0.056 with the index added, which the dated rule classes as not attenuated.
+
+These statements concern non-PT nephron co-sampling. The index cannot detect admixture restricted to PT, so PT-only benign contribution remains unresolved. Sections flanking RNA tissue gave a similar picture: adding pathologist percent normal to the TCGA model moved the PT HR from 0.632 (0.547--0.732) to 0.633 (0.547--0.732) on 471 patients. These analyses are exploratory, and the sections do not measure the diagnostic block.
+
+\subsection{Deconvolution}
+Pre-specified in the admixture specification, reference-based nonnegative least squares used a GSE159115 signature that excluded the 10 PT genes. Its gate required, on pseudobulks of held-out donors at known fractions, a mean absolute error for benign PT of at most 0.05 and a Spearman of at least 0.8. It reached 0.038 and 0.739 (benign total, 0.950). The gate failed, and the deconvolution was not used to quantify benign PT.
+
+\subsection{Malignant-cell expression}
+The pre-specified rule asked whether at least 6 of 10 PT genes exceeded same-sample T cells and myeloid cells by at least threefold in at least 5 of 7 patients. The rule was met by 8 of 10 genes. \textit{GATM} met it in 3 patients and \textit{SLC34A1} in 2. Malignant-cell PT scores ranged from $-$0.526 to +0.250 across patients, and benign PT-A donors scored 5.796 to 6.526 on the same malignant-cell scale (\cref{fig:S2}). Between-patient differences accounted for a share of 0.251 of cell-level variance. The gene-wise malignant-to-benign ratio tracked the bulk tumor-to-cortical-normal ratio across the 10 genes (Spearman 0.96 in TCGA and 0.92 in CPTAC). \textit{ALDOB} passed with a detection of 0.010 because its ambient level was zero. PT-A is a reference of convenience: published nearest-normal calls name the rare PT-B state \autocite{zhang2021pnas} or a VCAM1-marked PT subtype \autocite{young2018}, so a low ratio against PT-A need not mean loss, and descriptive ratios against PT-B are in \cref{tab:S2}. The gene-wise correspondence concerns average levels by gene and does not partition variance between tumors. Inference is limited to these seven people. Adjacent-normal medians lay above tumors on the PT score, by 1.23 tumor SD in TCGA (median 0.947) and 2.46 tumor SD in CPTAC (median 1.855; \cref{fig:S1}).
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{2.35cm}>{\raggedright\arraybackslash}p{0.8cm}>{\raggedright\arraybackslash}p{4.7cm}}
+\caption{\textbf{Admixture decision table and verdict of record.} Rule text and values are those of the dated admixture specification, applied to TCGA ($n=533$) and CPTAC ($n=110$) tumors. Attenuation is the fractional change in the adjusted log-HR after adding the index; a negative value means the HR moved away from 1. The pre-specified verdict is \emph{mostly tumor-intrinsic} if at least A1, A3 and A4 hold and no E holds; \emph{mostly admixture} if at least E1 and E3 hold; \emph{mixture} if some of each hold or a sizable subset, read as at least 10 percent of tumors, has an attributable share above 50 percent; and \emph{not separable} if a gate fails or the anchors fall in opposite categories. Spline $R^2$ is out-of-bag; its upper bound comes from a patient bootstrap.}\label{tab:S2}\\
+\toprule
+Rule & TCGA & CPTAC & Met & Note \\
+\midrule\endfirsthead
+\multicolumn{5}{l}{\textit{(continued)}}\\
+\toprule
+Rule & TCGA & CPTAC & Met & Note \\
+\midrule\endhead
+\bottomrule
+\endlastfoot
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Validity gates}} \\*
+G1 normal versus tumor AUC at least 0.98, pooled ratio at least 20 & 0.989, 1784 & 0.999, 468 & Yes &  \\
+G2 detection limit at most 0.05 & 0.005 & 0.005 & Yes &  \\
+G3 sub-index mean Spearman at least 0.2 & 0.412 & 0.38 & Yes &  \\
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Evidence for substantial admixture}} \\*
+E1 spline $R^2$ at least 0.30 in both & 0.006 & $-$1.438 & No & CPTAC value is unstable because of index outliers; rank-transformed $R^2$ is reported post hoc. \\
+E2 TCGA log-HR attenuation at least 50 percent & $-$0.038 &  & No &  \\
+E3 median attributable share at least 50 percent & 0.029 & 0.104 & No &  \\
+E4 fingerprint cosine at least 0.95 & 0.655 & 0.635 & No & Uninformative: simulated pure admixture reaches only 0.703 and 0.652, so the threshold cannot be reached. \\
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Evidence against substantial admixture}} \\*
+A1 spline $R^2$ at most 0.10 in both, upper bound at most 0.20 & 0.006 (upper 0.063) & $-$1.438 (upper 0.165) & Yes &  \\
+A2 TCGA log-HR attenuation at most 20 percent & $-$0.038 &  & Yes &  \\
+A3 cortex-rich anchor: median at most 0.20 and p90 at most 0.50 & 0.141, 0.540 & 0.121, 0.365 & No & Missed in TCGA only, by the p90 limit. \\
+A4 low-index half: SD ratio at least 0.8 and HR below 1 & 0.857, HR 0.576 & 0.884, HR 0.520 & Yes &  \\
+A5 fold spread of tumor over normal among PT genes at least 3 & 314.0 & 303.4 & Yes &  \\
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Subset clause}} \\*
+Subset rule: at least 10 percent of tumors above 0.5 attributable share & median anchor 0.047; cortex-rich 0.111 & median anchor 0.064; cortex-rich 0.073 & Yes &  \\
+\midrule
+\multicolumn{5}{p{15.2cm}}{\textbf{Verdict of record, pre-specified rule: }\textbf{mixture}} \\
+\midrule
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Post hoc, labeled separately: cortical anchor (adjacent normals with SLC12A3 at least 100 TPM and CA9 below 20 TPM)}} \\*
+Median attributable share, $\widehat f$ as specified & 0.084 & 0.112 &  & Post hoc \\
+90th percentile, $\widehat f$ as specified & 0.410 & 0.315 &  & Post hoc \\
+Share of tumors above 0.5, $\widehat f$ as specified & 0.071 & 0.073 &  & Post hoc \\
+Median attributable share, $f_{\mathrm{cons}}$ & 0.083 & 0.115 &  & Post hoc \\
+90th percentile, $f_{\mathrm{cons}}$ & 0.399 & 0.321 &  & Post hoc \\
+Share of tumors above 0.5, $f_{\mathrm{cons}}$ & 0.075 & 0.073 &  & Post hoc \\
+\multicolumn{5}{p{15.2cm}}{\textbf{Post hoc reading: }\emph{mostly tumor-intrinsic}. A3 holds under this anchor, and the share above 0.5 falls below 10 percent. This reading does not replace the verdict of record.} \\
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Post hoc, descriptive: tumors above an attributable share of 0.5, read from the saved tumor table}} \\*
+Median-normal anchor & 25; 23; 17 & 7; 5; 2 &  & Above 0.5; lowest PT tertile; flagged \\
+Cortex-rich anchor & 59; 45; 20 & 8; 6; 3 &  & Above 0.5; lowest PT tertile; flagged \\
+Cortical anchor and $f_{\mathrm{cons}}$ & 40; 33; 16 & 8; 6; 3 &  & Above 0.5; lowest PT tertile; flagged \\
+\multicolumn{5}{p{15.2cm}}{Median ABSOLUTE purity of TCGA tumors above 0.5: 0.740 (median anchor), 0.675 (cortex-rich), against 0.560 in the cohort. These tabulations do not rerun the rule.} \\
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Post hoc: rule elements with the tumor background term rebuilt in each set. Columns: TCGA without flagged tumors; CPTAC without flagged tumors, then CPTAC labeled clear-cell. The Met column here marks a change of status against all tumors. No label is derived, and the verdict of record stays mixture}} \\*
+E1 spline $R^2$ & $-$0.022 & $-$85.474; $-$2869.711 & No & CPTAC spline $R^2$ is numerically unstable because index outliers extrapolate out of bag; it carries little beyond the upper bound. \\
+E2 attenuation, TCGA only & $-$0.002 & -- & No &  \\
+E3 median attributable share & 0.027 & 0.095; 0.097 & No &  \\
+E4 cosine; PC1 share & cosine 0.655; share 0.609 & cosine 0.618; share 0.559; cosine 0.622; share 0.564 & No &  \\
+A1 spline $R^2$ (upper bound) & $-$0.022 (upper 0.011) & $-$85.474 (upper 0.052); $-$2869.711 (upper 0.071) & No & As for E1. \\
+A2 attenuation, TCGA only & $-$0.002 & -- & No &  \\
+A3 median, p90, cortex-rich anchor & 0.134, 0.420 & 0.118, 0.331; 0.118, 0.332 & Yes & Changed in TCGA: missed on all tumors, met here. No CPTAC change. \\
+A4 SD ratio, HR & 0.941, HR 0.617 & 0.923, HR 0.484; 1.032, HR 0.491 & No &  \\
+A5 fold spread & 327.0 & 307.0; 312.4 & No &  \\
+Subset clause: share above 0.5 & cortex-rich 0.078; median anchor 0.018 & cortex-rich 0.049; median anchor 0.049; cortex-rich 0.039; median anchor 0.039 & Yes & Changed in TCGA: fired on all tumors, not here (39 of 503 tumors). No CPTAC change. \\
+\multicolumn{5}{p{15.2cm}}{Gates G1 to G3 passed in every set, and E1 to E4 were not met in any. Elements needing both cohorts: with flagged tumors excluded in both, A3 and the subset clause change; with all TCGA tumors and the 103 labeled CPTAC tumors, nothing changes. Not rebuilding the background term gives a TCGA p90 of 0.4209 against 0.4205 rebuilt, with the same 39 tumors above one half. \textbf{The verdict of record depends on the 30 flagged TCGA tumors.} It stays \textbf{mixture}, and no label is derived from these rows.} \\
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Post hoc, descriptive: malignant-cell expression against benign PT states, donor means with at least 20 cells}} \\*
+\multicolumn{5}{p{15.2cm}}{Tumor to PT-A and tumor to PT-B: \textit{GATM} 0.034, 0.292; \textit{GLYAT} 0.037, 0.292; \textit{MIOX} 0.033, 0.632; \textit{PCK1} 0.026, 0.409; \textit{ALDOB} 0.000, 0.012; \textit{SLC34A1} 0.002, 0.041. \textit{VCAM1}, CP10K: PT-A 0.31, PT-B 3.92, tumor 3.93. PT-B has 3 donors. These do not address which reference is correct.} \\
+\end{longtable}
+\endgroup
+
+
+\section{Gene sets and scores}
+\Cref{tab:S3} gives exact gene counts and sources. The distal comparator of the dated rule is the PanglaoDB \emph{Distal Tubule Cells} list, unfiltered. In donor-level GSE159115 means (cell types with at least 20 cells per donor), 37 of its 137 genes were highest in DCT or CNT, 34 in a PT state, 22 in thin limb or TAL, 21 in principal or intercalated cells and 19 elsewhere, and 4 were not in that table; among the 74 genes reaching 1 CP10K, 16 were highest in a PT state. It shares \textit{PCK1} with the PT panel and 8 genes with the non-PT nephron index, so it is a weak test of specificity to PT genes. The non-PT index without PT gave an HR of 0.989 (0.827--1.183) in TCGA and 0.603 (0.230--1.581) in CPTAC. A post hoc filtered comparator kept 64 of the 137 genes, those whose highest donor-mean cell type was DCT, CNT, TAL, a principal cell or an intercalated cell and that are not in the PT panel (26 DCT, 11 CNT, 11 IC-A, 7 PC, 6 TAL, 3 IC-PC), and it is reported beside the unfiltered list. All 34 genes highest in a PT state left, including \textit{PCK1}; 42 of the kept genes reach 1 CP10K, and 8 are shared with the non-PT index. The DCT and CNT list (37 genes) is the one declared sensitivity. Podocyte-dominant genes could not be identified at this threshold, since no donor has 20 Podo cells; one kept gene, \textit{CMYA5}, has a below-threshold Podo mean above its table value and was not removed. The PT score is data-informed: the panel was curated from a single-cell comparison, and its prioritization followed TCGA results. FBP1 was removed from the primary score after survival results were known; the 10-gene and 11-gene HRs are nearly identical in TCGA (\cref{tab:S4}). Hypoxia gene lists were built by script from retrieved files, and the resulting gene-set file has a recorded hash.
+
+Two list details affect results. The Buffa list is the 50-gene MSigDB card plus \textit{ALDOA}, restored by hand from Table 2 of the paper to reach the 51 genes the paper states. The Ragnum list was derived against pimonidazole in prostate cancer and carries proliferation and DNA-repair genes as part of that program \autocite{ragnum2015}; its hypoxia block is reported separately. HIF targets contain genes that VHL loss raises without low oxygen. The phenotype flag uses \textit{CA9}, which is 1 of 11 HIF-target genes and also in the VEGF ligand, Buffa and Winter scores, and \textit{NDUFA4L2}, which is in no score (\cref{sec:flag}). Part of the fall in PT with HIF targets without flagged tumors may be mechanical, and that share was not quantified.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{0.95cm}>{\raggedright\arraybackslash}p{9.4cm}>{\raggedright\arraybackslash}p{2.7cm}}
+\caption{\textbf{Gene sets, exact counts and sources.} Listed: genes in the source list. A score is the mean of gene-wise z-scores of $\log_2(\mathrm{TPM}+1)$ across tumors of the cohort; hypoxia scores use genes with cohort mean at least 1 and nonzero SD, and E-MTAB-1980 uses all annotated genes with nonzero SD. Module rows give genes measured in TCGA/CPTAC.}\label{tab:S3}\\
+\toprule
+Set & Listed & Genes and source & Used or measured \\
+\midrule\endfirsthead
+\multicolumn{4}{l}{\textit{(continued)}}\\
+\toprule
+Set & Listed & Genes and source & Used or measured \\
+\midrule\endhead
+\bottomrule
+\endlastfoot
+\multicolumn{4}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{PT score, definitions and comparator}} \\*
+PT score & 10 & \textit{ALDOB, CDHR5, CUBN, GATM, GLYAT, LRP2, MIOX, PCK1, SLC22A5, SLC34A1}. Curated from a GSE159115 comparison of normal PT and malignant cells; prioritized after TCGA results, so data-informed. & All measured in all three cohorts \\
+PT with FBP1 & 11 & The 10 genes and \textit{FBP1}. Sensitivity. & TCGA, CPTAC \\
+PC1 of the 10 genes & 10 & First principal component, sign set to agree with the score. Sensitivity. & TCGA, CPTAC \\
+PanglaoDB proximal tubule & 157 & PanglaoDB\_Augmented\_2021 through Enrichr, excluding the 11 genes above \autocite{franzen2019panglaodb}. & TCGA, CPTAC \\
+GSE159115 PT-A markers & 50 & Top 50 by ratio over all other normal cell types, excluding the 11 genes, selected without bulk data. & TCGA, CPTAC \\
+Sub-scores & 4, 6, 8 & Post hoc. High-ratio against PT-A: \textit{LRP2, CDHR5, SLC22A5, CUBN}; low-ratio against PT-A: \textit{GATM, GLYAT, MIOX, SLC34A1, ALDOB, PCK1}; the 8 genes without \textit{ALDOB} and \textit{SLC34A1}. & TCGA, CPTAC \\
+Distal comparator & 137 & PanglaoDB\_Augmented\_2021 Distal Tubule Cells, unfiltered. A comparator, not a PT definition; it holds PT-dominant genes and \textit{PCK1} (Section 4). & 129 measured in E-MTAB-1980 \\
+Distal comparator, filtered & 64 & \textit{ABO, ACOT11, ADGRF1, ADGRF5, AQP2, AQP7, ATP1B1, AVPR2, CACNA1D, CALB1, CDH16, CFTR, CLCNKB, CLDN16, CLDN8, CMYA5, COBLL1, CPEB4, CWH43, DEFB1, EGF, EMX1, ESRRG, FAM83F, FRK, GGT6, GSTO2, HOXD8, KCNJ1, KCNJ16, KL, KLHL3, KLK1, LHX1, MROH7, MUC20, MYH14, PIK3C2G, PKHD1, PPARGC1A, PROM2, PTPN3, PVALB, RBM47, RHCG, SCIN, SCNN1G, SLC12A3, SLC16A7, SLC8A1, SULT1C2, TFCP2L1, TMEM213, TMEM52B, TMPRSS2, TRHDE, TRPM6, TRPM7, TSC22D2, UMOD, UROC1, VDR, WNK1, WNK4}. Post hoc. Genes of the list whose highest cell type in normal GSE159115 donor means with at least 20 cells is DCT, CNT, TAL, a principal cell or an intercalated cell, not in the PT panel. No expression floor. A comparator, not a nephron-free score: part of it may be benign distal content. & 64/62/60 in TCGA/CPTAC/E-MTAB-1980 \\
+Distal comparator, DCT and CNT only & 37 & Post hoc. The genes above whose highest cell type is DCT or CNT; the one declared sensitivity. & 37/37/36 in TCGA/CPTAC/E-MTAB-1980 \\
+\multicolumn{4}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Negative-control panel}} \\*
+Non-PT nephron index & 16 & DCT and CNT: \textit{CALB1, SLC12A3}; intercalated: \textit{ATP6V0D2, ATP6V1B1, ATP6V1G3, CLCNKB, RHCG, SLC26A7, TMEM213}; principal: \textit{AQP2, FXYD4}; TAL: \textit{EGF, KNG1, SLC12A1, UMOD}; thin limb: \textit{PAPPA2}. Selected from donor-level GSE159115 profiles only. & All measured in all three cohorts \\
+\multicolumn{4}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Molecular context, modules curated in this project unless a source is named}} \\*
+Fatty acid oxidation & 9 & \textit{ACADM, ACADVL, ACOX1, CPT1A, CPT2, ECI1, EHHADH, HADHA, HADHB} & 9/9 \\
+Myeloid inflammation (cell source unresolved) & 13 & \textit{CCL2, CXCL1, CXCL2, CXCL3, CXCL5, CXCL8, IL1B, IL1RN, IL6, PTGS2, S100A8, S100A9, SPP1} & 13/13 \\
+Glycolysis & 14 & \textit{ALDOA, ALDOC, ENO1, GAPDH, GPI, HK1, HK2, LDHA, PFKL, PFKP, PGAM1, PGK1, PKM, TPI1} & 14/14 \\
+Angiogenesis & 8 & \textit{ANGPTL4, CD34, ESM1, FLT1, KDR, PECAM1, TEK, VEGFA} & 8/8 \\
+HIF/glycolysis & 23 & \textit{ALDOA, ALDOC, BNIP3, BNIP3L, CITED2, ENO1, ENO2, FAM162A, GAPDH, GPI, HK1, HK2, LDHA, LDHB, PFKL, PFKP, PGAM1, PGK1, PKM, SLC16A3, SLC2A1, SLC3A2, TPI1} & 23/23 \\
+mTOR stress & 8 & \textit{ASNS, ATF4, DDIT3, DDIT4, HSPA5, SLC3A2, TRIB3, XBP1} & 8/8 \\
+EMT & 8 & \textit{CD44, FN1, SNAI1, SNAI2, TWIST1, VIM, ZEB1, ZEB2} & 8/8 \\
+Immune & 10 & \textit{CD14, CD2, CD3D, CD3E, CD68, CD8A, ITGAM, LYZ, MS4A1, PTPRC} & 10/10 \\
+Stromal & 10 & \textit{ACTA2, COL1A1, COL1A2, COL3A1, DCN, FAP, LUM, PDGFRB, SPARC, THY1} & 10/10 \\
+Endothelial & 12 & \textit{CD34, CDH5, CLEC14A, ECSCR, ESM1, FLT1, FLT4, KDR, PECAM1, ROBO4, TEK, VWF} & 12/12 \\
+T effector & 15 & \textit{CD274, CD8A, CXCL10, CXCL11, CXCL9, EOMES, GZMA, GZMB, GZMK, HLA-DRA, IDO1, IFNG, LAG3, PRF1, STAT1} & 15/15 \\
+mTORC1 & 8 & \textit{EIF4EBP1, HK2, PHGDH, PSAT1, RPS6KB1, SHMT2, SLC3A2, SLC7A5} & 8/8 \\
+Nutrient stress & 10 & \textit{ASNS, ATF3, ATF4, DDIT3, DNAJB9, HERPUD1, HSPA5, PPP1R15A, TRIB3, XBP1} & 10/10 \\
+OXPHOS and TCA & 12 & \textit{ATP5F1A, COX5A, CS, FH, IDH3A, MDH2, NDUFA4, OGDH, SDHA, SDHB, SUCLA2, UQCRC1} & 12/11 \\
+IMmotion T effector & 5 & \textit{CD274, CD8A, EOMES, IFNG, PRF1}. \autocite{mcdermott2018}. & 5/5 \\
+IMmotion myeloid & 6 & \textit{CXCL1, CXCL2, CXCL3, CXCL8, IL6, PTGS2}. \autocite{mcdermott2018}. & 6/6 \\
+JAVELIN 26-gene & 26 & \textit{CCL5, CD2, CD244, CD247, CD3E, CD3G, CD6, CD8B, CD96, CST7, EOMES, GFI1, GPR18, GRAP2, IL7R, ITK, KCNA3, KLRD1, NLRC3, PRF1, PSTPIP1, SH2D1A, SIT1, THEMIS, TRAT1, XCL2}. \autocite{motzer2020javelin}. & 26/26 \\
+\multicolumn{4}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Hypoxia scores: primary, then secondary family. Genes in the PT set, FBP1 or the FAO set are removed; used counts are TCGA/CPTAC/E-MTAB-1980}} \\*
+Hallmark Hypoxia & 200 & MSigDB Hallmark 2020 through the Enrichr library \autocite{liberzon2015hallmark}. Mixed cell types and tissues, not kidney-specific. Primary score, chosen in the dated rule after narrow HIF sets had been seen inside random sets. List not printed; see the named source. & 183/172/188 \\
+HIF targets & 11 & \textit{ADM, BNIP3, BNIP3L, CA9, DDIT4, EGLN3, FAM162A, LDHA, NDRG1, PGK1, VEGFA}. Curated here, not from a named publication. Contains \textit{CA9}, \textit{VEGFA} and \textit{EGLN3}, which VHL loss raises without low oxygen. & 11/11/11 \\
+VEGF ligand, hypoxia & 9 & \textit{ADM, ANGPTL4, BNIP3, CA9, DDIT4, EGLN1, EGLN3, NDRG1, VEGFA}. Curated here. & 9/9/9 \\
+Buffa metagene & 51 & \textit{ACOT7, ADM, AK4, ALDOA, ANKRD37, ANLN, BNIP3, CA9, CDKN3, CHCHD2, CORO1C, CTSV, DDIT4, ENO1, ESRP1, GAPDH, GPI, HILPDA, HK2, KIF20A, KIF4A, LDHA, LRRC42, MAD2L2, MAP7D1, MCTS1, MIF, MRGBP, MRPL13, MRPL15, MRPS17, NDRG1, P4HA1, PFKP, PGAM1, PGK1, PNP, PSMA7, PSRC1, SEC61G, SHCBP1, SLC16A1, SLC25A32, SLC2A1, TPI1, TUBA1A, TUBA1C, TUBB6, UTP11, VEGFA, YKT6}. MSigDB card plus Table 2 of the paper \autocite{buffa2010}: the card maps 51 source identifiers to 50 genes, and \textit{ALDOA} was restored by hand from Table 2. Derived in head and neck and breast cancer. & 47/48/47 \\
+Winter up & 95 & MSigDB card WINTER\_HYPOXIA\_UP, Table 2S of the paper \autocite{winter2007}: 126 source identifiers map to 95 genes. Derived in head and neck cancer. List not printed; see the named source. & 87/86/84 \\
+Ragnum 32 & 32 & \textit{ADM, ASF1B, ASPM, BIRC5, BUB3, CENPE, CENPU, CMTM3, DDIT4, DONSON, DSP, DTL, FER1L4, FOXM1, G6PD, HILPDA, HJURP, MCM2, MEP1A, MTMR2, P4HA1, PGAM4, PKM, RIMKLA, RNASE4, SCD, SPAG4, TDG, TRIP13, UNG, XRCC6, ZWINT}. Table 2 of the paper \autocite{ragnum2015}, derived against pimonidazole in prostate cancer. Blocks: 17 proliferation, 3 DNA repair, 12 hypoxia, so this is not a pure hypoxia set. & 30/29/29 \\
+IMmotion150 angiogenesis & 6 & \textit{ANGPTL4, CD34, ESM1, KDR, PECAM1, VEGFA}. Methods of the paper \autocite{mcdermott2018}, metastatic RCC trial specimens. & 6/6/6 \\
+\multicolumn{4}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Descriptive, in no test family}} \\*
+HIF-1 preferential & 2 & \textit{BNIP3, PGK1}. Names only what the retrieved text of \autocite{raval2005,gordan2008} names. & Not an established split \\
+HIF-2 preferential & 4 & \textit{CCND1, POU5F1, TGFA, VEGFA}. The sources disagree on \textit{VEGFA}. & Not an established split \\
+Gordan H2 up and down & 2, 2 & \textit{CCND2, E2F1}; \textit{CDKN1A, CDKN1B}. Primary ccRCC by QRT-PCR \autocite{gordan2008}. & Descriptive \\
+SPP1 text proxy & 2 & \textit{GPNMB, SPP1}. From the main text of \autocite{vuong2026}. Not the published signature; see Supplementary Table S13. & Descriptive \\
+\end{longtable}
+\endgroup
+
+
+\section{Survival robustness}\label{sec:survival}
+\Cref{tab:S4} collects estimates by cohort. Cox models used Efron ties in lifelines and were checked in R for the third cohort. Proportional hazards were checked by Schoenfeld residuals, which motivated stage-stratified sensitivities in TCGA. Sparse-event checks used Firth penalization with profile-likelihood intervals \autocite{firth1993,heinze2001monotone}.
+
+External RNA results on all patients are directionally consistent but imprecise. E-MTAB-1980 gave HR, 0.670; 95\% CI, 0.436--1.029; 99 patients, 23 deaths; the rule label is \emph{direction concordant, interval includes 1}. CPTAC gave HR, 0.732; 95\% CI, 0.496--1.080; 104 patients, 21 deaths. Neither interval excludes 1 on all patients. On the 103 CPTAC tumors the source study labeled clear-cell, the estimate is HR, 0.588; 95\% CI, 0.393--0.881; 97 patients, 20 deaths with gene z-scores rebuilt in the subset (0.586 (0.390--0.881) with all-tumor gene z-scores), and the protein-level estimate is 0.513 (0.295--0.895). This is post hoc: the issue was found after results were seen, and the estimate was expected once the flag-excluded estimate was known, so it is not a pre-specified replication. The robustness rule reads it sensitive, because its interval changed status against 1. Without the 2 flagged tumors labeled clear-cell the estimate is 0.541 (0.356--0.823); 95 patients, 20 deaths. The annotated tumors had a low mean PT score ($-$0.810 against 0.055) and contributed 1 of 21 deaths. E-MTAB-1980 is not untouched: Khalil and Hamdan used it for a related score, reporting a stage-adjusted HR of 0.63, and worked in the same three cohorts, pooling their external cohorts by random-effects meta-analysis \autocite{khalil2026tms}. Our pooled estimates, with CPTAC on all patients, are exploratory and are not independent of that work: 0.659 (0.495--0.876) with a floored Hartung--Knapp interval, $k=3$, and a prediction interval of 0.284--1.528 (\cref{tab:S7}). The E-MTAB-1980 estimate lies close to TCGA in the same model form (0.648; Q test P=0.886). PT separates the ccA and ccB clusters of the original study (AUC 0.910; descriptive).
+
+Specificity to PT genes is not established outside TCGA. The distal comparator is at least as strong in E-MTAB-1980 (0.561) and on all CPTAC patients (0.608), but not on the labeled clear-cell CPTAC tumors (0.617 (0.371--1.026) beside PT at 0.588; jointly 1.018 (0.501--2.068) beside 0.581 (0.309--1.091), still labeled not separable). Joint models on all patients were labeled not separable in those two cohorts and favored PT only in TCGA. Filtered to 64 genes, the comparator gave 0.793 (0.653--0.962) in TCGA, 0.594 (0.293--1.205) in CPTAC and 0.515 (0.276--0.962) in E-MTAB-1980 in the no-purity form on all patients, and joint labels did not change, as the specification stated before the run: deaths of 21 and 23 cannot separate two correlated scores, so an unchanged label is weak evidence either way. The filtered score correlates with the non-PT index (Spearman 0.580, 0.581, 0.385; unfiltered 0.448, 0.518, 0.228), so part of it may be benign distal nephron content. The filtered comparator was not run on the 103 labeled tumors. On those tumors without the 2 flagged tumors labeled clear-cell, the joint label reads specific to PT with rebuilt z-scores (upper limit 0.9998) and not separable with all-tumor z-scores (1.0016); a difference in the fourth decimal carries no meaning. The PT score sits at the 5.95 and 5.65 percentiles of random 10-gene scores in CPTAC and E-MTAB-1980, inside their ranges, whereas it and the comparator lie below all 2,000 random scores in TCGA (\cref{fig:S3}). With 21 and 23 deaths the random distribution is wide enough that an HR near 0.65 cannot clear it.
+
+Within TCGA, curated endpoints agree: DSS, 0.553 (0.461--0.663); PFI, 0.684 (0.586--0.798). The OS table itself agreed with the Clinical Data Resource (\cref{tab:S1}). Excluding flagged tumors gave 0.635 in TCGA. In CPTAC the same exclusion gave 0.535 (0.348--0.821); this post hoc subset replaces neither population's estimate and must not be read as a significant external result. Adding $G$ gave 0.608 (0.522--0.709) in TCGA. With $G$ renormalized after removing abundant genes the estimate was 0.543, which the amendment rule classes as sensitive, in the direction away from 1. Stage ($P=$0.001) and ABSOLUTE purity ($P=$0.040), but not PT ($P=$0.204), departed from proportional hazards in the TCGA model.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.5cm}}
+\caption{\textbf{Survival robustness by cohort.} Hazard ratios are per SD of the score with Wald 95\% CIs unless stated; Firth rows use profile-likelihood intervals. Cells give HR (interval); patients/deaths where the population differs from the primary row (TCGA 483/164, CPTAC 104/21, E-MTAB-1980 99/23). Pre-specified means written in a dated specification before that outcome was read; these rows remain retrospective. En dash: not applicable; \textit{nc}: not computed. Neither external PT estimate on all patients has an interval excluding 1; other rows do, and they do not replace it. CPTAC rows include the 7 tumors the source study annotated as non-ccRCC unless the row is in the source-labeled block.}\label{tab:S4}\\
+\toprule
+Analysis & TCGA-KIRC & CPTAC & E-MTAB-1980 & Status \\
+\midrule\endfirsthead
+\multicolumn{5}{l}{\textit{(continued)}}\\
+\toprule
+Analysis & TCGA-KIRC & CPTAC & E-MTAB-1980 & Status \\
+\midrule\endhead
+\bottomrule
+\endlastfoot
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Primary models: age, sex, binary grade, binary stage; the primary TCGA model adds ABSOLUTE purity}} \\*
+PT score, adjusted & 0.637 (0.551--0.736); 483/164 & 0.732 (0.496--1.080); 104/21 & 0.670 (0.436--1.029); 99/23 & TCGA data-informed; E-MTAB-1980 pre-specified \\
+Same form, no purity & 0.648 (0.560--0.749); 518/171 & as above & as above & Pre-specified \\
+Firth, profile likelihood & -- & 0.724 (0.502--1.080) & 0.695 (0.447--1.038) & E-MTAB-1980 pre-specified; CPTAC sensitivity \\
+Ridge penalizer 0.05 & -- & 0.771 (0.544--1.092) & 0.682 (0.468--0.994) & E-MTAB-1980 pre-specified; penalty fixed \\
+Ridge penalizer 0.2 & -- & 0.841 (0.632--1.120) & 0.727 (0.540--0.978) & E-MTAB-1980 pre-specified; penalty fixed \\
+Univariate & -- & 0.746 (0.528--1.055) & 0.421 (0.291--0.608) & E-MTAB-1980 pre-specified \\
+Stage strata & 0.655 (0.566--0.757) & -- & -- & Sensitivity after Schoenfeld check \\
+Leave one event out, range & -- & -- & 0.617 to 0.733 & Pre-specified \\
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{PT definitions}} \\*
+With FBP1, 11 genes & 0.635 (0.549--0.735) & 0.727 (0.493--1.072) & -- & Pre-specified \\
+PC1 of the 10 genes & 0.641 (0.556--0.738) & 0.738 (0.502--1.083) & -- & Pre-specified \\
+PanglaoDB PT & 0.676 (0.580--0.788) & 0.765 (0.508--1.151) & -- & Pre-specified \\
+GSE159115 PT-A markers & 0.670 (0.574--0.781) & 0.826 (0.533--1.279) & -- & Pre-specified \\
+High-ratio sub-score & 0.642 (0.559--0.738) & 0.788 (0.546--1.137) & -- & Post hoc \\
+Low-ratio sub-score & 0.649 (0.555--0.757) & 0.715 (0.468--1.092) & -- & Post hoc \\
+Without ALDOB and SLC34A1 & 0.649 (0.565--0.746) & 0.737 (0.507--1.071) & -- & Post hoc \\
+Mean of probes & -- & -- & 0.668 (0.434--1.027) & Pre-specified \\
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{CPTAC expression scale}} \\*
+Linear FPKM, earlier default & -- & 0.586 (0.347--0.990) & -- & Superseded: scale error \\
+$\log_2(\mathrm{FPKM}+1)$ & -- & 0.691 (0.465--1.028) & -- & Correction, sensitivity \\
+Protein score & -- & 0.683 (0.397--1.173) & -- & Correction, sensitivity \\
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Purity handling, TCGA}} \\*
+Infiltration score & 0.650 (0.562--0.752); 518/171 & -- & -- & Sensitivity \\
+No purity, same patients & 0.637 (0.551--0.737); 483/164 & -- & -- & Sensitivity \\
+ABSOLUTE spline & 0.633 (0.543--0.738); 483/164 & -- & -- & Sensitivity \\
+ABSOLUTE tertile strata & 0.634 (0.545--0.737); 483/164 & -- & -- & Sensitivity \\
+Inverse-probability weights & 0.645 (0.561--0.742); 483/164 & -- & -- & Sensitivity \\
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Non-PT nephron index}} \\*
+Index added & 0.626 (0.538--0.729) & 0.572 (0.367--0.889) & 0.685 (0.435--1.080) & Pre-specified \\
+Spline of the index & 0.615 (0.527--0.717) & 0.595 (0.381--0.930) & -- & Pre-specified \\
+Lowest-index half & 0.576 (0.458--0.724); 251/78 & 0.520 (0.315--0.858); 52/11 & -- & Pre-specified \\
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Phenotype-flagged tumors excluded (Supplementary Table S8)}} \\*
+Flagged excluded & 0.635 (0.546--0.739); 461/156 & 0.535 (0.348--0.821); 96/20 & 0.660 (0.404--1.080); 94/21; rate-matched, 5 tumors in the lowest decile of both genes & TCGA and CPTAC post hoc, not replacing the reference; E-MTAB-1980 cell pre-specified and descriptive, not the TPM flag \\
+Gene z-scores from all tumors, final score standardized in the subset; the row above rebuilds gene z-scores in the subset & -- & 0.528 (0.340--0.818) & -- & Post hoc \\
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Global expression factor G}} \\*
+G in the main model & 0.608 (0.522--0.709); 483/164 & 0.668 (0.426--1.048); 104/21 & \textit{nc} & Post hoc; classed robust by the rule \\
+Renormalized G & 0.543 (0.457--0.645); 483/164 & 0.758 (0.463--1.242); 104/21 & \textit{nc} & Post hoc; TCGA classed sensitive, moving away from 1 \\
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Source-labeled populations: TCGA tumors on the Ricketts ccRCC list; CPTAC tumors the source study labeled clear-cell}} \\*
+Adjusted, gene z-scores rebuilt in the subset & 0.646 (0.555--0.752); 445/150 & 0.588 (0.393--0.881); 97/20 & -- & Post hoc; TCGA reads robust, CPTAC sensitive. Reported beside the all-patient row; neither replaces the other \\
+Adjusted, all-tumor gene z-scores & 0.644 (0.552--0.751); 445/150 & 0.586 (0.390--0.881); 97/20 & -- & Post hoc; as above \\
+No purity, gene z-scores rebuilt in the subset & 0.661 (0.569--0.767); 476/156 & as above & -- & Post hoc; TCGA reads robust \\
+No purity, all-tumor gene z-scores & 0.660 (0.567--0.767); 476/156 & as above & -- & Post hoc; TCGA reads robust \\
+Firth, profile likelihood & -- & 0.587 (0.400--0.884) & -- & Post hoc; sensitive \\
+Protein score & -- & 0.513 (0.295--0.895) & -- & Post hoc; sensitive \\
+Without the 2 flagged tumors labeled clear-cell & -- & 0.541 (0.356--0.823); 95/20 & -- & Post hoc; sensitive against all tumors, robust against the labeled set \\
+Comparator, alone & -- & 0.617 (0.371--1.026) & -- & Post hoc; sensitive; its interval includes 1 \\
+Joint model, PT term & -- & 0.581 (0.309--1.091) & -- & Post hoc \\
+Joint model, comparator term & -- & 1.018 (0.501--2.068) & -- & Post hoc \\
+Rule label & -- & \emph{not separable from the distal set in this cohort} & -- & Post hoc; same under both standardizations \\
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Grade and stage at four levels}} \\*
+With purity where available & 0.637 (0.546--0.742); 483/164 & 0.756 (0.521--1.097); 104/21 & 0.654 (0.409--1.044); 99/23 & Pre-specified; all classed robust \\
+No purity & 0.657 (0.565--0.764); 518/171 & -- & -- & Pre-specified; robust \\
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Curated endpoints, Clinical Data Resource}} \\*
+OS & 0.636 (0.550--0.735); 483/164 & -- & -- & Pre-specified; robust \\
+DSS & 0.553 (0.461--0.663); 473/103 & -- & -- & Pre-specified; robust \\
+PFI & 0.684 (0.586--0.798); 482/148 & -- & -- & Pre-specified; robust \\
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Distal comparator, per SD of the distal score}} \\*
+Alone, primary TCGA covariates & 0.695 (0.586--0.823) & 0.608 (0.379--0.974) & 0.561 (0.357--0.882) & Pre-specified \\
+Alone, no purity & 0.712 (0.604--0.840) & as above & as above & Pre-specified \\
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Joint models with PT and distal scores, same form, no purity}} \\*
+PT term & 0.680 (0.572--0.807) & 0.834 (0.528--1.318) & 0.889 (0.516--1.533) & Pre-specified \\
+Distal term & 0.901 (0.749--1.083) & 0.685 (0.406--1.157) & 0.609 (0.337--1.102) & Pre-specified \\
+Rule label & \emph{specific to PT over the distal set} & \emph{not separable from the distal set in this cohort} & \emph{not separable from the distal set in this cohort} & Pre-specified \\
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Comparator filtered to 64 genes, no purity, all patients; not run on the 103 CPTAC tumors labeled clear-cell}} \\*
+Filtered, alone & 0.793 (0.653--0.962) & 0.594 (0.293--1.205) & 0.515 (0.276--0.962) & Post hoc \\
+DCT and CNT only, alone & 0.794 (0.664--0.951) & 0.581 (0.307--1.098) & 0.571 (0.272--1.199) & Post hoc; declared sensitivity \\
+Non-PT nephron index, alone & 0.992 (0.828--1.187) & 0.603 (0.230--1.581) & 0.592 (0.185--1.895) & Post hoc; same form \\
+Joint, filtered: PT term & 0.655 (0.564--0.762) & 0.716 (0.479--1.069) & 0.753 (0.473--1.197) & Post hoc \\
+Joint, filtered: comparator term & 0.915 (0.775--1.081) & 0.668 (0.394--1.134) & 0.611 (0.308--1.213) & Post hoc \\
+Rule label, filtered & \emph{specific to PT over the distal set} & \emph{not separable from the distal set in this cohort} & \emph{not separable from the distal set in this cohort} & Unchanged, as stated before the run \\
+Rule label, DCT and CNT only & \emph{specific to PT over the distal set} & \emph{not separable from the distal set in this cohort} & \emph{not separable from the distal set in this cohort} & Unchanged \\
+Filtered score with PT, Pearson r & 0.119 (0.010--0.240) & 0.113 ($-$0.199 to 0.422) & 0.393 (0.248--0.521) & Post hoc; all tumors of each cohort \\
+Filtered score with non-PT index, Spearman & 0.580 & 0.581 & 0.385 & Post hoc; part may be benign distal content \\
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Random 10-gene scores, 2,000 sets per cohort}} \\*
+PT percentile & below all sets & 5.95 & 5.65 & TCGA and CPTAC post hoc; E-MTAB-1980 pre-specified \\
+Distal percentile & below all sets & 1.05 & 1.60 & CPTAC post hoc; others as above \\
+Random median; central 95 percent & 0.942; 0.792--1.228 & 1.047; 0.663--1.698 & 0.998; 0.585--1.708 & As above \\
+No-purity form: PT; distal; filtered distal percentile & 0.00; 0.00; 0.35 & 5.95; 1.05; 0.85 & 5.65; 1.60; 0.80 & Post hoc; 10-gene sets, not size matched to the filtered list \\
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{TCGA model carried unchanged to the other cohorts, and discrimination}} \\*
+Calibration slope & -- & 1.125 (0.602--1.648) & 1.100 (0.729--1.471) & Pre-specified \\
+$\DC$ of PT, frozen coefficients & -- & 0.022 ($-$0.035 to 0.073) & 0.022 ($-$0.015 to 0.062) & Pre-specified \\
+Out-of-bag $\DC$ refit in cohort & -- & -- & $-$0.002 ($-$0.123 to 0.077) & Pre-specified; few events \\
+\multicolumn{5}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Normal-kidney similarity proxy (B\"uttner-inspired, not a verified implementation of the S3 score)}} \\*
+Proxy alone & 0.671 (0.583--0.773) & -- & -- & Pre-specified margin \\
+Joint model: PT; proxy & 0.718 (0.600--0.859); 0.801 (0.674--0.952) & -- & -- & Pre-specified margin \\
+\end{longtable}
+\endgroup
+
+
+\section{Image prediction}\label{sec:image}
+\subsection{Validation design}
+The run specification, written before real-label predictions, fixed the folds, the primary model and the requirement that the lower limit of the site-cluster interval exceed 0; the status of that run is retrospective, and the specification says so. Seeds, partitions, refits, permutation runs and the identical-case and nested discrimination contrasts have no dated specification of their own and are post hoc relative to it. Five outer folds were repeated five times, with whole original tissue source sites assigned together by size balancing, and inner validation also separated sites. The fold table holds 2,550 rows for 510 patients by 5 repeats; no site crosses a fold in a repeat, and no patient maps to two sites. The excluded 23 of 533 patients were concentrated at one site (15 at CW), and their PT scores did not differ clearly from included patients (Mann--Whitney P=0.25). Slide selection did not depend on PT, survival or any downstream variable.
+
+The MIL model had a 256-unit hidden layer, a 128-unit attention representation and dropout of 0.25, and it was trained with Adam at a learning rate of $10^{-4}$, batch size eight and up to 30 epochs with early stopping. Bags contained 500 sampled tiles per draw, and four draws were averaged at evaluation. Tiles were 224 pixels at 0.5~$\mu$m per pixel. Up to 1,000 tissue tiles were sampled per slide, a fraction of tissue from 0.022 to 0.767 that was unrelated to the absolute prediction residual (Spearman 0.011). The RNA target for 533 patients was frozen on 2 July 2026 (UTC) before imaging, with a hash enforced in code. Gene standardization for these labels used the full tumor cohort; a fold-safe version changed mean fold Spearman from 0.4959 to 0.4961.
+
+The saved MIL predictions come from an executed training source recovered by reversing later metadata-only changes. Its hash matched the digest stored with each completed run, and refitting one saved fold with its seed reproduced saved predictions with a maximum absolute difference of 0.0. This verification covers one fold. An exact ridge solver matched the saved ridge predictions (Pearson 0.9999999; largest absolute difference 0.0007), and all ridge null and refit analyses use it.
+
+\subsection{Sources of uncertainty}
+Five quantities describe different sources of variation for recovery. The conditional site-cluster interval for MIL is 0.410--0.539. The MIL seed range is 0.469 to 0.505. The ridge partition percentile is 0.444 to 0.515, with mean 0.480. The ridge refit interval is 0.251 to 0.535, with median 0.450; it stays as the wider uncertainty over training sites and is not a revised MIL interval. Post hoc, the same ridge pipeline recovered 2,000 random 10-gene targets at a median of 0.254 (central 95 percent, 0.096 to 0.399), with ridge PT at the 99.85 percentile, and the MIL partial correlation given the global image score was 0.450, so these embeddings predict part of almost any bulk score. Ridge full-pipeline permutation, repeating penalty selection in every fit, gave an all-patient null of mean $-$0.057, SD 0.054 and maximum 0.196, and a within-site null of mean $-$0.120 and maximum 0.161, in 10,000 runs each. The plus-one empirical P is 0.0001 for both and applies to ridge. The negative null center shows that zero alone is an inadequate reference in this site-separated pipeline. MIL has ten shuffled-label runs on one repeat, from $-$0.062 to 0.112, and no 10,000-permutation test.
+
+\subsection{Baselines on identical cases}
+\Cref{tab:S5} is the identical-case comparison cited in the main paper. All predictors use the same 464 patients and folds. The comparison is conditional on saved predictions and uses paired site-cluster intervals. It is post hoc. Composition records flank RNA sampling and are indirect controls.
+
+\begingroup\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{1.2cm}>{\raggedright\arraybackslash}p{4.2cm}}
+\caption{\textbf{Identical-case comparison of MIL and baselines, 464 patients.} All predictors use the same TCGA patients and the same whole-site folds. The target is RNA PT. Intervals are paired site-cluster bootstrap percentile intervals (2,000 resamples of sites); they condition on saved out-of-fold predictions and do not include retraining. Post hoc relative to the image-run specification. The composition records do not measure the diagnostic block used by the image model.}\label{tab:S5}\\
+\toprule
+Predictor & Spearman with RNA PT (95\% interval) & $R^2$ & MIL minus predictor (95\% interval) \\
+\midrule\endfirsthead
+\multicolumn{4}{l}{\textit{(continued)}}\\
+\toprule
+Predictor & Spearman with RNA PT (95\% interval) & $R^2$ & MIL minus predictor (95\% interval) \\
+\midrule\endhead
+\bottomrule
+\endlastfoot
+\textbf{MIL image score} & 0.476 (0.402--0.540) & 0.256 & Reference \\
+Clinical variables (age, sex, four-level grade and stage) & 0.291 (0.191--0.365) & 0.061 & 0.185 (0.101--0.280) \\
+ABSOLUTE purity, spline & 0.215 (0.147--0.278) & 0.062 & 0.262 (0.155--0.346) \\
+ABSOLUTE purity, linear & 0.114 ($-$0.007 to 0.240) & $-$0.013 & 0.362 (0.229--0.489) \\
+Pathologist composition records, sections flanking RNA tissue & 0.105 (0.030--0.186) & 0.006 & 0.372 (0.248--0.475) \\
+Non-PT nephron index & $-$0.094 ($-$0.159 to 0.054) & $-$0.022 & 0.571 (0.373--0.670) \\
+Tissue source site & $-$0.160 ($-$0.256 to $-$0.002) & $-$0.011 & 0.637 (0.440--0.769) \\
+Combined clinical, purity, composition and index & 0.317 (0.202--0.391) & 0.076 & 0.159 (0.059--0.261) \\
+Mean-pooled ridge image score & 0.448 (0.380--0.506) & 0.239 & 0.028 ($-$0.011 to 0.069) \\
+Ridge plus clinical, nested stack & 0.504 (0.442--0.554) & 0.270 & $-$0.027 ($-$0.071 to 0.018) \\
+Ridge plus all baselines, nested stack & 0.470 (0.393--0.525) & 0.243 & 0.006 ($-$0.044 to 0.062) \\
+\midrule
+Stack gain: ridge plus all baselines over combined baselines & 0.153 (0.090--0.220) & -- & -- \\
+Residual rank correlation of image score with RNA PT after removing all baselines & 0.366 (0.270--0.460) & -- & -- \\
+\end{longtable}
+\endgroup
+
+
+\subsection{Most recoverable target}
+PT is the most recoverable of the predefined targets only (ridge recovery: PT 0.457, EMT 0.412, VEGF ligand 0.328, FAO 0.313, HIF targets 0.257, myeloid 0.155). IMmotion150 angiogenesis, scored later, exceeds it, with direct recovery of 0.542 and recovery beyond PT of 0.484 (0.421--0.570). This agrees with published H\&E prediction of an RNA angiogenesis score in ccRCC \autocite{jasti2025angio} and is not new.
+
+\subsection{Per-site estimates}
+\Cref{fig:S4} shows recovery and the adjusted PT HR by site. Random-effects summaries of these estimates are in \cref{sec:site}.
+
+\subsection{Image-predictor coupling}
+Under the dated coupling rule, we fitted independent ridge predictors and independent single-output MIL heads on the same folds (\cref{fig:S5}). PT--FAO was 0.720 in RNA, 0.846 for independent ridge predictors (paired difference from RNA, 0.056--0.192), and 0.870 for independent MIL heads. Across 2,000 random 10-gene targets, image r followed RNA r with slope 0.96 and intercept 0.19, which predicts 0.883 at the observed RNA correlation. A FAO label shuffled within site gave r of 0.304 and 0.195 with the PT predictor, at recoveries of $-$0.067 and $-$0.224. Control pairs with absolute RNA r below 0.1 had a median absolute image r of 0.154 (26 pairs). The rule returns \emph{preserved} for ridge and \emph{not interpretable} for MIL, where the excess over RNA just passes its limit of 0.15. Image-predictor correlations therefore do not support a specific PT--FAO coupling.
+
+\subsection{Composition of the diagnostic slides}
+The dated slide-texture rule classified the 1,000 embedded tiles per slide with the CTM texture model \autocite{brummer2023ctm} and required at least 60 slides for a decision label. Too few slides could be read: 16 slides from 8 sites were classified, so the label is \emph{not determined, too few slides} and the result is descriptive. The slides are unrepresentative, chosen by file order and by earlier project steps. Of these, 4 had at least 20 percent normal texture, up to 0.608. The Spearman of normal share with MIL image PT was $-$0.292 (site-cluster interval, $-$0.838 to 0.162). The CTM model was trained on TCGA-KIRC tiles among others, its \emph{normal} class means normal renal texture and not proximal tubule, and no pathologist reviewed these tiles.
+
+\subsection{Discrimination}
+Adding image PT to clinical variables, purity and RNA PT gave $\DC$ +0.0041 ($-$0.0155 to 0.0170). With whole sites out of bag the same contrast gave +0.0040 ($-$0.0262 to 0.0219), and refitting ridge inside 360 usable site bootstraps gave +0.0028 ($-$0.0191 to 0.0212). These are out-of-bag percentile intervals with the Cox model refitted in each resample. All three are post hoc.
+
+\section{PT score correlations}\label{sec:corr}
+\Cref{tab:S6} gives PT with FAO, myeloid inflammation, HIF targets, glycolysis and angiogenesis across cohorts. Rule states come from the pre-specified axes rule. The expression-matched random sets come from the hypoxia specification. The global factor analyses are post hoc.
+
+Random genes share a global factor in TCGA (post hoc; \cref{fig:S6}). Mean pairwise r among random genes is 0.281 in TCGA, 0.099 in CPTAC and 0.005 in E-MTAB-1980. In TCGA this is partly TPM composition: $G$ has a Spearman of $-$0.821 with the share of TPM in the 100 most abundant genes, and renormalizing TPM after removing those genes and mitochondrial genes lowered coherence in 200 random 50-gene sets from 0.226 to 0.087. CPTAC moved from 0.079 to 0.043, just short of the half-compositional reading. Site explained a share of 0.105 of $G$ in TCGA, and the RNA plate could not be tested. PT correlates with $G$ at 0.405 in TCGA and 0.269 in CPTAC. Consequently, every correlation between two scores in TCGA needs a random reference. We use this direct measure and not an inference from a metabolic-amplitude covariate; the amplitude values are in \cref{tab:S6}.
+
+HIF targets and glycolysis carry no specific information in these data. PT with HIF targets gave r of 0.508 and 0.453, at the 85.15 and 70.60 percentiles of expression-matched random sets. A protein counterpart is absent (r 0.134; $-$0.085 to 0.317), although RNA-to-protein agreement for the score itself is high (r 0.861), and the correlations fall without flagged tumors (0.385, 0.154). Size-matched sets gave 93.85 and 94.35; these use a different baseline, and we read the expression-matched sets.
+
+FAO is above the expression-matched random range in both cohorts (97.5th percentiles 0.597 and 0.640; percentiles 100.00 and 99.60; with SD matching 99.95 and 99.95), read above random by the rule fixed in the population-controls specification, and it stays above the range given $G$ (99.90 and 99.50). Among the 13 scores calibrated in this way it is the only one above the range in both cohorts. Random genes are a weak null for a coherent curated set. E-MTAB-1980 gives 0.761 on its own pool, descriptive, and protein r is in \cref{tab:S6}. Given $G$, TCGA PT--FAO attenuates to 0.670 (0.592--0.736), below the lower limit of its unadjusted interval, and no reading was recorded for this row. Expression does not establish FAO activity. Benign PT is rich in several FAO genes (donor means, PT-A against tumor: \textit{ACADM} 5.30 and 0.64, \textit{EHHADH} 1.39 and 0.25), though not all (\textit{ACADVL} 1.33 and 2.27), and FAO genes may also track mitochondrial content. Post hoc, anchor-corrected PT with corrected FAO gave r of 0.746 and 0.750 in TCGA and 0.769 and 0.769 in CPTAC, and PT--FAO in the lowest-index half of TCGA was 0.811. These do not address PT-only benign tissue. Within malignant cells, the dated rule required all 7 patients to show an excess over matched random sets; 6 did, so the rule label is \emph{not shown}. The sign test gave P=0.125 and the median excess was 0.260. Reading 6 of 7 as positive is post hoc. Between-patient Spearman of PT with FAO was 0.821 on 7 patients and is descriptive.
+
+For myeloid inflammation the rule label is \emph{no association} in both cohorts, because both simultaneous intervals include 0. E-MTAB-1980 gives $-$0.496, a pre-specified secondary estimate with no rule state. Post hoc, the TCGA and CPTAC correlations lie below the expression-matched random range (limits 0.163 and $-$0.107; percentiles 0.00 and 0.00) with marginal intervals excluding 0, read below random by the fixed rule, and they lie inside that range given $G$ (11.20 and 6.00). The rule label stays \emph{no association} by simultaneous interval. The two readings differ because random sets correlate positively with PT (R-E medians 0.360 and 0.198). The TCGA estimate also moves without flagged tumors (\cref{tab:S6}). Protein r on 5 of 13 proteins is near zero, and the rule labels it not replicated at the protein level.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{5.1cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{3.5cm}}
+\caption{\textbf{PT score correlations with random-gene calibration across cohorts.} Pearson r of the 10-gene PT score with each module, TCGA $n=533$, CPTAC $n=110$, E-MTAB-1980 $n=101$. Parentheses after r: patient bootstrap percentile interval (2,000 resamples, gene z-scores recomputed in each). Simultaneous interval: family-wide bootstrap interval from the 95th percentile of the maximum studentized deviation. Rule state is the verbatim label of the dated axes rule. Percentiles place the observed r among random gene sets matched on expression decile (R-E) or on expression decile and SD tercile (R-ES) for all five scores; size-matched sets are also kept for FAO and myeloid. The R-E and R-ES rows for FAO and myeloid, their rule and the rows on labeled clear-cell tumors come from the post hoc population-controls specification; E-MTAB-1980 uses its own pool and is descriptive. Fully adjusted: purity (TCGA only), infiltration, nephron index, age, sex, grade and stage. The amplitude covariate is the mean z-score of the HIF-target, glycolysis, OXPHOS and TCA, FAO, mTORC1, nutrient-stress and VEGF ligand scores, excluding genes of the tested axis; it was used for the 11-gene PT score on 518 tumors, with infiltration, grade, stage, age and sex also in the model. \textit{nc}: not computed. En dash: not applicable. Correlations are bulk RNA covariation, except protein rows, and do not measure pathway activity.}\label{tab:S6}\\
+\toprule
+Measure & TCGA-KIRC & CPTAC & E-MTAB-1980 \\
+\midrule\endfirsthead
+\multicolumn{4}{l}{\textit{(continued)}}\\
+\toprule
+Measure & TCGA-KIRC & CPTAC & E-MTAB-1980 \\
+\midrule\endhead
+\bottomrule
+\endlastfoot
+\multicolumn{4}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Fatty acid oxidation (9 genes)}} \\*
+Unadjusted r & 0.725 (0.682--0.769) & 0.745 (0.659--0.815) & 0.761 (0.687--0.829) \\
+Simultaneous interval & 0.647--0.803 & 0.607--0.882 & -- \\
+Rule state & \emph{stable} & \emph{stable} & -- \\
+Fully adjusted partial r & 0.742 (0.696--0.785) & 0.761 (0.668--0.832) & -- \\
+Percentile, R-E sets (median r) & 100.00 (0.403) & 99.60 (0.333) & 99.95 (0.096) \\
+Percentile, R-ES sets & 99.95 & 99.95 & 99.40 \\
+Percentile given G, R-E sets & 99.90 & 99.50 & 100.00 \\
+Random-set rule, TCGA and CPTAC together, post hoc & \emph{above random} & as TCGA & Descriptive, own pool \\
+Percentile, size-matched random sets (median r) & 99.95 (0.352) & 100.00 (0.178) & \textit{nc} \\
+Labeled clear-cell tumors, post hoc & -- & 0.759 (0.654--0.833) & -- \\
+Protein r, 9 of 9 proteins & -- & 0.622 (0.495--0.727) & -- \\
+Without flagged tumors & 0.773 (0.735--0.811) & 0.720 (0.626--0.797) & \textit{nc} \\
+Partial r given G & 0.670 (0.592--0.736) & 0.721 (0.629--0.795) & \textit{nc} \\
+\multicolumn{4}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Myeloid inflammation (13 genes; 12 measured in E-MTAB-1980)}} \\*
+Unadjusted r & $-$0.132 ($-$0.231 to $-$0.034) & $-$0.305 ($-$0.496 to $-$0.099) & $-$0.496 ($-$0.649 to $-$0.314) \\
+Simultaneous interval & $-$0.303 to 0.040 & $-$0.651 to 0.040 & -- \\
+Rule state & \emph{no association} & \emph{no association} & -- \\
+Fully adjusted partial r & $-$0.235 ($-$0.318 to $-$0.155) & $-$0.256 ($-$0.471 to $-$0.057) & -- \\
+Percentile, R-E sets (median r) & 0.00 (0.360) & 0.00 (0.198) & 2.85 (0.019) \\
+Percentile, R-ES sets & 0.05 & 0.20 & 0.95 \\
+Percentile given G, R-E sets & 11.20 & 6.00 & 1.10 \\
+Random-set rule, TCGA and CPTAC together, post hoc; inside the range given G & \emph{below random} & as TCGA & Descriptive, own pool \\
+Percentile, size-matched random sets (median r) & 0.00 (0.367) & 0.05 (0.190) & \textit{nc} \\
+Labeled clear-cell tumors, post hoc & -- & $-$0.381 ($-$0.557 to $-$0.163) & -- \\
+Protein r, 5 of 13 proteins & -- & 0.003 ($-$0.225 to 0.236) & -- \\
+Without flagged tumors & $-$0.275 ($-$0.353 to $-$0.191) & $-$0.463 ($-$0.627 to $-$0.257) & \textit{nc} \\
+Partial r given G & $-$0.272 ($-$0.362 to $-$0.182) & $-$0.372 ($-$0.562 to $-$0.153) & \textit{nc} \\
+\multicolumn{4}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{HIF targets (11 genes)}} \\*
+Unadjusted r & 0.508 (0.423--0.584) & 0.453 (0.144--0.650) & 0.292 ($-$0.008 to 0.537) \\
+Simultaneous interval & 0.365--0.650 & 0.021--0.886 & -- \\
+Rule state & \emph{stable} & \emph{stable} & -- \\
+Fully adjusted partial r & 0.461 (0.357--0.548) & 0.517 (0.225--0.695) & -- \\
+Percentile, R-E sets (median r) & 85.15 (0.414) & 70.60 (0.368) & 68.00 (0.155) \\
+Percentile, R-ES sets & 42.95 & 40.70 & 37.80 \\
+Protein r, 9 of 11 proteins & -- & 0.134 ($-$0.085 to 0.317) & -- \\
+Without flagged tumors & 0.385 & 0.154 & \textit{nc} \\
+Labeled clear-cell tumors, post hoc & -- & 0.388 ($-$0.026 to 0.633) & -- \\
+Partial r given G & 0.355 & 0.430 & 0.280 \\
+Amplitude covariate, 11-gene PT & 0.247 & \textit{nc} & \textit{nc} \\
+\multicolumn{4}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Glycolysis (14 genes; 13 used in E-MTAB-1980)}} \\*
+Unadjusted r & 0.445 (0.362--0.526) & 0.353 (0.055--0.561) & 0.173 ($-$0.110 to 0.435) \\
+Simultaneous interval & 0.303--0.586 & $-$0.099 to 0.805 & -- \\
+Rule state & \emph{stable} & \emph{no association} & -- \\
+Fully adjusted partial r & 0.389 (0.289--0.474) & 0.419 (0.134--0.613) & -- \\
+Percentile, R-E sets (median r) & 58.15 (0.424) & 38.60 (0.396) & 53.00 (0.145) \\
+Percentile, R-ES sets & 31.75 & 33.25 & 54.15 \\
+Protein r & -- & \textit{nc} & -- \\
+Without flagged tumors & \textit{nc} & \textit{nc} & \textit{nc} \\
+Labeled clear-cell tumors, post hoc & -- & 0.224 ($-$0.112 to 0.502) & -- \\
+Partial r given G & 0.249 & 0.307 & 0.171 \\
+Amplitude covariate, 11-gene PT & 0.029 & \textit{nc} & \textit{nc} \\
+\multicolumn{4}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Angiogenesis (8 genes)}} \\*
+Unadjusted r & 0.501 (0.419--0.572) & 0.483 (0.224--0.675) & 0.475 (0.243--0.683) \\
+Simultaneous interval & 0.361--0.641 & 0.079--0.886 & -- \\
+Rule state & \emph{stable} & \emph{stable} & -- \\
+Fully adjusted partial r & 0.478 (0.386--0.557) & 0.516 (0.247--0.691) & -- \\
+Percentile, R-E sets (median r) & 81.00 (0.405) & 81.30 (0.342) & 92.05 (0.075) \\
+Percentile, R-ES sets & 45.55 & 53.15 & 74.25 \\
+Protein r, IMmotion150 set, 6 of 6 proteins & -- & 0.095 ($-$0.137 to 0.276) & -- \\
+Without flagged tumors, IMmotion150 set & 0.401 & 0.340 & \textit{nc} \\
+Labeled clear-cell tumors, post hoc & -- & 0.498 (0.148--0.682) & -- \\
+Partial r given G & 0.347 & 0.454 & 0.478 \\
+Amplitude covariate, 11-gene PT & 0.311 & \textit{nc} & \textit{nc} \\
+\end{longtable}
+\endgroup
+
+
+\section{Site random-effects summaries}\label{sec:site}
+Under the dated site-heterogeneity rule, within-site Fisher-z Spearman values were combined across the 7 sites with at least 20 image patients, with variance $1.06/(n-3)$. The adjusted PT HR used 5 sites with at least 20 complete-case patients and at least 5 deaths. Its primary form is two-stage: a site-stratified Cox model on all 483 patients gave a fixed clinical linear predictor, and each site then fitted PT with that predictor, because 5 to 7 deaths cannot support six site-specific parameters. The specification and its reading rules are pre-specified. Two estimator corrections are post hoc, dated in a separate specification, and were applied to every saved row: the reported interval floors the Hartung--Knapp multiplier at 1, and $I^2$ is the Q-based value. An unfloored interval can be narrower than Wald when Q falls below its degrees of freedom, and this was seen here. The Q-based value is the definition the rule cites \autocite{higgins2003inconsistency}, and $\tau^2$ has a Q-profile interval \autocite{viechtbauer2007}. The covariates-free row is classed moderate under the Q-based definition the rule cites, which replaced an earlier high value from the REML-based statistic. A recomputation reproduced the saved estimates and limits with a difference of 0.
+
+Summaries stay site-held-out, within TCGA (\cref{tab:S7}, \cref{fig:S4}). MIL gave 0.562 (0.474--0.638), prediction interval 0.469--0.642; ridge gave 0.528 (0.435--0.611), prediction interval 0.431--0.613; the site HR was 0.620 (0.489--0.787), prediction interval 0.480--0.802. Q-based $I^2$ was 0, 0.032 and 0.116, all classed low. REML $\tau^2$ was 0 in all three, so these prediction intervals contain no between-site variance and are conditional on that estimate; Q-profile upper limits for $\tau^2$ were 0.052, 0.149 and 0.567, so moderate between-site variation is not excluded at this number of sites. The covariates-free sensitivity gave 0.479 (0.157--1.461) with $I^2$ 0.716, classed moderate; a post hoc leave-one-site-out reading attributes this to site CZ (HR 0.131 on 17 deaths), and without CZ the $I^2$ is 0 and the floored interval includes 1 (\cref{tab:S7}). The rule's labels, \emph{recovery expected at a new site} and \emph{direction expected at a new site}, apply to tissue source sites inside TCGA, with an encoder that saw material from all of them.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{0.45cm}>{\raggedright\arraybackslash}p{2.75cm}>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}p{1.65cm}>{\raggedright\arraybackslash}p{0.95cm}>{\raggedright\arraybackslash}p{2.2cm}}
+\caption{\textbf{Site random-effects summaries.} REML $\tau^2$; interval: Hartung--Knapp with the variance multiplier floored at 1, on $k-1$ degrees of freedom, back-transformed; prediction interval on $k-2$ degrees of freedom; $I^2$ is the Q-based Higgins value, with the dated reading: below 0.25 low, 0.25 to 0.75 moderate, above 0.75 high. Where $\tau^2$ is 0, the prediction interval contains no between-site variance and is conditional on that estimate. In the row \enquote{Ridge, bootstrap variance} it is narrower than the floored interval, because the floor enters only the latter. The analyses and reading rules are pre-specified; the floor and the Q-based $I^2$ are post hoc estimator corrections with no change to the rule, and rows without site CZ are post hoc. With so few sites, $\tau^2$ is poorly estimated. DerSimonian-Laird sensitivity rows are in the output tables. Summaries are site-held-out and within TCGA for the first two groups; they say nothing about sites outside TCGA.}\label{tab:S7}\\
+\toprule
+Analysis & $k$ & Estimate (floored HK interval) & Prediction interval & $I^2$ & $\tau^2$ & Q (P) \\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\textit{(continued)}}\\
+\toprule
+Analysis & $k$ & Estimate (floored HK interval) & Prediction interval & $I^2$ & $\tau^2$ & Q (P) \\
+\midrule\endhead
+\bottomrule
+\endlastfoot
+\multicolumn{7}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Within-site Spearman, image score with RNA PT, within TCGA}} \\*
+MIL, sites with at least 20 patients & 7 & 0.562 (0.474--0.638) & 0.469--0.642 & 0.000, low & 0.000 & 3.11 (0.795) \\
+MIL, bootstrap variance & 7 & 0.567 (0.483--0.641) & 0.478--0.644 & 0.000, low & 0.000 & 3.97 (0.681) \\
+MIL, at least 10 patients & 9 & 0.553 (0.472--0.626) & 0.469--0.627 & 0.000, low & 0.000 & 4.79 (0.779) \\
+MIL, at least 30 patients & 6 & 0.550 (0.453--0.634) & 0.445--0.640 & 0.000, low & 0.000 & 0.75 (0.980) \\
+MIL, leave-one-site-out models & 7 & 0.557 (0.469--0.635) & 0.464--0.638 & 0.000, low & 0.000 & 5.80 (0.446) \\
+Ridge, sites with at least 20 patients & 7 & 0.528 (0.435--0.611) & 0.431--0.613 & 0.032, low & 0.000 & 6.20 (0.401) \\
+Ridge, bootstrap variance & 7 & 0.534 (0.430--0.624) & 0.438--0.618 & 0.216, low & 0.000 & 7.65 (0.265) \\
+Ridge, at least 10 patients & 9 & 0.519 (0.432--0.597) & 0.431--0.597 & 0.031, low & 0.000 & 8.26 (0.409) \\
+Ridge, at least 30 patients & 6 & 0.511 (0.409--0.600) & 0.400--0.607 & 0.000, low & 0.000 & 1.45 (0.919) \\
+Ridge, leave-one-site-out models & 7 & 0.533 (0.439--0.616) & 0.437--0.617 & 0.054, low & 0.000 & 6.34 (0.386) \\
+\multicolumn{7}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Adjusted PT HR per SD, within TCGA}} \\*
+Primary: fixed clinical linear predictor; 377 patients, 150 deaths & 5 & 0.620 (0.489--0.787) & 0.480--0.802 & 0.116, low & 0.000 & 4.52 (0.340) \\
+PT alone in each site & 5 & 0.614 (0.499--0.756) & 0.484--0.779 & 0.000, low & 0.000 & 1.60 (0.809) \\
+All covariates free, at least 15 deaths & 4 & 0.479 (0.157--1.461) & 0.031--7.492 & 0.716, moderate & 0.309 & 10.56 (0.014) \\
+All covariates free, Firth & 4 & 0.496 (0.182--1.354) & 0.044--5.540 & 0.689, moderate & 0.236 & 9.65 (0.022) \\
+Post hoc: all covariates free, without site CZ & 3 & 0.661 (0.435--1.004) & 0.192--2.272 & 0.000, low & 0.000 & 1.14 (0.566) \\
+Post hoc: primary, without site CZ & 4 & 0.649 (0.497--0.847) & 0.452--0.931 & 0.000, low & 0.000 & 0.62 (0.891) \\
+One-stage check: common PT HR, 19 site strata, 483 patients & -- & 0.636 (0.544--0.743) & -- & -- & -- & Interaction LR 5.03 on 4 df (0.284), five eligible sites: 377 patients, 150 deaths, common HR 0.613 \\
+\multicolumn{7}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Across TCGA, CPTAC and E-MTAB-1980, same model form, exploratory}} \\*
+PT score & 3 & 0.659 (0.495--0.876) & 0.284--1.528 & 0.000, low & 0.000 & 0.33 (0.847) \\
+Distal comparator & 3 & 0.684 (0.495--0.945) & 0.264--1.774 & 0.000, low & 0.000 & 1.21 (0.547) \\
+\end{longtable}
+\endgroup
+
+
+\section{Phenotype flag and possible sample swap}\label{sec:flag}
+The flag marks tumor-labeled samples with low CA9 and NDUFA4L2 expression (CA9 below 20 TPM and NDUFA4L2 below 100 TPM, project-chosen thresholds, not assay limits; among flagged tumors CA9 reaches 20.0 and NDUFA4L2 81.1 TPM). It was defined post hoc and uses no PT, outcome or image data. We did not obtain pathology review of these tumors for this study, although published annotation exists: all CPTAC cases had pathologist review, and six of the 8 flagged CPTAC tumors are among the 7 the source study annotated as non-ccRCC (C3L-00359, C3N-00313, C3N-00492, C3N-00832, C3N-01175, C3N-01180); C3N-00435 is annotated and not flagged, and C3N-00315 and C3N-01648 are flagged and labeled clear-cell \autocite{clark2019}. The flag marks 30 TCGA and 8 CPTAC tumors, 28 of them in the image cohort. Against Table S1 of Ricketts et al., 10 of the 30 flagged TCGA barcodes are listed ccRCC (including TCGA-CW-5591), 11 chromophobe and 9 absent; among 503 unflagged tumors the counts are 475, 4 and 24 \autocite{ricketts2018}. The flag catches 20 of the 48 off-list tumors and marks 10 listed tumors, so it remains a screen and not a diagnosis. Chen et al. tables were not retrieved. Their driver pattern looks atypical for clear-cell carcinoma at the DNA level (\cref{tab:S8}); the one VHL call among them belongs to TCGA-CW-5591. Raw TCGA event rates are nearly equal (0.333 against 0.327), the adjusted HR for the flag is 2.97 (1.54--5.72), and 1 of 8 flagged CPTAC tumors died, so that HR is an unstable property of a mixed group. TCGA-CW-5591 may have swapped tumor and normal labels: the tumor-labeled sample has CA9 0.7 TPM, NDUFA4L2 12.0 TPM and UMOD 414 TPM, while the normal-labeled sample has CA9 426 TPM and NDUFA4L2 2284 TPM. All analysis sets are robust to this patient, who has no slide in the image cohort. TCGA HR (0.635), MIL recovery (0.446) and refit ridge recovery (0.448) are robust to the flag; TCGA FAO and myeloid correlations move; CPTAC becomes 0.535 (0.348--0.821), which replaces neither population's estimate.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{1.1cm}>{\raggedright\arraybackslash}p{1.1cm}}
+\caption{\textbf{Phenotype-flag and possible sample-swap sensitivity.} Post hoc throughout. The flag is CA9 below 20 TPM and NDUFA4L2 below 100 TPM in a tumor-labeled sample, in TCGA and CPTAC only; pathology review was not obtained for this study. All CPTAC rows include the 7 tumors the source study annotated as non-ccRCC, and 6 of the 8 flagged CPTAC tumors carry that annotation \autocite{clark2019}. Sets: A all tumors (reference); B flagged excluded; C TCGA-CW-5591 excluded; D TCGA-CW-5591 with its -11A RNA profile; E flagged excluded, with TCGA-CW-5591 using its -11A profile. Gene z-scores are recomputed in each set. Intervals: Wald for HR, Firth profile likelihood for the Firth row, patient bootstrap for correlations and site-cluster bootstrap for image recovery, paired out-of-bag percentile for $\DC$. Rule: \emph{robust} if the estimate lies inside the reference interval and its status against the null does not change. The CPTAC change of status is post hoc and does not replace the reference estimate. Reference intervals here use 2,000 resamples and can differ in the last digit from the main paper.}\label{tab:S8}\\
+\toprule
+Result & A, reference & B, flagged excluded & Reading & C & D & E \\
+\midrule\endfirsthead
+\multicolumn{7}{l}{\textit{(continued)}}\\
+\toprule
+Result & A, reference & B, flagged excluded & Reading & C & D & E \\
+\midrule\endhead
+\bottomrule
+\endlastfoot
+TCGA PT HR, primary TCGA covariates & 0.637 (0.551--0.736) & 0.635 (0.546--0.739) & \emph{robust} & 0.639 & 0.638 & 0.634 \\
+TCGA PT HR, no purity & 0.648 (0.560--0.749) & 0.668 (0.576--0.776) & \emph{robust} & 0.650 & 0.649 & 0.667 \\
+TCGA PT with FAO & 0.725 (0.682--0.769) & 0.773 (0.735--0.811) & \emph{sensitive} & 0.724 & 0.724 & 0.773 \\
+TCGA PT with myeloid & $-$0.132 ($-$0.231 to $-$0.034) & $-$0.275 ($-$0.353 to $-$0.191) & \emph{sensitive} & $-$0.132 & $-$0.133 & $-$0.276 \\
+MIL recovery, saved predictions & 0.479 (0.410--0.540) & 0.446 (0.372--0.513) & \emph{robust} & 0.479 & 0.479 & 0.446 \\
+Ridge recovery, saved predictions & 0.457 (0.390--0.521) & 0.426 (0.355--0.490) & \emph{robust} & 0.457 & 0.457 & 0.426 \\
+Ridge recovery, refit in the set & 0.457 (0.390--0.521) & 0.448 (0.358--0.530) & \emph{robust} & 0.457 & 0.457 & 0.448 \\
+$\DC$, RNA PT beyond clinical and purity & 0.0223 ($-$0.0125 to 0.0500) & 0.0241 ($-$0.0178 to 0.0558) & \emph{robust} & 0.0223 & 0.0223 & 0.0241 \\
+$\DC$, image PT beyond clinical and purity & 0.0205 ($-$0.0211 to 0.0467) & 0.0224 ($-$0.0213 to 0.0516) & \emph{robust} & 0.0205 & 0.0205 & 0.0224 \\
+$\DC$, image PT beyond RNA PT & 0.0041 ($-$0.0155 to 0.0170) & 0.0060 ($-$0.0208 to 0.0229) & \emph{robust} & 0.0042 & 0.0042 & 0.0060 \\
+CPTAC PT HR & 0.732 (0.496--1.080) & 0.535 (0.348--0.821) & \emph{sensitive} & -- & -- & -- \\
+CPTAC PT HR, Firth & 0.724 (0.502--1.080) & 0.541 (0.355--0.823) & \emph{sensitive} & -- & -- & -- \\
+CPTAC PT with FAO & 0.745 (0.658--0.814) & 0.720 (0.626--0.797) & \emph{robust} & -- & -- & -- \\
+CPTAC PT with myeloid & $-$0.305 ($-$0.491 to $-$0.093) & $-$0.463 ($-$0.627 to $-$0.257) & \emph{robust} & -- & -- & -- \\
+\midrule
+\multicolumn{7}{p{15.5cm}}{\textbf{Flagged tumors, descriptive. }TCGA: 30 flagged, 503 not. Mean PT $-$1.122 against 0.067. Share high grade 0.44 against 0.54. Nonsilent calls: \textit{VHL} 1 of 24 against 171 of 348; \textit{PBRM1} 0 of 24 against 153 of 348. The \textit{VHL} comparison uses nonsilent WXS calls only and misses copy number and methylation. Flagged against unflagged adjusted HR 2.973 (1.545--5.723). In the image cohort: 28. CPTAC: 8 flagged. Against Table S1 of Ricketts et al., flagged: 10 ccRCC, 11 chromophobe, 9 absent; unflagged: 475, 4, 24.} \\
+\end{longtable}
+\endgroup
+
+
+\section{Hypoxia-associated expression}\label{sec:hypoxia}
+\subsection{Design}
+The question was whether, among tumors with similar PT expression, differences in hypoxia-associated expression account for differences in immune characteristics and morphology. The dated specification fixed in advance that the same question about low tissue oxygen is not currently testable, whatever the data show, since no cohort has an oxygen, pimonidazole or tracer measurement and VHL loss raises HIF targets without low oxygen. Hallmark Hypoxia was declared primary in that specification, after narrow HIF sets had been seen inside random sets. This is a disclosed choice that cannot be undone, and panel D of \cref{tab:S9} measures it.
+
+The analysis had four parts. A separability gate required five criteria for the primary score in TCGA and CPTAC. The immune limb modeled each outcome on the score, a restricted cubic spline of PT and covariates, with TCGA site-cluster and CPTAC patient bootstraps, BH within cohort, and R-P and R-PC references. The morphology limb trained mean-pooled ridge on the score residualized on RNA PT inside each training fold, read as T1 and T2, with permutation inside PT-adjacent blocks within site, matched random scores, and shuffled-label controls. Permutation used 2,000 runs, and shuffled labels used 200 runs across all patients and 200 within site, with a validity gate of mean T2 at most +0.05. Survival used stage-stratified Cox models with nested out-of-bag $\DC$, and its reading rule had no effect on the verdict. MIL was not refit for these targets, and image results are internal to TCGA.
+
+\subsection{Rule output and post hoc qualifiers}
+\Cref{tab:S9} prints rule labels verbatim. The rule found hypoxia-associated expression testable and both limbs decided, and fixed tissue oxygen as not currently testable in advance. It returned its verdict with an additional-result role. The verdict depends on which score is primary: both limbs are decided for 3 of 7 scores, positive on both only for Hallmark Hypoxia, positive on one and negative on the other for the Winter signature, and negative on both for the Ragnum signature. The other 4, with HIF targets among them, give a partial reading.
+
+The fixed post hoc reading against curated pathways is not specific. Hallmark Hypoxia associates with the myeloid-labeled inflammatory module given PT (partial r 0.495 in TCGA, 0.627 in CPTAC, 0.372 in E-MTAB-1980). Its ranks of 4 and 5 of 50 Hallmark sets in TCGA and CPTAC meet the immune arm of the fixed top-5 reading; the overall reading is not specific because the image rank is 11, as it also is for T2 of 0.328, which the rule labels excluded without the 28 flagged tumors. TNF-alpha NF-kB and other inflammatory sets rank above Hypoxia in TCGA, it ranks 10 in E-MTAB-1980, and DNA methylation leukocyte fraction does not follow. The module's cell source is unresolved: in GSE159115 tumors, \textit{SPP1} and \textit{CCL2} are highest in malignant cells and \textit{IL1B} and \textit{CXCL2} in macrophages (\cref{tab:S9}), and \textit{SPP1} labels cancer cells more strongly than macrophages in a published mouse model \autocite{vuong2026}. That paper also reports mutually exclusive hypoxia and pro-inflammatory signatures across ccRCC cohorts, which competes with this limb; its experimentally anchored signature could not be retrieved (\cref{tab:S13}). Hallmark correlates with $G$ at 0.857 in TCGA. No hypoxia score adds discrimination beyond PT in TCGA ($\DC$ for Hallmark Hypoxia $-$0.0037; $-$0.0237 to 0.0048), and the CPTAC HR of 1.778 on 21 deaths is not robust to flag exclusion (\cref{tab:S9}). External $\DC$ intervals are too wide to read. The survival reading rule returned two flags that must not be read as support for a prognostic hypoxia term: they ask only that the external HRs share a side of 1, and the specific flag is true because the TCGA HR lies below matched random scores. These qualifiers are post hoc and change no label.
+
+Pseudohypoxia and true hypoxia cannot be separated here. VHL, 3p, 14q and HIF1A terms added little $R^2$ (\cref{tab:S9}), and a missing VHL call does not mean intact VHL. Published genetic studies disagree on 14q and HIF1A \autocite{shen2011,monzon2011,shenoy2020}; this is reported and not resolved. Necrosis measures are coarse and exploratory (partial Spearman 0.017 in TCGA; partial r 0.233 in CPTAC, against an R-P upper limit of 0.212). There is no HIF-1 against HIF-2 measure (\cref{tab:S13}). PT-associated expression and hypoxia signatures are statistically separable, though 38 of 50 Hallmark sets pass the same gate. Neither axis is established as what its name implies, so we do not present them as complementary biological dimensions and we claim no new subtype.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{4.8cm}}
+\caption{\textbf{Hypoxia-associated expression: separability gate, limb labels, outcome by primary score, and post hoc qualifiers.} Labels are verbatim from the dated hypoxia specification, written before any conditional result in this analysis, and apply to bulk expression, with images internal to TCGA. A decided limb may be negative, so \texttt{FEASIBLE\_NOW} means both limbs were decided and states no support for either association. Nothing here measures oxygen. R-P: random sets matched on size, expression decile and correlation with PT within 0.03. R-PC: also matched on coherence. Intervals: site-cluster bootstrap in TCGA, patient bootstrap in CPTAC and E-MTAB-1980, Wald for HR, paired out-of-bag percentile for $\DC$. All-capital words are rule outputs and appear only in this supplement.}\label{tab:S9}\\
+\toprule
+Item & Limit or scope & Value & Further detail \\
+\midrule\endfirsthead
+\multicolumn{4}{l}{\textit{(continued)}}\\
+\toprule
+Item & Limit or scope & Value & Further detail \\
+\midrule\endhead
+\bottomrule
+\endlastfoot
+\multicolumn{4}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{A. Separability gate, Hallmark Hypoxia. All five must hold in both cohorts}} \\*
+A1: $R^2$ of the score on a spline of PT & at most 0.70 & 0.110 & 0.088 \\
+A2: mean SD within PT deciles over overall SD & at least 0.50 & 0.902 & 0.913 \\
+A3: split-half reliability of the residual & at least 0.70 & 0.948 & 0.961 \\
+A4: percentile of that reliability in R-P sets & at least 97.5 & 100.0 & 100.0 \\
+A5: $R^2$ of the residual on composition & at most 0.70 & 0.498 & 0.098 \\
+Gate &  & yes &  \\
+\multicolumn{4}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{B. Labels verbatim from the dated rule}} \\*
+Immune limb &  & \texttt{SUPPORTED} & Outcomes: myeloid \texttt{SUPPORTED}, immune \texttt{INDETERMINATE} \\
+Morphology limb &  & \texttt{SUPPORTED} & Without 28 flagged tumors: \texttt{EXCLUDED} \\
+Verdict, hypoxia-associated expression &  & \texttt{FEASIBLE\_NOW} & Reported as an additional result \\
+Low tissue oxygen &  & \texttt{NOT\_CURRENTLY\_\allowbreak TESTABLE} & Fixed in the specification, whatever the data \\
+\multicolumn{4}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{C. Numbers behind the labels, Hallmark Hypoxia}} \\*
+Partial r with myeloid module, given PT and covariates & TCGA, CPTAC, E-MTAB-1980 & 0.495 (0.352--0.547) & 0.627 (0.471--0.739); 0.372 (0.164--0.532) \\
+R-P central 95 percent for that partial r & TCGA, CPTAC & 0.380--0.426 & 0.387--0.511 \\
+Partial r with immune module & TCGA, CPTAC & 0.353 (0.181--0.429) & 0.109 ($-$0.133 to 0.355) \\
+Partial r with DNA methylation leukocyte fraction & TCGA & $-$0.129 ($-$0.240 to $-$0.060) & R-P $-$0.147 to $-$0.064; inside \\
+T1, T2: recovery from images beyond RNA PT, and beyond RNA and image PT & 510 patients & 0.328 (0.271--0.433) & 0.328 (0.261--0.431) \\
+R-P median and 97.5th percentile of T2; T2 percentile & 2,000 sets & 0.262, 0.293 & 99.95 \\
+Permutation q for T2; shuffled-label mean T2 & All patients, within site & 0.001 & $-$0.018, $-$0.028 \\
+T3: T2 plus purity, immune, stromal and index terms & 475 patients & 0.165 (0.110--0.264) & R-PC 97.5th percentile of T2: 0.294 \\
+Without flagged tumors: T2; percentile in R-P; excess & 482 patients & 0.259; 75.55 & 0.015 ($-$0.132 to 0.087) \\
+\multicolumn{4}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{D. Outcome with each score taken as primary (post hoc; the verdict of record is the first row)}} \\*
+\textit{Score taken as primary} & \textit{Immune limb} & \textit{Morphology limb} & \textit{Verdict; myeloid outcome label} \\
+Hallmark Hypoxia & \texttt{SUPPORTED} & \texttt{SUPPORTED} & \texttt{FEASIBLE\_NOW}; \texttt{SUPPORTED} \\
+HIF targets & \texttt{EXCLUDED} & \texttt{INDETERMINATE} & \texttt{PARTIALLY\_TESTABLE}; \texttt{EXCLUDED} \\
+VEGF ligand, hypoxia & \texttt{EXCLUDED} & \texttt{INDETERMINATE} & \texttt{PARTIALLY\_TESTABLE}; \texttt{EXCLUDED} \\
+Buffa metagene & \texttt{INDETERMINATE} & \texttt{EXCLUDED} & \texttt{PARTIALLY\_TESTABLE}; \texttt{INDETERMINATE} \\
+Winter up & \texttt{SUPPORTED} & \texttt{EXCLUDED} & \texttt{FEASIBLE\_NOW}; \texttt{SUPPORTED} \\
+Ragnum 32 & \texttt{EXCLUDED} & \texttt{EXCLUDED} & \texttt{FEASIBLE\_NOW}; \texttt{EXCLUDED} \\
+IMmotion150 angiogenesis & \texttt{INDETERMINATE} & \texttt{SUPPORTED} & \texttt{PARTIALLY\_TESTABLE}; \texttt{INDETERMINATE} \\
+\multicolumn{4}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{E. Post hoc qualifiers. None changes a rule label}} \\*
+Rank among 50 Hallmark sets, myeloid module & TCGA, CPTAC, E-MTAB-1980 & 4, 5, 10 & TCGA, sets above Hypoxia: TNF-alpha NF-kB, Inflammatory Response, IL-6/JAK/STAT3, at 0.647, 0.554, 0.526 \\
+Fixed reading, top 5 of 50 & Immune arm: TCGA and CPTAC; image arm: TCGA & Immune arm met; image arm not met & Overall post hoc reading: not specific, because of the image rank \\
+Rank among 50 Hallmark sets, images & T2 & 11 & Top of the list: Angiogenesis, 0.428 \\
+Excess of T2 over the R-P median & All tumors & 0.066 ($-$0.045 to 0.107) & Below the 0.10 margin of the rule's other branch at its point estimate \\
+Gate calibration: Hallmark sets passing in both cohorts; R-P sets meeting A1, A2, A3, A5 & TCGA, CPTAC & 38 of 50 & 1.000, 0.970; only A4 separates Hallmark from random genes. Curated reading fixed in advance: at most 45 of 50 reads as selecting among curated sets \\
+Survival rule flags & Rule output & direction: yes, beyond R-P: yes & Neither supports a prognostic term. The TCGA HR is a null, and it lies below matched random scores. \\
+Hallmark HR given PT, stage stratified & TCGA & 1.013 (0.864--1.189) & R-P 1.029--1.081 \\
+Same & CPTAC, 21 deaths & 1.778 (1.085--2.913) & Without flagged tumors 1.431 (0.839--2.441) \\
+Same & E-MTAB-1980, 23 deaths & 1.032 (0.769--1.386) & R-P 0.809--1.667 \\
+$\DC$ beyond PT, Hallmark Hypoxia & TCGA & $-$0.0037 ($-$0.0237 to 0.0048) & Paired out-of-bag, 500 resamples \\
+PT by score interaction: specified; PT spline & TCGA & 0.834 (0.720--0.965); q 0.052 & 0.857 (0.735--0.999); q 0.085 \\
+Genes dominated by malignant cells, against the rest: T2 percentile in R-P & Seven-patient reference & 36.20 & 100.00 \\
+Genes dominated by malignant cells: partial r with myeloid module; percentile in R-P & TCGA, seven-patient reference & 0.374 & 32.00 \\
+Cell source of module genes, GSE159115 tumors, CP10K & Donor means with at least 20 cells & \textit{SPP1}: tumor 35.44, macrophage 3.87; \textit{CCL2}: tumor 13.51, macrophage 0.85 & \textit{IL1B}: tumor 0.21, macrophage 17.86; \textit{CXCL2}: tumor 5.95, macrophage 14.88 \\
+Sequential $R^2$ of Hallmark Hypoxia: site; grade & TCGA, CPTAC & 0.046; 0.007 & CPTAC grade 0.077 \\
+Genetic terms: added $R^2$ from VHL, 3p, 14q, HIF1A terms & TCGA, CPTAC & 0.041 & 0.034 \\
+Published-score agreement, Spearman: raw; given G & TCGA, 510 patients & Buffa 0.314; 0.785 & Winter 0.105; 0.631; Ragnum 0.423; 0.606 \\
+Buffa without the restored gene: T2 & 51 genes, 50 genes & 0.232 & 0.255; reading fixed in advance: material \\
+\end{longtable}
+\endgroup
+
+
+\section{Secondary co-expression analyses}\label{sec:coexpression}
+\subsection{What these analyses were meant to establish}
+The original question was whether genes change their co-expression partners between clinical states while their mean expression stays the same, and whether such changes carry information that mean expression does not. A gene meeting this definition was called a silent shifter: a rewiring q of at most 0.10 on the sum of absolute Fisher-z edge changes over a shared correlation skeleton, together with a TOST result placing the mean difference within 0.30 SD. The analyses asked whether silent shifters mark grade, stage, driver status or malignant transformation; whether they recur across contrasts and appear at the protein level; whether a score built from them, or a per-patient coordination score for the PT module, predicts survival beyond clinical variables and mean expression; and whether, within single-cell data with the patient as the unit, malignant cells differ from benign proximal-tubule cells in gene-level co-expression and in coordination of curated modules.
+
+\subsection{What they established}
+\Cref{tab:S10} gives each analysis. On the synthetic benchmark the bulk detector has a sensitivity of 0.143 with low false-call rates (\cref{fig:S7}a). A version with a different equivalence margin gave 0.333, and that value does not describe the contrasts reported here. The benchmark was used during method development, so it is not an untouched test. On the 1,200-gene panel, calls in real data were present but unstable at half the sample, sensitive to the equivalence margin, and, for the recurrent list, enriched for myeloid markers. Bulk composition could not be separated from rewiring with the available adjustments.
+
+Survival results did not show added information. The 60-gene score had a univariate HR of 1.073 (0.952--1.209), an adjusted HR of 1.250 (1.088--1.435) and an out-of-bag gain of +0.0036 ($-$0.0152 to 0.0135). The PT-module coordination score had an HR of 1.229 (1.072--1.409) without PT mean expression, 0.870 (0.718--1.055) with it, and a gain of +0.0001 ($-$0.0133 to 0.0079) beyond PT mean expression. Conditional coefficients are therefore not matched by a demonstrated gain in out-of-bag discrimination.
+
+At the patient level, the earlier count of 491 of 800 rewired genes used a reference that contained each normal donor's own cells, which pulls the normal group toward zero by construction. Correcting the reference gave 0 with normal donors leaving themselves out, 0 with every unit excluding its own donor, 161 with matched reference and unit sizes, and 507 after thinning every cell to 750 UMI (\cref{fig:S7}b). A replacement value of 0 is not adopted either, because those designs give normal units a smaller reference than malignant units. In every design the count is 0 after dividing each unit's values by its own mean, and the mean rewiring of malignant and normal units correlates across genes at 0.93 to 0.98. The result is one unit-level shift repeated across genes (matched and thinned design: malignant 15.81, normal 13.95, 7 of 7 malignant units above all normal units). This says malignant cells differ from PT cells, not which genes differ. With 7 against 3 the smallest one-sided exact P is 1/120, and BH at q 0.10 over 800 genes needs at least 67 genes at that floor, so counts move between 0 and hundreds. A positive control that destroyed the correlations of planted genes in malignant units recovered 1.0 of 8 at 1 percent planted and 96.3 of 400 at 50 percent planted, with false calls such as 67.0 and 114.6 at 10 and 25 percent. The share of panel genes called was 0.601 with the whole panel and 0.527 with a selection and inference split under the original reference, and 0 for both under leave-self-out. Treating cells as units is worse: cell-level permutation calls 798 of 800.
+
+Module coordination is not robust either. The earlier 7 of 7 result for glycolysis (normal 0.082, malignant 0.236; exact P=0.0083, the floor) reproduces on the earlier panel matrix and falls to 1 of 7 with depth matched on the same genes, and to 1 of 7 with all 21 expressed glycolysis genes at full depth (\cref{fig:S7}c). Equal cell numbers alone did not remove the difference (median exact P=0.0125), so cell number does not explain it, whereas depth matching removes it. Mean UMI per cell ranged from 4,532 to 17,491 in malignant units and was 1,945 and 2,709 in two normal donors and 7,152 in the third. Mean within-module absolute correlation also has a positive floor, near 0.058 for independent genes at 190 cells. PT coordination moves the other way in some designs (\cref{fig:S7}d). Two patients appear in both groups. No module-level statement holds at this sample size.
+
+With the patient as the unit and with reference and depth controlled, no gene-level or module-level single-cell statement remains, apart from the descriptive statement that malignant cells differ from PT cells as a whole.
+
+These results are not a demonstration that co-expression changes are absent. The detector recovers 14.3 percent of planted genes, the benchmark is a development benchmark, and 7 patients against 3 donors cannot test gene-level changes. The hypothesis that co-expression changes form a distinct source of information in ccRCC is not supported where tested, and the narrower claim that PT-module coordination adds prognostic value is not supported for that module and estimator.
+
+\subsection{Why the primary question of the paper is the PT axis}
+The PT panel came from the single-cell comparison of normal proximal-tubule and malignant cells. Its first test in TCGA, on 24 May 2026, gave a univariate HR of 0.656 (0.576--0.748) and 0.644 (0.554--0.749) with clinical covariates and a purity proxy (11-gene score; 529 patients with survival data, 173 deaths). This came in the same two days as the first negative co-expression results. Making the PT score the primary question was therefore a post hoc decision that followed a strong exploratory association and null co-expression tests, and it was not the outcome of a prior prediction. Two further reasons apply. Co-expression statistics are functions of the expression matrix, so they cannot add population-level information beyond it; this is a theoretical note and not an empirical test, and it allows for finite-sample efficiency and external variables. A histological image is a measurement that is not a function of the RNA matrix, so it can test a different kind of relationship. Literature already linked renal differentiation and outcome, which is why the paper does not present PT and survival as new \autocite{buttner2015,khalil2026tms}. The image study carried dated targets and a dated run specification; the PT association itself did not. We do not describe the PT test as pre-specified.
+
+None of the analyses in this section supports a claim in the main paper. They are reported because they bear on the choice of target and because their negative results belong in the record.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.3cm}>{\raggedright\arraybackslash}p{2.85cm}>{\raggedright\arraybackslash}p{1.8cm}}
+\caption{\textbf{Secondary co-expression analyses: what was run, benchmark, results and interpretation.} The bulk contrasts use TCGA-KIRC, the survival rows TCGA OS, and the single-cell rows GSE159115 (7 malignant patients, 3 normal PT donors; 2 people appear in both groups, and the exact test treats them as independent, with a smallest possible one-sided P of 1/120). HRs are per SD with Wald 95\% CIs; gains are out-of-bag changes in C index with percentile intervals. Numbers for coordination are normal mean, then malignant mean, then units above all normal units. None of these analyses supports a claim in the main paper. See Supplementary Figure S7.}\label{tab:S10}\\
+\toprule
+What it was meant to establish & What was run & Result & Interpretation & Status \\
+\midrule\endfirsthead
+\multicolumn{5}{l}{\textit{(continued)}}\\
+\toprule
+What it was meant to establish & What was run & Result & Interpretation & Status \\
+\midrule\endhead
+\bottomrule
+\endlastfoot
+Can the bulk detector find planted silent shifters without false calls? & Synthetic planted-truth benchmark at the version that produced the reported contrasts. Used during method development, with repeated inspection on fixed seeds. & Benchmark score 0.473, AUROC 0.803, sensitivity 0.143. False-call rates: null 0.017, DE 0.003, composition 0.010, all below the 0.10 gate. & Few false calls, low recovery. A null from this detector is weak evidence of absence. & Development benchmark, rerun; no dated threshold \\
+Do silent shifters mark aggressiveness or transformation? & Rewiring q at most 0.10 and TOST within 0.30 SD; 1,200-gene panel; grade, stage, concordant, tumor against normal. & Rewired and silent: grade 204, 72; stage 170, 57; concordant 190, 36; tumor against normal 1096, 62. & Calls exist, and the next three rows limit what they can mean. & Retrospective, no dated specification; recount reproduced them exactly \\
+Are recurrent genes tumor-intrinsic network changes? & Hypergeometric enrichment of the recurrent list for GSE159115-derived myeloid and immune markers; supported if odds ratio above 2 and q at most 0.05. & Recurrent in all three aggressiveness contrasts: 7 genes, 3 of them myeloid markers (\textit{CD163}, \textit{CYBB}, \textit{FPR3}); odds ratio 18.4, q 0.016. Any immune: odds ratio 9.2, q 0.037. & The recurrent list points to immune composition. & Pre-specified (dated network specification) \\
+Are the rewired calls stable? & Random half-splits of the grade contrast, 20 splits. & Mean Jaccard 0.001, maximum 0.015; 0 to 192 calls per half. & The list is not stable at half the sample. & Pre-specified (dated network specification) \\
+Does the call depend on the equivalence margin? & Silent-shifter count recomputed at several TOST margins, grade contrast. & 29 genes at 0.2 SD, 74 at 0.3 SD, 169 at 0.5 SD. & The margin is not derived from biology and drives the count. & Post hoc sensitivity \\
+Do the genes translate to protein? & Frozen 60-gene earlier list, grade-differential protein or phosphosite in CPTAC at q at most 0.10. & 1 of 41 genes with a protein measure, 0 of 24 with a phosphosite measure. & Not supported for that list. The later 7-gene list was not tested. & Retrospective, earlier method version \\
+Do silent shifters mark driver mutations? & Mutant against wild-type contrasts at earlier method versions; nonsilent WXS calls, no copy number. & Last saved summary, rewired and silent: \textit{PBRM1} 123, 2; \textit{VHL}, \textit{BAP1} and \textit{SETD2} 0. An earlier \textit{VHL} hypoxia enrichment at 40 against 40 (odds ratio 5.93) was absent at full sample size (odds ratio 0.21). & Not supported. The earlier enrichment reflects a differential-expression filter whose power varies with sample size. & Retrospective, not rerun \\
+Does a score of silent shifters predict survival? & Frozen 60-gene score, TCGA OS, per SD; 529 patients, 173 deaths; adjusted model on 518. & Univariate HR 1.073 (0.952--1.209). Adjusted HR 1.250 (1.088--1.435). C index 0.742 to 0.747. Out-of-bag gain +0.0036 ($-$0.0152 to 0.0135, 300 resamples). & A conditional coefficient without demonstrated added discrimination. Not supported as a prognostic score. & List frozen before survival data per the report header; not independently dated \\
+Does per-patient PT coordination add to PT expression? & LIONESS single-sample edges \autocite{kuijjer2019lioness}, 11-gene module; primary TCGA covariates; 483 patients, 164 deaths. & Without PT mean: HR 1.229 (1.072--1.409). With PT mean: HR 0.870 (0.718--1.055). Out-of-bag gain beyond PT mean +0.0001 ($-$0.0133 to 0.0079, 300 resamples). & No added discrimination for this module and estimator, with gains above about 0.008 outside the interval. No equivalence margin was set in advance. & Retrospective, no dated specification \\
+Which genes change co-expression in malignant cells, with the patient as the unit? & Seven malignant patients against 3 normal PT donors, 800 genes, exact test, BH q at most 0.10, under five reference designs. Cell-level permutation for comparison. & Cell level 798 of 800. Patient level, original reference containing each donor's own cells: 491. Normal donors leave themselves out: 0. All units exclude their own donor: 0. Matched reference and unit sizes: 161. Same after thinning to 750 UMI: 507. After dividing each unit's values by its own mean: 0 in every design. & No calibrated per-gene count exists. The result is one unit-level shift repeated across genes, so no per-gene claim can be made at 7 against 3. & Correction of the earlier count; no dated threshold specification \\
+Is glycolysis coordination higher in malignant cells? & Mean within-module absolute correlation per unit, malignant against normal, exact test; panel genes or all expressed genes, full depth or thinned. & Earlier panel matrix: normal 0.082, malignant 0.236, 7 of 7 above all normal units. Same genes, raw counts, full depth: 6 of 7. At 750 UMI: 0.084, 0.080, 1 of 7. At 1,500 UMI: 1 of 7. All expressed genes, full depth: 0.139, 0.109, 1 of 7; thinned: 0 and 0 of 7. Detected in 10 percent of both groups, full depth: 6 of 7. & Not robust to depth or gene list. No module-level statement holds at this sample size. & Descriptive \\
+Is PT coordination lost in malignant cells? & As above, PT-identity module. & Earlier panel: 1 of 7. All genes at 750 UMI: 0.077, 0.146, 7 of 7, q 0.042. Panel genes at 750 UMI: 2 of 7. & Not supported, and the direction moves with the design. & Descriptive \\
+Do coordination changes precede mean changes along the PT to malignant transition? & Sliding windows of 800 cells; lead area; 11 units; patient bootstrap; clock permutation. & Area +0.073, interval $-$0.267 to 0.325, permutation P 0.203, at the 46th percentile of random gene sets. & Inconclusive, with a wide interval on 11 units. & Retrospective \\
+Do tumor-to-myeloid ligand and receptor pairs track PT? & Seven patients; 26 expressed pairs; exact permutation. & Top pair \textit{LGALS9}--\textit{CD44}, r $-$0.942, q 0.085. & Not evaluable at this sample size. & Retrospective, hypothesis only \\
+\end{longtable}
+\endgroup
+
+
+\section{Phikon-v2 exposure}\label{sec:phikon}
+\Cref{tab:S11} applies the eight distinctions. Published documentation reports that the encoder was self-supervised on a corpus of 58,359 slides, with 29,502 from TCGA and 6,193 from CPTAC, and states that TCGA downstream training cohorts overlap with the pretraining data \autocite{filiot2024phikonv2}. We did not find a slide or patient identifier list in the record we retrieved, and this is not proof that none exists. Overlap with our 510 diagnostic slides is therefore probable and unverifiable. We have not assumed it from dataset names alone, and we have not ruled it out.
+
+Site-held-out cross-validation partitions only what is fitted after the encoder. It tests whether a downstream head fitted on some TCGA sites predicts on others, and it cannot say what the encoder saw. The exposure concerned is to unlabeled images. It is not label leakage, since no RNA, outcome or molecular label enters self-supervised pretraining. We therefore keep the downstream results and restrict their reading: they are site-held-out and within TCGA, conditional on stored embeddings whose encoder revision is unverified. We do not call them external. A second image cohort alone would not settle this if it also appears in the corpus, as CPTAC H\&E does.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{3.85cm}>{\raggedright\arraybackslash}p{3.65cm}}
+\caption{\textbf{Phikon-v2 exposure: the eight distinctions and the four kinds of dependence.} Corpus facts are from the published description of the encoder \autocite{filiot2024phikonv2}, which is a preprint. Whether exposure occurred is a separate question from whether downstream fitting was separated. We retain downstream results under the restricted interpretation in the last column.}\label{tab:S11}\\
+\toprule
+Distinction & What the documentation and design show & Verified or not & Claims justified and not justified \\
+\midrule\endfirsthead
+\multicolumn{4}{l}{\textit{(continued)}}\\
+\toprule
+Distinction & What the documentation and design show & Verified or not & Claims justified and not justified \\
+\midrule\endhead
+\bottomrule
+\endlastfoot
+1. Image exposure during foundation-model pretraining & Documented at dataset level: the corpus lists TCGA-KIRC FFPE 519, TCGA-KIRC frozen 1,654 and CPTAC-CCRCC 783 slides \autocite{filiot2024phikonv2}. & Dataset level: verified from the publication. Slide or patient level: not verifiable; no identifier list was found in the retrieved record. Probable. & Justified: a general encoder pretrained on public histology that includes TCGA. Not justified: that the encoder never encountered these images. \\
+2. Molecular targets or outcomes during supervised fitting & Self-supervised pretraining used images only. Labels enter only downstream training folds. Target standardization inside MIL training used the inner training set. & Downstream design verified by code review and by a separately written automated recomputation of the morphology pipeline; no leakage found. & Justified: no RNA or outcome label reached the encoder, and folds separate labels. Not a claim about image exposure. \\
+3. Patient-level separation & One bag per patient; no patient crosses a fold. & Verified: 2,550 assignment rows, 510 patients by 5 repeats, one site per patient. Not applicable to the encoder. & Justified for the downstream model only. \\
+4. Slide-level separation & One diagnostic slide per patient (509 DX1, one DX2). & Verified downstream. In pretraining, the same slides are probably present; not verifiable. & Justified for the downstream model only. \\
+5. Site-level separation & Whole tissue source sites are assigned to folds, and inner validation also separates sites. & Verified: at most one fold per site per repeat. The encoder saw material from all sites in its corpus, so sites are not held out from it. & Justified: site-held-out, within TCGA. Not justified: transfer to other institutions, scanners or staining protocols. \\
+6. Cohort-level independence & One image cohort. Identifiers show TCGA and CPTAC patients do not overlap, but CPTAC supplies RNA and protein here, not images. & Verified: no second image cohort was analyzed. & No cohort-level independence for images. \\
+7. Independence of the molecular target construction & The target is a gene-module score from RNA of the same patients. The panel came from GSE159115 and was prioritized after TCGA outcomes. It was fixed before image evaluation. Gene standardization for the labels used the whole tumor cohort; a fold-safe version changed mean fold Spearman from 0.4959 to 0.4961. & Verified: label hash and reproduction from expression. The panel choice is data-informed, and it is not independent of TCGA. & Justified: targets were fixed before image evaluation. Not justified: an independently derived target. This limits construct validity and is separate from encoder exposure. \\
+8. Independence of external validation data & None for images. CPTAC and E-MTAB-1980 RNA are external molecular comparisons and do not test the image model. E-MTAB-1980 has been used for a related score \autocite{khalil2026tms}. CPTAC H\&E is in the encoder corpus. & Verified from the publication and the study inventory. & Do not describe any result here as external image validation. \\
+\midrule
+\multicolumn{4}{>{\raggedright\arraybackslash}p{15.2cm}}{\textbf{Four kinds of dependence}} \\*
+Transductive image exposure & Unlabeled images of this cohort probably entered the encoder's self-supervised stage. & Probable, unquantified. Not verifiable by identifier. & The downstream results stay reportable, with this restriction. We have no evidence on how much such exposure changes performance. \\
+Downstream supervised leakage & Patient, slide and site separation for the fitted models; targets and penalties handled inside folds, with the whole-cohort standardization above measured directly. & Not found. & Site-held-out estimates describe the fitted downstream mapping. \\
+Ordinary domain transfer & Site holdout within one consortium tests transfer across tissue source sites only. & Partly tested. & Prediction intervals in Supplementary Table S7 apply to TCGA sites. \\
+Genuine independence & Would need slides absent from the encoder corpus, or an encoder with documented absence of these slides, in a separate cohort. & Not achieved. & Independent, pretraining-aware image validation is still required. \\
+\midrule
+\multicolumn{4}{p{15.8cm}}{\textbf{Encoder identity. }Stored bags record the model name, tile and scale fields, and no revision or weight hash, in 510 of 510. The extraction call pinned no revision. It is therefore unverified which weights produced the embeddings, and the downstream models are conditional on the stored bags. The check that would settle this is listed in Supplementary Table S13.} \\
+\end{longtable}
+\endgroup
+
+
+\section{Multiplicity}
+\Cref{tab:S12} lists the families. Survival sensitivities are reported as estimates with no family-wise claim. Random gene-set controls, and curated-pathway ranks for the hypoxia limbs, address a different problem from multiplicity: they ask whether a score does better than other gene sets of the same kind.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{4.3cm}}
+\caption{\textbf{Multiplicity families.} BH: Benjamini--Hochberg. BY: Benjamini--Yekutieli \autocite{benjamini2001dependency}. Each row states what was corrected together and how the result is reported. Families were defined after the original analyses, except where a dated specification names them.}\label{tab:S12}\\
+\toprule
+Family & Tests & Correction & How it is reported \\
+\midrule\endfirsthead
+\multicolumn{4}{l}{\textit{(continued)}}\\
+\toprule
+Family & Tests & Correction & How it is reported \\
+\midrule\endhead
+\bottomrule
+\endlastfoot
+PT with module axes, families A, B, C & 64, 64, 32 (axes by 2 cohorts by 4 versions) & BH and BY within family; simultaneous bootstrap interval & State labels use the simultaneous interval. The BY reading is the conservative one because gene sets overlap. \\
+Earlier axis tables, 11-gene PT & 16 and 12 & BH; BY added for the first & Superseded for inference by the row above. The amplitude column is descriptive and outside the family. \\
+Survival robustness, Supplementary Table S4 & Not a single family & None & A ladder of estimates. No family-wise claim. \\
+External RNA, CPTAC and E-MTAB-1980 & Primary models & None & Estimates with intervals. Labels come from the dated rule, not a P value. \\
+Image baselines and sensitivity analyses & 7 and 10 & None & Exploratory effect sizes with paired intervals. \\
+Ridge permutation tests & 2 schemes, 10,000 runs each & Plus-one empirical P; none across schemes & Applies to ridge only. \\
+Site random-effects summaries & Rows in Supplementary Table S7 & None & Labels come from the dated rule. \\
+Admixture decision table & Supplementary Table S2 & No P values & Fixed gates and thresholds. \\
+Population controls & Rows in Supplementary Tables S2, S4 and S6 & None & Post hoc estimates and rule readings; no family-wise claim. \\
+Hypoxia, immune limb & 84, 42, 42 (scores by outcomes, by cohort) & BH within cohort & Rule label needs q below 0.05 in TCGA, plus intervals and random sets. \\
+Hypoxia, morphology limb & 7 scores & BH across scores; permutation P & Rule label needs q at most 0.05 and random sets. \\
+Hypoxia, genetic and necrosis terms & 7 scores by alterations, within cohort & BH & Exploratory throughout. \\
+Hypoxia, survival & 7 scores by 2 terms, within cohort & BH & Reading rule has no effect on the verdict. \\
+PT by score interaction with a PT spline & 7 scores & BH across the 7 (a separate family) & Post hoc. The specified reading of no interaction stands. \\
+Hallmark rank analyses & 50 sets & None & Post hoc ranks and no test. \\
+Single-cell module coordination & 4 or 5 modules per design & BH within design & Descriptive. The P floor is 1/120. \\
+Single-cell per-gene counts & 800 & BH & Not interpretable; see Supplementary Table S10. \\
+Recurrent-list immune enrichment & 14 lists by marker sets & BH & Pre-specified threshold. \\
+Ligand and receptor pairs & 26 & BH & Seven patients; hypothesis only. \\
+\end{longtable}
+\endgroup
+
+
+\section{Analyses not run or blocked}
+\Cref{tab:S13} lists what was not run, with the exact blocker, and what was run without a separate automated recomputation. The main gaps for the conclusions of the paper are external image validation with documented absence from encoder pretraining, exact-slide composition with pathologist annotation, pathology review of the flagged tumors, and any measure of tissue oxygen.
+
+\begingroup\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{7.2cm}>{\raggedright\arraybackslash}p{4.5cm}}
+\caption{\textbf{Analyses not run or blocked, with the exact blocker.} None of these was executed unless the row says otherwise.}\label{tab:S13}\\
+\toprule
+Item & Exact blocker & What would unblock it \\
+\midrule\endfirsthead
+\multicolumn{3}{l}{\textit{(continued)}}\\
+\toprule
+Item & Exact blocker & What would unblock it \\
+\midrule\endhead
+\bottomrule
+\endlastfoot
+External image validation & No image cohort outside the encoder's pretraining corpus is available to this study. CPTAC H\&E is in the corpus. Diagnostic slide files commonly exceed the 200 MB per-file download limit used here. & A new slide and RNA cohort, or an encoder with documented absence of these slides. Frozen ridge and MIL models applied without refitting. \\
+Encoder identity of the 510 bags & No revision pinned at extraction; weights of about 1.2 GB exceed the same limit, and the download has not been made. & Re-embed about 20 slides at the pinned revision and compare per-tile cosine with stored vectors. \\
+Image analysis conditioned on exact-slide purity & No validated purity for the diagnostic slide. Reviewer annotation files hold 0 features in 25 files. & Renal pathologist annotation of the review packet, blind to scores. \\
+Diagnostic-slide composition at scale & Too few slides could be read: 16 of 197 specified slides were classified, and the rule requires at least 60 for a label. Label: \emph{not determined, too few slides}. Partial correlations, tile-subset ridge and Cox models were not run. & A readable copy of the remaining slides. Specification and thresholds stay as written. \\
+Pathology review of flagged tumors and of TCGA-CW-5591 & Not obtained for this study. Source pathology exists for all CPTAC cases, and the 30 TCGA barcodes were cross-tabulated against the published re-review table (Supplementary Table S8). & Review of 30 TCGA and 8 CPTAC tumors, of which 28 are in the image cohort. \\
+Normal excluded by the source study for histological evidence of tumor & No local table identifies the normal the source study excluded for histological evidence of tumor, so whether it is among our 75 was not checked. The pairing with annotated tumors was checked. & A list of the source study's excluded normals by identifier. \\
+Chen et al. case tables \autocite{chen2016taxonomy} & Not retrieved. The PMC viewer link returned a 1,817-byte HTML page holding a proof-of-work script, which was not run; Europe PMC returned a not-open-access error and an HTTP 500; the open-data listing for that article holds the article only. Not needed for the estimates here once the Ricketts table was retrieved. & A local copy of the tables. \\
+Analyses the population-controls specification did not name & Filtered comparator on the 103 CPTAC tumors labeled clear-cell; admixture rule elements on the TCGA published list; a pooled estimate with the CPTAC estimate on labeled tumors. Not run. & A dated specification and a run on existing tables. \\
+Comparison with the published S3 and Tissue Memory scores on the same patients & Only a normal-kidney similarity proxy was compared. Availability of the published gene lists or loadings was not checked. & Published lists or loadings and a dated specification. \\
+Reporting items not assessed & No output table holds these: calibration slope of image predictions; image performance by sex, age, grade or stage; the univariable TCGA HR of the 10-gene score; follow-up in TCGA and CPTAC; accrual dates; treatment after surgery. & A dated specification; these are descriptive summaries of existing tables and predictions. \\
+Treated cohorts for a predictive test (IMmotion151, IMmotion150, JAVELIN Renal 101) & IMmotion151 is controlled access, and no application was made. Published supplements for other trials were not opened. A treatment interaction also needs the randomized arms. & Approved access and a dated specification written before unblinding. \\
+CPTAC tumor purity \autocite{clark2019} & cell.com returned HTTP 403; PMC article files returned a 1,817-byte HTML page; Europe PMC returned a 190-byte zip with an empty file. CPTAC partial correlations therefore lack purity. E-MTAB-1980 has no local purity table. & A local copy of the Clark 2019 supplement. \\
+MSigDB file downloads & The download redirects to a login, and no registration was made. Hallmark came from the Enrichr library, and Buffa and Winter lists from public gene-set card pages. & Download under the author's own account. If that route is not accepted, the Buffa and Winter scores drop; the primary score and limb labels do not depend on them. \\
+Vuong 2026 SPP1 signature as published \autocite{vuong2026} & Table S5 returned a 1,817-byte HTML page, and the Europe PMC route a 297-byte XML error. A two-gene proxy from the main text was used, and it is not the published signature. & A local copy of the supplement. \\
+Full text of Raval 2005, Gordan 2007, Hu 2003 \autocite{raval2005,gordan2007,hu2003hif} & The retrievable record holds the abstract only. & Library access. \\
+TCGA RNA plate as a source of the global factor & Expression-table barcodes stop at the 16-character sample field, and the aliquot behind each profile was not resolved. & Resolve the aliquot from GDC metadata, then test plate. \\
+Low tissue oxygen & No oxygen, pimonidazole or tracer measure in any cohort. Fixed in advance as not currently testable. & A prospective cohort with an oxygen or tracer measure. \\
+HIF-1 against HIF-2 activity & HIF1A protein detected in 4 of 110 CPTAC patients and EPAS1 in 26 of 110. The E-MTAB-1980 HIF-alpha IHC field is positive in all 101. The retrieved text names 2 and 4 preferential genes. & Targeted proteomics or IHC scoring. \\
+BayesPrism or other deconvolution & Not installed under the software limits of this study. NNLS failed its gate (benign PT Spearman 0.739 against the required 0.8). & A dated specification and an install. Held-out validation is the limit, since the reference has 7 tumors and 3 donors. \\
+Specimen ischemia & The two GDC ischemia fields were empty on 1,055 primary tumor samples. The CPTAC clamp field was not analyzed, and recorded CPTAC ischemic times are in a supplement that could not be retrieved. & Curated ischemia times; a local copy of the Clark 2019 supplement. \\
+Attention-based MIL for hypoxia targets & Not refit, by a decision made before results, to limit memory use. Mean-pooled ridge was used. Tile-cluster shares carried too little information to read: within-fold PT Spearman 0.239 against 0.498 for mean embeddings. & A dated specification and compute. \\
+10,000-permutation MIL test & Compute cost. Ten shuffled-label MIL runs on one repeat were done instead, and the ridge permutation P does not apply to MIL. & A dated specification and compute. \\
+Global factor in E-MTAB-1980 survival models & Not specified: the post hoc model covered TCGA and CPTAC. & A dated specification. \\
+Cell-level or spatial immune claims & No spatial data. Leukocyte fraction and CIBERSORT are bulk inferences, and the cell-source split rests on 7 patients. & Spatial or single-cell data in larger cohorts. \\
+Mediation, new subtypes, clustering & Not run. No subtype is claimed. & Independent evidence of a stable tumor class. \\
+Further co-expression added-value test; FAO coordination exact test; coordination-timing and ligand-receptor reruns & Triaged as unable to change a claim: contrasts at 7 against 3 are closed by the reference and depth results in Supplementary Table S10, and the rest are not in the main paper. & Larger single-cell cohorts. \\
+Discrete state stability; drug-vulnerability analysis; Braun 2020 as a fallback cohort & Triaged as unable to change a claim: the paper claims no discrete states, no claim depends on cell-line drug data, and Braun 2020 was only the specified fallback, not needed once E-MTAB-1980 passed its gate. & A new question and a dated specification. \\
+Separate automated recomputation not reached & Permutation nulls and q values, R-PC sets, bootstrap excess intervals, the pseudohypoxia and RNA-to-protein analyses, tile clusters, cell-source splits, Firth models, frozen TCGA transport, random-set HR distributions in CPTAC and E-MTAB-1980; for the population controls, the Firth, protein and correlation rows on labeled CPTAC tumors, the admixture elements in CPTAC subsets, and the random 10-gene percentiles. These rest on one code base and its tests. & A second recomputation. \\
+Replay reach & One analysis directory was replayed and one MIL fold refit. Earlier run records hold no code hash, and the late-script check reads named scripts only, not imported libraries. & A full rebuild from the versioned release. \\
+Buffa without the restored gene & No Buffa label was recomputed, since that needs new matched random sets. The reading fixed in advance returned material. & New R-P sets. \\
+Versioned public release & No release exists. The public project repository does not contain these analyses and still has the earlier CPTAC linear-scale default. & A tagged release with an archival identifier before submission. \\
+\end{longtable}
+\endgroup
+
+
+\section{Reproducibility}\label{sec:repro}
+Evidence follows one chain: claim, analysis, code, input dataset, observational unit, statistical method, output table, then figure or table. A machine-readable claim map gives, for each reported number, its output file, selector, column and unrounded value, and a second manifest records input digests, code hashes, download receipts, the run order and the environment. Both are to be released with the versioned code.
+
+Analyses ran on one Apple M3 Pro machine with Python 3.12.14, numpy 2.2.6, scipy 1.15.3, pandas 2.3.3, scikit-learn 1.9.1, statsmodels 0.15.0, lifelines 0.30.0, torch 2.15.0 and matplotlib 3.10.9; the third-cohort HR was cross-checked in R 4.6.1. The random seed was 20261105 unless a table says otherwise. Tiling and embedding ran earlier on a separate machine and were not repeated. Automated tests guard each code correction, and mutation checks confirm that each guard fails when the correction is removed.
+
+A separately written automated recomputation, with its own code from raw inputs and not an external party, covered the third-cohort HR, site heterogeneity, hypoxia axis, immune partial correlations, morphology T1 and T2 with a matched random control, and the PT by hypoxia survival term. Of 27 comparisons, 18 matched exactly at the reported precision, and the others matched in the point estimate or within rounding or random draw, apart from one definition difference for $I^2$ that led to the correction described in \cref{sec:site}. It found no leakage in the morphology pipeline. One analysis script was newer than its outputs; a replay with the same seeds matched 40 of 40 numeric columns with a largest difference of 0, and labels were identical. A second recomputation of the population-controls analyses, again with its own code from raw inputs, re-derived the CPTAC Cox, comparator and joint rows on labeled tumors, the published-list join and estimates, the filtered gene list, the TCGA admixture elements and the FAO and myeloid percentiles with its own draws. The Cox, joint, element and list values agreed to the printed digit, and the random-set percentiles agreed within draw noise with identical labels. It found no leakage and no off-by-one in the subset selection. \Cref{tab:S13} lists what these recomputations did not reach.
+
+The 510 embedding bags cannot be reproduced at present, because the encoder revision was not recorded. Downstream results can be rebuilt from the stored bags, whose digest is in \cref{tab:S1}. Web resources can change, so the receipted bytes are the version used.
+
+\FloatBarrier
+\section{Supplementary figures}\label{sec:figures}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{supplementary/figS1_pt_tumor_normal.pdf}
+\caption{\textbf{PT score in tumor and adjacent normal tissue.} TCGA-KIRC (533 tumors, 72 adjacent normals) and CPTAC ccRCC (110 tumors, 75 adjacent normals). Each point is one sample and the bar is the group median. Scores use gene-wise means and SDs estimated in the tumors of each cohort, so units are relative within a cohort. Adjacent normals are split by the post hoc cortical rule (SLC12A3 at least 100 TPM and CA9 below 20 TPM). Source: TCGA STAR TPM and CPTAC transcriptomics tables, scored with the study definition.}
+\label{fig:S1}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{supplementary/figS2_malignant_pt_by_patient.pdf}
+\caption{\textbf{Malignant-cell PT scores by patient.} GSE159115: (a) 7 ccRCC patients and (b) 3 donors with at least 100 annotated PT-A cells, on the same scale, using malignant cells as the z-score reference. Points are patient means. Bars are cell-level bootstrap 95\% intervals, which describe sampling of cells within one person and not variation between patients. Patients SS\_2017 and SS\_2022 contribute to both panels. Source: patient-level single-cell table.}
+\label{fig:S2}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{supplementary/figS3_random_gene_hr.pdf}
+\caption{\textbf{Random 10-gene hazard ratio distributions, with the PT score and distal comparator marked.} Grey bars: adjusted HR per SD of 2,000 random 10-gene scores. Shaded band: central 95 percent of the random scores, a reference range and not a confidence interval. Lines: PT score (blue), distal comparator (orange), and, post hoc, the filtered distal comparator of 64 genes (green, dashed); the legend gives each HR and its percentile. The random sets have 10 genes, so the percentile of the filtered score is not size matched. (a) TCGA-KIRC with ABSOLUTE purity in the model; random genes had mean $\log_2$ TPM of at least 1, excluding PT and FAO genes. (b) TCGA-KIRC without purity. (c) CPTAC on all patients; the filtered comparator was not run on the 103 tumors labeled clear-cell. (d) E-MTAB-1980 without purity. In b to d, genes had mean expression at or above the cohort median. Pools and covariates differ, so the panels are not directly comparable. Source: random-set output tables.}
+\label{fig:S3}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{supplementary/figS4_site_recovery_hr.pdf}
+\caption{\textbf{Recovery and hazard ratio by tissue source site, within TCGA.} (a) Within-site Spearman of image PT with RNA PT at the 7 sites with at least 20 image patients (461 patients). Site intervals use the Fisher-z variance $1.06/(n-3)$. (b) Adjusted HR per SD of PT at sites with at least 20 complete-case patients and at least 5 deaths (377 patients, 150 deaths), with Wald 95\% CIs. Blue: primary two-stage model with a fixed clinical linear predictor. Orange: sensitivity with all covariates free, sites with at least 15 deaths. In both panels the summaries show the REML mean with its floored Hartung--Knapp interval (thin line) and prediction interval (pale band). Source: site-level output tables and the recomputed meta-analysis table.}
+\label{fig:S4}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{supplementary/figS5_coupling_control.pdf}
+\caption{\textbf{Image-predictor coupling calibration and shuffled-label control.} TCGA, 510 patients, whole-site folds. (a) For 2,000 random 10-gene targets, correlation with PT in RNA against correlation between independently fitted mean-pooled ridge predictors of the target and of PT. Blue points mark named pairs. (b) PT with FAO in RNA, independent ridge predictors and independent single-output MIL heads, with a FAO label shuffled within site as the control. The control still couples with the PT predictor. (c) Recovery of the shuffled targets themselves: ten MIL runs with shuffled PT labels on one repeat, ridge with shuffled FAO, and an independent MIL head with shuffled FAO. Source: coupling and shuffled-label output tables.}
+\label{fig:S5}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{supplementary/figS6_global_factor.pdf}
+\caption{\textbf{Global expression factor: random-gene coherence and TPM composition.} Post hoc. (a) Median mean pairwise correlation among expression-matched random gene sets of the Hallmark Hypoxia size, in TCGA ($n=533$), CPTAC ($n=110$) and E-MTAB-1980 ($n=101$). (b) Coherence of 200 random 50-gene sets before and after renormalizing TPM without the 100 most abundant genes and mitochondrial genes. E-MTAB-1980 is an array and has no TPM. (c) Spearman of the global factor $G$ with composition measures and modules; the ABSOLUTE purity value for TCGA is near zero and is not shown. No intervals were computed for these summaries. Source: post hoc global-factor tables.}
+\label{fig:S6}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{supplementary/figS7_coexpression.pdf}
+\caption{\textbf{Secondary co-expression benchmark and module coordination.} (a) Synthetic planted-truth benchmark of the bulk silent-shifter detector at the version that produced the reported contrasts. The line marks the 0.10 limit for false-call rates. (b) GSE159115, 7 malignant patients against 3 normal PT donors, 800 genes: genes at BH q at most 0.10 under five reference designs. (c, d) Mean within-module absolute correlation per unit for six designs: module genes in the variance panel or all expressed module genes, at full depth or thinned to the UMI count shown with 190 cells per unit over 30 draws. Points are units. Counts above each column give malignant units above all normal units, of 7. The horizontal line is the expected value for independent genes at 190 cells. The full-depth panel column is recomputed from raw counts and gives 6 of 7, against the 7 of 7 of the earlier panel matrix. Two people contribute to both groups. Source: reference-design and module-coordination tables.}
+\label{fig:S7}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering\includegraphics[width=\linewidth]{supplementary/figS8_hypoxia_survival.pdf}
+\caption{\textbf{Hypoxia survival and sensitivity details.} (a to c) Adjusted HR per SD of each score given PT, stratified on stage, with Wald 95\% CIs, in each cohort. Grey band: central 95 percent of matched random scores (R-P). A position on one side of 1 outside TCGA does not support a prognostic term, and these HRs rest on few deaths in CPTAC and E-MTAB-1980. (d) Paired out-of-bag $\DC$ of each score beyond PT in TCGA, 500 resamples, percentile intervals. (e) T2 from site-held-out mean-pooled ridge, with conditional site-cluster intervals in all tumors (blue) and the point estimate without 28 flagged tumors after refitting (orange); grey bands run from the R-P median to its 97.5th percentile in the matching set. Images are internal to TCGA, and nothing here measures oxygen. Source: hypoxia survival and morphology tables.}
+\label{fig:S8}
+\end{figure}
+\FloatBarrier
+
+\section*{Data and code availability}
+TCGA-KIRC RNA, clinical data and diagnostic slides are available through the NCI Genomic Data Commons (\href{https://portal.gdc.cancer.gov/projects/TCGA-KIRC}{project TCGA-KIRC}), with processed tables through UCSC Xena. CPTAC ccRCC data originate from Clark et al. \autocite{clark2019} and the NCI CPTAC resources. E-MTAB-1980 is available from ArrayExpress/BioStudies, with clinical data from cBioPortal study \texttt{ccrcc\_utokyo\_2013}, checked against Sato et al. \autocite{sato2013}. GSE159115 is available from the Gene Expression Omnibus. The public tables retrieved for this study are listed with receipts in \cref{tab:S1}. Source access conditions apply.
+
+The analysis code and outputs behind this supplement are not yet public. The \href{https://github.com/ibrahimshahid1/ccRCC_Network_Rewiring}{public GitHub repository} does not contain these analyses and still has the earlier CPTAC linear-scale default. A versioned public release with a permanent identifier is required before submission, and no archival DOI is claimed.
+
+\printbibliography[title={References}]
+\end{document}

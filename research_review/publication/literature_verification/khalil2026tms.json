@@ -1,0 +1,233 @@
+{
+  "version": "6.9",
+  "hitCount": 1,
+  "request": {
+    "queryString": "DOI:\"10.1016/j.urolonc.2026.07.011\"",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 25,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "42542400",
+        "source": "MED",
+        "pmid": "42542400",
+        "doi": "10.1016/j.urolonc.2026.07.011",
+        "title": "Tissue Memory Score captures proximal tubular identity loss and independently stratifies survival in clear cell renal cell carcinoma.",
+        "authorString": "Khalil S, Hamdan M.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Khalil S",
+              "lastName": "Khalil",
+              "firstName": "Somar",
+              "initials": "S",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-6263-8884"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Technical Research & Development, GSK, Rixensart, Belgium."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Hamdan M",
+              "lastName": "Hamdan",
+              "firstName": "Marwa",
+              "initials": "M",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Public Health and Epidemiology, Faculty of Medicine, University of Debrecen, Debrecen, Hungary. Electronic address: hamdan.marwa@med.unideb.hu."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6263-8884"
+            }
+          ]
+        },
+        "journalInfo": {
+          "issue": "10",
+          "volume": "44",
+          "journalIssueId": 4267990,
+          "dateOfPublication": "2026 Oct",
+          "monthOfPublication": 10,
+          "yearOfPublication": 2026,
+          "journal": {
+            "medlineAbbreviation": "Urol Oncol",
+            "title": "Urologic oncology",
+            "essn": "1873-2496",
+            "issn": "1078-1439",
+            "isoabbreviation": "Urol Oncol",
+            "nlmid": "9805460"
+          },
+          "printPublicationDate": "2026-10-01"
+        },
+        "pubYear": "2026",
+        "pageInfo": "749-758",
+        "abstractText": "<h4>Purpose</h4>In clear cell renal cell carcinoma (ccRCC), stage dominates prognosis, and grading of tubular dedifferentiation depends on observer judgment. We evaluated the Tissue Memory Score (TMS), a continuous measure of retained proximal tubular identity, for independent prognosis, biological validity, platform robustness, and replication.<h4>Methods</h4>TMS scores a tumor's proximity to the kidney centroid in a locked principal-component space of 2,694 healthy GTEx samples; higher values denote greater kidney identity. The prespecified cohort was TCGA-KIRC (n = 540); a rank-based variant was transferred between platforms. Multivariable Cox regression adjusted for stage, purity, and mutational burden tested the overall-survival association, with a disease-specific analysis. Biological validity used ClearCode34, renal markers, ISUP grade, and BAP1, PBRM1, and SETD2 status. External validation used CPTAC-3 and E-MTAB-1980, pooled by random-effects meta-analysis.<h4>Results</h4>TMS was independently associated with overall survival (HR 0.595 per SD; P = 6.6 \u00d7 10<sup>-5</sup>) and improved discrimination over stage (paired \u0394C-index 0.0189). The rank-based score reproduced it (Spearman \u03c1 = 0.976), and the association was stronger for disease-specific survival (hazard ratio [HR] 0.43). TMS was higher in ClearCode34 ccA than ccB tumors (Cohen d = 0.93), fell with grade, and separated BAP1-mutant (lower) from PBRM1-mutant (higher) tumors. It replicated in E-MTAB-1980 (HR 0.51; 0.63 stage-adjusted) and was concordant in CPTAC-3 (HR 0.78). In stage II-III disease, 5-year survival differed by 17.3 points by TMS tertile (adjusted HR 0.56).<h4>Conclusions</h4>TMS is a platform-robust, biologically anchored measure of proximal tubular identity loss that replicated externally and warrants prospective evaluation for post-nephrectomy ccRCC risk stratification.",
+        "affiliation": "Technical Research & Development, GSK, Rixensart, Belgium.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print-Electronic",
+        "pubTypeList": {
+          "pubType": [
+            "Journal Article"
+          ]
+        },
+        "meshHeadingList": {
+          "meshHeading": [
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Kidney Tubules, Proximal",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "PA",
+                    "qualifierName": "pathology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Humans"
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Carcinoma, Renal Cell",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "MO",
+                    "qualifierName": "mortality"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "PA",
+                    "qualifierName": "pathology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Kidney Neoplasms",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "MO",
+                    "qualifierName": "mortality"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "PA",
+                    "qualifierName": "pathology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Prognosis"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Aged"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Middle Aged"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Female"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Male"
+            }
+          ]
+        },
+        "keywordList": {
+          "keyword": [
+            "Clear Cell Renal Cell Carcinoma",
+            "Proximal Tubule",
+            "Survival Modeling",
+            "Tissue Identity",
+            "Transcriptomic Biomarker"
+          ]
+        },
+        "subsetList": {
+          "subset": [
+            {
+              "code": "IM",
+              "name": "Index Medicus"
+            }
+          ]
+        },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1016/j.urolonc.2026.07.011"
+            }
+          ]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 0,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "N",
+        "hasData": "N",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCompletion": "2026-09-18",
+        "dateOfCreation": "2026-08-01",
+        "dateOfRevision": "2026-09-18",
+        "electronicPublicationDate": "2026-08-02",
+        "firstPublicationDate": "2026-08-02",
+        "firstIndexDate": "2026-08-03",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}

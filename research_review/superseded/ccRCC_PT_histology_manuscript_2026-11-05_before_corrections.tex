@@ -1,0 +1,485 @@
+\documentclass[11pt]{article}
+\usepackage{ccrccreport}
+\addbibresource{08_verified_references.bib}
+\addbibresource{08b_opus_f_references.bib}
+\addbibresource{08c_manuscript_references.bib}
+
+\reportshorttitle{Proximal tubule expression and histology in ccRCC}
+\reporttitle{A proximal tubule expression score in clear cell renal cell carcinoma is associated with survival and is recoverable from diagnostic histology across tissue source sites}
+\reportauthors{Ibrahim Shahid}
+\reportkeywords{clear cell renal cell carcinoma; proximal tubule; computational pathology; foundation models; benign admixture; survival analysis; co-expression networks}
+
+\makeatletter
+\renewcommand{\makereporttitle}{%
+  \hypersetup{pdftitle={\rr@title},pdfauthor={\rr@authors}}%
+  \pagestyle{fancy}\fancyhf{}%
+  \renewcommand{\headrulewidth}{0.4pt}\renewcommand{\headrule}{\color{rrrule}\hrule height 0.4pt}%
+  \fancyhead[L]{\sffamily\scriptsize\color{rrmuted}\rr@short}%
+  \fancyfoot[C]{\sffamily\scriptsize\color{rrmuted}\thepage}%
+  \fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrule}{}%
+    \fancyfoot[C]{\sffamily\scriptsize\color{rrmuted}\thepage}}%
+  \thispagestyle{plain}%
+  \suppressfloats[t]%
+  \begingroup\raggedright
+  {\sffamily\bfseries\LARGE\color{rrink}\setstretch{1.05}\rr@title\par}%
+  \vspace{0.65em}%
+  {\normalsize\rr@authors\par}%
+  \endgroup
+  \vspace{0.4em}\noindent{\color{rrrule}\rule{\linewidth}{0.4pt}}\vspace{0.1em}%
+}
+\makeatother
+
+\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.8}\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.72}
+\begin{document}
+\makereporttitle
+
+\begin{abstract}
+\textbf{Background.} Clear cell renal cell carcinoma (ccRCC) arises from the proximal tubule (PT) \autocite{young2018}, and transcriptional resemblance to PT tissue is associated with survival \autocite{buttner2015,khalil2026tms}. Whether bulk PT variation reflects tumor-cell expression or admixed benign kidney remains undefined, and its recovery from routine histology has not been established.
+
+\textbf{Methods.} A fixed 10-gene PT score was analyzed in TCGA-KIRC (n=533) and CPTAC-3 (n=110). A benign nephron negative-control index was evaluated under a predefined decision table. The score was predicted from 510 diagnostic whole-slide images using a pretrained Phikon-v2 encoder with whole-site cross-validation. Co-expression rewiring was tested in bulk and patient-level single-cell data.
+
+\textbf{Results.} A higher PT score was associated with longer overall survival in TCGA (adjusted hazard ratio [HR] 0.637 per SD, 95\% CI 0.551 to 0.736; 164 deaths). CPTAC-3 yielded the same direction with an interval that included 1 (HR 0.732, 0.496 to 1.080; 21 deaths), and a distal tubule gene set yielded a similar TCGA estimate (HR 0.695). The nephron index separated adjacent normal samples from tumors (AUC 0.989 and 0.999) but was not correlated with the PT score (Spearman $-$0.039 and +0.038), and adjustment for it did not attenuate the association (HR 0.626). The predefined verdict was a mixture, with benign content concentrated in approximately 5 to 11 percent of specimens. Histology recovered the score with a Spearman correlation of 0.479 (0.410 to 0.539) using attention-based multiple-instance learning and 0.457 using mean-pooled ridge regression, exceeding a full-pipeline permutation null (mean $-$0.058, p=0.0001) and the combination of all non-image baselines (0.317). The image-derived score did not add measurable discrimination beyond the RNA score ($\Delta$C +0.0041, $-$0.0155 to 0.0170). Patient-level counts of rewired genes ranged from 0 to 507 of 800 depending on reference design, and gene-level rewiring was therefore not evaluable.
+
+\textbf{Conclusions.} PT expression is a morphologically recoverable feature of ccRCC within a single cohort. Because the encoder pretraining corpus includes TCGA-KIRC slides and no independent image cohort was available, the image-based result constitutes internal validation and requires external confirmation.
+\end{abstract}
+
+\section{Introduction}
+Clear cell renal cell carcinoma is the most common histological subtype of kidney cancer and is characterized by VHL inactivation, pseudohypoxic HIF activity and extensive reprogramming of renal metabolism \autocite{tcga2013ccrcc,clark2019,hakimi2016}. Single-cell comparison of adult renal tumors with normal kidney has localized the cell of origin to a proximal convoluted tubule subtype \autocite{young2018}. During tumorigenesis, much of the transporter, gluconeogenic and fatty acid oxidation (FAO) expression of this cell is lost, and metabolic reprogramming tracks tumor grade \autocite{wettersten2015}. Two of the enzymes involved have direct functional support: FBP1 opposes progression \autocite{li2014fbp1}, and HIF represses CPT1A and mitochondrial fatty acid transport \autocite{du2017cpt1a}.
+
+Bulk transcriptional resemblance to normal PT tissue carries prognostic information. Büttner and colleagues described a gene expression score based on similarity to the S3 proximal tubule segment in 479 TCGA ccRCC cases \autocite{buttner2015}, and Khalil and Hamdan reported a Tissue Memory Score, constructed in GTEx principal component space, with an HR of 0.595 per SD in TCGA-KIRC (n=540) and replication in E-MTAB-1980 and CPTAC-3 \autocite{khalil2026tms}. Consensus molecular subtypes also separate ccRCC along related metabolic lines \autocite{brannon2010,brooks2014clearcode34}.
+
+Two questions remain unresolved. First, benign kidney is rich in PT transcripts, so a high bulk score may indicate that tumor cells retain PT expression, that the RNA aliquot contained benign tissue, or both. Generic purity estimators measure tumor DNA fraction and immune and stromal content \autocite{carter2012absolute,aran2015,yoshihara2013,rhee2018}, and none separates benign nephron from malignant PT-like cells. Second, the morphological correlates of this variation are undefined. Deep learning models predict expression and molecular subtypes from whole-slide images across many tumor types \autocite{schmauch2020he2rna,fu2020,kather2020pancancer,alsaafin2023,pizurica2024sequoia}, and in kidney cancer they have been applied to subtype, prognosis, driver mutations and transcriptomic signatures \autocite{marostica2021,cheng2017,tabibu2019,acosta2022,chen2021emt,hassanpour2022asco}. A targeted literature search identified no report of a PT identity score recovered from hematoxylin and eosin (H\&E) slides.
+
+A further hypothesis concerned co-expression rewiring, namely that changes in gene-gene dependence carry information about ccRCC that mean expression does not. Differential co-expression has an established methodological literature \autocite{delafuente2010,tesson2010,chowdhury2020}, although cell-type heterogeneity is a recognized confounder \autocite{bruns2025,su2024}. To address these gaps, this study (i) characterized a fixed PT score and its associations in two cohorts; (ii) tested whether the score can be recovered from diagnostic slides under whole-site holdout; (iii) evaluated clinical, purity, benign nephron and site-related explanations for the survival association and the image-based result; and (iv) tested the co-expression hypotheses in bulk and patient-level single-cell data.
+
+\section{Materials and methods}
+\subsection{Study cohorts}
+TCGA-KIRC STAR TPM data provided 533 primary tumors, after retention of one tumor per patient, and 72 adjacent normal samples. The CPTAC-3 ccRCC data provided 110 tumors and 75 adjacent normal samples; 104 tumors had complete covariates, with 21 deaths. GSE159115 \autocite{zhang2021pnas} provided annotated cells from 7 ccRCC patients and 5 normal kidney specimens, of which 3 donors contributed at least 100 PT-A cells. The image cohort comprised 510 TCGA-KIRC patients from 18 tissue source sites, with one diagnostic slide per patient. The patient was the unit of analysis throughout, and entire sites were held out together in image models.
+
+\subsection{Classification of analyses}
+No analysis was prospectively registered. Analyses were classified as predefined when specified in a dated plan before the outcome was examined, exploratory when post hoc or preceded by inspection of the relevant data, and descriptive when reported without an inferential claim. The image model targets were fixed before any image was processed, and the criterion for image recovery was specified before any prediction on real labels, following a shuffled-label diagnostic run. The non-PT nephron index and its decision table were specified before any index value was examined in TCGA or CPTAC. Crude correlations between pathologist-reported fields and molecular scores were inspected before this plan was written, and analyses of those fields are therefore exploratory.
+
+\subsection{Proximal tubule score}
+The score was computed as the mean of gene-wise z-scored log2(TPM+1) values for LRP2, CDHR5, SLC22A5, GATM, GLYAT, MIOX, CUBN, SLC34A1, ALDOB and PCK1, with z parameters derived from tumors. The gene set was curated from a comparison of normal PT cells and tumor cells in GSE159115. FBP1, an established ccRCC tumor suppressor \autocite{li2014fbp1}, was excluded from the primary definition and retained as a sensitivity analysis; the 10-gene and 11-gene scores correlated at r=0.997. CPTAC transcript values were rescaled to per-sample totals of $10^6$ and log-transformed to match the TCGA definition. FAO, myeloid inflammation and other comparator scores were computed from curated gene sets. The FAO and PT gene sets did not overlap.
+
+\subsection{Survival analysis}
+Cox proportional hazards models were adjusted for age, sex, high grade (G3 and G4), high stage (III and IV) and ABSOLUTE purity \autocite{carter2012absolute}, with n=483 and 164 deaths for the RNA analysis and n=464 and 160 deaths when RNA and image scores were compared on identical complete cases. CPTAC models were adjusted for age, sex, grade and stage, with Firth-penalized \autocite{firth1993,heinze2001monotone} and ridge-penalized sensitivity analyses because of the 4.2 events per parameter. Incremental discrimination was estimated as the paired out-of-bag difference in C-index ($\Delta$C) over 500 bootstrap resamples. Sensitivity analyses treated whole sites as out of bag and refit the image model within each site bootstrap. Likelihood-ratio tests were interpreted as conditional tests, since they treat out-of-fold scores as fixed. The proportional hazards assumption was assessed with Schoenfeld residuals.
+
+\subsection{Non-PT nephron index and decision rule}
+A negative-control index was derived from GSE159115 pseudobulk data alone, requiring expression in a distal or collecting nephron segment and near-absence in malignant cells, benign PT and non-nephron cells. Selection used no TCGA or CPTAC expression values, outcomes or PT scores. The resulting 16 genes were fixed, and a decision table was specified comprising three validity gates, four criteria for admixture, five criteria against admixture, a subset criterion and a mapping to a verdict. The benign fraction $\hat f$ was estimated on the linear scale as the median over index genes of $\max(\mathrm{TPM}-b,0)/(N-b)$, where $N$ is the adjacent-normal median and $b$ the tumor 5th percentile. Sensitivity was assessed with in-silico mixtures of adjacent normal samples into low-index tumors. A subsequent amendment introduced a cortical anchor and a segment-balanced estimator, $f_{\mathrm{cons}}$; all results using these are identified as post hoc. Pathologist slide records were matched to the RNA vial and portion, with top and bottom frozen sections analyzed separately.
+
+\subsection{Slide matching, tile extraction and image models}
+RNA profiles were linked to GDC diagnostic slides by patient barcode under a deterministic one-slide-per-patient rule (509 DX1 slides and one DX2 slide). Tissue tiles of 224 pixels at 0.5 $\mu$m per pixel were sampled at random, up to 1,000 per slide, and embedded with the Phikon-v2 encoder (ViT-L, DINOv2 recipe, 1,024-dimensional CLS features) \autocite{filiot2024phikonv2}, with encoder weights held fixed. All 510 feature bags passed structural checks (510,000 finite vectors). A sensitivity analysis applied GrandQC artifact masks \autocite{weng2024grandqc} to 76 cases with compatible local pixel data.
+
+Two models were fitted. The comparator was ridge regression on the mean tile embedding, with scaling and the regularization parameter selected within each training fold. The primary model was attention-based multiple-instance learning (MIL) \autocite{ilse2018attention} with a PT output and an auxiliary ABSOLUTE output (hidden size 256, attention size 128, dropout 0.25, learning rate $10^{-4}$, batch size 8, at most 30 epochs with patience 5, 500 tiles per bag and 4 draws at test time). Cross-validation used 5 outer folds repeated 5 times, with entire sites held out in the outer and inner loops and assigned by greedy size balancing. Fold sizes ranged from 88 to 139 patients, yielding 25 outer fits per model.
+
+\subsection{Evaluation of image recovery}
+The predefined criterion required the lower limit of a 95 percent site-cluster bootstrap interval on pooled out-of-fold Spearman correlation to exceed 0. Because this criterion is conditional on fitted predictions and does not reflect the null distribution, additional analyses were performed. A dual-form ridge solver that reproduced the original pipeline (Pearson correlation with the original predictions 0.9999999) was used for 10,000 label permutations through the whole pipeline with reselection of the regularization parameter, across all patients and within site. Leave-one-site-out models were fitted for the 7 sites with at least 20 patients. Ridge models were also refit over 400 random site partitions and 800 site bootstraps. MIL refits comprised 6 additional seeds of all 25 folds, 3 seeds of leave-one-site-out, 10 shuffled-label runs on the first repeat of folds, and independent single-output heads (10 fits each) for PT, FAO, myeloid inflammation, EMT and a FAO label shuffled within site.
+
+\subsection{Alternative explanations}
+Non-image baselines for recovery (clinical variables, ABSOLUTE purity with linear and spline terms, pathologist-reported composition, the RNA nephron index, held-out site, and all of these combined) were fitted on identical patients (n=464) with the same site folds and compared using paired site-cluster bootstrap intervals. Image-plus-baseline models used stacking within each training fold. Nested Cox models added image-derived grade and purity predictors fitted by the same procedure. Coupling between independently trained image predictors was evaluated under a predefined rule: coupling was considered preserved if the PT with FAO correlation lay within 0.15 of the RNA value and control pairs with an RNA correlation below 0.1 had a median absolute image correlation below 0.2, and not interpretable otherwise. Coupling was further calibrated against 2,000 random 10-gene score pairs and a within-site shuffled FAO label.
+
+\subsection{Co-expression and single-cell analyses}
+A silent shifter was defined as a gene with a rewiring Benjamini-Hochberg q value of at most 0.10, based on the sum of absolute Fisher-z edge changes over a shared top-120 correlation skeleton, and with mean expression shown to be practically equivalent by two one-sided tests at a margin of 0.30 SD. The detector was developed on synthetic data with planted effects. Single-sample PT module coordination used a LIONESS-style estimator \autocite{kuijjer2019lioness}. Single-cell analyses treated the patient as the unit, with 7 malignant patients and 3 normal PT donors, which gives an exact one-sided p value floor of 1/120. Five reference designs were compared: V0, a self-inclusive reference; V1, leave-self-out for normal donors; V2, exclusion of each unit's own donor; V3, V2 with matched reference and unit sizes; and V4, V3 with every cell thinned to 750 UMI.
+
+\subsection{Statistical analysis and software}
+Multiplicity was controlled by the Benjamini-Hochberg procedure within named families and by the Benjamini-Yekutieli procedure for overlapping module axes \autocite{benjamini2001dependency}. Survival sensitivity analyses are reported as estimates with intervals, without a family-wise claim (\cref{tab:multiplicity}). Analyses were performed in Python 3.12 with lifelines, scikit-learn and PyTorch. Statistical code was validated with unit tests, including regression tests that reintroduced each corrected error. Random seeds and input checksums were recorded for each analysis.
+
+\section{Results}
+The hypotheses evaluated and the principal results are summarized in \cref{tab:hypotheses}.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{5.9cm}>{\raggedright\arraybackslash}p{2.9cm}}
+\caption{\textbf{Hypotheses evaluated and principal results.} Intervals are 95 percent. TCGA analyses used n=483 and 164 deaths for RNA, and n=464 and 160 deaths for comparisons of RNA and image scores.}\label{tab:hypotheses}\\
+\toprule
+Hypothesis & Principal result & Conclusion \\
+\midrule\endfirsthead
+\toprule
+Hypothesis & Principal result & Conclusion \\
+\midrule\endhead
+PT score is associated with overall survival after clinical and purity adjustment & HR 0.637 (0.551 to 0.736) & Supported in TCGA; post hoc primary analysis \\
+The association replicates in CPTAC-3 & HR 0.732 (0.496 to 1.080), 21 deaths & Not established; same direction \\
+The association is specific to PT genes & Distal tubule comparator HR 0.695 (0.586 to 0.823) & Not supported \\
+Bulk PT variation is predominantly benign admixture & Index Spearman $-$0.039 and +0.038; HR 0.626 with index; predefined verdict: mixture & Not supported as the main source \\
+Histology recovers the PT score across sites & MIL 0.479 (0.410 to 0.539); ridge 0.457, permutation p=0.0001 & Supported; internal validation \\
+Attention MIL outperforms mean-pooled ridge regression & Difference 0.022 ($-$0.013 to 0.065) & Not supported \\
+Recovery exceeds all non-image baselines & 0.476 versus 0.317; difference 0.159 (0.059 to 0.261) & Supported; exploratory \\
+The image score adds prognostic discrimination beyond the RNA score & $\Delta$C +0.0041 ($-$0.0155 to 0.0170); analysis with slide-level purity not feasible & Not supported \\
+Image predictor coupling reproduces RNA coupling & PT with FAO: RNA 0.720, ridge 0.846, MIL heads 0.870, expected from random scores 0.883 & Preserved for ridge, not interpretable for MIL; not specific to FAO \\
+Silent shifters mark aggressiveness and carry prognostic information & 72, 57 and 36 calls; split-half Jaccard index 0; $\Delta$C +0.0036 ($-$0.0152 to 0.0135) & Not supported \\
+PT module coordination adds to PT mean expression & HR 0.870 (0.718 to 1.055); $\Delta$C +0.0001 ($-$0.0133 to 0.0079) & Not supported for this estimator \\
+Per-gene rewiring is detectable at the patient level in single-cell data & 0, 0, 161 or 507 of 800 by design; 0 after removal of a unit-level shift & Not evaluable at 7 versus 3 \\
+Glycolysis coordination is increased in malignant cells & 7/7 on the original gene panel; 1/7 at equal depth and with all genes & Not robust \\
+Coordination changes precede mean expression changes & Area +0.073 ($-$0.267 to 0.325), p=0.203 & Inconclusive \\
+\bottomrule
+\end{longtable}
+}
+
+\subsection{Characterization of the proximal tubule expression axis}
+\subsubsection*{Definition of the score}
+The score measures bulk expression of 10 transporter and gluconeogenic genes of the normal proximal tubule. The gene set was derived from a single-cell comparison of normal PT and tumor cells, without outcome-based selection. It was first evaluated against TCGA survival on the day it was defined, without a prior analysis plan, and the survival analysis is therefore a post hoc primary analysis. For the image study, the target was fixed before any image was processed, and recomputation reproduced the stored labels with a maximum difference of $4\times10^{-7}$. Survival estimates were robust to the definition of the score: TCGA HRs were 0.635 with all 11 genes, 0.641 for the first principal component of the 10 genes, 0.676 for an independently curated PanglaoDB PT gene set \autocite{franzen2019panglaodb} and 0.670 for GSE159115 PT-A markers, with the last two sets excluding the score genes.
+
+\subsubsection*{Variation across patients and cohorts}
+The score varied widely and asymmetrically between tumors in both cohorts, with a long left tail (\cref{fig:axis}a,b). The SD was 0.769 in TCGA and 0.754 in CPTAC, and the 5th to 95th percentile ranges were $-$1.692 to 0.969 and $-$1.547 to 0.887, respectively. The median of adjacent normal samples lay above the tumor mean by 1.23 tumor SDs in TCGA and 2.46 in CPTAC, and TCGA normal samples overlapped the upper part of the tumor distribution. The score decreased with grade (Spearman $-$0.229, $-$0.314 to $-$0.144, n=502) and stage ($-$0.234, $-$0.316 to $-$0.154, n=508) (\cref{fig:axis}c,d). Differences between large tissue source sites accounted for 2.0 percent of variance among the 7 sites with at least 20 patients (\cref{fig:axis}e).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{manuscript/fig_axis.pdf}
+  \caption{\textbf{Distribution of the PT score.} (a, b) PT score in tumors and adjacent normal samples, computed with tumor z parameters on log2(TPM+1), in TCGA-KIRC (533 tumors, 72 normal samples) and CPTAC-3 (110 tumors, 75 normal samples). (c, d, e) TCGA tumors by Fuhrman grade, stage and tissue source site, for patients with the variable recorded. Points represent patients, boxes the interquartile range and heavy lines the median.}
+  \label{fig:axis}
+\end{figure}
+
+\subsubsection*{Association with survival}
+A higher PT score was associated with longer overall survival in TCGA (HR 0.637 per SD, 0.551 to 0.736, n=483, 164 deaths; \cref{fig:assoc}a,b). The estimate was stable across purity handling (0.633 to 0.668 with no purity term, infiltration, spline, tertile strata, stage strata and inverse-probability weights), with CPE in place of ABSOLUTE (0.649), with a strict vial match (0.659, 0.539 to 0.806, n=316, 84 deaths) and with stage stratification (0.655), which was required because stage violated the proportional hazards assumption. The association was not specific to PT genes, as a PanglaoDB distal tubule gene set yielded an HR of 0.695 (0.586 to 0.823). The PT and Büttner scores carried overlapping information: both remained associated with survival in a joint model (HR 0.718 and 0.801), the added $\Delta$C was +0.0054 (90 percent interval $-$0.0132 to 0.0202) and +0.0037 ($-$0.0092 to 0.0133) in the two directions, and equivalence at a margin of 0.01 was not established.
+
+In CPTAC-3, the association was in the same direction, with an interval that included 1 (HR 0.732, 0.496 to 1.080; Firth 0.724, 0.502 to 1.080; 21 deaths; \cref{fig:cptac}a). The corresponding protein-level estimate was 0.683 (0.397 to 1.173). Scoring on an untransformed scale, which is inconsistent with the TCGA definition, yielded 0.586 (0.347 to 0.990), indicating that the estimate is sensitive to scaling in a cohort with few events. The log-transformed estimate is therefore taken as the primary result.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{manuscript/fig_assoc.pdf}
+  \caption{\textbf{Survival and molecular associations of the PT score.} (a) Unadjusted Kaplan-Meier curves by PT tertile in TCGA-KIRC (n=529, 173 deaths). (b) Adjusted HR per SD with 95\% CI. TCGA estimates are adjusted for age, sex, grade, stage and purity (n=483, 164 deaths; strict vial match n=316, 84 deaths; CPE n=517, 171 deaths). CPTAC estimates are adjusted for age, sex, grade and stage (n=104, 21 deaths). Blue, TCGA; grey, non-PT comparator; orange, CPTAC. (c, d) PT score against FAO and myeloid inflammation scores, with Pearson r.}
+  \label{fig:assoc}
+\end{figure}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{report_09/d07_cptac.pdf}
+  \caption{\textbf{CPTAC-3 survival estimate and module correlations by RNA scale.} (a) Adjusted PT HR per SD with 95\% CI (n=104, 21 deaths) by score scale and estimator. Linear FPKM denotes untransformed values. Firth intervals are profile likelihood. (b) Pearson r with the PT score in 110 tumors, with each module on the untransformed scale and on log2(TPM+1).}
+  \label{fig:cptac}
+\end{figure}
+
+\subsubsection*{Associations with FAO, metabolic and myeloid expression}
+FAO was the strongest correlate of the PT score, with similar magnitude in both cohorts (r=0.725 in TCGA, r=0.745 in CPTAC; \cref{fig:assoc}c), despite no shared genes. The PT score correlated negatively with myeloid inflammation, more strongly in CPTAC (r=$-$0.132 in TCGA, r=$-$0.305 in CPTAC; \cref{fig:assoc}d). PT-high tumors also showed higher expression of HIF targets (r=0.478 in TCGA, 0.453 in CPTAC), glycolysis genes (0.427 and 0.353) and angiogenesis genes (0.471 in TCGA; IMmotion angiogenesis signature 0.469 in CPTAC), a direction opposite to that predicted by a simple dedifferentiation model. These correlations partly reflect a shared amplitude of metabolic expression: with a covariate that excluded the axis under test, the correlation of PT with glycolysis decreased to +0.029, whereas that with HIF targets remained at +0.247. In an additive survival model, PT (HR 0.725) and myeloid inflammation (HR 1.314) were associated with survival in opposite directions, and the interval for their interaction included 1. These are bulk correlations and do not establish a mechanism.
+
+\subsubsection*{Biological interpretation of the score}
+The score predominantly reflected PT gene expression in tumor cells, with benign kidney raising it in a minority of specimens and with a clear relationship to tumor progression. In GSE159115, malignant cells expressed 8 of 10 PT genes at least 3-fold above the same-sample T cell and macrophage level in at least 5 of 7 patients (\cref{tab:ptgenes}). The ratio of malignant to benign PT-A expression was near 1 for CDHR5 (1.02) and SLC22A5 (0.98), near one quarter for CUBN (0.27) and LRP2 (0.23), and below 0.04 for the remaining six genes. These gene-wise ratios predicted the bulk tumor-to-cortical ratio (Spearman 0.96 in TCGA and 0.92 in CPTAC; \cref{fig:intrinsic}a). Pure admixture predicts a single ratio across genes, whereas the observed ratios spanned 314-fold and 303-fold. Malignant-cell PT scores differed between patients ($-$0.526 to +0.250; between-patient variance 0.079, sampling variance 0.0004; \cref{fig:intrinsic}c). Benign kidney can dominate individual genes: the median share of ALDOB and SLC34A1 attributable to benign kidney was 0.21 to 0.40, with a 90th percentile of 1.0. Removal of those two genes yielded an HR of 0.649 (0.565 to 0.746, post hoc). The score measures expression, and no lineage or functional assay was performed, so retained differentiation in a developmental sense is not established. A formal test of admixture is presented below.
+
+\begin{table}[tbp]
+  \centering
+  \caption{\textbf{Evidence by PT gene.} Malignant over benign: median ratio to PT-A expression across 7 patients, CP10K. Ambient: patients of 7 with a malignant mean at least 3-fold above same-sample T cells and macrophages. Ratio: bulk tumor over cortical normal median TPM. Attributable: median and 90th percentile share of tumor TPM from the benign term ($f_{\mathrm{cons}}$ multiplied by the cortical anchor, post hoc).}
+  \label{tab:ptgenes}
+  \small
+  \begin{tabular}{lrrrrrr}
+    \toprule
+    Gene & \makecell[r]{Malignant\\over benign} & Ambient & \makecell[r]{TCGA\\ratio} & \makecell[r]{CPTAC\\ratio} & \makecell[r]{TCGA\\attributable} & \makecell[r]{CPTAC\\attributable} \\
+    \midrule
+    CDHR5 & 1.02 & 7 & 1.58 & 0.38 & 0.000; 0.04 & 0.002; 0.06 \\
+    SLC22A5 & 0.98 & 7 & 1.51 & 0.71 & 0.000; 0.01 & 0.001; 0.01 \\
+    CUBN & 0.27 & 7 & 0.47 & 0.25 & 0.002; 0.10 & 0.004; 0.10 \\
+    LRP2 & 0.23 & 7 & 0.90 & 0.48 & 0.001; 0.07 & 0.001; 0.03 \\
+    GLYAT & 0.036 & 6 & 0.22 & 0.22 & 0.004; 0.31 & 0.004; 0.13 \\
+    MIOX & 0.029 & 7 & 0.089 & 0.054 & 0.010; 0.51 & 0.014; 0.29 \\
+    GATM & 0.023 & 3 & 0.14 & 0.14 & 0.006; 0.17 & 0.005; 0.06 \\
+    PCK1 & 0.018 & 7 & 0.048 & 0.027 & 0.021; 0.77 & 0.032; 0.86 \\
+    SLC34A1 & 0.002 & 2 & 0.003 & 0.002 & 0.235; 1.00 & 0.395; 1.00 \\
+    ALDOB & 0.0002 & 5 & 0.003 & 0.003 & 0.295; 1.00 & 0.214; 1.00 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{report_09/d02_intrinsic.pdf}
+  \caption{\textbf{Bulk PT expression follows malignant-cell expression.} (a) Median malignant over benign PT-A CP10K (7 patients) against bulk tumor median over cortical normal median TPM for the 10 PT genes; the dashed line indicates identity. Spearman correlations are across genes, in TCGA and CPTAC. (b) Cumulative share of tumors by share of PT TPM attributable to benign kidney, averaged over genes, under the post hoc cortical anchor and the predefined 95th percentile ratio anchor. (c) Mean PT score per patient with cell bootstrap 95\% CI, on the malignant-cell z scale.}
+  \label{fig:intrinsic}
+\end{figure}
+
+\subsection{Recovery of the axis from diagnostic histology}
+\subsubsection*{Patient-to-slide matching}
+Of 533 patients with RNA data, 510 had an eligible diagnostic slide (\cref{fig:design}). The 23 exclusions came mainly from one site (CW 15, BP 3, B0 2, and one each from CJ, MM and MW). Included and excluded patients did not differ clearly in PT score (mean $-$0.008 and +0.168, Mann-Whitney p=0.25) or event rate (33.0 and 26.1 percent). Selection yielded one slide per patient, and no patient or site crossed a fold boundary in any of the 25 outer splits. RNA was derived from a frozen vial and the slide from a separate FFPE block, so slide and RNA did not describe the same tissue section. ABSOLUTE estimates were available for 479 of 510 image patients, with the source DNA vial matching the RNA vial in 314.
+
+\begin{figure}[tbp]
+  \centering
+  \begin{tikzpicture}[
+    box/.style={draw=rrrule,fill=rrpanel,rounded corners=1.5pt,font=\sffamily\scriptsize,align=center,minimum height=8mm,text width=46mm,inner sep=3pt},
+    side/.style={draw=rrrule,fill=white,rounded corners=1.5pt,font=\sffamily\scriptsize,align=left,text width=56mm,inner sep=3pt},
+    arr/.style={-{Latex[length=2mm]},color=rrmuted,line width=0.6pt}]
+    \node[box] (a) {TCGA-KIRC RNA, 533 patients\\one primary tumor per patient};
+    \node[box,below=4.5mm of a] (b) {Eligible diagnostic slide\\510 patients, 18 sites};
+    \node[box,below=4.5mm of b] (c) {1,000 random tissue tiles per slide\\Phikon-v2, 1,024 features};
+    \node[box,below=4.5mm of c] (d) {Ridge and attention MIL\\5 folds $\times$ 5 repeats, whole sites out};
+    \node[box,below=4.5mm of d] (e) {Recovery of the PT score, n=510};
+    \node[box,below=4.5mm of e] (f) {Baselines and nested Cox on\\identical patients, n=464, 160 deaths};
+    \node[side,right=7mm of b] (bs) {Excluded: 23 (CW 15, BP 3, B0 2, CJ 1, MM 1, MW 1)};
+    \node[side,right=7mm of c] (cs) {Encoder fitted before and outside cross-validation; pretraining includes TCGA-KIRC slides};
+    \node[side,right=7mm of d] (ds) {Inner validation also holds out sites; preprocessing within training folds; labels fixed before image processing};
+    \node[side,right=7mm of e] (es) {Empirical null, leave one site out, seed and site resampling};
+    \node[side,right=7mm of f] (fs) {Missing: 46 patients lacked a complete covariate, ABSOLUTE or survival record};
+    \foreach \x/\y in {a/b,b/c,c/d,d/e,e/f} \draw[arr] (\x) -- (\y);
+    \foreach \x/\y in {b/bs,c/cs,d/ds,e/es,f/fs} \draw[color=rrrule,line width=0.5pt] (\x) -- (\y);
+  \end{tikzpicture}
+
+  \vspace{2mm}
+  \includegraphics[width=0.325\linewidth]{manuscript/qc_TCGA-BP-4989.png}\hfill
+  \includegraphics[width=0.325\linewidth]{manuscript/qc_TCGA-B0-5107.png}\hfill
+  \includegraphics[width=0.325\linewidth]{manuscript/qc_TCGA-CJ-4907.png}
+  \caption{\textbf{Cohort and evaluation design.} Top: schematic of the cohort flow. Bottom: diagnostic slide thumbnails from three sites (TCGA-BP-4989, TCGA-B0-5107, TCGA-CJ-4907), each shown without and with sampled tile positions in red. These are quality-control overlays and not pathology annotations.}
+  \label{fig:design}
+\end{figure}
+
+\subsubsection*{Image model targets}
+The primary target, the 10-gene PT score, was fixed before any image was processed, and the gene set was not learned from evaluation patients. The z parameters used the full tumor cohort, which is a minor transductive step; fold-specific standardization changed the mean fold Spearman correlation from 0.4959 to 0.4961. The ABSOLUTE auxiliary target and five secondary module scores (FAO, myeloid inflammation, EMT, HIF and VEGF) were defined at the same time.
+
+\subsubsection*{Image feature extraction}
+All slides were processed with one encoder, and no model was tuned on outer-fold outcomes. The sampled fraction of tissue ranged from 2.2 to 76.7 percent and was unrelated to prediction error (Spearman 0.011 with absolute residual). Removal of tiles flagged by GrandQC masks had no material effect in 76 matched cases, in which 65,942 of 76,000 tile vectors were retained: the Spearman correlation was 0.455 before and 0.450 after, a paired change of $-$0.005 ($-$0.025 to +0.019).
+
+\subsubsection*{Whole-site validation}
+Whole-site holdout separated all downstream fitting from evaluation at the level of the patient, the slide and the site. Fold composition was constrained by site size, since the two largest sites contained 139 and 105 patients. Repeats were therefore closely related, and random site partitions were used to estimate additional variation. This design tests whether a mapping fitted on some TCGA sites predicts on other TCGA sites and does not constitute external validation.
+
+\subsubsection*{Comparison of ridge regression and attention MIL}
+Attention MIL did not clearly outperform mean-pooled ridge regression. MIL reached a Spearman correlation of 0.479 (0.410 to 0.539; R\textsuperscript{2} 0.241; n=510) and ridge 0.457 (R\textsuperscript{2} 0.236), a difference of 0.022 ($-$0.013 to 0.065; \cref{fig:recovery}a). A secondary six-output MIL reached 0.487 (0.416 to 0.543) and was not substituted for the primary model. Across 6 additional seeds of the same 25 folds, MIL ensemble correlations ranged from 0.469 to 0.505 (mean 0.480), and single repeats from 0.398 to 0.511 (mean 0.463). Seed variation in MIL was thus as large as the MIL advantage over ridge, and most of the recoverable information was present in the mean tile embedding.
+
+\subsubsection*{Model performance}
+Image recovery lay far outside a full-pipeline null distribution (\cref{fig:recovery}b). Ridge reached 0.457, compared with an all-patient null of mean $-$0.058 (SD 0.054, 97.5th percentile 0.072, maximum 0.196, p=0.0001 with 10,000 permutations) and a within-site null of mean $-$0.120 (SD 0.053, p=0.0001). The null is negative because held-out sites shift the training mean. A single shuffled-label MIL run ($-$0.111) lay at the 13th percentile of the all-patient null, indicating that the predefined criterion alone is weak and that the empirical null is the appropriate reference. Ten MIL shuffled-label runs on the first repeat of folds gave a mean Spearman correlation of $-$0.018 (SD 0.051, range $-$0.062 to 0.112), all below the observed single repeats of the primary run (0.445 to 0.481). Ten runs provide only a minimal check for MIL, and the 10,000-permutation reference applies to ridge.
+
+Recovery was maintained within individual sites. Ridge leave-one-site-out correlations were 0.465 to 0.791 in the seven sites with at least 20 patients (pooled 0.512, n=461), MIL leave-one-site-out correlations were 0.496 to 0.806 (pooled 0.511; \cref{fig:recovery}c), and within-site correlations of the primary MIL predictions were 0.517 to 0.750, so recovery was not explained by differences between sites. Uncertainty increased when the whole pipeline was refit (\cref{fig:recovery}d): random site partitions gave 0.480 (0.444 to 0.515), and the site bootstrap with complete refit gave a median of 0.450 (0.251 to 0.535), compared with the conditional interval of 0.410 to 0.539. The lower limit decreased, whereas the upper limit did not.
+
+The PT score was the most recoverable of the predefined targets. Independent ridge models recovered EMT at 0.412, VEGF at 0.328, FAO at 0.313, HIF at 0.257 and myeloid inflammation at 0.155, whereas a within-site shuffled FAO label gave $-$0.067. These values quantify morphological recoverability only. They do not establish clinical utility or identify the morphological features used by the model.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{manuscript/fig_recovery.pdf}
+  \caption{\textbf{Recovery of the PT score from histology.} TCGA-KIRC, 510 patients, 18 sites. (a) Primary MIL out-of-fold prediction against the RNA score. (b) Ridge Spearman correlation from 10,000 label permutations through the whole pipeline with reselection of the regularization parameter, across all patients and within site. Vertical lines mark observed ridge, observed MIL and a single shuffled-label MIL run; ticks mark 10 further MIL shuffled-label runs. (c) Spearman correlation in each left-out site with at least 20 patients; ridge with patient bootstrap 95\% CI, and MIL as the mean prediction of 3 seeds. (d) Point estimate and range by what is refit: site bootstrap with fixed predictions, MIL seed replicates on the same folds (range over 6 seeds, or over their single repeats), and ridge over random site partitions or site bootstrap with refit (95\% percentile intervals).}
+  \label{fig:recovery}
+\end{figure}
+
+Coupling between image predictors did not provide evidence of specific molecular coupling (\cref{fig:coupling}). The correlation of PT with FAO was 0.720 in RNA, 0.846 between independently fitted ridge predictors (difference 0.056 to 0.192), 0.870 between independent MIL heads and 0.916 in the shared-trunk MIL. Control pairs had a median absolute image correlation of 0.154, so the predefined rule classified coupling as preserved for ridge (difference 0.127) and not interpretable for MIL (difference 0.151). Calibration limits the interpretation of either classification. Across 2,000 random 10-gene score pairs, image correlation followed RNA correlation with a slope of 0.959 and an intercept of 0.193, so any score with an RNA correlation of 0.72 is expected near 0.883, above the ridge value and close to the MIL value. A shuffled FAO label still reached r=0.304 with the ridge PT predictor and 0.195 with the MIL PT head. Predictors built on shared embeddings therefore produce this value for any score with the same RNA correlation.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{manuscript/fig_coupling.pdf}
+  \caption{\textbf{Coupling of image predictors and negative controls.} TCGA-KIRC, 510 patients, same site folds. (a) RNA correlation with the PT score against correlation between independent ridge predictors, for random 10-gene scores (n=2,000; grey) and named modules (blue). The solid line is the fit to random scores and the dashed line indicates identity. (b) Correlation with the PT score for RNA, independent ridge predictors, independent MIL heads (10 fits each, for FAO, EMT, myeloid inflammation and the shuffled label) and the shared-trunk MIL, including a FAO label shuffled within site.}
+  \label{fig:coupling}
+\end{figure}
+
+\subsection{Evaluation of alternative explanations}
+\subsubsection*{Clinical, purity, composition and site baselines}
+Image recovery exceeded every non-image baseline on identical patients (\cref{tab:baselines}, \cref{fig:h2}c). All baselines combined reached 0.317, and the paired MIL advantage was 0.159 (0.059 to 0.261). Stacking image ridge with all baselines yielded a gain of 0.153 (0.090 to 0.220) over the baselines alone, and the partial Spearman correlation after removal of all baselines was 0.366 (0.270 to 0.460). PT-associated morphology therefore remained identifiable after these adjustments within this cohort. The clinical baseline alone reached 0.291, indicating partial overlap between image-derived information and grade and stage.
+
+\begin{table}[tbp]
+  \centering
+  \caption{\textbf{Spearman correlation with RNA PT score on identical patients.} TCGA-KIRC, n=464, same site folds; site-cluster bootstrap 95\% CI. The difference is MIL minus the listed predictor, with paired interval. The site estimate is below zero by construction, since a held-out site has no site coefficient. All baselines combined comprises clinical variables, ABSOLUTE, composition and the nephron index.}
+  \label{tab:baselines}
+  \small
+  \begin{tabular}{lll}
+    \toprule
+    Predictor & Spearman (95\% CI) & MIL minus predictor (95\% CI) \\
+    \midrule
+    Held-out site & $-$0.160 ($-$0.256 to $-$0.002) & 0.637 (0.440 to 0.769) \\
+    Nephron index (RNA) & $-$0.094 ($-$0.159 to 0.054) & 0.571 (0.373 to 0.670) \\
+    Pathologist-reported composition & 0.105 (0.030 to 0.186) & 0.372 (0.248 to 0.475) \\
+    ABSOLUTE, linear & 0.114 ($-$0.007 to 0.240) & 0.362 (0.229 to 0.489) \\
+    ABSOLUTE, spline & 0.215 (0.147 to 0.278) & 0.262 (0.155 to 0.346) \\
+    Clinical (age, sex, grade, stage) & 0.291 (0.191 to 0.365) & 0.185 (0.101 to 0.280) \\
+    All baselines combined & 0.317 (0.202 to 0.391) & 0.159 (0.059 to 0.261) \\
+    Image ridge & 0.448 (0.380 to 0.506) & 0.028 ($-$0.011 to 0.069) \\
+    Image MIL & 0.476 (0.402 to 0.540) & \\
+    Image ridge + clinical, nested stack & 0.504 (0.442 to 0.554) & $-$0.027 ($-$0.071 to 0.018) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsubsection*{Benign kidney in the specimen}
+Measured benign nephron content did not explain the PT score or its associations. The index passed all three validity gates (\cref{tab:decision}): adjacent normal samples lay far above tumors (AUC 0.989 in TCGA and 0.999 in CPTAC), and in-silico mixtures were detected from 0.5 percent, the lowest fraction tested (\cref{fig:index}a). The PT score was not correlated with the index in either cohort (Spearman $-$0.039, $-$0.125 to 0.050, in TCGA; +0.038, $-$0.156 to 0.216, in CPTAC; \cref{fig:index}b,c). Out-of-bag spline R\textsuperscript{2} was 0.006 in TCGA, with an upper bound of 0.063; the CPTAC estimate was numerically unstable because of index outliers, with an upper bound of 0.165. Simulation of a setting in which PT variance arises from admixture predicted Spearman correlations of 0.60 and 0.85. ABSOLUTE purity was not correlated with benign nephron content (Spearman $-$0.014 with the index, n=494).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{report_09/d02_index.pdf}
+  \caption{\textbf{Sensitivity of the nephron index and its relationship to the PT score.} (a) Estimated against known benign fraction for random adjacent normal samples mixed into the lowest-index tumor quartile, 1,000 draws per fraction, in TCGA and CPTAC. Lines are means and bands the 10th to 90th percentile. (b, c) PT score against the index in TCGA tumors (n=533) and CPTAC tumors (n=110). Triangles mark tumor-labelled samples lacking both CA9 and NDUFA4L2 (post hoc flag). Spearman correlations are shown with patient bootstrap 95\% CI.}
+  \label{fig:index}
+\end{figure}
+
+\begin{table}[tbp]
+  \centering
+  \caption{\textbf{Predefined decision table for benign admixture.} Thresholds were specified before any TCGA or CPTAC index value was examined. E criteria support admixture and A criteria oppose it. R\textsuperscript{2} is out-of-bag spline; the negative CPTAC value reflects index outliers, and A1 rests on its upper bound.}
+  \label{tab:decision}
+  \small
+  \begin{tabularx}{\linewidth}{Y L{2.3cm} L{2.3cm} L{1cm}}
+    \toprule
+    Criterion & TCGA & CPTAC & Met \\
+    \midrule
+    G1: AUC at least 0.98; pooled normal over tumor at least 20 & 0.989; 1784 & 0.999; 468 & Yes \\
+    G2: detection limit at most 0.05 & 0.005 & 0.005 & Yes \\
+    G3: sub-index mean Spearman at least 0.2 & 0.412 & 0.380 & Yes \\
+    E1: R\textsuperscript{2} at least 0.30 in both & 0.006 & $-$1.438 & No \\
+    E2: HR attenuation at least 50 percent & $-$3.8 percent & not applicable & No \\
+    E3: median attributable share at least 50 percent & 2.9 percent & 10.4 percent & No \\
+    E4: PC1 cosine at least 0.95 (uninformative, control reaches 0.70 and 0.65) & 0.655 & 0.635 & No \\
+    A1: R\textsuperscript{2} at most 0.10; upper bound at most 0.20 & 0.006; 0.063 & $-$1.438; 0.165 & Yes \\
+    A2: HR attenuation at most 20 percent & $-$3.8 percent & not applicable & Yes \\
+    A3: cortex-rich median at most 0.20, 90th percentile at most 0.50 & 0.141; 0.540 & 0.121; 0.365 & No \\
+    A4: low-index half SD ratio at least 0.8; HR below 1 & 0.857; 0.576 & 0.884; 0.520 & Yes \\
+    A5: fold spread of tumor over normal among PT genes at least 3 & 314 & 303 & Yes \\
+    Subset: at least 10 percent of tumors above one half & 4.7; 11.1 percent & 6.4; 7.3 percent & Yes \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The predefined verdict was a mixture. All criteria for admixture failed and four of five criteria against admixture were met; the mixture classification followed because A3 was missed at the TCGA 90th percentile (0.540 against 0.50) and the subset criterion was met at 11.1 percent under the cortex-rich anchor. A post hoc cortical anchor would reclassify the result as predominantly tumor-intrinsic (7.5 and 7.3 percent of tumors above one half), and this reading is reported as a sensitivity analysis only. The estimator $f_{\mathrm{cons}}$ had a TCGA median of 0.0007 and a 95th percentile of 0.051, with 5.3 percent of TCGA and 4.5 percent of CPTAC tumors at or above 0.05.
+
+Downstream associations persisted after conditioning on benign content (\cref{fig:conditional}). The TCGA HR was 0.637, and 0.626 (0.538 to 0.729) with the index, 0.615 (0.527 to 0.717) with an index spline and 0.576 (0.458 to 0.724) in the lowest-index half, with log-HR attenuation of $-$3.8 percent ($-$17.2 to 3.6). The correlation of PT with FAO was r=0.725, and 0.746 with $f_{\mathrm{cons}}$ below 0.01. Image recovery was 0.479, with a partial correlation of 0.473 given the index. Exploratory analysis of pathologist records was consistent with these results: percent normal cells correlated with the index (Spearman 0.214 in top and 0.281 in bottom sections) and did not change the PT HR (0.621 before and after, n=435). Separately, 30 TCGA and 8 CPTAC tumor-labelled samples lacked both CA9 and NDUFA4L2, a pattern compatible with non-clear-cell lineage \autocite{chen2016taxonomy}; their exclusion yielded a TCGA HR of 0.634 and an image Spearman correlation of 0.446 (post hoc).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{report_09/d02_conditional.pdf}
+  \caption{\textbf{PT associations conditional on benign content.} (a) Adjusted PT HR per SD with 95\% CI in TCGA (age, sex, grade, stage, ABSOLUTE; n=483, 164 deaths in the full model) and CPTAC (age, sex, grade, stage; n=104, 21 deaths), under the listed conditioning. (b) Correlations with patient bootstrap intervals where computed; image intervals resample sites and are conditional on out-of-fold predictions.}
+  \label{fig:conditional}
+\end{figure}
+
+Composition of the diagnostic blocks used for imaging remains largely unmeasured. Pathologist annotations of these slides were not available, and a renal texture model applied to a convenience sample of 7 slides estimated normal texture at 0.8 to 48.9 percent of non-empty area. These values indicate that diagnostic slides can contain substantial normal tissue, but they cannot be generalized to the cohort. A survival analysis adjusted for slide-level purity could not be performed for the same reason.
+
+\subsubsection*{Prognostic information beyond standard predictors}
+The image-derived score did not add measurable discrimination beyond the RNA score (\cref{fig:h2}a,b). On identical complete cases (n=464, 160 deaths), RNA PT had an HR of 0.637 (0.550 to 0.738) and image PT an HR of 0.654 (0.555 to 0.772) over clinical covariates and ABSOLUTE. In a joint model, these were 0.713 (0.600 to 0.848) and 0.793 (0.654 to 0.962). $\Delta$C was +0.0205 ($-$0.0211 to 0.0467) for image PT and +0.0223 ($-$0.0125 to 0.0500) for RNA PT over the clinical model, and +0.0041 ($-$0.0155 to 0.0170) for image PT beyond RNA PT. With whole sites out of bag, these were +0.0180 ($-$0.0286 to 0.0562), +0.0283 ($-$0.0072 to 0.0688) and +0.0040 ($-$0.0262 to 0.0219). With the ridge image model refit within each of 360 usable site bootstraps, ridge image PT yielded +0.0140 ($-$0.0208 to 0.0453) over the clinical model and +0.0028 ($-$0.0191 to 0.0212) beyond RNA PT, and RNA PT yielded +0.0282 ($-$0.0080 to 0.0644) over the clinical model.
+
+The likelihood-ratio p value of 0.0196 for image PT beyond RNA PT treats out-of-fold scores as fixed and does not establish independent prognostic information. The image association decreased further after inclusion of image-derived grade and purity (HR 0.846, 0.674 to 1.063, likelihood-ratio p=0.155, $\Delta$C +0.0002, $-$0.0131 to 0.0097). The image-derived grade predictor alone had an HR of 1.345 (1.133 to 1.596), indicating that the image score shares information with generic measures of aggressiveness. Both scores were thus associated with survival, and all intervals for incremental discrimination included zero.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{report_09/d04_h2.pdf}
+  \caption{\textbf{Nested survival models and alternative explanations.} (a) HR per SD with 95\% CI from Cox models with age, sex, grade, stage and ABSOLUTE, on identical complete cases (n=464, 160 deaths). (b) Paired out-of-bag $\Delta$C (mean of 500 resamples, 95\% percentile interval), read as the added score given the listed scores and conditional on fixed out-of-fold scores. (c) Spearman correlation with RNA PT on identical patients (n=464), same site folds, site-cluster 95\% CI.}
+  \label{fig:h2}
+\end{figure}
+
+\subsubsection*{Association, predictive recoverability and independent validation}
+These three forms of evidence differed across findings (\cref{tab:evidence}). The strongest association was between RNA PT and survival in TCGA, and the strongest held-out result was image recovery of RNA PT. Independent support was limited to a same-direction RNA estimate with a wide interval and to replication of PT correlations in CPTAC. No independent image validation was available.
+
+\begin{table}[tbp]
+  \centering
+  \caption{\textbf{Forms of evidence by finding.} $\Delta$C values are paired out-of-bag estimates over clinical covariates and ABSOLUTE, n=464, 160 deaths.}
+  \label{tab:evidence}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{L{2.5cm} Y Y Y}
+    \toprule
+    Finding & Association & Discrimination or predictive recoverability & Independent validation \\
+    \midrule
+    RNA PT and survival & HR 0.637 (0.551 to 0.736), TCGA & $\Delta$C +0.0223 ($-$0.0125 to 0.0500); interval includes 0 & CPTAC RNA HR 0.732 (0.496 to 1.080), protein 0.683 (0.397 to 1.173); same direction, intervals include 1 \\
+    Histology and RNA PT & Not applicable & Spearman 0.479 (0.410 to 0.539), whole sites held out; ridge refit interval 0.251 to 0.535 & None; no second image cohort \\
+    Image PT and survival & HR 0.654 (0.555 to 0.772), TCGA & $\Delta$C +0.0205 ($-$0.0211 to 0.0467); beyond RNA +0.0041 ($-$0.0155 to 0.0170) & None \\
+    PT and FAO & r=0.725, TCGA & Not applicable & CPTAC r=0.745 \\
+    PT and myeloid inflammation & r=$-$0.132, TCGA & Not applicable & CPTAC r=$-$0.305 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Co-expression network hypotheses}
+\subsubsection*{Hypothesis and rationale}
+The study initially tested whether co-expression rewiring carries information about ccRCC aggressiveness that mean expression does not. A silent shifter was defined as a gene whose co-expression neighborhood differs between two conditions while its mean expression is demonstrably equivalent. The hypothesis was plausible because mean-based analyses cannot detect changes in gene-gene dependence, differential co-expression methods exist to detect them \autocite{delafuente2010,tesson2010,chowdhury2020}, and sample-specific network estimators permit survival analysis \autocite{kuijjer2019lioness}. The sub-hypotheses were that silent shifters mark grade, stage or driver status; that they replicate in an independent molecular measurement; that a network score predicts survival beyond clinical variables and mean expression; and that coordination changes precede mean-level changes along the PT to malignant transition.
+
+\subsubsection*{Bulk analyses}
+No prognostic or replication analysis supported the hypothesis (\cref{tab:network}). On synthetic benchmark data the detector had a sensitivity of 0.143 at a false-positive rate of 0.017 (composite score 0.473). Contrasts identified 72, 57 and 36 silent shifters for grade, stage and concordant groups among 1,200 genes. Seven genes recurred in all three, of which three (CD163, CYBB, FPR3) are myeloid markers (odds ratio 18.4, q=0.016), consistent with an effect of cell composition. Rewired calls in random half-splits of the grade contrast had a Jaccard index of 0 in all 5 splits, and the silent shifter count increased from 29 to 169 as the equivalence margin increased from 0.2 to 0.5 SD.
+
+A predefined 60-gene network score was not associated with survival in univariate analysis (HR 1.073, 0.952 to 1.209, n=529). It was associated after adjustment (HR 1.250, 1.088 to 1.435, n=518), with an out-of-bag gain of +0.0036 ($-$0.0152 to 0.0135) over the clinical model. PT module coordination was associated with survival alone (HR 1.229, 1.072 to 1.409) but not after inclusion of PT mean expression (HR 0.870, 0.718 to 1.055), with a gain of +0.0001 ($-$0.0133 to 0.0079), n=483. This interval excludes gains above approximately 0.008 in C-index for this module and estimator.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{6.5cm}>{\raggedright\arraybackslash}p{2.6cm}}
+\caption{\textbf{Evaluation of co-expression sub-hypotheses.} V0 to V4 denote the single-cell reference designs defined in the Methods.}\label{tab:network}\\
+\toprule
+Sub-hypothesis & Analysis and result & Conclusion \\
+\midrule\endfirsthead
+\toprule
+Sub-hypothesis & Analysis and result & Conclusion \\
+\midrule\endhead
+Bulk silent shifters mark aggressiveness & 72, 57, 36 calls; 7 recurrent genes, 3 myeloid; Jaccard index 0 across half-splits; detector sensitivity 0.143 & Not supported \\
+Silent-shifter network score is prognostic & Univariate HR 1.073 (0.952 to 1.209); adjusted HR 1.250 (1.088 to 1.435); out-of-bag gain +0.0036 ($-$0.0152 to 0.0135) & Not supported \\
+PT coordination adds to PT mean expression & HR 0.870 (0.718 to 1.055); gain +0.0001 ($-$0.0133 to 0.0079); n=483, 164 deaths & Not supported for this estimator \\
+Patient-level per-gene rewiring & 491 of 800 under V0; 0, 0, 161 and 507 under V1 to V4; 0 after removal of a unit-level shift in every design & Not evaluable \\
+Glycolysis coordination gain & 7/7, exact p=0.0083 on the original panel; 1/7 (p=0.87) at 750 UMI; 1/7 (p=0.91) with all 21 genes & Not robust \\
+PT coordination change & 1/7 at full depth with the panel; 7/7 (q=0.042) with all genes at 750 UMI; 2/7 with panel genes at 750 UMI & Not robust \\
+Coordination precedes expression level & Area +0.073 ($-$0.267 to 0.325), null p=0.203, 46th percentile of random sets; 11 units & Inconclusive \\
+\bottomrule
+\end{longtable}
+}
+
+\subsubsection*{Patient-level single-cell analyses}
+Cell-level tests treat cells from one patient as independent and overstate certainty, so all single-cell inference treated the patient as the unit. At this level, no per-gene claim was supported. A self-inclusive reference yielded 491 of 800 rewired genes, which is not a calibrated estimate. The count was 0 with either leave-self-out design, 161 with matched reference and unit sizes, and 507 after depth thinning (\cref{fig:network}, top). In every design, the count was 0 after dividing each unit's values by its own mean, and across genes the mean rewiring of malignant and normal units correlated at 0.93 to 0.98. The result therefore reflects one unit-level shift repeated across genes (V4: malignant 15.81, normal 13.95), which indicates that malignant cells differ from PT cells and carries no gene-specific information. Benjamini-Hochberg control at q=0.10 over 800 genes requires at least 67 genes at the exact p value floor of a 7 versus 3 comparison.
+
+Module-level coordination was also unstable (\cref{fig:network}, bottom). The glycolysis gain was observed on the original panel at full depth (normal 0.082, malignant 0.236, 7/7, exact p=0.0083) but not at equal depth on the same panel genes (0.084 and 0.080, 1/7, p=0.87) or with all 21 expressed glycolysis genes (0.139 and 0.109, 1/7, p=0.91). Two patients also contributed to both groups. No coordination result was robust at this sample size.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{report_09/d01_estimators.pdf}\\[2mm]
+  \includegraphics[width=\linewidth]{report_09/d19_coordination.pdf}
+  \caption{\textbf{Dependence of patient-level single-cell results on reference design, gene list and depth.} GSE159115, 7 malignant patients and 3 normal PT donors. Top: per-gene count at Benjamini-Hochberg q at most 0.10 of 800 genes under each estimator, and mean rewiring per unit under four designs. Bottom: mean within-module absolute correlation per unit by gene list and depth. Thinned designs used 190 cells per unit and 30 draws, and the dashed line indicates the expected mean absolute correlation of independent genes at 190 cells.}
+  \label{fig:network}
+\end{figure}
+
+\subsubsection*{Change in study focus}
+The focus on the PT axis and morphology was adopted post hoc. The PT module arose from a single-cell comparison and yielded a strong association with survival at the same time that network analyses returned null results, and its selection as the primary variable followed those results. The extension to histology had a separate rationale, specified before image analysis began: co-expression statistics are deterministic functions of the expression matrix, whereas an image is not, so histology provides information external to the RNA data about the same patients. The image study itself used fixed targets, an analysis plan specified before predictions on real labels, and explicit identification of sensitivity analyses added later. Differentiation and morphology became the more informative targets because they yielded measurable and falsifiable results where network statistics did not. This sequence explains the study design and does not make the PT axis a prespecified hypothesis.
+
+\section{Discussion}
+This study shows that a bulk PT expression score in ccRCC can be recovered from routine histology across tissue source sites, with a Spearman correlation of approximately 0.48 and with most of that information available from mean-pooled tile embeddings. The score was associated with survival, its variation was not accounted for by benign nephron content, and the image-derived score did not add measurable discrimination beyond the RNA score. These findings identify PT expression as a feature with a morphological correlate, without demonstrated clinical utility.
+
+The survival association extends prior work. Büttner and colleagues \autocite{buttner2015} and Khalil and Hamdan \autocite{khalil2026tms} established PT resemblance as prognostic, and the HR of 0.637 per SD observed here is of similar magnitude to the reported 0.595. The head-to-head comparison indicates that the PT and Büttner scores overlap and that neither adds measurably to the other. The distal comparator indicates that the prognostic association is shared by kidney identity genes beyond the PT and should not be interpreted as PT-specific biology. Bulk scores with a shared normal-kidney source are also expected to correlate, which limits the interpretation of the PT with FAO correlation, although that correlation persisted after conditioning on benign content and was of similar magnitude in CPTAC (r=0.745).
+
+Two aspects of this work do not appear to have been reported previously, although the literature search was targeted and not systematic. The first is a ccRCC-specific negative-control test of benign nephron admixture, in which a sensitive index selected without access to bulk data was unrelated to the PT score. The second is image recovery of a PT score under whole-site holdout with a full-pipeline empirical null. Prediction of RNA from H\&E is a mature field \autocite{schmauch2020he2rna,fu2020,alsaafin2023,pizurica2024sequoia}, and ccRCC signature prediction has been reported \autocite{hassanpour2022asco}, so this contribution is limited to the target and its calibration. The negative findings are also informative: the patient-level per-gene rewiring count depended on the reference design, and the same design consideration applies to similar analyses with few donors.
+
+\subsection{Encoder pretraining and interpretation of the image result}
+The Phikon-v2 encoder was trained by self-supervision on a public histology corpus (PANCAN-XL) that includes 519 formalin-fixed and 1,654 fresh-frozen TCGA-KIRC slides and 783 CPTAC-CCRCC slides \autocite{filiot2024phikonv2}. No slide or patient identifier list has been published, so overlap with the 510 diagnostic slides analyzed here cannot be verified, although it is probable. Whole-site cross-validation therefore evaluates generalization of the downstream mapping across tissue source sites and does not establish independence of the encoder from the evaluation images. The results constitute internal validation within a single cohort. This exposure involves unlabeled images, since no RNA, outcome or molecular label enters self-supervised pretraining; it is distinct from supervised label leakage and does not invalidate the downstream analyses. The embeddings were generated without a pinned model revision or recorded weight checksum, so the exact encoder weights could not be verified. \Cref{tab:phikon} summarizes the relevant levels of separation.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{4.3cm}}
+\caption{\textbf{Levels of separation for the image-based result.} Overlap with pretraining data is documented at the dataset level only.}\label{tab:phikon}\\
+\toprule
+Level of separation & Status in this study & Supported claim \\
+\midrule\endfirsthead
+\toprule
+Level of separation & Status in this study & Supported claim \\
+\midrule\endhead
+Image exposure during pretraining & Documented for the dataset; probable for these patients; not verifiable by identifier; transductive exposure to unlabeled images & Encoder pretrained on public histology that includes TCGA; images cannot be described as unseen \\
+Target or outcome exposure during supervised fitting & No labels in pretraining; labels entered training folds only; confirmed by fold verification and exact refit & No downstream supervised leakage detected \\
+Patient-level separation & One feature bag per patient; no patient crossed folds in 25 splits; pretraining overlap is a separate matter & Downstream patients are separated \\
+Slide-level separation & One slide per patient; implied by patient separation; the same slides are probably in pretraining & Downstream slides are separated \\
+Site-level separation & Whole sites held out in outer and inner loops; the encoder may have encountered all sites & The downstream model generalizes across TCGA sites; generalization to new institutions or scanners is not established \\
+Cohort-level independence & One image cohort & None \\
+Independence of target construction & Gene set fixed outside the image data; z parameters from the same cohort (effect 0.0002); RNA and slide from different blocks & The target is fixed; it does not describe the exact slide \\
+Independence of external validation data & None for images; CPTAC RNA and protein do not validate the image model, and CPTAC H\&E would not be independent of pretraining & External validation is not claimed \\
+\bottomrule
+\end{longtable}
+}
+
+\subsection{Limitations}
+The image evidence derives from one cohort, and the encoder revision used for the embeddings could not be verified. RNA and slides came from different blocks, and no validated slide-level composition was available, so the image model may reflect benign tissue, tumor grade or other correlated texture on the diagnostic block. Selection of the PT axis and of the primary analysis was post hoc, and no analysis was registered. The nephron index cannot detect a benign contribution that contains PT without distal nephron, and post hoc amendments are reported alongside predefined values. CPTAC included 21 deaths, and post hoc subsets moved its estimate substantially (0.528 to 0.732). Single-cell evidence rests on 7 patients and 3 PT-A donors. Most $\Delta$C intervals are conditional on out-of-fold scores, although the refit sensitivity analysis agreed with them. The permutation null calibrates ridge, and the MIL null comprised 10 runs.
+
+\subsection{Future directions}
+Three analyses would be most informative: image recovery in a cohort absent from the encoder pretraining corpus, or with an encoder whose pretraining did not include TCGA \autocite{chen2024uni}; pathologist review of the exact diagnostic slides for tumor, benign kidney and necrosis, which would also enable survival analysis with slide-level purity; and verification of encoder identity by re-embedding a subset of slides at a pinned revision.
+
+\section{Conclusions}
+A PT expression score in ccRCC was associated with survival in TCGA (HR 0.637), with the same direction and an interval that included 1 in CPTAC-3 (HR 0.732). Its variation was not explained by measured benign nephron content, with a predefined verdict of mixture and benign content concentrated in a minority of specimens. Histology recovered the score across tissue source sites (Spearman 0.479), well above a calibrated null and above clinical, purity and composition baselines, as internal validation within one cohort. Attention MIL did not clearly improve on a mean-pooled ridge model, and the image-derived score did not add measurable discrimination beyond the RNA score. Co-expression rewiring was not supported as a source of independent information about ccRCC in these data, and per-gene patient-level claims were not evaluable at 7 versus 3. Evaluation in an independent image cohort is the required next step.
+
+\section*{Data availability}
+TCGA-KIRC, CPTAC-3 and GSE159115 data are publicly available. Derived data and analysis code are available from the author on reasonable request.
+
+\printbibliography
+
+\clearpage
+\appendix
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{table}{0}
+\section*{Supplementary information}
+{\footnotesize
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.6cm}}
+\caption{\textbf{Multiplicity by family of tests.} Number of tests per family and the correction applied.}\label{tab:multiplicity}\\
+\toprule
+Family & Tests & Correction & Note \\
+\midrule\endfirsthead
+\toprule
+Family & Tests & Correction & Note \\
+\midrule\endhead
+PT against module axes & 16 & Benjamini-Hochberg and Benjamini-Yekutieli & Gene sets overlap \\
+Therapeutic axes & 12 & Benjamini-Hochberg & \\
+Survival analyses & 7 & None & Primary model and named sensitivity analyses, reported as estimates \\
+CPTAC replication & 10 & None & Estimates with intervals \\
+Single-cell modules & 4 & Benjamini-Hochberg & Five modules with all expressed genes \\
+Single-cell per-gene & 800 & Benjamini-Hochberg & Not interpretable at 7 versus 3 \\
+Image recovery baselines & 7 & None & Paired intervals reported \\
+Image survival models & 10 & None & Exploratory; effect sizes reported \\
+Four-state classifier & 7 & None & Replaced by continuous models \\
+Ligand-receptor & 26 & Benjamini-Hochberg & n=7; hypothesis generating only \\
+\bottomrule
+\end{longtable}
+}
+
+\end{document}

@@ -1,0 +1,176 @@
+{
+ "reproduced": [
+  {
+   "claim": "E-MTAB-1980 PT adjusted HR (n 99, 23 deaths, 10/10 genes)",
+   "opus_value": "0.670 (0.436, 1.029)",
+   "my_value": "0.6698 (0.4362, 1.0287)",
+   "match": "exact",
+   "note": "own probe collapsing (replicates averaged, highest-mean probe per gene), own stage rule"
+  },
+  {
+   "claim": "PT percentile among random 10-gene sets in E-MTAB-1980",
+   "opus_value": "5.65",
+   "my_value": "5.60 (1000 sets, pool 12976)",
+   "match": "close",
+   "note": "different draw and pool size"
+  },
+  {
+   "claim": "Within-site Spearman MIL and ridge, REML-HK, k=7",
+   "opus_value": "0.562 (0.500,0.618) PI 0.469-0.642; 0.528 (0.435,0.611)",
+   "my_value": "0.5616 (0.4995,0.6179) PI 0.4692-0.6419; 0.5282 (0.4347,0.6105)",
+   "match": "exact",
+   "note": "HK non-truncated; truncated MIL interval would be 0.474-0.638"
+  },
+  {
+   "claim": "Site PT HR two-stage, k=5, 377 pts, 150 deaths",
+   "opus_value": "0.620 (0.489,0.787) PI 0.480-0.802",
+   "my_value": "0.6202 (0.4888,0.7869) PI 0.4798-0.8017",
+   "match": "exact",
+   "note": "one-stage eligible HR 0.6125 also exact"
+  },
+  {
+   "claim": "Covariates-free site HR k=4 and its I2 label",
+   "opus_value": "0.479 (0.157,1.461), I2 0.859 high",
+   "my_value": "0.4793 (0.1572,1.4614); Q-based I2 0.716 (moderate)",
+   "match": "exact",
+   "note": "estimate matches; I2 definition differs (tau2-based vs Higgins Q-based), label changes high to moderate"
+  },
+  {
+   "claim": "Hallmark Hypoxia r with PT, gate A1 R2 (TCGA/CPTAC)",
+   "opus_value": "r 0.3235; R2 0.110/0.088",
+   "my_value": "r 0.3235; R2 0.1101/0.0877",
+   "match": "exact",
+   "note": "A2 decile SD ratio 0.895/0.874 vs 0.902/0.913, close"
+  },
+  {
+   "claim": "Hallmark-myeloid partial r given RCS(PT)+covariates",
+   "opus_value": "TCGA 0.4945 (0.352,0.547) n483; CPTAC 0.627 (0.471,0.739) n109",
+   "my_value": "TCGA 0.4945 (0.370,0.548); CPTAC 0.6273 (0.478,0.740)",
+   "match": "exact",
+   "note": "point estimates exact, bootstrap intervals within resampling noise"
+  },
+  {
+   "claim": "Hallmark Hypoxia rank among 50 Hallmark sets for myeloid",
+   "opus_value": "4 TCGA, 5 CPTAC",
+   "my_value": "4 TCGA, 5 CPTAC",
+   "match": "exact",
+   "note": "TNF-alpha NF-kB, Inflammatory Response, IL-6/JAK/STAT3 rank above; Cholesterol Homeostasis within 0.02"
+  },
+  {
+   "claim": "Morphology T1/T2 for Hallmark, site-held-out ridge, 510 pts",
+   "opus_value": "0.32791 / 0.32826",
+   "my_value": "0.32791 / 0.32826",
+   "match": "exact",
+   "note": "independent ridge with inner GroupKFold alpha choice and in-fold residualization"
+  },
+  {
+   "claim": "Matched random (R-P) T2 median and 97.5th percentile",
+   "opus_value": "0.262 / 0.293",
+   "my_value": "0.265 / 0.293 (100 sets, observed above all)",
+   "match": "within_rounding",
+   "note": "own decile-matched hill-climb sets, r with PT within 0.03"
+  },
+  {
+   "claim": "PT x Hallmark survival interaction and Hallmark HR given PT, TCGA stage-stratified",
+   "opus_value": "interaction 0.834 (0.720,0.965) p 0.0148; HR 1.013 (0.864,1.189)",
+   "my_value": "0.8335 (0.7200,0.9649) p 0.0148; 1.0134 (0.8639,1.1887)",
+   "match": "exact",
+   "note": "LR spline tests 0.0117 and 0.276 also exact; PT half-split post hoc: score HR 1.08 in low-PT half, 0.51 in high-PT half"
+  },
+  {
+   "claim": "PT with HIF targets r and percentile in expression-matched random sets",
+   "opus_value": "0.508/0.453; 85.15/70.60",
+   "my_value": "0.5077/0.4532; 82.75/69.55",
+   "match": "close",
+   "note": "r exact; percentile differs by random draw"
+  },
+  {
+   "claim": "PT-FAO and PT-myeloid r; flagged tumor counts; CPTAC HR without flagged",
+   "opus_value": "0.725/0.745; -0.132/-0.305; 30/8; 0.535 (0.348,0.821)",
+   "my_value": "0.725/0.745; -0.132/-0.305; 30/8; 0.528 (0.340,0.818)",
+   "match": "close",
+   "note": "all exact except the no-flag HR, which differs by standardising PT after exclusion"
+  }
+ ],
+ "defects": [
+  {
+   "id": "D1",
+   "severity": "low",
+   "file": "ccrcc_analysis/remediation/meta_re.py; results/remediation_2026-11-05/s2b_site_heterogeneity/meta_results.csv",
+   "issue": "I squared is tau2/(tau2+typical variance) with REML tau2, not the Q-based Higgins I squared the spec cites for its thresholds.",
+   "consequence": "Covariates-free site HR (k=4) is labelled high at 0.859; the Q-based value is 0.716, moderate, as the DL row in the same table shows. A reader mixing 'I2 0' on primary rows with 'high' on the sensitivity compares different definitions. Primary labels do not change."
+  },
+  {
+   "id": "D2",
+   "severity": "low",
+   "file": "ccrcc_analysis/remediation/meta_re.py",
+   "issue": "Hartung-Knapp variance is not truncated at q=1.",
+   "consequence": "When Q is below its df the HK interval is narrower than Wald: MIL 0.500-0.618 vs Wald 0.492-0.624 (truncated 0.474-0.638); pooled three-cohort PT HR 0.586-0.740 vs Wald 0.579-0.750. Overstates precision with k=3 and tau2=0. No label changes."
+  },
+  {
+   "id": "D3",
+   "severity": "medium",
+   "file": "results/remediation_2026-11-05/hypoxia/verdict.json; hypoxia/g_survival/survival_*_hallmark_hypoxia.json",
+   "issue": "survival_direction_replicated=true and specific_beyond_RP=true for Hallmark come from a rule that only asks CPTAC and E-MTAB-1980 to share a side of 1, while the TCGA HR given PT is 1.013 (0.864,1.189).",
+   "consequence": "CPTAC HR is 1.778 (1.085,2.913) on 21 deaths, 4.2 deaths per parameter, and matched random scores there give median 1.58; TCGA random scores give 1.03-1.08 so 'beyond R-P' means lower than random, not a hazard. A downstream summary could cite replicated direction as support for a prognostic hypoxia term; the TCGA result is a null."
+  },
+  {
+   "id": "D4",
+   "severity": "medium",
+   "file": "results/remediation_2026-11-05/hypoxia/SPEC_2026-11-05_S3.md Part D; verdict.json",
+   "issue": "SUPPORTED needs only to exceed the random 97.5th percentile, while EXCLUDED treats an upper excess limit below 0.10 as negligible; the two are on different scales.",
+   "consequence": "Hallmark morphology excess over the R-P median is 0.066 (-0.045,0.107), within the rule's own negligible margin, and it is SUPPORTED only because the upper limit is 0.107; it flips to EXCLUDED with 28 flagged tumors removed. verdict.json and manuscript_role carry SUPPORTED/FEASIBLE_NOW with no post hoc qualifier, and FEASIBLE_NOW is by construction the same for a positive or a negative finding."
+  },
+  {
+   "id": "D5",
+   "severity": "medium",
+   "file": "results/remediation_2026-11-05/hypoxia/verdict.json; p_post_hoc/p2_read.json",
+   "issue": "The immune limb SUPPORTED label is not hypoxia-specific: Hypoxia ranks 4/5 of 50 Hallmark sets for the myeloid module, behind TNF-alpha NF-kB (0.647/0.780), Inflammatory Response and IL-6/JAK/STAT3; Cholesterol Homeostasis (0.481) and Complement (0.481) sit within 0.02 in TCGA.",
+   "consequence": "Under the amendment's top-5 rule immune would read as specific; specific_against_curated is false only because of the image rank 11. Anyone reading the machine-readable file alone would quote the immune limb as hypoxia-linked. The prose of report 11 already says the label is wider than the evidence, the JSON does not."
+  },
+  {
+   "id": "D6",
+   "severity": "low",
+   "file": "results/remediation_2026-11-05/hypoxia/SPEC_2026-11-05_S3.md",
+   "issue": "Primary score (183-gene Hallmark Hypoxia) was chosen after the spec records that narrow HIF sets fell inside random sets; broad sets correlate 0.857 with the global factor G.",
+   "consequence": "A disclosed forking path that cannot be undone; a broad G-coupled set passes reliability gates easily and only the R-P comparison constrains it."
+  },
+  {
+   "id": "D7",
+   "severity": "low",
+   "file": "results/remediation_2026-11-05/hypoxia/a_axes/gate_scores.csv",
+   "issue": "The separability gate has very slack thresholds (A1 observed 0.11/0.088 vs limit 0.70; A2 about 0.9 vs 0.50; A4 at 100th percentile).",
+   "consequence": "The gate cannot fail for a G-dominated score, so passing it shows statistical separability from PT and says little about whether the second axis is hypoxia."
+  },
+  {
+   "id": "D8",
+   "severity": "low",
+   "file": "research_review/11_hypoxia_feasibility.tex line 370",
+   "issue": "The sentence about the CPTAC site field and 'its small positive null mean (0.038)' attaches a TCGA number to CPTAC.",
+   "consequence": "0.038 is perm_mean_T2 of the TCGA morphology permutation null (0.0376); there is no CPTAC morphology analysis, so the sentence misleads a reader about which cohort has the biased null."
+  },
+  {
+   "id": "D9",
+   "severity": "low",
+   "file": "ccrcc_analysis/remediation/s3b_immune.py",
+   "issue": "Script modification time 22:25:57 is ten minutes after its outputs in c_immune (22:15:37) and the README records no code hash.",
+   "consequence": "Outputs cannot be tied to the final script by metadata. No numeric consequence found: the headline c_immune values reproduce from independent code."
+  },
+  {
+   "id": "D10",
+   "severity": "low",
+   "file": "results/remediation_2026-11-05/hypoxia/SPEC_2026-11-05_S3.md; hypoxia/a_axes/calibration_pt_with_scores.csv",
+   "issue": "Two different random-baseline percentiles for PT with HIF targets circulate (93.85/94.35 in stage 2 and the S3 spec, 85.15/70.60 in stage 3).",
+   "consequence": "My decile-matched draw gives 82.8/69.6, supporting the later numbers. Both say inside the range but a reader may cite the wrong pair."
+  },
+  {
+   "id": "D11",
+   "severity": "low",
+   "file": "results/remediation_2026-11-05/hypoxia/gene_sets.json",
+   "issue": "buffa_metagene is the 50-gene card plus ALDOA added by hand to reach the paper's 51.",
+   "consequence": "The set name hides a manual edit; documented only in the json note."
+  }
+ ],
+ "spec_order_verified": "From file mtimes, each dated spec predates the outputs it governs. S2A spec 20:22:00, script 20:34, outputs 20:40. S2B, S2C, S2D and S2E specs all 20:28:09 (one batch), scripts 20:28:54 to 20:50:35, outputs 20:29 to 20:51. S3 spec 22:01:26 with gene_sets.json 22:00:15 (before the spec; the spec says sets and overlaps were seen, no score computed), first outputs 22:10:14. Amendment 1 22:23:42 precedes its script (22:26:12) and outputs (22:29). Amendment 2 22:30:20 has the same second as its script s3q_post_hoc2.py with outputs at 22:30:24 and 22:30:30. Spec, amendment and gene set SHA-256 values match the files and the code constants. Caveat: mtimes cannot show what had been read before writing, so that rests on the specs' own statements; s3b_immune.py was modified after its outputs (D9).",
+ "overall": "I re-derived the third-cohort HR, site heterogeneity, hypoxia axis, immune partial correlations, morphology T1/T2 with a matched random control, and the PT by hypoxia survival term from raw inputs without importing opus_f's functions. Point estimates match exactly or within rounding. I found no leakage, no scale error and no spec written after its result, and the written verdict rule is applied correctly. The defects concern interpretation. The 'direction replicated' and 'specific' survival flags (D3), the mismatched SUPPORTED/EXCLUDED margins and the unqualified machine-readable labels (D4, D5) could be misread by the next stage as support for hypoxia. Estimator conventions (D1, D2) and one misattributed number (D8) are low severity. Not reproduced: permutation nulls, R-PC, Part E and F, tile clusters, GSE159115 splits, Firth models, and test suites (the tests write into result directories). Note: /Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/opus_f_stage23_check.md; code and comparisons.csv under /Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/independent_check/."
+}

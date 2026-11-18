@@ -1,0 +1,164 @@
+% Report 12: hypoxia analysis plan (Section IV.C, deliverable 12).
+% Build with: research_review/build_reports.sh 12_hypoxia_analysis_plan
+\documentclass[11pt]{article}
+\usepackage{ccrccreport}
+\addbibresource{08_verified_references.bib}
+\addbibresource{08b_opus_f_references.bib}
+
+\reportnumber{12}
+\reportshorttitle{Analysis plan for the hypoxia question}
+\reporttitle{Analysis plan for what cannot be tested now: tissue oxygen, cell source, HIF isoform activity and independent image validation}
+\reportauthors{Ibrahim Shahid}
+\reportpreparedby{\texttt{opus\_f} (Claude Opus), stage 3}
+\reportdate{5 November 2026}
+\reportcommit{e9af89c plus uncommitted working tree}
+\reportkeywords{clear-cell renal cell carcinoma; hypoxia; pimonidazole; fluoromisonidazole; analysis plan; external validation; single-cell RNA sequencing; preanalytical variation}
+
+\begin{document}
+\makereporttitle
+
+\begin{abstract}
+Report 11 found that hypoxia-associated expression can be tested against the proximal-tubule (PT) score in bulk data, and that its associations are narrow. It could not test low tissue oxygen, assign expression to cells, measure HIF-1 against HIF-2 activity, control specimen ischemia, or validate an image result outside TCGA. This plan gives an executable design for each gap, as six modules ordered by burden, each with required data, measurements, design, confounders, validation, a written decision rule, and what would support or falsify the hypothesis. Three modules use local or public tables and can start at once: pathology review of 38 tumors lacking CA9 and NDUFA4L2, repetition of the analyses on an RSEM table to test the global expression factor, and an RNA replication in IMmotion150. Two need larger downloads or data access: single-cell cohorts for cell source, and images and immunostaining outside the encoder pretraining set. One needs new tissue or imaging: a direct measure of hypoxia with matched regional RNA, the only module that can test low oxygen. Sample sizes come from a Fisher z calculation: 202 patients or independent regions for partial r of 0.20 and 55 for 0.40, with 8 covariates at 80 percent power. CPTAC and E-MTAB-1980 have power of 0.523 and 0.485 at partial r of 0.20. No result is reported here. The plan holds the rule that a result counts only if it exceeds matched random scores and curated pathway controls.
+\end{abstract}
+
+\section{Introduction}
+Clear-cell renal cell carcinoma (ccRCC) carries HIF activity from VHL loss in most tumors, so a transcriptional hypoxia signature in this disease mixes constitutive HIF output, low tissue oxygen, and changes in the resected specimen \autocite{vuong2026,spruessel2004ischemia}. Vuong and colleagues state that quantifying true hypoxia in ccRCC is particularly difficult because many markers lie downstream of VHL, and they measured pimonidazole in a mouse model \autocite{vuong2026}. In patients with metastatic RCC, $^{18}$F-fluoromisonidazole PET has been used to define hypoxic metastases, in 53 patients \autocite{hugonnet2011fmiso}. We found no retrieved study relating a tracer to a matched transcriptome in human primary ccRCC, which is weak evidence of absence.
+
+Report 11 returned FEASIBLE\_NOW for hypoxia-associated expression under its rule. Hallmark Hypoxia was separable from the PT score, was associated with a myeloid inflammation module given PT (partial r, 0.495 in TCGA and 0.627 in CPTAC), and was recovered from images above matched random scores, though the excess over those scores had an interval of $-$0.045 to 0.107, and the label changed without flagged tumors. It ranked 11th of 50 Hallmark sets for images. The genes that malignant cells dominate stayed inside the random range. The hypothesis as biology therefore remains untested: that among tumors with similar PT scores, low oxygen in tumor regions accounts for differences in myeloid state and in histology. To address this gap, this plan specifies what would test that statement and what each step costs.
+
+\section{Methods}
+\subsection{Derivation of the plan}
+Each module answers a limit listed in report 11 (its table of what each measure can and cannot show, and its limitations). Data sources were checked during this stage through public interfaces where possible, and any item not checked is marked as such. Existing cohorts were listed through the cBioPortal study API on 5 November 2026. The GDC cases endpoint was queried for two preanalytical fields, and the local clinical tables were read for handling fields. Nothing in this report is an analysis result apart from the sample size calculation.
+
+\subsection{Sample sizes}
+Sample sizes use the Fisher z approximation for a two-sided test at alpha 0.05 and power 0.80, with 8 covariates subtracted from the effective sample size, and with events for a hazard ratio from the Schoenfeld form for a standardized covariate (\code{s3_power_plan.py}). For regions nested within tumors these numbers are for independent units, so a design effect from a pilot must be applied. The calculation assumes the effect and does not estimate it.
+
+\subsection{Rules carried forward}
+Every module keeps the following from report 11. A dated specification with its decision rule is written before the governing result is read. Scores are parsed from retrieved sources. Genes shared with PT, FAO or the outcome are removed. A result counts only if it exceeds random gene scores matched on size, expression and correlation with PT, and it is read against curated pathways (all 50 Hallmark sets), since random sets are a weak null for a coherent curated set. Flagged tumors are analyzed both ways until module M1 settles them. Association is not called mechanism, and no subtype is claimed without independent evidence of a stable class.
+
+\section{Results}
+\subsection{Six modules, ordered by burden}
+\Cref{fig:flow} shows the order. \Cref{tab:plan} gives the requirements of each module. M1 to M3 can start now. M4 and M5 need data access or a download above the current 200 MB limit, which the project owner would have to approve. M6 needs a clinical collaboration and ethics approval.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/report_12/fig_flow.pdf}
+\caption{\textbf{Modules and their order.} Schematic. Arrows show which module informs which. Sample size in M6 comes from the calculation in \cref{fig:power}. Source: this plan.}\label{fig:flow}
+\end{figure}
+
+\begin{table}[tbp]
+\centering\scriptsize
+\caption{\textbf{Requirements of each module.} Access states what was checked on 5 November 2026. Burden is qualitative.}\label{tab:plan}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\linewidth}{L{1.7cm} L{3.2cm} Y L{2.5cm} L{2.2cm}}
+\toprule
+Module & Data and access & Measurements and design & Main confounders & Burden \\
+\midrule
+M1 Flagged tumors & TCGA diagnostic slides (GDC, public); CPTAC slides (not checked); 38 tumors & Blinded histology review by a renal pathologist, read beside the published genomic taxonomy \autocite{chen2016taxonomy} where case labels are available & Slide differs from RNA sample; sampling & Pathologist hours; no compute \\
+M2 Normalization and handling & Xena KIRC HiSeqV2, 32 MB, public, not yet retrieved; CPTAC clamp field, 25 yes and 85 no; TCGA ischemia fields, empty at GDC & Repeat Parts A to D on the RSEM table; compare G and labels; CPTAC clamp as a covariate & Clamp use tracks surgery type and center; no ischemia time in TCGA & Days \\
+M3 Treated RNA cohort & IMmotion150 on cBioPortal, 263 samples, mRNA and PFS, public (rcc\_iatlas\_\allowbreak immotion150\_\allowbreak 2018) & Hallmark with myeloid module given PT, R-P reference; PFS as a reading rule & Metastatic disease, treatment, no purity & Days; report treatment arm \\
+M4 Cell source & Published ccRCC single-cell cohorts \autocite{braun2021cancercell,krishna2021}; size and access not checked; local GSE159115 has 7 patients & Per patient: malignant-cell score against macrophage and endothelial states; patient is the unit; depth matching & Sampling, dissociation stress, batch; few patients & Weeks; download limit needs approval \\
+M5 Images and isoforms & H\&E with RNA outside encoder pretraining; UTSW and IMmotion150 slides \autocite{jasti2025angio} need a data request, not checked; HIF-alpha staining on the same tumors & Freeze the TCGA ridge model; re-embed with the same weights; T1, T2, R-P in the new cohort; IHC groups as in Gordan 2008 \autocite{gordan2008} & Stain, scanner, encoder exposure, FFPE or frozen & Months; encoder weights about 1.2 GB; pathology time \\
+M6 Direct oxygen measure & New: pimonidazole infusion before nephrectomy, or $^{18}$F-fluoromisonidazole PET before surgery \autocite{hugonnet2011fmiso} & Tracer per region; RNA or spatial RNA from the same regions; ischemia time recorded; multiplex SPP1, CD68, CA9 & VHL state, necrosis, perfusion, sampling & A year or more; ethics, surgery, imaging \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{M1: pathology review of flagged tumors}
+\emph{Why.} The morphology label for Hallmark changed from SUPPORTED to EXCLUDED without 28 flagged tumors. These tumors lack CA9 and NDUFA4L2 and rarely carry VHL calls, and no pathologist has seen them for this question. \emph{Design.} A renal pathologist blinded to scores reviews the diagnostic slide of each flagged tumor and an equal number of unflagged tumors chosen at random from the same sites, and records histological type, grade and estimated tumor content. \emph{Rule.} If at least half of flagged tumors are not clear-cell, they are removed from the primary analysis set in later work, and all PT, hypoxia and image results are reported on the new set beside the old one. If fewer than a quarter are not clear-cell, they stay and the flag becomes a sensitivity only. Between these, each tumor is handled by its own diagnosis. \emph{What it decides.} Whether the Hallmark image association is a property of ccRCC or of tumors misfiled as ccRCC.
+
+\subsection{M2: normalization and specimen handling}
+\emph{Why.} Random genes had a mean pairwise r of 0.281 in TCGA, and the share of TPM in the 100 most abundant genes tracked the global factor at Spearman $-$0.821. Published scores agreed with gene-list scores only after that factor was removed. The factor is also recoverable from images (T2, 0.278), which is unexplained. \emph{Design.} Retrieve the Xena HiSeqV2 RSEM table \autocite{goldman2020xena} with a receipt, confirm its normalization from the Xena metadata, and repeat Parts A to D of report 11 unchanged on it. Recompute coherence of random genes, PT with each score, and the PT survival model. In CPTAC, add the clamp field as a covariate in the immune model. Retrieve the pan-cancer RPPA table (18.9 MB, public, read so far only for its header) and test VHL protein against the scores, since it measures something that mutation calls miss. \emph{Rule.} If coherence of random genes falls to at most half and labels are unchanged, the labels are robust to the normalization. If a limb label changes, the result depends on the normalization and the manuscript says so. \emph{Limit.} TCGA has no recorded ischemia time, since the two GDC fields we queried were empty on 1055 primary tumor samples. \emph{What would falsify the stress reading.} A hypoxia and myeloid partial r that does not fall when clamp use is added in CPTAC weakens but does not exclude a handling explanation, and module M6 records ischemia directly.
+
+\subsection{M3: RNA replication in treated patients}
+\emph{Why.} The immune association needs a cohort not yet used, and its biology may differ after selection for metastatic disease. \emph{Design.} Retrieve mRNA and PFS for IMmotion150 from cBioPortal \autocite{mcdermott2018}, within the size limit, and run Part C with R-P and Hallmark controls, using arm and available clinical covariates. PFS is read within arm, with no claim about treatment benefit. \emph{Rule.} Replicated if Hallmark with the myeloid module given PT has an interval excluding 0, the same sign and is beyond R-P, and if Hypoxia ranks in the top 5 of 50 Hallmark sets. \emph{Falsifies.} An interval inside ($-$0.20, 0.20) contradicts the association outside untreated primary tumors. Available clinical covariates and tissue type in this table were not fully checked, so the specification must state them after reading the attribute list and before reading outcomes.
+
+\subsection{M4: cell source}
+\emph{Why.} In report 11 the part of Hallmark that malignant cells dominate stayed inside random scores, on a reference from 7 patients. Bulk correlations cannot say whether tumor-cell hypoxia and macrophage state vary together across patients. \emph{Design.} Using published ccRCC single-cell cohorts, compute per patient the malignant-cell Hallmark score, with non-malignant-dominant genes removed, and per patient the macrophage inflammatory score and share of SPP1-positive macrophages, with leave-self-out references and depth matching, since uncorrected depth differences affected earlier single-cell work in this project. Patient is the unit of analysis. \emph{Rule.} Supported if the patient-level Spearman has an interval excluding 0 and exceeds matched random gene scores in malignant cells. Excluded if the upper limit is below 0.30. With 30 patients the power for r of 0.40 is limited, so the specification must state the patients available before computing (\cref{fig:power}). \emph{Confounders.} Dissociation stress induces immediate-early genes, which may affect both scores. Treatment status must be matched.
+
+\subsection{M5: independent images and HIF isoform staining}
+\emph{Why.} All image results are internal to TCGA, the encoder may have seen these slides in pretraining, and angiogenesis is the only robust finding beyond PT. HIF-1 and HIF-2 could not be separated, since HIF1A protein was detected in 4 of 110 and EPAS1 in 26 of 110 CPTAC patients. \emph{Design.} Secure a cohort with H\&E and RNA whose slides are outside the encoder pretraining corpus, verified by case identifiers where possible. Re-embed slides at the same encoder revision, freeze the TCGA mean-pooled ridge model, and compute T1, T2 and R-P in the new cohort, in the order angiogenesis, Hallmark, HIF targets. On the same or a matched set, stain HIF-1 alpha and HIF-2 alpha with VHL genotyping, grouped as in Gordan 2008, and test the groups against Hallmark, HIF targets and PT. For HIF-2 dependence, retrieve expression changes after HIF-2 antagonist treatment \autocite{chen2016hif2} to build a list that does not rest on cell-line sentences. \emph{Rule.} Image claims need T2 at or above the 97.5th percentile of R-P in the new cohort with an interval excluding 0 for the excess. \emph{Falsifies.} A Hallmark T2 inside random scores in an independent cohort removes any image claim for hypoxia, while angiogenesis gives a positive control that recovery works.
+
+\subsection{M6: direct oxygen measurement}
+\emph{Why.} This is the only module that can test low tissue oxygen. \emph{Design.} A prospective cohort of primary ccRCC with intravenous pimonidazole before nephrectomy, or $^{18}$F-fluoromisonidazole PET before surgery with co-registered sampling. Sample at least three regions per tumor, including core and margin, with snap-frozen RNA or spatial RNA and adjacent FFPE sections. Record warm and cold ischemia time. Measure the tracer-positive area by immunostaining, necrosis, CA9, HIF-1 alpha, HIF-2 alpha, CD31, CD68, SPP1 and GPNMB by multiplex staining, and VHL by sequencing and methylation. \emph{Primary test.} Region-level partial correlation of tracer fraction with Hallmark, HIF targets and a data-derived list, given PT score, CA9, VHL state, tumor cell content and ischemia time, with tumor as a random effect. \emph{Sample size.} At least 55 independent units for r of 0.40, 93 for 0.30 and 202 for 0.20, with 8 covariates. Regions within a tumor count as fewer units, so a pilot of about 10 tumors estimates the design effect first (\cref{fig:power}). \emph{Validation.} A second center, or the same protocol after the rule is frozen, and spatial co-localization of tracer with SPP1 macrophages as an independent check on the Vuong proxy. \emph{Burden.} Ethics approval, surgical and imaging collaboration, and tracer access; a year or more. This cannot be done within this project as it stands.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/report_12/fig_power.pdf}
+\caption{\textbf{Power for a partial correlation.} Calculation, with no data, by the Fisher z approximation, two-sided alpha 0.05, with 8 covariates. Grey horizontal line: power 0.80. Vertical lines: cohort sizes in report 11. Regions within a tumor are not independent, so a design effect applies. Source: \code{power_curve.csv}, \code{power_plan.csv}.}\label{fig:power}
+\end{figure}
+
+\subsection{Sample sizes and available power}
+\Cref{tab:power} gives the calculation. TCGA has power of 0.993 for partial r of 0.20. CPTAC and E-MTAB-1980 have 0.523 and 0.485 at 0.20, and 0.869 and 0.836 at 0.30, so a null in those cohorts is informative only for larger effects. For survival, a hazard ratio of 1.25 per SD needs 158 events and 1.40 needs 70, against 21 and 23 deaths in the two external cohorts.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{\textbf{Sample sizes at power 0.80, and available power.} Fisher z for correlations with 8 covariates, events for a hazard ratio per SD of a standardized covariate. Source: \code{power_plan.csv}.}\label{tab:power}
+\begin{tabularx}{\linewidth}{Y l r}
+\toprule
+Purpose & Effect & Required units \\
+\midrule
+Minimal partial r in the specification & partial r 0.20 & 202 \\
+Tumor-region hypoxia with immune state & partial r 0.30 & 93 \\
+Tracer with signature & partial r 0.40 & 55 \\
+Hypoxia term per SD & HR 1.25 & 158 events \\
+Hypoxia term per SD, larger & HR 1.40 & 70 events \\
+PT-sized effect per SD & HR 0.65 & 43 events \\
+\midrule
+Purpose & Effect & Available power \\
+\midrule
+TCGA complete cases, n = 483 & partial r 0.20 & 0.993 \\
+CPTAC, n = 110 & partial r 0.20; 0.30 & 0.523; 0.869 \\
+E-MTAB-1980, n = 101 & partial r 0.20; 0.30 & 0.485; 0.836 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{What would support or falsify the hypothesis}
+The hypothesis is that among tumors with similar PT scores, low oxygen in tumor regions accounts for differences in myeloid state and histology. \Cref{tab:falsify} sets out the readings. Three results together would support it: tracer tracks the signature beyond VHL and CA9 at the region level (M6), tracer co-localizes with inflammatory macrophage states in the same tumor regions (M6, M4), and histology recovers the score in an independent cohort beyond random scores and curated pathways (M5). Any one of three results would falsify the oxygen version: tracer does not track the signature given VHL and CA9, the hypoxia and myeloid link appears with ischemia time and disappears when it is held fixed, or the association is absent in malignant cells at the patient level. A mechanistic claim would need experiment in addition, for example tumor models with controlled oxygen and VHL status, and HIF isoform perturbation, since all of the above is observational.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{\textbf{Readings by module.}}\label{tab:falsify}
+\begin{tabularx}{\linewidth}{L{1.8cm} Y Y}
+\toprule
+Module & Would support & Would falsify or weaken \\
+\midrule
+M1 & Flagged tumors are ccRCC, and the Hallmark image result keeps its label on reviewed tumors & Flagged tumors are other histologies, so the label reflects misclassification \\
+M2 & Labels hold on RSEM, and coherence falls & Labels change, so a TPM property produced them \\
+M3 & Myeloid association replicates beyond R-P, top 5 of 50 sets & Interval inside ($-$0.20, 0.20), or rank among other pathways, so not specific \\
+M4 & Malignant-cell score tracks macrophage state across patients beyond random scores & Upper limit below 0.30, so bulk association comes from composition \\
+M5 & T2 beyond R-P in an independent cohort; isoform groups differ in Hallmark & T2 inside random scores; isoform groups do not differ \\
+M6 & Region-level r at least 0.40 given VHL and CA9, with interval excluding 0 & Interval upper limit below 0.20, so signatures do not report oxygen in ccRCC \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Discussion}
+The plan is ordered so that the cheapest modules can stop the more expensive ones. If M1 shows that flagged tumors are misclassified and M2 shows that labels depend on TPM, the current immune and image labels would need rewriting before anyone requests data. M3 is a cheap test of the immune association in new patients. M6 is the only module that addresses the biological statement, and it is the one this project cannot do alone, so a realistic near-term output is the first three modules and a collaboration proposal for M6.
+
+M3 to M5 lean on cohorts that others collected, whose handling we do not control. Treated metastatic samples may differ from untreated primary tumors, and the IMmotion150 table has PFS without the clinical covariates used in report 11, so its survival reading stays exploratory. Single-cell dissociation induces stress genes that overlap Hallmark and the myeloid module, so M4 can show a shared stress response without saying where it arises in vivo.
+
+\subsection{Limitations}
+Sample sizes are approximations for independent units, with effect sizes that are assumptions, and multi-region designs need a pilot. We checked availability only for IMmotion150, the Xena table, the pan-cancer RPPA table, and the GDC and CPTAC handling fields. Availability, consent and size of single-cell cohorts and of external image cohorts were not checked. The RPPA header lists a VHL antibody and no HIF antibody, so that table offers VHL protein and not HIF-1 alpha. The pathology rule in M1 depends on a reviewer who has not been engaged. Thresholds here are proposals, and each module must fix its own in a dated specification before reading its result.
+
+\section{Conclusions}
+The hypoxia question has an executable path. Three modules can run on local or public data within days and would decide whether the present labels hold. Single-cell cohorts and independent images would address cell source and histology. Only a direct oxygen measurement with matched regional RNA can test low tissue oxygen, and until it exists the manuscript should discuss hypoxia-associated expression, and not oxygen.
+
+\section{Data and code availability}
+The calculation is in \code{ccrcc_analysis/remediation/s3_power_plan.py}, with outputs in \code{results/remediation_2026-11-05/hypoxia/power_plan.csv} and \code{power_curve.csv}. Figures come from \code{research_review/figures/scripts/report_12_figures.py}. Analyses to reuse for M2 and M3 are \code{s3a_axes.py}, \code{s3b_immune.py}, \code{s3c_morphology.py} and \code{s3e_survival.py}, with their specification in \code{results/remediation_2026-11-05/hypoxia/SPEC_2026-11-05_S3.md}. Commands to start the low-burden modules, each followed by a dated specification before any result is read:
+{\footnotesize
+\begin{verbatim}
+.venv/bin/python -I ccrcc_analysis/remediation/fetch_public_table.py \
+  xena_kirc_hiseqv2_2026-11-05 \
+  "https://tcga-xena-hub.s3.us-east-1.amazonaws.com/download/TCGA.KIRC.sampleMap%2FHiSeqV2.gz" \
+  TCGA.KIRC.HiSeqV2.gz
+.venv/bin/python -I ccrcc_analysis/remediation/fetch_public_table.py \
+  tcga_rppa_2026-11-05 \
+  "https://api.gdc.cancer.gov/data/fcbb373e-28d4-4818-92f3-601ede3da5e1" \
+  TCGA-RPPA-pancan-clean.txt
+\end{verbatim}}
+For M3, extend \code{s3_fetch_cbio.py} to the study rcc\_iatlas\_immotion150\_2018, read its attribute list, write the specification, and only then read outcomes.
+
+\printbibliography
+\end{document}

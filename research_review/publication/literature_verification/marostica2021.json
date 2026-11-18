@@ -1,0 +1,422 @@
+{
+  "version": "6.9",
+  "hitCount": 1,
+  "request": {
+    "queryString": "DOI:\"10.1158/1078-0432.CCR-20-4119\"",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 25,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "33722896",
+        "source": "MED",
+        "pmid": "33722896",
+        "doi": "10.1158/1078-0432.ccr-20-4119",
+        "title": "Development of a Histopathology Informatics Pipeline for Classification and Prediction of Clinical Outcomes in Subtypes of Renal Cell Carcinoma.",
+        "authorString": "Marostica E, Barber R, Denize T, Kohane IS, Signoretti S, Golden JA, Yu KH.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Marostica E",
+              "lastName": "Marostica",
+              "firstName": "Eliana",
+              "initials": "E",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-2061-243X"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Biomedical Informatics, Harvard Medical School, Boston, Massachusetts."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Barber R",
+              "lastName": "Barber",
+              "firstName": "Rebecca",
+              "initials": "R",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Biomedical Informatics, Harvard Medical School, Boston, Massachusetts."
+                  },
+                  {
+                    "affiliation": "Department of Computer Science, Princeton University, Princeton, New Jersey."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Denize T",
+              "lastName": "Denize",
+              "firstName": "Thomas",
+              "initials": "T",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-8618-7691"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, Brigham and Women's Hospital, Boston, Massachusetts."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Kohane IS",
+              "lastName": "Kohane",
+              "firstName": "Isaac S",
+              "initials": "IS",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-2192-5160"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Biomedical Informatics, Harvard Medical School, Boston, Massachusetts."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Signoretti S",
+              "lastName": "Signoretti",
+              "firstName": "Sabina",
+              "initials": "S",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-5000-9105"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, Brigham and Women's Hospital, Boston, Massachusetts."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Golden JA",
+              "lastName": "Golden",
+              "firstName": "Jeffrey A",
+              "initials": "JA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-9933-5502"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, Brigham and Women's Hospital, Boston, Massachusetts."
+                  },
+                  {
+                    "affiliation": "Cedars-Sinai Medical Center, Los Angeles, California."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Yu KH",
+              "lastName": "Yu",
+              "firstName": "Kun-Hsing",
+              "initials": "KH",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-9892-8218"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Biomedical Informatics, Harvard Medical School, Boston, Massachusetts. kun-hsing_yu@hms.harvard.edu."
+                  },
+                  {
+                    "affiliation": "Department of Pathology, Brigham and Women's Hospital, Boston, Massachusetts."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0001-9892-8218"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-9933-5502"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-2061-243X"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-5000-9105"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-8618-7691"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-2192-5160"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": [
+            "altmetrics"
+          ]
+        },
+        "journalInfo": {
+          "issue": "10",
+          "volume": "27",
+          "journalIssueId": 3170678,
+          "dateOfPublication": "2021 May",
+          "monthOfPublication": 5,
+          "yearOfPublication": 2021,
+          "journal": {
+            "medlineAbbreviation": "Clin Cancer Res",
+            "title": "Clinical cancer research : an official journal of the American Association for Cancer Research",
+            "essn": "1557-3265",
+            "issn": "1078-0432",
+            "nlmid": "9502500",
+            "isoabbreviation": "Clin Cancer Res"
+          },
+          "printPublicationDate": "2021-05-01"
+        },
+        "pubYear": "2021",
+        "pageInfo": "2868-2878",
+        "abstractText": "<h4>Purpose</h4>Histopathology evaluation is the gold standard for diagnosing clear cell (ccRCC), papillary, and chromophobe renal cell carcinoma (RCC). However, interrater variability has been reported, and the whole-slide histopathology images likely contain underutilized biological signals predictive of genomic profiles.<h4>Experimental design</h4>To address this knowledge gap, we obtained whole-slide histopathology images and demographic, genomic, and clinical data from The Cancer Genome Atlas, the Clinical Proteomic Tumor Analysis Consortium, and Brigham and Women's Hospital (Boston, MA) to develop computational methods for integrating data analyses. Leveraging these large and diverse datasets, we developed fully automated convolutional neural networks to diagnose renal cancers and connect quantitative pathology patterns with patients' genomic profiles and prognoses.<h4>Results</h4>Our deep convolutional neural networks successfully detected malignancy (AUC in the independent validation cohort: 0.964-0.985), diagnosed RCC histologic subtypes (independent validation AUCs of the best models: 0.953-0.993), and predicted stage I ccRCC patients' survival outcomes (log-rank test <i>P</i> = 0.02). Our machine learning approaches further identified histopathology image features indicative of copy-number alterations (AUC > 0.7 in multiple genes in patients with ccRCC) and tumor mutation burden.<h4>Conclusions</h4>Our results suggest that convolutional neural networks can extract histologic signals predictive of patients' diagnoses, prognoses, and genomic variations of clinical importance. Our approaches can systematically identify previously unknown relations among diverse data modalities.",
+        "affiliation": "Department of Biomedical Informatics, Harvard Medical School, Boston, Massachusetts.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print-Electronic",
+        "pubTypeList": {
+          "pubType": [
+            "Research Support, Non-U.S. Gov't",
+            "Journal Article"
+          ]
+        },
+        "grantsList": {
+          "grant": [
+            {
+              "agency": "Pittsburgh Supercomputing Center",
+              "grantId": "TG-BCS180016",
+              "orderIn": 0
+            }
+          ]
+        },
+        "meshHeadingList": {
+          "meshHeading": [
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Humans"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Carcinoma, Renal Cell",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "DI",
+                    "qualifierName": "diagnosis"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "ET",
+                    "qualifierName": "etiology"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "MO",
+                    "qualifierName": "mortality"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Kidney Neoplasms",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "DI",
+                    "qualifierName": "diagnosis"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "ET",
+                    "qualifierName": "etiology"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "MO",
+                    "qualifierName": "mortality"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Neoplasm Staging",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "MT",
+                    "qualifierName": "methods"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Prognosis"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Immunohistochemistry"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "ROC Curve"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Computational Biology",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "MT",
+                    "qualifierName": "methods"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Mutation"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Image Processing, Computer-Assisted"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Aged"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Middle Aged"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Female"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Male"
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Neoplasm Grading",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "MT",
+                    "qualifierName": "methods"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Machine Learning"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Biomarkers, Tumor"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Neural Networks, Computer"
+            }
+          ]
+        },
+        "chemicalList": {
+          "chemical": [
+            {
+              "name": "Biomarkers, Tumor",
+              "registryNumber": "0"
+            }
+          ]
+        },
+        "subsetList": {
+          "subset": [
+            {
+              "code": "IM",
+              "name": "Index Medicus"
+            }
+          ]
+        },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Free",
+              "availabilityCode": "F",
+              "documentStyle": "pdf",
+              "site": "Unpaywall",
+              "url": "https://aacrjournals.org/clincancerres/article-pdf/27/10/2868/3082909/2868.pdf"
+            },
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1158/1078-0432.CCR-20-4119"
+            }
+          ]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 53,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "Y",
+        "hasData": "N",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCompletion": "2022-03-16",
+        "dateOfCreation": "2021-03-16",
+        "dateOfRevision": "2022-03-16",
+        "electronicPublicationDate": "2021-03-15",
+        "firstPublicationDate": "2021-03-15",
+        "firstIndexDate": "2021-03-17",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}

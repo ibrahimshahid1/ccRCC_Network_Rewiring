@@ -1,0 +1,179 @@
+{
+  "version": "6.9",
+  "hitCount": 1,
+  "request": {
+    "queryString": "DOI:\"10.1111/j.0006-341x.2001.00114.x\"",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 25,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "11252585",
+        "source": "MED",
+        "pmid": "11252585",
+        "doi": "10.1111/j.0006-341x.2001.00114.x",
+        "title": "A solution to the problem of monotone likelihood in Cox regression.",
+        "authorString": "Heinze G, Schemper M.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Heinze G",
+              "lastName": "Heinze",
+              "firstName": "G",
+              "initials": "G",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-1147-8491"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Medical Computer Sciences, Vienna University, Austria. Georg.Heinze@akh-wien.ac.at"
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Schemper M",
+              "lastName": "Schemper",
+              "firstName": "M",
+              "initials": "M"
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0003-1147-8491"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": [
+            "altmetrics"
+          ]
+        },
+        "journalInfo": {
+          "issue": "1",
+          "volume": "57",
+          "journalIssueId": 955810,
+          "dateOfPublication": "2001 Mar",
+          "monthOfPublication": 3,
+          "yearOfPublication": 2001,
+          "journal": {
+            "medlineAbbreviation": "Biometrics",
+            "title": "Biometrics",
+            "essn": "1541-0420",
+            "issn": "0006-341X",
+            "nlmid": "0370625",
+            "isoabbreviation": "Biometrics"
+          },
+          "printPublicationDate": "2001-03-01"
+        },
+        "pubYear": "2001",
+        "pageInfo": "114-119",
+        "abstractText": "The phenomenon of monotone likelihood is observed in the fitting process of a Cox model if the likelihood converges to a finite value while at least one parameter estimate diverges to +/- infinity. Monotone likelihood primarily occurs in small samples with substantial censoring of survival times and several highly predictive covariates. Previous options to deal with monotone likelihood have been unsatisfactory. The solution we suggest is an adaptation of a procedure by Firth (1993, Biometrika 80, 27-38) originally developed to reduce the bias of maximum likelihood estimates. This procedure produces finite parameter estimates by means of penalized maximum likelihood estimation. Corresponding Wald-type tests and confidence intervals are available, but it is shown that penalized likelihood ratio tests and profile penalized likelihood confidence intervals are often preferable. An empirical study of the suggested procedures confirms satisfactory performance of both estimation and inference. The advantage of the procedure over previous options of analysis is finally exemplified in the analysis of a breast cancer study.",
+        "affiliation": "Department of Medical Computer Sciences, Vienna University, Austria. Georg.Heinze@akh-wien.ac.at",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print",
+        "pubTypeList": {
+          "pubType": [
+            "Journal Article"
+          ]
+        },
+        "meshHeadingList": {
+          "meshHeading": [
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Humans"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Breast Neoplasms",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "MO",
+                    "qualifierName": "mortality"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Likelihood Functions"
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Proportional Hazards Models"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Monte Carlo Method"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Risk Factors"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Biometry"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Female"
+            }
+          ]
+        },
+        "subsetList": {
+          "subset": [
+            {
+              "code": "IM",
+              "name": "Index Medicus"
+            }
+          ]
+        },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1111/j.0006-341x.2001.00114.x"
+            }
+          ]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "N",
+        "inPMC": "N",
+        "citedByCount": 271,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "N",
+        "hasBook": "N",
+        "hasSuppl": "N",
+        "hasLabsLinks": "Y",
+        "hasData": "N",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCompletion": "2001-06-28",
+        "dateOfCreation": "2001-03-17",
+        "dateOfRevision": "2022-04-13",
+        "firstPublicationDate": "2001-03-01",
+        "firstIndexDate": "2008-01-29",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}

@@ -1,0 +1,509 @@
+{
+  "version": "6.9",
+  "hitCount": 1,
+  "request": {
+    "queryString": "DOI:\"10.1038/s41467-017-01965-8\"",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 25,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "29176561",
+        "source": "MED",
+        "pmid": "29176561",
+        "pmcid": "PMC5701259",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC5701259"
+          ]
+        },
+        "doi": "10.1038/s41467-017-01965-8",
+        "title": "HIF drives lipid deposition and cancer in ccRCC via repression of fatty acid metabolism.",
+        "authorString": "Du W, Zhang L, Brett-Morris A, Aguila B, Kerner J, Hoppel CL, Puchowicz M, Serra D, Herrero L, Rini BI, Campbell S, Welford SM.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Du W",
+              "lastName": "Du",
+              "firstName": "Weinan",
+              "initials": "W",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Radiation Oncology, Case Western Reserve University School of Medicine, 10900 Euclid Avenue, Cleveland, OH, 44106, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Zhang L",
+              "lastName": "Zhang",
+              "firstName": "Luchang",
+              "initials": "L",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Radiation Oncology, Case Western Reserve University School of Medicine, 10900 Euclid Avenue, Cleveland, OH, 44106, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Brett-Morris A",
+              "lastName": "Brett-Morris",
+              "firstName": "Adina",
+              "initials": "A",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Radiation Oncology, Case Western Reserve University School of Medicine, 10900 Euclid Avenue, Cleveland, OH, 44106, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Aguila B",
+              "lastName": "Aguila",
+              "firstName": "Brittany",
+              "initials": "B",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Radiation Oncology, Case Western Reserve University School of Medicine, 10900 Euclid Avenue, Cleveland, OH, 44106, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Kerner J",
+              "lastName": "Kerner",
+              "firstName": "Janos",
+              "initials": "J",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pharmacology, Case Western Reserve University School of Medicine, 10900 Euclid Avenue, Cleveland, OH, 44106, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Hoppel CL",
+              "lastName": "Hoppel",
+              "firstName": "Charles L",
+              "initials": "CL",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pharmacology, Case Western Reserve University School of Medicine, 10900 Euclid Avenue, Cleveland, OH, 44106, USA."
+                  },
+                  {
+                    "affiliation": "Department of Medicine, Case Western Reserve University School of Medicine, 10900 Euclid Avenue, Cleveland, OH, 44106, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Puchowicz M",
+              "lastName": "Puchowicz",
+              "firstName": "Michelle",
+              "initials": "M",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Nutrition, Case Western Reserve University School of Medicine, 10900 Euclid Avenue, Cleveland, OH, 44106, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Serra D",
+              "lastName": "Serra",
+              "firstName": "Dolors",
+              "initials": "D",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-4936-4206"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Biochemistry and Physiology, Institut de Biomedicina de la Universitat de Barcelona (IBUB), Universitat de Barcelona, E-08028, Barcelona, Spain."
+                  },
+                  {
+                    "affiliation": "Centro de Investigaci\u00f3n Biom\u00e9dica en Red de Fisiopatolog\u00eda de la Obesidad y la Nutrici\u00f3n (CIBEROBN), Instituto de Salud Carlos III, E-28029, Madrid, Spain."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Herrero L",
+              "lastName": "Herrero",
+              "firstName": "Laura",
+              "initials": "L",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-4244-4673"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Biochemistry and Physiology, Institut de Biomedicina de la Universitat de Barcelona (IBUB), Universitat de Barcelona, E-08028, Barcelona, Spain."
+                  },
+                  {
+                    "affiliation": "Centro de Investigaci\u00f3n Biom\u00e9dica en Red de Fisiopatolog\u00eda de la Obesidad y la Nutrici\u00f3n (CIBEROBN), Instituto de Salud Carlos III, E-28029, Madrid, Spain."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Rini BI",
+              "lastName": "Rini",
+              "firstName": "Brian I",
+              "initials": "BI",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Hematology and Oncology, Cleveland Clinic Foundation, 9500 Euclid Avenue, Cleveland, OH, 44106, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Campbell S",
+              "lastName": "Campbell",
+              "firstName": "Steven",
+              "initials": "S",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Urology, Cleveland Clinic Foundation, 9500 Euclid Avenue, Cleveland, OH, 44106, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Welford SM",
+              "lastName": "Welford",
+              "firstName": "Scott M",
+              "initials": "SM",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Radiation Oncology, Case Western Reserve University School of Medicine, 10900 Euclid Avenue, Cleveland, OH, 44106, USA. scott.welford@case.edu."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0002-4936-4206"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-4244-4673"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": [
+            "altmetrics",
+            "supporting_data"
+          ]
+        },
+        "journalInfo": {
+          "issue": "1",
+          "volume": "8",
+          "journalIssueId": 2612726,
+          "dateOfPublication": "2017 Nov",
+          "monthOfPublication": 11,
+          "yearOfPublication": 2017,
+          "journal": {
+            "medlineAbbreviation": "Nat Commun",
+            "title": "Nature communications",
+            "essn": "2041-1723",
+            "issn": "2041-1723",
+            "nlmid": "101528555",
+            "isoabbreviation": "Nat Commun"
+          },
+          "printPublicationDate": "2017-11-01"
+        },
+        "pubYear": "2017",
+        "pageInfo": "1769",
+        "abstractText": "Clear cell renal cell carcinoma (ccRCC) is histologically defined by its lipid and glycogen-rich cytoplasmic deposits. Alterations in the VHL tumor suppressor stabilizing the hypoxia-inducible factors (HIFs) are the most prevalent molecular features of clear cell tumors. The significance of lipid deposition remains undefined. We describe the mechanism of lipid deposition in ccRCC by identifying the rate-limiting component of mitochondrial fatty acid transport, carnitine palmitoyltransferase 1A (CPT1A), as a direct HIF target gene. CPT1A is repressed by HIF1 and HIF2, reducing fatty acid transport into the mitochondria, and forcing fatty acids to lipid droplets for storage. Droplet formation occurs independent of lipid source, but only when CPT1A is repressed. Functionally, repression of CPT1A is critical for tumor formation, as elevated CPT1A expression limits tumor growth. In human tumors, CPT1A expression and activity are decreased versus normal kidney; and poor patient outcome associates with lower expression of CPT1A in tumors in TCGA. Together, our studies identify HIF control of fatty acid metabolism as essential for ccRCC tumorigenesis.",
+        "affiliation": "Department of Radiation Oncology, Case Western Reserve University School of Medicine, 10900 Euclid Avenue, Cleveland, OH, 44106, USA.",
+        "publicationStatus": "epublish",
+        "language": "eng",
+        "pubModel": "Electronic",
+        "pubTypeList": {
+          "pubType": [
+            "Research Support, Non-U.S. Gov't",
+            "research-article",
+            "Journal Article",
+            "Research Support, N.I.H., Extramural"
+          ]
+        },
+        "grantsList": {
+          "grant": [
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "R21 CA178157",
+              "orderIn": 0
+            }
+          ]
+        },
+        "meshHeadingList": {
+          "meshHeading": [
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Cell Line, Tumor"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Mitochondria",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "ME",
+                    "qualifierName": "metabolism"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Animals"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Mice, Inbred BALB C"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Humans"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Mice, Nude"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Carcinoma, Renal Cell",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "ME",
+                    "qualifierName": "metabolism"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Kidney Neoplasms",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "ME",
+                    "qualifierName": "metabolism"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Carnitine O-Palmitoyltransferase",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "ME",
+                    "qualifierName": "metabolism"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Fatty Acids",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "ME",
+                    "qualifierName": "metabolism"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Female"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Hypoxia-Inducible Factor 1, alpha Subunit",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "ME",
+                    "qualifierName": "metabolism"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Carcinogenesis"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Basic Helix-Loop-Helix Proteins",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "ME",
+                    "qualifierName": "metabolism"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Endothelial PAS Domain-Containing Protein 1"
+            }
+          ]
+        },
+        "chemicalList": {
+          "chemical": [
+            {
+              "name": "Fatty Acids",
+              "registryNumber": "0"
+            },
+            {
+              "name": "Carnitine O-Palmitoyltransferase",
+              "registryNumber": "EC 2.3.1.21"
+            },
+            {
+              "name": "hypoxia-inducible factor 1, alpha subunit",
+              "registryNumber": "0"
+            },
+            {
+              "name": "basic helix-loop-helix proteins",
+              "registryNumber": "0"
+            },
+            {
+              "name": "HIF1A protein, human",
+              "registryNumber": "0"
+            },
+            {
+              "name": "endothelial PAS domain-containing protein 1",
+              "registryNumber": "0"
+            },
+            {
+              "name": "CPT1A protein, human",
+              "registryNumber": "EC 2.3.1.21"
+            }
+          ]
+        },
+        "subsetList": {
+          "subset": [
+            {
+              "code": "IM",
+              "name": "Index Medicus"
+            }
+          ]
+        },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1038/s41467-017-01965-8"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "html",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC5701259"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "pdf",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC5701259?pdf=render"
+            }
+          ]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 418,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "Y",
+        "hasLabsLinks": "Y",
+        "hasData": "Y",
+        "license": "cc by",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCompletion": "2018-12-17",
+        "dateOfCreation": "2017-11-28",
+        "dateOfRevision": "2026-11-02",
+        "electronicPublicationDate": "2017-11-24",
+        "firstPublicationDate": "2017-11-24",
+        "firstIndexDate": "2017-12-05",
+        "fullTextReceivedDate": "2025-02-05",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}

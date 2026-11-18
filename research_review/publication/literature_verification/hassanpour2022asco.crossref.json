@@ -1,0 +1,229 @@
+{
+  "status": "ok",
+  "message-type": "work",
+  "message-version": "1.0.0",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2022,
+          6,
+          6
+        ]
+      ],
+      "date-time": "2022-06-06T16:44:19Z",
+      "timestamp": 1654533859743
+    },
+    "reference-count": 0,
+    "publisher": "American Society of Clinical Oncology (ASCO)",
+    "issue": "16_suppl",
+    "funder": [
+      {
+        "name": "None."
+      }
+    ],
+    "content-domain": {
+      "domain": [
+        "ascopubs.org"
+      ],
+      "crossmark-restriction": true
+    },
+    "short-container-title": [
+      "JCO"
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2022,
+          6,
+          1
+        ]
+      ]
+    },
+    "abstract": "<jats:p> 4533 </jats:p><jats:p> Background: Gene expression signatures derived from RNA sequencing data have been associated with treatment outcomes for renal cell carcinoma (RCC) patients. Incorporating these RNA biomarkers into clinical practice is promising, yet its real-world applicability is heavily limited as RNA profiling is expensive, time-consuming, and requires specialized expertise for data analysis. In this study, we applied a deep neural network framework to identify the correlation between standard pathology images and underlying RNA signatures using hematoxylin and eosin (H&amp;E) stained formalin-fixed paraffin-embedded (FFPE) whole slides of clear cell kidney tumors from The Cancer Genome Atlas (TCGA). Methods: We collected 496 H&amp;E stained FFPE clear cell RCC whole-slide images and the RNA gene signatures for 496 patients from the TCGA database. We partitioned 496 slides into training (N = 245, 50%), development (N = 49, 10%), and test (N = 202, 40%) sets. We used this dataset to train and evaluate our weakly-supervised deep learning model. The model was iteratively trained using extracted patches from a slide and processed the patches through a convolutional neural network (CNN), pre-trained for the RCC subtypes classification task, to represent features. The features were aggregated and summarized to predict angiogenesis, myeloid infiltration, and adenosine gene signature (AdenoSig) scores. Performance was assessed by computing Pearson\u2019s correlation coefficients. 95% confident intervals (CI) are computed using the Fisher Z transformation. Results: The median angiogenesis score was 6.98 (range: 1.77-8.40), the median myeloid score was 0.54 (range: -4.59-5.96), and the median AdenoSig score was 268.31 (range: -4988.71-7621.57). A total of 202 slides were included in the test set. On this test set, the results of our weakly supervised method achieved a Pearson\u2019s correlation of 0.65 (95% CI: 0.57-0.73), 0.10 (95% CI: -0.04-0.23), and 0.10 (95% CI: -0.04-0.23) with angiogenesis, myeloid, and AdenoSig scores from gold-standard RNA sequencing data, respectively. Conclusions: We proposed using deep learning-based AI techniques to process digitized histopathological images and estimate actionable signatures of angiogenesis, myeloid, and AdenoSig from H&amp;E stained slides. Our model showed promising results for predicting angiogenesis scores compared to myeloid and AdenoSig scores. These results suggest the feasibility of this approach for estimating digital biomarkers from H&amp;E histopathology images and offering a rapid and cost-effective alternative to conventional RNA sequencing. </jats:p>",
+    "DOI": "10.1200/jco.2022.40.16_suppl.4533",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2022,
+          6,
+          6
+        ]
+      ],
+      "date-time": "2022-06-06T16:23:16Z",
+      "timestamp": 1654532596000
+    },
+    "page": "4533-4533",
+    "update-policy": "http://dx.doi.org/10.1200/crossmark",
+    "source": "Crossref",
+    "is-referenced-by-count": 0,
+    "title": [
+      "Estimating clear cell renal cell carcinoma transcriptomic signatures using machine learning and histopathology images."
+    ],
+    "prefix": "10.1200",
+    "volume": "40",
+    "author": [
+      {
+        "given": "Saeed",
+        "family": "Hassanpour",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Geisel School of Medicine at Dartmouth, Hanover, NH;"
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Naofumi",
+        "family": "Tomita",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Geisel School of Medicine at Dartmouth, Hanover, NH;"
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Ritesh",
+        "family": "Kotecha",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Memorial Sloan Kettering Cancer Center, New York, NY;"
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "given": "Chung-Han",
+        "family": "Lee",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Memorial Sloan Kettering Cancer Center, New York, NY;"
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "member": "233",
+    "container-title": [
+      "Journal of Clinical Oncology"
+    ],
+    "original-title": [],
+    "language": "en",
+    "link": [
+      {
+        "URL": "https://ascopubs.org/doi/pdfdirect/10.1200/JCO.2022.40.16_suppl.4533",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2022,
+          6,
+          6
+        ]
+      ],
+      "date-time": "2022-06-06T16:26:19Z",
+      "timestamp": 1654532779000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://ascopubs.org/doi/10.1200/JCO.2022.40.16_suppl.4533"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2022,
+          6,
+          1
+        ]
+      ]
+    },
+    "references-count": 0,
+    "journal-issue": {
+      "issue": "16_suppl",
+      "published-print": {
+        "date-parts": [
+          [
+            2022,
+            6,
+            1
+          ]
+        ]
+      }
+    },
+    "alternative-id": [
+      "10.1200/JCO.2022.40.16_suppl.4533"
+    ],
+    "URL": "https://doi.org/10.1200/jco.2022.40.16_suppl.4533",
+    "relation": {},
+    "ISSN": [
+      "0732-183X",
+      "1527-7755"
+    ],
+    "issn-type": [
+      {
+        "value": "0732-183X",
+        "type": "print"
+      },
+      {
+        "value": "1527-7755",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2022,
+          6,
+          1
+        ]
+      ]
+    },
+    "assertion": [
+      {
+        "value": "2022-06-02",
+        "order": 3,
+        "name": "published",
+        "label": "Published",
+        "group": {
+          "name": "publication_history",
+          "label": "Publication History"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{publication/journalstyle}[2026/11/05 Scientific manuscript style]
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[english]{babel}
+\RequirePackage{amsmath,newtxtext,newtxmath,microtype}
+\RequirePackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\RequirePackage{setspace}
+\setstretch{1.10}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0.25em}
+\emergencystretch=2em
+\RequirePackage{graphicx,booktabs,array,tabularx,longtable,makecell,threeparttable}
+\RequirePackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\RequirePackage{placeins}
+\RequirePackage{enumitem}
+\setlist{leftmargin=1.5em,itemsep=0.15em,topsep=0.3em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{5pt}
+\RequirePackage{csquotes}
+\RequirePackage[backend=biber,style=numeric-comp,sorting=none,maxbibnames=6,minbibnames=3,giveninits=true,doi=true,isbn=false,url=false,eprint=true]{biblatex}
+\DeclareSourcemap{\maps[datatype=bibtex]{\map{\step[fieldset=note,null]}}}
+\renewcommand*{\bibfont}{\small}
+\RequirePackage{xcolor}
+\definecolor{linkblue}{HTML}{174B72}
+\RequirePackage[colorlinks=true,allcolors=linkblue,bookmarksnumbered=true]{hyperref}
+\RequirePackage[capitalise,noabbrev]{cleveref}
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize Proximal-tubule expression and histology in ccRCC}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\RequirePackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.2em}{0.4em}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.3em}
+\renewcommand{\topfraction}{0.9}\renewcommand{\bottomfraction}{0.85}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.7}
+\graphicspath{{publication/figures/}{figures/}}
+\newcommand{\CI}{95\% CI}
+\newcommand{\DC}{\Delta C}
+\newcommand{\suppsec}[1]{Supplementary Methods, Section~#1}

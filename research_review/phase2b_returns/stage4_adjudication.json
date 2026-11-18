@@ -1,0 +1,296 @@
+{
+ "adjudication": [
+  {
+   "id": "D1",
+   "decision": "fixed",
+   "action": "Verified: meta_re.i_squared used REML tau2 while SPEC_S2B cites Higgins 2003. Added i_squared_q and I2_q, kept the old field, and recomputed every saved row in s4_a (difference from saved limits 0.0). Rule reapplied to the Q-based value and reported as its result. Reports 10 and 13 updated, tests added.",
+   "numbers_changed": "Covariates-free site HR I2 0.859 high became 0.716 moderate; Firth 0.826 high became 0.689 moderate. Primary values are now MIL 0, ridge 0.032, HR 0.116, all still low. Old I2 rows marked superseded."
+  },
+  {
+   "id": "D2",
+   "decision": "fixed",
+   "action": "Verified: Hartung-Knapp multiplier was below 1 in several rows, giving intervals narrower than Wald. Added ci_hk_trunc with max(1, q). Figures and text in report 10 now use it. Based on an article retrieved from PubMed, the modified method is recommended for few studies of varying precision: Rover et al. 2015, https://doi.org/10.1186/s12874-015-0091-1.",
+   "numbers_changed": "MIL 0.500-0.618 became 0.474-0.638. Pooled PT HR 0.586-0.740 became 0.495-0.876. Pooled distal 0.532-0.879 became 0.495-0.945. Post hoc without CZ: covariates-free 0.482-0.906 became 0.435-1.004 (now includes 1), primary 0.575-0.733 became 0.497-0.847. No generalization label changed; prediction intervals do not use this multiplier."
+  },
+  {
+   "id": "D3",
+   "decision": "documented_limitation",
+   "action": "Verified in s3e_survival.py and survival_scores.csv. The rule flags stay as its output. verdict_qualified.json (new, verdict.json untouched) and report 11 state that neither flag supports a prognostic term: TCGA HR 1.013 (0.864, 1.189) is a null, and the specific flag is true because TCGA lies below R-P (median 1.054, 1.029 to 1.081), percentile 0.1.",
+   "numbers_changed": "None. Rule flags unchanged."
+  },
+  {
+   "id": "D4",
+   "decision": "documented_limitation",
+   "action": "Verified, with a correction to the check: morphology_label evaluates SUPPORTED first and never reads the excess, so the upper limit of 0.107 is not why the label is SUPPORTED. The scale mismatch is real: excess 0.066 (-0.045, 0.107) is below the 0.10 margin at its point estimate. Rule not adjusted. Qualifier in verdict_qualified.json and report 11.",
+   "numbers_changed": "None. Label stays SUPPORTED; flagged-excluded label stays EXCLUDED."
+  },
+  {
+   "id": "D5",
+   "decision": "documented_limitation",
+   "action": "Verified, with a correction to the check: within 0.02 below Hypoxia in TCGA are IL-2/STAT5 (0.488), complement (0.481), cholesterol (0.481); apoptosis (0.473) is just outside. Sets above differ by cohort: in CPTAC TNF-alpha, coagulation, inflammatory response, apoptosis. Machine-readable qualifier added in verdict_qualified.json, prose added in report 11.",
+   "numbers_changed": "None. Label stays SUPPORTED."
+  },
+  {
+   "id": "D6",
+   "decision": "documented_limitation",
+   "action": "Verified from the spec text. Cannot be undone. Measured with P12: the same rule with each score as primary gives FEASIBLE_NOW for Hallmark, Winter and Ragnum (Ragnum EXCLUDED on both limbs) and PARTIALLY_TESTABLE for HIF targets, VEGF ligand, Buffa and IMmotion150 angiogenesis. Role is additional_result in all seven. Added to report 11 (table and Limitations) and verdict_qualified.json.",
+   "numbers_changed": "None. Verdict of record stays FEASIBLE_NOW, additional_result."
+  },
+  {
+   "id": "D7",
+   "decision": "documented_limitation",
+   "action": "Partly verified. 'Cannot fail' is too strong: with the reading fixed in advance (P11), 38 of 50 Hallmark sets pass all five criteria in both cohorts, below the limit of 45, so the rule's reading is 'selects among curated sets'. However, 100.0 and 97.0 percent of 200 R-P sets meet A1, A2, A3 and A5, so those four do not separate Hallmark from random genes and only A4 does. Reported in report 11.",
+   "numbers_changed": "None. Gate result unchanged."
+  },
+  {
+   "id": "D8",
+   "decision": "fixed",
+   "action": "Verified: perm_mean_T2 0.0376 is the TCGA morphology permutation null. Sentence corrected in report_11_template.tex and report rebuilt.",
+   "numbers_changed": "None."
+  },
+  {
+   "id": "D9",
+   "decision": "fixed",
+   "action": "Verified: s3b_immune.py is 10.3 minutes newer than its outputs, the only such directory among named scripts. Replayed unchanged with output redirected to s4_adjudication/c_immune_replay. write_readme now records a code hash, and code_hashes.csv holds every source hash.",
+   "numbers_changed": "None. 40 of 40 columns within tolerance, largest difference 0.0, labels identical."
+  },
+  {
+   "id": "D10",
+   "decision": "fixed",
+   "action": "Verified: different baselines. 93.85 and 94.35 come from S2C sets matched on size only; 85.15 and 70.60 from S3 R-E sets also matched on expression. Reports 10 and 11 now say so. S2C percentiles with an R-E counterpart are marked superseded in the registry.",
+   "numbers_changed": "No value changed; status of those S2C rows changed to superseded."
+  },
+  {
+   "id": "D11",
+   "decision": "documented_limitation",
+   "action": "Verified: ALDOA added from Table 2 of the paper. P13 compares 50 and 51 genes. The reading fixed in advance returns material. Disclosed in report 11. No Buffa label was recomputed, as the spec fixed; the 50-gene T2 stays below the 51-gene R-P 97.5th percentile (0.325), a post hoc reading.",
+   "numbers_changed": "Reported, not replacing: r at least 0.9986; T2 0.232 vs 0.255; T1 0.242 vs 0.264; E-MTAB-1980 partial r 0.067 vs 0.081."
+  },
+  {
+   "id": "D12",
+   "decision": "documented_limitation",
+   "action": "Verified: P for PT nonlinearity 0.0117 against 0.01. P14 fits the interaction with a spline for PT in all 7 scores. The specified reading of no interaction stands. In this smaller family of 7, Buffa, Winter and Ragnum reach q 0.049, which report 11 discloses as dependent on form and family.",
+   "numbers_changed": "Sensitivity only: Hallmark 0.857 (0.735, 0.999), P 0.049, q 0.085, against the specified 0.834 (0.720, 0.965), q 0.052."
+  },
+  {
+   "id": "extra-1 (found here)",
+   "decision": "fixed",
+   "action": "Report 09 gave the all-patient ridge null mean as -0.058, while the value is -0.05748. Corrected in two places. Title and abstract of report 09 untouched; this is the only change to report 09.",
+   "numbers_changed": "-0.058 became -0.057."
+  },
+  {
+   "id": "extra-2 (found here)",
+   "decision": "fixed",
+   "action": "s3_common.matched_pt reported tolerance 0.05 for gate reference sets that were all found at 0.03, because of a fixed count of 500. Reporting line fixed and test added. Drawn sets do not depend on it. The RP_tolerance columns in gate_scores.csv and curated_gate_rows.csv stay as written and are noted as misleading.",
+   "numbers_changed": "None in any statistic."
+  }
+ ],
+ "tests_result": "191 passed, 7 warnings in 38.33s",
+ "registry_rows": 13368,
+ "report_number_mismatches": [
+  "09_statistical_remediation: 0 numbers not found",
+  "10_completed_analyses: 0 numbers not found",
+  "11_hypoxia_feasibility: 0 numbers not found",
+  "12_hypoxia_analysis_plan: 0 numbers not found",
+  "13_reproducibility_manifest: 0 numbers not found"
+ ],
+ "manuscript_impacts": [
+  {
+   "claim": "ccRCC_PT_histology_manuscript.tex, abstract and Model performance: ridge null mean",
+   "current_text": "exceeding a full-pipeline permutation null (mean -0.058, p=0.0001); all-patient null of mean -0.058 (SD 0.054 ...)",
+   "should_become": "Mean -0.057 (value -0.05748), in both places. manuscript_draft.tex already has -0.057."
+  },
+  {
+   "claim": "ccRCC_PT_histology_manuscript.tex, abstract, hypothesis table, survival text and Conclusions: external support",
+   "current_text": "CPTAC-3 yielded the same direction with an interval that included 1 (HR 0.732, 0.496 to 1.080; 21 deaths); table row 'The association replicates in CPTAC-3 ... Not established; same direction'",
+   "should_become": "Add E-MTAB-1980: HR 0.670 (0.436 to 1.029; 99 patients, 23 deaths), rule label direction concordant, interval includes 1. Say the cohort is not untouched, since Khalil and Hamdan used it. If pooled, exploratory only: 0.659 (0.495 to 0.876), floored Hartung-Knapp, k 3. Do not use 0.586 to 0.740."
+  },
+  {
+   "claim": "ccRCC_PT_histology_manuscript.tex, hypothesis table and survival text: specificity",
+   "current_text": "The association is specific to PT genes | Distal tubule comparator HR 0.695 (0.586 to 0.823) | Not supported",
+   "should_become": "Keep the conclusion and add: distal 0.561 (0.357, 0.882) in E-MTAB-1980 and 0.608 (0.379, 0.974) in CPTAC; joint models read not separable in those two and specific to PT over distal in TCGA (PT 0.680, distal 0.901); PT at the 5.65 percentile of random 10-gene sets in E-MTAB-1980, not beyond them."
+  },
+  {
+   "claim": "ccRCC_PT_histology_manuscript.tex, FAO, metabolic and myeloid section: mixed PT definitions",
+   "current_text": "PT-high tumors also showed higher expression of HIF targets (r=0.478 in TCGA, 0.453 in CPTAC), glycolysis genes (0.427 and 0.353) and angiogenesis genes (0.471 in TCGA ...), a direction opposite to that predicted by a simple dedifferentiation model.",
+   "should_become": "TCGA 0.478, 0.427 and 0.471 use the 11-gene PT with FBP1 on 518 patients, while CPTAC uses 10 genes. On the 10-gene score in 533 tumors: 0.508, 0.445, 0.501. Add that HIF targets lie inside expression-matched random sets (85.15 and 70.60 percentiles), have no protein counterpart (0.134; -0.085 to 0.317), and fall without flagged tumors (0.385, 0.154). Remove the contrast with a dedifferentiation prediction."
+  },
+  {
+   "claim": "ccRCC_PT_histology_manuscript.tex, same section: amplitude",
+   "current_text": "These correlations partly reflect a shared amplitude of metabolic expression: with a covariate that excluded the axis under test, the correlation of PT with glycolysis decreased to +0.029, whereas that with HIF targets remained at +0.247.",
+   "should_become": "Keep the numbers and give the direct measure: random genes have mean pairwise r 0.281 in TCGA, 0.099 in CPTAC, 0.005 in E-MTAB-1980, and this global factor is partly TPM composition (coherence 0.226 to 0.087 after renormalization, TCGA; post hoc)."
+  },
+  {
+   "claim": "ccRCC_PT_histology_manuscript.tex, same section: myeloid",
+   "current_text": "The PT score correlated negatively with myeloid inflammation, more strongly in CPTAC (r=-0.132 in TCGA, r=-0.305 in CPTAC)",
+   "should_become": "Add: the stage 2 simultaneous-interval rule labels this no association in both cohorts (TCGA -0.303 to 0.040; CPTAC -0.651 to 0.040); E-MTAB-1980 -0.496; -0.275 without flagged tumors and -0.272 given G in TCGA, post hoc; protein 0.003 (-0.225 to 0.236) on 5 of 13 proteins, not replicated."
+  },
+  {
+   "claim": "ccRCC_PT_histology_manuscript.tex, same section: FAO",
+   "current_text": "FAO was the strongest correlate of the PT score, with similar magnitude in both cohorts (r=0.725 in TCGA, r=0.745 in CPTAC)",
+   "should_become": "Add E-MTAB-1980 0.761 and protein 0.622 (0.495 to 0.727), beyond random gene sets in TCGA and CPTAC, 0.773 without flagged tumors (rule reads sensitive), and that the within-malignant-cell rule label is not shown (6 of 7 positive excess, SS_2017 about 0)."
+  },
+  {
+   "claim": "ccRCC_PT_histology_manuscript.tex, Association with survival: robustness",
+   "current_text": "The estimate was stable across purity handling (0.633 to 0.668 ...)",
+   "should_become": "Add post hoc: 0.635 without flagged tumors, 0.608 given G, 0.543 given renormalized G (rule reads sensitive, in the direction away from 1); four-level grade and stage 0.637; DSS 0.553 (0.461, 0.663), PFI 0.684 (0.586, 0.798)."
+  },
+  {
+   "claim": "ccRCC_PT_histology_manuscript.tex, Limitations: CPTAC subset range",
+   "current_text": "post hoc subsets moved its estimate substantially (0.528 to 0.732)",
+   "should_become": "State the definition. Without flagged tumors the HR is 0.535 (0.348, 0.821) per SD of the all-tumor score, and 0.528 (0.340, 0.818) with PT re-standardized after exclusion. Report 10 uses 0.535. Both are post hoc and neither replaces 0.732."
+  },
+  {
+   "claim": "ccRCC_PT_histology_manuscript.tex, Model performance and tab:phikon: site generalization",
+   "current_text": "Recovery was maintained within individual sites ... so recovery was not explained by differences between sites; table row 'The downstream model generalizes across TCGA sites'",
+   "should_become": "Add random-effects summaries: MIL 0.562 (0.474 to 0.638), prediction interval 0.469 to 0.642; ridge 0.528 (0.435 to 0.611), prediction interval 0.431 to 0.613; Q-based I squared 0 and 0.032. Site HR 0.620 (0.489 to 0.787), prediction interval 0.480 to 0.802, I squared 0.116. Covariates-free sensitivity 0.479 (0.157 to 1.461), I squared 0.716, moderate, from CZ. Use 'site-held-out, within TCGA' and not 'generalizes'."
+  },
+  {
+   "claim": "ccRCC_PT_histology_manuscript.tex, Model performance: most recoverable target",
+   "current_text": "The PT score was the most recoverable of the predefined targets. Independent ridge models recovered EMT at 0.412, VEGF at 0.328, FAO at 0.313, HIF at 0.257 ...",
+   "should_become": "Keep 'predefined' and add that a later score exceeds it: IMmotion150 angiogenesis direct recovery 0.542 against PT 0.457, and T2 0.484 (0.421 to 0.570) beyond PT, which agrees with published angiogenesis prediction and is not new."
+  },
+  {
+   "claim": "ccRCC_PT_histology_manuscript.tex, survival text, hypothesis wording, Discussion: Buttner comparator",
+   "current_text": "The PT and Buttner scores carried overlapping information ...; The head-to-head comparison indicates that the PT and Buttner scores overlap",
+   "should_become": "buttner_headtohead.py reconstructs a genome-wide Spearman to the TCGA normal-adjacent profile, not the published S3 score. Use 'normal-kidney similarity proxy (Buttner-inspired, not a verified implementation of the S3 score)'."
+  },
+  {
+   "claim": "ccRCC_PT_histology_manuscript.tex, whole document: hypoxia absent (Section VI of the master prompt)",
+   "current_text": "No hypoxia result; Future directions lists three analyses, none on oxygen",
+   "should_become": "Add a short results and discussion paragraph, role additional result: rule FEASIBLE_NOW for hypoxia-associated expression and NOT_CURRENTLY_TESTABLE for oxygen; state that FEASIBLE_NOW means both limbs were decided, and that it depends on the primary score (3 of 7). Hallmark with myeloid module given PT 0.495 and 0.627, beyond R-P, rank 4 and 5 of 50 Hallmark sets, not specific; leukocyte fraction -0.129 does not follow. Image T2 0.328, excess 0.066 (-0.045 to 0.107), EXCLUDED without 28 flagged tumors, rank 11 of 50. No added discrimination (Delta C -0.0037; -0.0237 to 0.0048). Do not cite 'direction replicated' as support. No oxygen measure exists."
+  },
+  {
+   "claim": "ccRCC_PT_histology_manuscript.tex, Limitations: diagnostic-block composition",
+   "current_text": "no validated slide-level composition was available, so the image model may reflect benign tissue, tumor grade or other correlated texture on the diagnostic block",
+   "should_become": "Add the descriptive result: CTM at embedded tiles on 16 unrepresentative slides, 4 of 16 with at least 20 percent normal texture, up to 0.608; Spearman of normal share with MIL image PT -0.292 (-0.838 to 0.162); rule label not determined, too few slides, because the drive left the system."
+  },
+  {
+   "claim": "ccRCC_PT_histology_manuscript.tex and manuscript_draft.tex: flagged tumors absent from both",
+   "current_text": "No mention of tumor-labelled samples lacking CA9 and NDUFA4L2, or of TCGA-CW-5591",
+   "should_become": "Add as a post hoc sensitivity, unreviewed by pathology: 30 TCGA and 8 CPTAC tumors (28 in the image cohort), VHL nonsilent 1 of 24 against 171 of 348. Image recovery MIL 0.446, ridge refit 0.448 and TCGA HR are robust; TCGA FAO and myeloid are sensitive; CPTAC HR becomes 0.535 (0.348, 0.821). TCGA-CW-5591 tumor and normal may be swapped, and all sets are robust to it."
+  },
+  {
+   "claim": "ccRCC_PT_histology_manuscript.tex, Study cohorts and Statistical analysis",
+   "current_text": "TCGA-KIRC STAR TPM data provided 533 primary tumors ... CPTAC-3 ... GSE159115; Multiplicity was controlled by the Benjamini-Hochberg procedure within named families and by the Benjamini-Yekutieli procedure ...",
+   "should_become": "Add E-MTAB-1980 (101 tumors, 99 complete cases, 23 deaths; clinical data from cBioPortal, checked against Sato 2013). Add the site meta-analysis methods: REML, Hartung-Knapp floored at 1, Q-based I squared, prediction intervals. Add the random gene-set controls, and add the stage 2 and 3 families to tab:multiplicity."
+  },
+  {
+   "claim": "ccRCC_PT_histology_manuscript.tex, Data availability",
+   "current_text": "TCGA-KIRC, CPTAC-3 and GSE159115 data are publicly available. Derived data and analysis code are available from the author on reasonable request.",
+   "should_become": "Add E-MTAB-1980 and the receipted public tables. State that the analysis code is uncommitted, so HEAD e9af89c does not contain it. Final wording depends on the user's decision to commit and release; report 13 and s4_manifest give the record."
+  },
+  {
+   "claim": "manuscript_draft.tex (identical to baseline_manuscript/manuscript_baseline.tex), abstract and CPTAC paragraph",
+   "current_text": "The CPTAC estimate was directionally consistent but imprecise (HR, 0.732; 95% CI, 0.496-1.080; 104 patients, 21 deaths); CPTAC therefore provides an external molecular comparison but does not establish statistically conclusive survival replication.",
+   "should_become": "Add E-MTAB-1980: HR, 0.670; 95% CI, 0.436-1.029; 99 patients, 23 deaths, directionally consistent but imprecise, in a cohort previously used for a related score. Pooled estimates exploratory only: 0.659 (0.495-0.876)."
+  },
+  {
+   "claim": "manuscript_draft.tex, Methods line 37 and tab:cohorts",
+   "current_text": "This retrospective analysis used public TCGA-KIRC, CPTAC ccRCC, and GSE159115 data",
+   "should_become": "Add E-MTAB-1980 and a table row (101 tumors, 99 adjusted, 23 deaths), plus the cBioPortal, Thorsson, Taylor and Xena tables if the hypoxia paragraph is included."
+  },
+  {
+   "claim": "manuscript_draft.tex, Results line 102: distal comparator and robustness",
+   "current_text": "The distal-tubule comparator also showed an inverse association (HR, 0.695; CI, 0.586-0.823), indicating that prognostic association was not specific to this PT panel.",
+   "should_become": "Add distal HRs of 0.561 (E-MTAB-1980) and 0.608 (CPTAC); joint models not separable outside TCGA; PT at the 5.65 percentile of random sets in E-MTAB-1980. Add robustness: 0.635 without flagged tumors, 0.608 given G, DSS 0.553, PFI 0.684."
+  },
+  {
+   "claim": "manuscript_draft.tex, Results line 106: HIF and glycolysis",
+   "current_text": "Positive correlations with HIF-target and glycolysis expression were also observed, rather than the inverse pattern expected from a simple opposition between PT identity and hypoxic metabolism.",
+   "should_become": "Report r 0.508 and 0.453 for HIF targets, and say they lie inside expression-matched random gene sets (85.15, 70.60 percentiles), have no protein counterpart (0.134; -0.085 to 0.317), and fall without flagged tumors. Remove the contrast with an inverse pattern."
+  },
+  {
+   "claim": "manuscript_draft.tex, Results line 106 and Discussion line 212: amplitude",
+   "current_text": "Adjustment for a metabolic-amplitude covariate reduced the TCGA PT-glycolysis correlation to r=0.029 ...; Their attenuation after metabolic-amplitude adjustment suggests that shared expression intensity contributes to some pathway relationships.",
+   "should_become": "Replace the inference with the direct measure: random genes have mean pairwise r 0.281 in TCGA, 0.099 in CPTAC, 0.005 in E-MTAB-1980; partly TPM composition (post hoc); so correlations among scores in TCGA need a random reference."
+  },
+  {
+   "claim": "manuscript_draft.tex, Discussion line 212",
+   "current_text": "Positive bulk correlations with HIF-target and glycolysis genes further caution against interpreting a single PT axis as a complete differentiation trajectory.",
+   "should_become": "These correlations carry no specific information, being inside random sets, so they cannot support this caution. Rest it on the FAO result, distal comparator and proxy overlap."
+  },
+  {
+   "claim": "manuscript_draft.tex, Results line 106: FAO and myeloid",
+   "current_text": "PT expression correlated with FAO in both TCGA (r=0.725) and CPTAC (r=0.745) ...; Correlations with myeloid inflammation were negative (r=-0.132 and -0.305, respectively).",
+   "should_become": "Add for FAO: E-MTAB-1980 0.761, protein 0.622, beyond random sets. Add for myeloid: rule label no association by simultaneous interval, E-MTAB-1980 -0.496, -0.272 given G and -0.275 without flagged tumors in TCGA (post hoc), protein 0.003 on 5 of 13 proteins, not replicated."
+  },
+  {
+   "claim": "manuscript_draft.tex, Results line 159: leave-one-site-out",
+   "current_text": "Leave-one-site-out analyses in the seven sites with at least 20 patients showed positive within-site recovery: ridge correlations ranged from 0.465 to 0.791, and MIL correlations from 0.496 to 0.806",
+   "should_become": "Add the random-effects summaries with named intervals: MIL 0.562 (0.474-0.638), prediction interval 0.469-0.642; ridge 0.528 (0.435-0.611), prediction interval 0.431-0.613; site HR 0.620 (0.489-0.787), prediction interval 0.480-0.802; sensitivity with all covariates free reads moderate heterogeneity (I squared 0.716) from one site."
+  },
+  {
+   "claim": "manuscript_draft.tex, Results line 172 and Discussion line 222: slide composition",
+   "current_text": "validated exact-slide composition was unavailable; Features may reflect tumor architecture or cytology, benign tubules, necrosis, stromal organization, grade, or combinations",
+   "should_become": "Add the 16-slide descriptive CTM result, label not determined. Add that the robust image result beyond PT is IMmotion150 angiogenesis (T2 0.484), while Hallmark Hypoxia is rank 11 of 50, its label depends on flagged tumors, and HIF targets are not beyond random scores."
+  },
+  {
+   "claim": "manuscript_draft.tex, Methods line 75: decision rule",
+   "current_text": "Supporting analyses retain the fixed decision thresholds and additional sensitivity results.",
+   "should_become": "State the verdict of record, mixture, at least in the supplement, as the baseline notes require. The amended cortical-anchor label is mostly tumor-intrinsic, post hoc."
+  },
+  {
+   "claim": "manuscript_draft.tex, Limitations line 234, Conclusions line 237: hypoxia and oxygen",
+   "current_text": "No hypoxia result and no statement on tissue oxygen",
+   "should_become": "Add the five points of report 11 as an additional result, with FEASIBLE_NOW explained as both limbs decided and NOT_CURRENTLY_TESTABLE for oxygen. Add to Limitations that no cohort measures oxygen and that image results are internal to TCGA."
+  },
+  {
+   "claim": "manuscript_draft.tex, Data and Code Availability lines 240 to 242",
+   "current_text": "The project has a verified public GitHub repository. A versioned public release ... has not been verified ... Supplementary data tables and a machine-readable provenance manifest accompany the local manuscript package",
+   "should_become": "State that HEAD on the public repository does not contain these analyses and still has the CPTAC linear-scale default, since nothing is committed. The manifest is research_review/13_reproducibility_manifest.pdf and s4_manifest/. Add E-MTAB-1980 and receipted public tables to the sources."
+  },
+  {
+   "claim": "manuscript_draft.tex, line 140, line 170, line 251: supplement references",
+   "current_text": "Supplementary Figure S2; Supplementary Table S5; The existing supplementary information is supplied unchanged.",
+   "should_become": "No supplement with this numbering exists. Supply it with matching numbers and carry the site, third-cohort, flag and hypoxia results in it. This is an open issue of the baseline notes and stage 2 to 4 results add to what it must hold."
+  },
+  {
+   "claim": "manuscript_draft.tex, Methods line 96: statistics",
+   "current_text": "Secondary module families used Benjamini-Hochberg correction, with Benjamini-Yekutieli sensitivity for overlapping axes",
+   "should_become": "Add expression-matched random gene-set controls, curated-pathway controls and the site meta-analysis methods (REML, Hartung-Knapp floored at 1, Q-based I squared) if those results are included."
+  }
+ ],
+ "open_items": [
+  "Encoder identity of the 510 embedding bags: the extraction call pinned no revision, the bags record none, and the weights (about 1.2 GB, as stated in stage 1; hub size not re-read here) exceed the 200 MB download limit. Needs user permission to download, then re-embedding about 20 slides at revision 2ae989a9c40cffaa27f0a6cb29cc94d1d6f9a5fd.",
+  "Independent image cohort: none is local; slide files commonly exceed 200 MB; CPTAC H&E is in the encoder corpus.",
+  "Primary H2 with exact-slide purity: no validated slide purity; reviewer GeoJSON holds 0 features in 25 files. Needs a renal pathologist.",
+  "Pathology review of 30 TCGA and 8 CPTAC flagged tumors and of TCGA-CW-5591: no pathologist has seen them.",
+  "Diagnostic-slide composition at scale: /Volumes/DATA left the system during a read after 9 slides and was not remounted; it holds personal files and reads at 1 to 4 MB/s, so the user should look at it. s2f_slide_texture.py can resume with a readable copy.",
+  "Treated cohorts (IMmotion151, JAVELIN): controlled access, and an application is out of scope.",
+  "CPTAC tumor purity: cell.com returned 403, PMC article files a 1817-byte HTML page, Europe PMC a 190-byte zip with an empty file.",
+  "MSigDB file downloads: redirect to a login and no email may be sent. Enrichr and public cards were used instead.",
+  "Vuong 2026 Table S5: 1817-byte HTML page and a 297-byte XML error, so the SPP1 score is a marker proxy and not the published signature.",
+  "Full text of Raval 2005, Gordan 2007 and Hu 2003: the retrievable record holds the abstract only.",
+  "TCGA RNA plate as a covariate: local barcodes stop at the 16-character sample field.",
+  "Tissue oxygen: no oxygen, pimonidazole or tracer measure in any cohort, so NOT_CURRENTLY_TESTABLE, fixed in advance. Needs a prospective cohort (report 12, module M6).",
+  "HIF-1 against HIF-2 activity: HIF1A protein in 4 of 110, EPAS1 in 26 of 110; the E-MTAB-1980 IHC field is positive in all 101.",
+  "BayesPrism or other deconvolution: not installed, by instruction; NNLS failed its gate (benign PT Spearman 0.739).",
+  "Not independently confirmed: permutation nulls and q values, R-PC sets, bootstrap excess intervals, Part E, Part F, tile clusters, GSE159115 cell-source splits, Firth models, frozen TCGA transport, random-set HR distributions in CPTAC and E-MTAB-1980. The independent check did not reach them.",
+  "Replay and provenance reach: one directory replayed and one MIL fold refit; READMEs before stage 4 hold no code hash, and the late-script check reads named scripts only, not imported libraries.",
+  "P13: Buffa without ALDOA reads material; no Buffa label was recomputed, since that needs new R-P sets.",
+  "User decisions: commit and release of the working tree (nothing is committed, HEAD still e9af89c); the 26 owner-only packet files tracked in git (D27); author contributions, affiliation, funding, competing interests and ethics statement for the manuscript.",
+  "Manuscript integration not done: the impacts above are unapplied; supplement numbering (S2, S5) still needs a real supplement.",
+  "Not verified by this role: research_review/publication/, internal_audit_archive/, tmp/, results/manuscript_2026-11-05/, results/hne_pt_morphology/runs/permutation_null_2026-11-05/ (the ridge null agrees with stage 1, the rest was not read)."
+ ],
+ "deliverables": [
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/13_reproducibility_manifest.tex",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/13_reproducibility_manifest.pdf",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/09_statistical_remediation.pdf",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/10_completed_analyses.pdf",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/11_hypoxia_feasibility.pdf",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/claims_registry.csv",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/opus_f_ledger.md",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/08b_opus_f_references.bib",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/s4_adjudication/SPEC_2026-11-05_S4.md",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/s4_adjudication/README.md",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/s4_adjudication/verdict_qualified.json",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/hypoxia/verdict_qualified.json",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/s4_manifest/",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/ccrcc_analysis/remediation/s4a_meta_recompute.py",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/ccrcc_analysis/remediation/s4f_manifest.py",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/ccrcc_analysis/tests/test_stage4.py",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/figures/report_13/fig_dependency.pdf",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/figures/report_13/fig_floor.pdf"
+ ]
+}

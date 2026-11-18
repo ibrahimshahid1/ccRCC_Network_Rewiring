@@ -1,0 +1,284 @@
+{
+  "version": "6.9",
+  "hitCount": 1,
+  "request": {
+    "queryString": "DOI:\"10.1177/1947601909359929\"",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 25,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "20871783",
+        "source": "MED",
+        "pmid": "20871783",
+        "pmcid": "PMC2943630",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC2943630"
+          ]
+        },
+        "doi": "10.1177/1947601909359929",
+        "title": "Molecular Stratification of Clear Cell Renal Cell Carcinoma by Consensus Clustering Reveals Distinct Subtypes and Survival Patterns.",
+        "authorString": "Brannon AR, Reddy A, Seiler M, Arreola A, Moore DT, Pruthi RS, Wallen EM, Nielsen ME, Liu H, Nathanson KL, Ljungberg B, Zhao H, Brooks JD, Ganesan S, Bhanot G, Rathmell WK.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Brannon AR",
+              "lastName": "Brannon",
+              "firstName": "A Rose",
+              "initials": "AR",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Lineberger Comprehensive Cancer Center, University of North Carolina, Chapel Hill, NC, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Reddy A",
+              "lastName": "Reddy",
+              "firstName": "Anupama",
+              "initials": "A"
+            },
+            {
+              "fullName": "Seiler M",
+              "lastName": "Seiler",
+              "firstName": "Michael",
+              "initials": "M"
+            },
+            {
+              "fullName": "Arreola A",
+              "lastName": "Arreola",
+              "firstName": "Alexandra",
+              "initials": "A"
+            },
+            {
+              "fullName": "Moore DT",
+              "lastName": "Moore",
+              "firstName": "Dominic T",
+              "initials": "DT"
+            },
+            {
+              "fullName": "Pruthi RS",
+              "lastName": "Pruthi",
+              "firstName": "Raj S",
+              "initials": "RS"
+            },
+            {
+              "fullName": "Wallen EM",
+              "lastName": "Wallen",
+              "firstName": "Eric M",
+              "initials": "EM"
+            },
+            {
+              "fullName": "Nielsen ME",
+              "lastName": "Nielsen",
+              "firstName": "Matthew E",
+              "initials": "ME"
+            },
+            {
+              "fullName": "Liu H",
+              "lastName": "Liu",
+              "firstName": "Huiqing",
+              "initials": "H"
+            },
+            {
+              "fullName": "Nathanson KL",
+              "lastName": "Nathanson",
+              "firstName": "Katherine L",
+              "initials": "KL",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-6740-0901"
+              }
+            },
+            {
+              "fullName": "Ljungberg B",
+              "lastName": "Ljungberg",
+              "firstName": "B\u00f6rje",
+              "initials": "B",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-4121-3753"
+              }
+            },
+            {
+              "fullName": "Zhao H",
+              "lastName": "Zhao",
+              "firstName": "Hongjuan",
+              "initials": "H"
+            },
+            {
+              "fullName": "Brooks JD",
+              "lastName": "Brooks",
+              "firstName": "James D",
+              "initials": "JD"
+            },
+            {
+              "fullName": "Ganesan S",
+              "lastName": "Ganesan",
+              "firstName": "Shridar",
+              "initials": "S"
+            },
+            {
+              "fullName": "Bhanot G",
+              "lastName": "Bhanot",
+              "firstName": "Gyan",
+              "initials": "G"
+            },
+            {
+              "fullName": "Rathmell WK",
+              "lastName": "Rathmell",
+              "firstName": "W Kimryn",
+              "initials": "WK",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-4984-0225"
+              }
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0002-4121-3753"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-4984-0225"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-6740-0901"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": [
+            "altmetrics",
+            "supporting_data",
+            "related_data"
+          ]
+        },
+        "journalInfo": {
+          "issue": "2",
+          "volume": "1",
+          "journalIssueId": 1760615,
+          "dateOfPublication": "2010 Feb",
+          "monthOfPublication": 2,
+          "yearOfPublication": 2010,
+          "journal": {
+            "medlineAbbreviation": "Genes Cancer",
+            "title": "Genes & cancer",
+            "essn": "1947-6027",
+            "issn": "1947-6019",
+            "isoabbreviation": "Genes Cancer",
+            "nlmid": "101516546"
+          },
+          "printPublicationDate": "2010-02-01"
+        },
+        "pubYear": "2010",
+        "pageInfo": "152-163",
+        "abstractText": "Clear cell renal cell carcinoma (ccRCC) is the predominant RCC subtype, but even within this classification, the natural history is heterogeneous and difficult to predict. A sophisticated understanding of the molecular features most discriminatory for the underlying tumor heterogeneity should be predicated on identifiable and biologically meaningful patterns of gene expression. Gene expression microarray data were analyzed using software that implements iterative unsupervised consensus clustering algorithms to identify the optimal molecular subclasses, without clinical or other classifying information. ConsensusCluster analysis identified two distinct subtypes of ccRCC within the training set, designated clear cell type A (ccA) and B (ccB). Based on the core tumors, or most well-defined arrays, in each subtype, logical analysis of data (LAD) defined a small, highly predictive gene set that could then be used to classify additional tumors individually. The subclasses were corroborated in a validation data set of 177 tumors and analyzed for clinical outcome. Based on individual tumor assignment, tumors designated ccA have markedly improved disease-specific survival compared to ccB (median survival of 8.6 vs 2.0 years, P = 0.002). Analyzed by both univariate and multivariate analysis, the classification schema was independently associated with survival. Using patterns of gene expression based on a defined gene set, ccRCC was classified into two robust subclasses based on inherent molecular features that ultimately correspond to marked differences in clinical outcome. This classification schema thus provides a molecular stratification applicable to individual tumors that has implications to influence treatment decisions, define biological mechanisms involved in ccRCC tumor progression, and direct future drug discovery.",
+        "affiliation": "Lineberger Comprehensive Cancer Center, University of North Carolina, Chapel Hill, NC, USA.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print",
+        "pubTypeList": {
+          "pubType": [
+            "research-article",
+            "Journal Article"
+          ]
+        },
+        "grantsList": {
+          "grant": [
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "R01 CA121781",
+              "orderIn": 0
+            }
+          ]
+        },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "pdf",
+              "site": "Unpaywall",
+              "url": "https://journals.sagepub.com/doi/pdf/10.1177/1947601909359929"
+            },
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1177/1947601909359929"
+            },
+            {
+              "availability": "Free",
+              "availabilityCode": "F",
+              "documentStyle": "html",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC2943630"
+            },
+            {
+              "availability": "Free",
+              "availabilityCode": "F",
+              "documentStyle": "pdf",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC2943630?pdf=render"
+            },
+            {
+              "availability": "Free",
+              "availabilityCode": "F",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1177/1947601909359929"
+            }
+          ]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 259,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "Y",
+        "dbCrossReferenceList": {
+          "dbName": [
+            "EMBL"
+          ]
+        },
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "Y",
+        "hasLabsLinks": "Y",
+        "hasData": "Y",
+        "authMan": "Y",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "Y",
+        "manuscriptId": "NIHMS230408",
+        "hasTMAccessionNumbers": "Y",
+        "tmAccessionTypeList": {
+          "accessionType": [
+            "geo"
+          ]
+        },
+        "dateOfCreation": "2010-09-28",
+        "dateOfRevision": "2025-05-29",
+        "firstPublicationDate": "2010-02-01",
+        "firstIndexDate": "2010-09-28",
+        "fullTextReceivedDate": "2025-02-02",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}

@@ -1,0 +1,396 @@
+{
+  "status": "ok",
+  "message-type": "work",
+  "message-version": "1.0.0",
+  "message": {
+    "indexed": {
+      "date-parts": [
+        [
+          2026,
+          11,
+          5
+        ]
+      ],
+      "date-time": "2026-11-05T15:17:58Z",
+      "timestamp": 1793891878526,
+      "version": "4.8.0"
+    },
+    "reference-count": 41,
+    "publisher": "Institute of Mathematical Statistics",
+    "issue": "4",
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [
+      "Ann. Statist."
+    ],
+    "published-print": {
+      "date-parts": [
+        [
+          2001,
+          8,
+          1
+        ]
+      ]
+    },
+    "abstract": "<jats:p>Benjamini and Hochberg suggest that the false discovery rate may be the appropriate error rate to control in many applied multiple testing problems. A simple procedure was given there as an FDR controlling procedure for independent test statistics and was shown to be much more powerful than comparable procedures which control the traditional familywise error rate. We prove that this same procedure also controls the false discovery rate when the test statistics have positive regression dependency on each of the test statistics corresponding to the true null hypotheses. This condition for positive dependency is general enough to cover many problems of practical interest, including the comparisons of many treatments with a single control, multivariate normal test statistics with positive correlation matrix and multivariate $t$. Furthermore, the test statistics may be discrete, and the tested hypotheses composite without posing special difficulties. For all other forms of dependency, a simple conservative modification of the procedure controls the false discovery rate. Thus the range of problems for which a procedure with proven FDR control can be offered is greatly increased.</jats:p>",
+    "DOI": "10.1214/aos/1013699998",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [
+        [
+          2002,
+          10,
+          11
+        ]
+      ],
+      "date-time": "2002-10-11T16:16:32Z",
+      "timestamp": 1034352992000
+    },
+    "page": "1165-1188",
+    "source": "Crossref",
+    "is-referenced-by-count": 8560,
+    "title": [
+      "The control of the false discovery rate in multiple testing under dependency"
+    ],
+    "prefix": "10.1214",
+    "volume": "29",
+    "author": [
+      {
+        "given": "Yoav",
+        "family": "Benjamini",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Daniel",
+        "family": "Yekutieli",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "member": "108",
+    "reference": [
+      {
+        "key": "1",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Abramovich, F. and Benjamini, Y. (1996). Adaptive thresholding of wavelet coefficients. Comput. Statist. Data Anal. 22 351-361.",
+        "DOI": "10.1016/0167-9473(96)00003-5"
+      },
+      {
+        "key": "2",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Barinaga, M. (1994). From fruit flies, rats, mice: evidence of genetic influence. Science 264 1690-1693.",
+        "DOI": "10.1126/science.8209247"
+      },
+      {
+        "key": "4",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Benjamini, Y. and Hochberg, Y. (1997). Multiple hypotheses testing with weights. Scand. J. Statist. 24 407-418.",
+        "DOI": "10.1111/1467-9469.00072"
+      },
+      {
+        "key": "5",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Benjamini, Y. and Hochberg, Y. (2000). The adaptive control of the false discovery rate in multiple hypotheses testing. J. Behav. Educ. Statist. 25 60-83.",
+        "DOI": "10.3102/10769986025001060"
+      },
+      {
+        "key": "7",
+        "unstructured": "Benjamini, Y., Hochberg, Y. and Kling, Y. (1997). False discovery rate control in multiple hypotheses testing using dependent test statistics. Research Paper 97-1, Dept. Statistics and O.R., Tel Aviv Univ."
+      },
+      {
+        "key": "8",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Benjamini, Y. and Wei, L. (1999). A step-down multiple hypotheses testing procedure that controls the false discovery rate under independence. J. Statist. Plann. Inference 82 163-170.",
+        "DOI": "10.1016/S0378-3758(99)00040-3"
+      },
+      {
+        "key": "9",
+        "unstructured": "Chang, C. K., Rom, D. M. and Sarkar, S. K. (1996). A modified Bonferroni procedure for repeated significance testing. Technical Report 96-01, Temple Univ."
+      },
+      {
+        "key": "10",
+        "unstructured": "Eaton, M. L. (1986). Lectures on topics in probability inequalities. CWI Tract 35."
+      },
+      {
+        "key": "12",
+        "unstructured": "Hochberg, Y. and Hommel, G. (1998). Step-up multiple testing procedures. Encyclopedia Statist. Sci. (Supp.) 2."
+      },
+      {
+        "key": "13",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Hochberg, Y. and Rom, D. (1995). Extensions of multiple testing procedures based on Simes' test. J. Statist. Plann. Inference 48 141-152.",
+        "DOI": "10.1016/0378-3758(95)00005-T"
+      },
+      {
+        "key": "14",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Hochberg, Y. and Tamhane, A. (1987). Multiple Comparison Procedures. Wiley, New York.",
+        "DOI": "10.1002/9780470316672"
+      },
+      {
+        "key": "16",
+        "unstructured": "Holm, S. (1979). A simple sequentially rejective multiple test procedure. Scand. J. Statist 6 65-70."
+      },
+      {
+        "key": "17",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Hommel, G. (1988). A stage-wise rejective multiple test procedure based on a modified Bonferroni test. Biometrika 75 383-386.",
+        "DOI": "10.1093/biomet/75.2.383"
+      },
+      {
+        "key": "18",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Hsu, J. (1996). Multiple Comparisons Procedures. Chapman and Hall, London.",
+        "DOI": "10.1007/978-1-4899-7180-7"
+      },
+      {
+        "key": "19",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Karlin, S. and Rinott, Y. (1980). Classes of orderings of measures and related correlation inequalities I. Multivariate totally positive distributions. J. Multivariate Statist. 10 467-498.",
+        "DOI": "10.1016/0047-259X(80)90065-2"
+      },
+      {
+        "key": "20",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Karlin, S. and Rinott, Y. (1981). Total positivity properties of absolute value multinormal variable with applications to confidence interval estimates and related probabilistic inequalities. Ann. Statist. 9 1035-1049.",
+        "DOI": "10.1214/aos/1176345583"
+      },
+      {
+        "key": "21",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Lander E. S. and Botstein D. (1989). Mapping Mendelian factors underlying quantitative traits using RFLP linkage maps. Genetics 121 185-190.",
+        "DOI": "10.1093/genetics/121.1.185"
+      },
+      {
+        "key": "22",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Lander, E. S. and Kruglyak L. (1995). Genetic dissection of complex traits: guidelines for interpreting and reporting linkage results. Nature Genetics 11 241-247.",
+        "DOI": "10.1038/ng1195-241"
+      },
+      {
+        "key": "24",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Needleman, H., Gunnoe, C., Leviton, A., Reed, R., Presie, H., Maher, C. and Barret, P. (1979). Deficits in psychologic and classroom performance of children with elevated dentine lead levels. New England J. Medicine 300 689-695.",
+        "DOI": "10.1056/NEJM197903293001301"
+      },
+      {
+        "key": "25",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Paterson, A. H. G., Powles, T. J., Kanis, J. A., McCloskey, E., Hanson, J. and Ashley, S. (1993). Double-blind controlled trial of oral clodronate in patients with bone metastases from breastcancer. J. Clinical Oncology 1 59-65.",
+        "DOI": "10.1200/JCO.1993.11.1.59"
+      },
+      {
+        "key": "26",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Rosenbaum, P. R. (1984). Testing the conditional independence and monotonicity assumptions of item response theory. Psychometrika 49 425-436.",
+        "DOI": "10.1007/BF02306030"
+      },
+      {
+        "key": "27",
+        "unstructured": "Sarkar, T. K. (1969). Some lower bounds of reliability. Technical Report, 124, Dept. Operation Research and Statistics, Stanford Univ."
+      },
+      {
+        "key": "28",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Sarkar, S. K. (1998). Some probability inequalities for ordered MTP2 random variables: a proof of Simes' conjecture. Ann. Statist. 26 494-504.",
+        "DOI": "10.1214/aos/1028144846"
+      },
+      {
+        "key": "29",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Sarkar, S. K. and Chang, C. K. (1997). The Simes method for multiple hypotheses testing with positively dependent test statistics. J. Amer. Statist. Assoc. 92 1601-1608.",
+        "DOI": "10.2307/2965431"
+      },
+      {
+        "key": "30",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Seeger, (1968). A note on a method for the analysis of significances en mass. Technometrics 10 586-593. Sen, P. K. (1999a). Some remarks on Simes-type multiple tests of significance. J. Statist. Plann. Inference, 82 139-145. Sen, P. K. (1999b). Multiple comparisons in interim analysis. J. Statist. Plann. Inference 82 5-23.",
+        "DOI": "10.1016/S0378-3758(99)00037-3"
+      },
+      {
+        "key": "31",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Shaffer, J. P. (1995). Multiple hypotheses-testing. Ann. Rev. Psychol. 46 561-584.",
+        "DOI": "10.1146/annurev.ps.46.020195.003021"
+      },
+      {
+        "key": "33",
+        "unstructured": "Steel, R. G. D. and Torrie, J. H. (1980). Principles and Procedures of Statistics: A Biometrical Approach, 2nd ed. McGraw-Hill, New York."
+      },
+      {
+        "key": "34",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Tamhane, A. C. (1996). Multiple comparisons. In Handbook of Statistics (S. Ghosh and C. R. Rao, eds.) 13 587-629. North-Holland, Amsterdam.",
+        "DOI": "10.1016/S0169-7161(96)13020-0"
+      },
+      {
+        "key": "35",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Tamhane, A. C. and Dunnett, C. W. (1999). Stepwise multiple test procedures with biometric applications. J. Statist. Plann. Inference 82 55-68.",
+        "DOI": "10.1016/S0378-3758(99)00031-2"
+      },
+      {
+        "key": "36",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Troendle, J. (2000). Stepwise normal theory tests procedures controlling the false discovery rate. J. Statist. Plann. Inference 84 139-158.",
+        "DOI": "10.1016/S0378-3758(99)00145-7"
+      },
+      {
+        "key": "38",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Weller, J. I., Song, J. Z., Heyen, D. W., Lewin, H. A. and Ron, M. (1998). A new approach to the problem of multiple comparison in the genetic dissection of complex traits. Genetics 150 1699-1706.",
+        "DOI": "10.1093/genetics/150.4.1699"
+      },
+      {
+        "key": "39",
+        "unstructured": "Westfall, P. H. and Young, S. S. (1993). Resampling Based Multiple Testing, Wiley, New York."
+      },
+      {
+        "key": "40",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Williams, V. S. L., Jones, L. V. and Tukey, J. W. (1999). Controlling error in multiple comparisons, with special attention to the National Assessment of Educational Progress. J. Behav. Educ. Statist. 24 42-69.",
+        "DOI": "10.3102/10769986024001042"
+      },
+      {
+        "key": "23",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Lehmann, E. L. (1966). Some concepts of dependence. Ann. Math. Statist. 37 1137-1153.",
+        "DOI": "10.1214/aoms/1177699260"
+      },
+      {
+        "key": "32",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Simes, R. J. (1986). An improved Bonferroni procedure for multiple tests of significance. Biometrika 73 751-754.",
+        "DOI": "10.1093/biomet/73.3.751"
+      },
+      {
+        "key": "15",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Holland, P. W. and Rosenbaum, P. R. (1986). Conditional association and unidimensionality in monotone latent variable models. Ann. Statist. 14 1523-1543.",
+        "DOI": "10.1214/aos/1176350174"
+      },
+      {
+        "key": "3",
+        "doi-asserted-by": "crossref",
+        "unstructured": "Benjamini, Y. and Hochberg, Y. (1995). Controlling the false discovery rate: a practical and powerful approach to multiple testing. J. Roy. Statist. Soc. Ser. B 57 289-300.",
+        "DOI": "10.1111/j.2517-6161.1995.tb02031.x"
+      },
+      {
+        "key": "6",
+        "unstructured": "Benjamini, Y., Hochberg, Y. and Kling, Y. (1993). False discovery rate control in pairwise comparisons. Working Paper 93-2, Dept. Statistics and O.R., Tel Aviv Univ."
+      },
+      {
+        "key": "11",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Hochberg, Y. (1988). A sharper Bonferroni procedure for multiple tests of significance. Biometrika 75 800-803.",
+        "DOI": "10.1093/biomet/75.4.800"
+      },
+      {
+        "key": "37",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Wassmer, G., Reitmer, P., Kieser, M. and Lehmacher, W. (1999). Procedures for testing multiple endpoints in clinical trials: an overview. J. Statist. Plann. Inference 82 69-81.",
+        "DOI": "10.1016/S0378-3758(99)00032-4"
+      },
+      {
+        "key": "41",
+        "doi-asserted-by": "publisher",
+        "unstructured": "Yekutieli, D. and Benjamini, Y. (1999). A resampling based false discovery rate controlling multiple test procedure. J. Statist. Plann. Inference 82 171-196.",
+        "DOI": "10.1016/S0378-3758(99)00041-5"
+      }
+    ],
+    "container-title": [
+      "The Annals of Statistics"
+    ],
+    "original-title": [],
+    "link": [
+      {
+        "URL": "http://projecteuclid.org/download/pdf_1/euclid.aos/1013699998",
+        "content-type": "unspecified",
+        "content-version": "vor",
+        "intended-application": "similarity-checking"
+      }
+    ],
+    "deposited": {
+      "date-parts": [
+        [
+          2026,
+          10,
+          12
+        ]
+      ],
+      "date-time": "2026-10-12T23:19:36Z",
+      "timestamp": 1791847176000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://projecteuclid.org/journals/annals-of-statistics/volume-29/issue-4/The-control-of-the-false-discovery-rate-in-multiple-testing/10.1214/aos/1013699998.full"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [
+        [
+          2001,
+          8,
+          1
+        ]
+      ]
+    },
+    "references-count": 41,
+    "journal-issue": {
+      "issue": "4",
+      "published-online": {
+        "date-parts": [
+          [
+            2001,
+            8,
+            1
+          ]
+        ]
+      }
+    },
+    "URL": "https://doi.org/10.1214/aos/1013699998",
+    "relation": {},
+    "ISSN": [
+      "0090-5364",
+      "2168-8966"
+    ],
+    "issn-type": [
+      {
+        "value": "0090-5364",
+        "type": "print"
+      },
+      {
+        "value": "2168-8966",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published": {
+      "date-parts": [
+        [
+          2001,
+          8,
+          1
+        ]
+      ]
+    }
+  }
+}

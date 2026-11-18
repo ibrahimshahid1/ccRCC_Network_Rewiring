@@ -1,0 +1,125 @@
+{
+ "analyses": [
+  {
+   "name": "Third-cohort RNA replication of the PT survival association (E-MTAB-1980)",
+   "status": "completed",
+   "result": "Adjusted HR 0.670 (0.436, 1.029), n=99, 23 deaths, 10 of 10 genes measured. Pre-specified label: direction concordant, interval includes 1. Firth 0.695 (0.447, 1.038), same label. TCGA same form 0.648 (0.560, 0.749); Q p 0.886. Exploratory pooled across TCGA, CPTAC, E-MTAB-1980: 0.659 (HK 0.586, 0.740; Wald 0.579, 0.750), tau2 0, I2 0, PI 0.284 to 1.528. Comparator (distal tubule) 0.561 (0.357, 0.882). Joint-model label: PT specific only in TCGA; not separable in E-MTAB-1980 and CPTAC. Random 10-gene sets: PT at 5.65th percentile, so not specific against random genes in this cohort. Nephron index: Spearman +0.020 (-0.183, 0.221), not attenuated. Frozen TCGA model: slope 1.100 (0.729, 1.471), delta C 0.022 (-0.015, 0.062). R survival reproduced the primary HR and CI.",
+   "conclusion_changed": "Yes. Adds a second external cohort in the same direction, neither interval alone excludes 1. 'PT' describes the score; specificity to PT genes is not established outside TCGA.",
+   "output_dir": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/s2a_third_cohort"
+  },
+  {
+   "name": "Site heterogeneity (random effects across tissue source sites)",
+   "status": "completed",
+   "result": "Within-site Spearman: MIL 0.562 (HK 0.500, 0.618), PI 0.469 to 0.642, I2 0, k=7, 461 patients; ridge 0.528 (0.435, 0.611), PI 0.431 to 0.613, I2 0. Labels: low; recovery expected at a new site. PT HR, primary model with fixed clinical linear predictor: 0.620 (0.489, 0.787), PI 0.480 to 0.802, I2 0, tau2 0 (upper 0.567), k=5, 377 patients, 150 deaths. Labels: low; direction expected at a new site. One-stage: 0.636 (0.544, 0.743), n=483, interaction p 0.284. Specified sensitivity with covariates free, k=4: 0.479 (0.157, 1.461), I2 0.859, high, PI includes 1, from CZ (HR 0.131 on 17 deaths). Post hoc without CZ: 0.661 (0.482, 0.906), I2 0.",
+   "conclusion_changed": "Adds to H1 and HR claims: no measurable site heterogeneity in the primary analyses; pooled rho understates within-site recovery. H1 stays internal to TCGA. The stage 1 refit interval 0.251 to 0.535 stays as the wider uncertainty on training sites.",
+   "output_dir": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/s2b_site_heterogeneity"
+  },
+  {
+   "name": "PT with FAO, myeloid inflammation and other axes, intervals and family multiplicity",
+   "status": "completed",
+   "result": "20 axes, 4 versions, TCGA n up to 533, CPTAC n up to 110, 2000 patient resamples. FAO: +0.725 (0.682, 0.769), +0.745 (0.659, 0.815), stable, replicates, beyond random sets; E-MTAB-1980 +0.761 (0.687, 0.829). Myeloid: rule label no association in both (TCGA -0.132, simultaneous -0.303 to 0.040; CPTAC -0.305, simultaneous -0.651 to 0.040). Post hoc reading only: percentile intervals exclude 0, BY q 0.016 and 0.009, below random range, E-MTAB-1980 -0.496. IMmotion myeloid replicates. HIF targets +0.508 and +0.453 replicate by rule but sit at the 93.85th and 94.35th random percentiles, inside the range; angiogenesis likewise. CPTAC versions lack purity (blocked).",
+   "conclusion_changed": "Yes. Manuscript point estimates stay inside their intervals. Positive HIF and glycolysis correlations need the random-baseline qualification. FAO is the only axis above the random range in both cohorts.",
+   "output_dir": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/s2c_module_axes"
+  },
+  {
+   "name": "Sensitivity to the phenotype flag and the TCGA-CW-5591 possible swap",
+   "status": "completed",
+   "result": "Post hoc throughout. Swap: all sets robust; patient has no slide in the image cohort. Flag out (30 TCGA, 8 CPTAC): TCGA HR 0.637 to 0.635 (0.546, 0.739), robust; H1 MIL 0.479 to 0.446, ridge refit 0.448 (0.358, 0.530), robust; delta C robust. Sensitive: TCGA FAO +0.725 to +0.773, TCGA myeloid -0.132 to -0.275, CPTAC HR 0.732 (0.496, 1.080) to 0.535 (0.348, 0.821), n=96, 20 deaths. Flagged tumors: VHL calls 1 of 24 vs 171 of 348; PBRM1 0 of 24 vs 153 of 348.",
+   "conclusion_changed": "TCGA HR and H1 unchanged. The CPTAC interval depends on 8 tumors, post hoc, not a replacement. Flagged tumors look atypical for ccRCC at the DNA level; no pathology review.",
+   "output_dir": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/s2d_flag_swap"
+  },
+  {
+   "name": "Protein-level PT with FAO and myeloid (CPTAC)",
+   "status": "completed",
+   "result": "FAO r +0.622 (0.495, 0.727), n=110, 9 of 9 proteins, replicated at protein level; partial +0.669 (0.558, 0.762). Myeloid +0.003 (-0.225, 0.236), 5 of 13 proteins, not replicated; low coverage of secreted chemokines.",
+   "conclusion_changed": "Strengthens PT with FAO beyond RNA. Expression still does not establish FAO activity.",
+   "output_dir": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/s2e_extra"
+  },
+  {
+   "name": "PT with FAO within malignant cells (GSE159115)",
+   "status": "completed",
+   "result": "Rule label: not shown (all 7 required). 6 of 7 patients positive excess over matched random sets, sign test p 0.125, median excess 0.260. SS_2017 has no excess; it has the lowest malignant PT score. Between-patient Spearman 0.821, n=7, descriptive.",
+   "conclusion_changed": "Do not call PT with FAO tumor-cell intrinsic. The 6 of 7 reading is post hoc.",
+   "output_dir": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/s2e_extra"
+  },
+  {
+   "name": "Grade and stage at four levels",
+   "status": "completed",
+   "result": "TCGA with purity 0.637 (0.546, 0.742), n=483; no purity 0.657 (0.565, 0.764), n=518; CPTAC 0.756 (0.521, 1.097), n=104; E-MTAB-1980 0.654 (0.409, 1.044), n=99. All robust by the rule.",
+   "conclusion_changed": "No. Residual confounding from binary coding does not carry the HR.",
+   "output_dir": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/s2e_extra"
+  },
+  {
+   "name": "Curated TCGA endpoints (Clinical Data Resource)",
+   "status": "completed",
+   "result": "DSS HR 0.553 (0.461, 0.663), n=473, 103 events; PFI 0.684 (0.586, 0.798), n=482, 148 events. Both robust. Repository OS events match CDR in all 529 patients; 99.1 percent of times within 30 days.",
+   "conclusion_changed": "Adds: the association is stronger for cancer-specific death. OS table verified.",
+   "output_dir": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/s2e_extra"
+  },
+  {
+   "name": "GrandQC numbers cited in the manuscript (#24)",
+   "status": "completed",
+   "result": "Recomputed from saved predictions: 0.455 and 0.450, difference -0.005, n=76. Match.",
+   "conclusion_changed": "No.",
+   "output_dir": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/s2_triage"
+  },
+  {
+   "name": "Renal texture of the embedded tiles on diagnostic slides (S2F, #26)",
+   "status": "blocked",
+   "result": "Blocker: /Volumes/DATA left the system at about 21:29 during my read (TIFFReadRawTile got 0 bytes), and is absent from /Volumes, diskutil and the USB list. Cause unknown. 9 drive slides plus 7 local GDC copies = 16 slides, all MD5 verified. Label: not determined, too few slides. Partial correlations, tile-subset ridge and Cox were not run. Descriptive only, unrepresentative selection: median normal share 0.0045; 4 of 16 slides at least 20 percent, maximum 0.608; Spearman normal share with MIL image PT -0.292 (-0.838, 0.162), n=16. Execution plan in Table 4 of report 10; the code is resumable.",
+   "conclusion_changed": "No. The benign-tissue caveat on H1 stays. Normal texture can be common on a slide.",
+   "output_dir": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/s2f_slide_texture"
+  },
+  {
+   "name": "Amplitude control (E1), NNLS deconvolution (E2), treatment-axis mapping (E5), CTM on packet slides (#26)",
+   "status": "already_done_in_stage_1",
+   "result": "D15 and D14 answer the amplitude claim; NNLS failed its gate; D30 reran the mapping; 7 CTM slides in d02f. S2C adds intervals to the mapping.",
+   "conclusion_changed": "No new change here.",
+   "output_dir": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/s2_triage"
+  },
+  {
+   "name": "BayesPrism, E3 states, E4 FAO exact test, E7 drug layer, E8 network, E9 wrapper, Braun 2020 fallback, #8, #9, #25",
+   "status": "not_worth_running",
+   "result": "None can change a paper claim; reasons are one line each in triage.csv and Table 1 of report 10. Braun was the specified fallback only, and E-MTAB-1980 passed its gate.",
+   "conclusion_changed": "No.",
+   "output_dir": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/s2_triage"
+  },
+  {
+   "name": "Primary H2 with exact-slide purity, treated-cohort interaction, encoder identity, external image validation, CPTAC purity, MSigDB",
+   "status": "blocked",
+   "result": "Not run. Exact blockers and execution plans are in Table 4 of report 10: no reviewer annotations (0 features in 25 files); controlled access; weights about 1.2 GB; no local non-TCGA slides; CPTAC purity tables unretrievable by script (403, 1817-byte HTML page, 190-byte zip); MSigDB login.",
+   "conclusion_changed": "No. External image validation remains the main gap for H1.",
+   "output_dir": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/s2_triage"
+  }
+ ],
+ "third_cohort": {
+  "attempted": "E-MTAB-1980 from BioStudies. Its SDRF has no age, grade, stage or outcome, so clinical data came from cBioPortal ccrcc_utokyo_2013, cross-checked against Sato 2013 Supplementary Table 1 (0 substantive discrepancies in 106 samples). Braun 2020 was not needed.",
+  "retrieved": true,
+  "spec_path": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/s2a_third_cohort/SPEC_2026-11-05_S2A.md",
+  "result": "Adjusted HR 0.670 (0.436, 1.029), 99 patients, 23 deaths, 10 of 10 genes. Label: direction concordant, interval includes 1. The cohort is not untouched: Khalil and Hamdan used it, reporting HR 0.63 stage-adjusted for a correlated score, and pooled the same three cohorts, so my exploratory pooled HR of 0.659 (0.586, 0.740) is not independent of that work."
+ },
+ "tests_result": "148 passed, 7 warnings in 33.70s",
+ "deliverables": [
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/10_completed_analyses.tex",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/10_completed_analyses.pdf",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/claims_registry.csv",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/opus_f_ledger.md",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/08b_opus_f_references.bib",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/figures/report_10",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/figures/scripts/report_10_template.tex",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/s2_triage/triage.csv",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/ccrcc_analysis/tests/test_stage2.py",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/ccrcc_analysis/remediation/meta_re.py"
+ ],
+ "blockers": [
+  "The user's external drive /Volumes/DATA was lost during my sustained reads at about 21:29 and was still unmounted at close. Cause unknown. An earlier status file (drive_io_status.json) recorded unresolved read stalls on this drive; I did not read it before starting, which was my oversight. The drive holds personal files. The user has a terminal notification. I did not try to remount it. Nobody should read from it until the user has checked it and backed it up.",
+  "S2F (diagnostic-slide composition) stopped at 16 slides, so no decision label was reached; 181 of the 197 specified slides have no readable copy here.",
+  "Primary H2 needs human annotations: reviewer files hold 0 features in 25 files.",
+  "IMmotion and JAVELIN treated cohorts need a controlled-access application.",
+  "Encoder weights (about 1.2 GB) and external image cohorts exceed the 200 MB download limit.",
+  "CPTAC purity tables could not be retrieved by script: cell.com 403, PMC 1817-byte HTML page, Europe PMC 190-byte zip with an empty file. CPTAC partial correlations therefore lack purity.",
+  "MSigDB needs a login; PanglaoDB remains the named comparator.",
+  "A safety check refused one cleanup command (rm -f on a variable path for my own scratchpad preview folder). It was not run and nothing needs removing; I wrote previews to a new folder."
+ ],
+ "handoff": "The hypoxia stage most needs this: PT with HIF targets (+0.508 TCGA, +0.453 CPTAC) passes the replication rule but sits inside the range of random gene sets (93.85th and 94.35th percentiles; median random r about 0.35 and 0.19). Calibrate every PT with HIF or angiogenesis result against random gene sets or a global expression covariate. The random sets were not matched on expression, so add matching for HIF and glycolysis. Reuse s2c_module_axes.py and random_reference.csv. FAO is the only axis above the random range in both cohorts.\n\nOther points:\n- Carry the phenotype flag as a sensitivity. Flagged tumors rarely have VHL calls (1 of 24 vs 171 of 348), so they will distort any VHL or HIF contrast. Without them, TCGA PT with myeloid moves from -0.132 to -0.275.\n- The myeloid rule label is 'no association' at the simultaneous bound in both cohorts; the stronger reading is post hoc.\n- E-MTAB-1980 is ready as a third cohort for hypoxia, on an array (emtab1980_patient_table.csv and load_expression in s2a_third_cohort.py). It has VHL mutation text and ccA/ccB labels, and PT separates ccA from ccB at AUC 0.910. Write a new dated spec before using its outcomes for a hypoxia score.\n- The PT survival association is not separable from a distal tubule set outside TCGA, so treat 'PT differentiation' in the hypoxia question as renal tubular identity unless shown otherwise.\n- Do not read /Volumes/DATA. Only 16 slides can be classified now, and the morphology part of the hypoxia question cannot use exact-slide composition. Local tile checkpoints are in s2f_slide_texture/tiles.\n- Nothing was committed, and the paths written by the other tool were not modified. I did not edit the manuscript; Table 5 of report 10 lists the claims that need changing at integration."
+}

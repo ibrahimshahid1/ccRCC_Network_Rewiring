@@ -1,0 +1,408 @@
+{
+ "verdict": "FEASIBLE_NOW",
+ "verdict_reason": "The rule was written before any score was computed. The gate passed in TCGA and CPTAC for Hallmark Hypoxia (R2 on PT 0.110, 0.088; decile SD ratio 0.902, 0.913; residual reliability 0.948, 0.961, above random; R2 on composition 0.498, 0.098). The immune limb was SUPPORTED through the myeloid module, and the morphology limb was SUPPORTED. Both limbs being decided gives FEASIBLE_NOW. Without flagged tumors the morphology label becomes EXCLUDED, and the verdict stays FEASIBLE_NOW because a negative limb is also decided. The verdict applies to hypoxia-associated expression only, with images internal to TCGA. The same question about low tissue oxygen was fixed in advance as NOT_CURRENTLY_TESTABLE. Post hoc reading, given separately: the label is wider than the evidence. Neither limb is specific to hypoxia, and it should not be read as support for a hypoxia mechanism.",
+ "manuscript_role": "additional_result",
+ "separable_from_pt": "Yes, statistically, and the second axis is not shown to be hypoxia. Hallmark Hypoxia R2 on a PT spline was 0.110 in TCGA (n 533) and 0.088 in CPTAC (n 110). Mean SD within PT deciles was 0.902 and 0.913 of overall SD, and every PT by residual tertile cell held at least 33 TCGA tumors. Residual reliability was 0.948 and 0.961, against 0.917 and 0.884 at the 97.5th percentile of matched random sets. HIF targets were more tied to PT (R2 0.275, 0.283) and still passed. PT with HIF targets (r 0.508, 0.453) lies inside expression-matched random sets (percentile 85.15, 70.60; 42.95, 40.70 when SD is also matched). Hallmark, Buffa, Winter and Ragnum are below random. The residual is partly composition (R2 0.498 in TCGA) and much of the score tracks a global factor (r with G 0.857 in TCGA). Post hoc, that factor is partly TPM composition.",
+ "pseudohypoxia_vs_hypoxia": "These data cannot separate them. No cohort has an oxygen, tracer or pimonidazole measure. VHL mutation, 3p, 14q and HIF1A loss added only 0.041 to Hallmark R2 in TCGA (250 complete cases) and 0.034 in CPTAC, with no term at q below 0.05. A missing VHL call does not mean intact VHL. Necrosis is coarse and exploratory (partial Spearman 0.017 in TCGA; partial r 0.233 in CPTAC, R-P up to 0.212). The Vuong SPP1 signature (Table S5) was blocked, and a two-gene text proxy stayed inside or below random. There is no HIF-1 versus HIF-2 measure: HIF1A protein was detected in 4 of 110 CPTAC patients, EPAS1 in 26 of 110, and the E-MTAB-1980 HIF-alpha IHC field is positive in all 101. Specimen ischemia is a third possible source; the two GDC ischemia fields were empty on 1055 primary tumor samples. Signature results describe bulk expression only. Shen 2011, Monzon 2011 and Shenoy 2020 disagree on 14q and HIF1A; this is reported and not resolved.",
+ "key_results": [
+  {
+   "claim": "Hallmark Hypoxia with myeloid module given PT and clinical covariates, TCGA (rule label SUPPORTED with CPTAC)",
+   "estimate": "partial r 0.495",
+   "interval": "site-cluster 95% 0.352 to 0.547; excess over R-P median 0.043 to 0.166",
+   "n": "483 patients",
+   "status": "confirmed",
+   "survives_negative_control": "Yes for R-P (0.380 to 0.426) and R-PC. Post hoc: rank 4 of 50 Hallmark sets, behind TNF-alpha NF-kB; DNA methylation leukocyte fraction does not follow.",
+   "output_path": "results/remediation_2026-11-05/hypoxia/c_immune/immune_partial.csv"
+  },
+  {
+   "claim": "Same association, CPTAC",
+   "estimate": "partial r 0.627",
+   "interval": "patient bootstrap 95% 0.471 to 0.739",
+   "n": "109 patients",
+   "status": "confirmed",
+   "survives_negative_control": "Yes for R-P (0.387 to 0.511) and R-PC. No purity table in CPTAC. Post hoc: rank 5 of 50.",
+   "output_path": "results/remediation_2026-11-05/hypoxia/c_immune/immune_partial.csv"
+  },
+  {
+   "claim": "Same association, E-MTAB-1980 (same sign; not part of the label)",
+   "estimate": "partial r 0.372",
+   "interval": "patient bootstrap 95% 0.164 to 0.532",
+   "n": "99 patients",
+   "status": "confirmed",
+   "survives_negative_control": "Yes for R-P (-0.533 to -0.110). Post hoc: rank 10 of 50.",
+   "output_path": "results/remediation_2026-11-05/hypoxia/c_immune/immune_partial.csv"
+  },
+  {
+   "claim": "Hallmark with DNA methylation leukocyte fraction given PT and covariates, TCGA",
+   "estimate": "partial r -0.129",
+   "interval": "site-cluster 95% -0.240 to -0.060",
+   "n": "482 patients",
+   "status": "confirmed",
+   "survives_negative_control": "No: inside R-P (-0.147 to -0.064). No leukocyte-specific association.",
+   "output_path": "results/remediation_2026-11-05/hypoxia/c_immune/immune_partial.csv"
+  },
+  {
+   "claim": "Mean-pooled ridge recovery of Hallmark beyond RNA and image PT, site-held-out (rule label SUPPORTED)",
+   "estimate": "T2 0.328; R-P median 0.262; excess 0.066",
+   "interval": "T2 site-cluster 95% 0.261 to 0.431; excess -0.045 to 0.107",
+   "n": "510 patients, TCGA only",
+   "status": "confirmed",
+   "survives_negative_control": "Yes for R-P (97.5th percentile 0.293; T2 at 99.95), R-PC (100), permutation (q 0.001) and shuffled label (mean -0.018, -0.028). Depends on flagged tumors. Post hoc: rank 11 of 50 Hallmark sets.",
+   "output_path": "results/remediation_2026-11-05/hypoxia/d_morphology/morphology_scores.csv"
+  },
+  {
+   "claim": "Same, refit without 28 flagged tumors (rule label EXCLUDED)",
+   "estimate": "T2 0.259 at the 75.55 percentile of R-P; excess 0.015",
+   "interval": "excess -0.132 to 0.087",
+   "n": "482 patients",
+   "status": "exploratory",
+   "survives_negative_control": "No: inside R-P.",
+   "output_path": "results/remediation_2026-11-05/hypoxia/f_flag_labels/morphology_noflag.csv"
+  },
+  {
+   "claim": "IMmotion150 angiogenesis recovered from images beyond PT; agrees with published H&E work, so not new",
+   "estimate": "T2 0.484; excess 0.256",
+   "interval": "T2 0.421 to 0.570; excess 0.189 to 0.318",
+   "n": "510 patients, TCGA only",
+   "status": "confirmed",
+   "survives_negative_control": "Yes: R-P, permutation, also without flagged tumors (0.435, percentile 99.70) and given composition (T3 0.367).",
+   "output_path": "results/remediation_2026-11-05/hypoxia/d_morphology/morphology_scores.csv"
+  },
+  {
+   "claim": "HIF targets recovered from images beyond PT (label INDETERMINATE; EXCLUDED without flagged tumors)",
+   "estimate": "T2 0.290 at the 88.80 percentile of R-P",
+   "interval": "site-cluster 95% 0.222 to 0.401",
+   "n": "510 patients",
+   "status": "confirmed",
+   "survives_negative_control": "No: not beyond R-P (97.5th percentile 0.344).",
+   "output_path": "results/remediation_2026-11-05/hypoxia/d_morphology/morphology_scores.csv"
+  },
+  {
+   "claim": "PT with HIF targets, RNA, TCGA",
+   "estimate": "r 0.508; percentile 85.15 in expression-matched random sets, 42.95 with SD also matched",
+   "interval": "patient bootstrap 95% 0.423 to 0.584",
+   "n": "533 tumors",
+   "status": "confirmed",
+   "survives_negative_control": "No: inside random. Falls to 0.385 without flagged tumors; the flag is defined on two HIF targets, so part of this is mechanical.",
+   "output_path": "results/remediation_2026-11-05/hypoxia/a_axes/calibration_pt_with_scores.csv"
+  },
+  {
+   "claim": "PT with HIF targets, RNA, CPTAC",
+   "estimate": "r 0.453; percentile 70.60, and 40.70 with SD also matched",
+   "interval": "patient bootstrap 95% 0.144 to 0.650",
+   "n": "110 tumors",
+   "status": "confirmed",
+   "survives_negative_control": "No: inside random. Falls to 0.154 without flagged tumors.",
+   "output_path": "results/remediation_2026-11-05/hypoxia/a_axes/calibration_pt_with_scores.csv"
+  },
+  {
+   "claim": "PT protein with HIF target protein, CPTAC; RNA correlation has no protein counterpart",
+   "estimate": "r 0.134",
+   "interval": "patient bootstrap 95% -0.085 to 0.317",
+   "n": "110 tumors, 9 proteins",
+   "status": "confirmed",
+   "survives_negative_control": "Inside random protein sets (-0.276 to 0.442). Score-level RNA-to-protein agreement is high (r 0.861).",
+   "output_path": "results/remediation_2026-11-05/hypoxia/e_pseudohypoxia/protein_scores.csv"
+  },
+  {
+   "claim": "Hallmark given PT, stage stratified, TCGA: no added discrimination",
+   "estimate": "HR 1.013; Delta C -0.0037",
+   "interval": "HR 95% 0.864 to 1.189; Delta C out-of-bag -0.0237 to 0.0048",
+   "n": "483 patients, 164 deaths",
+   "status": "confirmed",
+   "survives_negative_control": "HR below the random range (1.029 to 1.081), and the interval includes 1. Interaction q 0.052, so no interaction by the rule.",
+   "output_path": "results/remediation_2026-11-05/hypoxia/g_survival/survival_scores.csv"
+  },
+  {
+   "claim": "Hallmark given PT, stage stratified, CPTAC",
+   "estimate": "HR 1.778",
+   "interval": "Wald 95% 1.085 to 2.913; without flagged tumors 1.431, 0.839 to 2.441",
+   "n": "104 patients, 21 deaths, 4.2 deaths per parameter",
+   "status": "confirmed",
+   "survives_negative_control": "Slightly above R-P (1.401 to 1.753; random median 1.576). Not robust to flag exclusion; few deaths.",
+   "output_path": "results/remediation_2026-11-05/hypoxia/g_survival/survival_scores.csv"
+  },
+  {
+   "claim": "Global factor is partly TPM composition; random-gene coherence falls after renormalizing, TCGA",
+   "estimate": "coherence 0.226 to 0.087; Spearman of G with top-100 TPM share -0.821",
+   "interval": "none computed",
+   "n": "533 tumors",
+   "status": "exploratory",
+   "survives_negative_control": "Post hoc diagnostic. CPTAC 0.079 to 0.043 falls just short of the half-compositional reading. Published score agreement rises after removing G (0.314 to 0.785, 0.105 to 0.631, 0.423 to 0.606).",
+   "output_path": "results/remediation_2026-11-05/hypoxia/p_post_hoc/p1_global_factor.json"
+  },
+  {
+   "claim": "PT HR with G in the main model, TCGA: main PT result does not depend on G",
+   "estimate": "HR 0.608 (0.637 without G; 0.543 with renormalized G, read sensitive by the amendment rule, moving away from 1)",
+   "interval": "95% CI 0.522 to 0.709",
+   "n": "483 patients, 164 deaths",
+   "status": "exploratory",
+   "survives_negative_control": "Not applicable; post hoc sensitivity.",
+   "output_path": "results/remediation_2026-11-05/hypoxia/p_post_hoc/p9_pt_hr_given_G.csv"
+  },
+  {
+   "claim": "Malignant-dominant Hallmark genes against matched random, myeloid and images: associations come from genes not dominated by malignant cells",
+   "estimate": "Tumor-dominant: myeloid 0.374 (percentile 32.00), T2 0.244 (36.20). Others: 0.510 (100), T2 0.333 (100)",
+   "interval": "none computed",
+   "n": "TCGA 483 and 510; cell reference from 7 patients",
+   "status": "exploratory",
+   "survives_negative_control": "Tumor-dominant part: no. Non-tumor-dominant part: yes. Post hoc; 7-patient reference.",
+   "output_path": "results/remediation_2026-11-05/hypoxia/p_post_hoc/p3_p4_splits.csv"
+  }
+ ],
+ "downloads": [
+  {
+   "name": "enrichr_hallmark_2026-11-05/MSigDB_Hallmark_2020.txt",
+   "url": "https://maayanlab.cloud/Enrichr/geneSetLibrary?mode=text&libraryName=MSigDB_Hallmark_2020",
+   "sha256": "4275592957a1587652092bb398cf77216fde5b8daa2aedaa0e016f7d10bbdb81",
+   "bytes": 44235
+  },
+  {
+   "name": "msigdb_cards_2026-11-05/BUFFA_HYPOXIA_METAGENE.html",
+   "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/BUFFA_HYPOXIA_METAGENE.html",
+   "sha256": "d671ab62b642f69bfe287d295bd79a5eec4fb8d307655f46f2aced5bc8e5505a",
+   "bytes": 50128
+  },
+  {
+   "name": "msigdb_cards_2026-11-05/WINTER_HYPOXIA_METAGENE.html",
+   "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/WINTER_HYPOXIA_METAGENE.html",
+   "sha256": "abd909e3222acdc81270e8ecc0be5b7e2f42c751c621ac7b4b364d2e6f92b61c",
+   "bytes": 148987
+  },
+  {
+   "name": "msigdb_cards_2026-11-05/WINTER_HYPOXIA_UP.html",
+   "url": "https://www.gsea-msigdb.org/gsea/msigdb/human/geneset/WINTER_HYPOXIA_UP.html",
+   "sha256": "5a028b3592ee96c249ca899a802763f5c41bbf6a51ffcdd18dea847430259417",
+   "bytes": 87183
+  },
+  {
+   "name": "primary_texts_2026-11-05/buffa2010_PMC2816644.xml",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC2816644/fullTextXML",
+   "sha256": "eb89f30258d419e6188a8f734a14a82f609d62e131e65d4abda9fd32d5d1b313",
+   "bytes": 102292
+  },
+  {
+   "name": "primary_texts_2026-11-05/ragnum2015_PMC4453458.xml",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4453458/fullTextXML",
+   "sha256": "74f0b2108789a21247634e48487bcb03d8100041392cf409c2a410e77c190c79",
+   "bytes": 160132
+  },
+  {
+   "name": "primary_texts_2026-11-05/shenoy2020_PMC7573601.xml",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7573601/fullTextXML",
+   "sha256": "364e3ff1c59049f5ed227ef21368d8de2f3b6b9c238c050040cd2fdb4f5755e4",
+   "bytes": 127753
+  },
+  {
+   "name": "primary_texts_2026-11-05/raval2005_PMC1157001.xml",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=1157001&rettype=xml&tool=research-client",
+   "sha256": "d28e7c21cc7c0583540fc5fdd6af91cf78f688cea0ecb6d84443293a65b2506f",
+   "bytes": 8846
+  },
+  {
+   "name": "primary_texts_2026-11-05/gordan2007_PMC3145406.xml",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3145406&rettype=xml&tool=research-client",
+   "sha256": "5998c42d40ca196c4ae7958a89a77dab621d0ee939f1b4ec5e9637370d2b153c",
+   "bytes": 7469
+  },
+  {
+   "name": "primary_texts_2026-11-05/gordan2008_PMC2621440.xml",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=2621440&rettype=xml&tool=research-client",
+   "sha256": "cbef76328fe6d9caa293b95c750fae2511fd869a548c4a3b10f80b0567dd878c",
+   "bytes": 135203
+  },
+  {
+   "name": "primary_texts_2026-11-05/mcdermott2018_PMC6721896.xml",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=6721896&rettype=xml&tool=research-client",
+   "sha256": "127ef72fa397bec08bdfa1a24b052caa097784604e19466686f7722c7f638394",
+   "bytes": 136806
+  },
+  {
+   "name": "primary_texts_2026-11-05/vuong2026_PMC13383571.xml",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=13383571&rettype=xml&tool=research-client",
+   "sha256": "2fd3abccea65239e60c31c68edf2079fe0152134a2e5c78781d6e3184684a53a",
+   "bytes": 370423
+  },
+  {
+   "name": "primary_texts_2026-11-05/shen2011_PMC3202343.xml",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=3202343&rettype=xml&tool=research-client",
+   "sha256": "c611434ac48155591f808e68f58d3928e5ce8336a8a1af47b021ec5a002a52c0",
+   "bytes": 115334
+  },
+  {
+   "name": "primary_texts_2026-11-05/monzon2011_PMC4639322.xml",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=4639322&rettype=xml&tool=research-client",
+   "sha256": "0b06c7dc104626c7d5b493e370b86fc7dcc91a8ca1032083b5077f763fe95ded",
+   "bytes": 100377
+  },
+  {
+   "name": "primary_texts_2026-11-05/hu2003_PMC309606.xml",
+   "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=309606&rettype=xml&tool=research-client",
+   "sha256": "ee3bb4e66f609e0bfcd7ab1721f3d6e2dd3cb577e3dfebb5c783ff233e78311b",
+   "bytes": 7712
+  },
+  {
+   "name": "thorsson2018_panimmune_2026-11-05/TCGA_all_leuk_estimate.masked.20170107.tsv",
+   "url": "https://api.gdc.cancer.gov/data/6f75c9d7-5134-4ed1-b8f3-72856c98a4e8",
+   "sha256": "5a8268caedbf8dc98a75be0528d583238d7355761d9fc746e42002f223a982d9",
+   "bytes": 560473
+  },
+  {
+   "name": "thorsson2018_panimmune_2026-11-05/TCGA.Kallisto.fullIDs.cibersort.relative.tsv",
+   "url": "https://api.gdc.cancer.gov/data/b3df502e-3594-46ef-9f94-d041a20a0b9a",
+   "sha256": "8bf3d2cb511d272eeb674d59fbe44c4cdaa1d6031b9dbe06559b6b0fe2a2b305",
+   "bytes": 3818975
+  },
+  {
+   "name": "thorsson2018_panimmune_2026-11-05/PanImmune_GeneSet_Definitions.xlsx",
+   "url": "https://api.gdc.cancer.gov/data/9b174979-fe97-48bc-9e97-9384b0519f03",
+   "sha256": "8467634278ca461ec7d0512f9935c0b17faad844e3543bba70ebc9cc704dda1e",
+   "bytes": 98670
+  },
+  {
+   "name": "taylor2018_aneuploidy_2026-11-05/PANCAN_ArmCallsAndAneuploidyScore_092817.txt",
+   "url": "https://api.gdc.cancer.gov/data/4c35f34f-b0f3-4891-8794-4840dd748aad",
+   "sha256": "c8a7f3dd059a5dc3b66b85ba53c0a6d0cd6c20be71e72b843b0eff7318e8a23c",
+   "bytes": 1079849
+  },
+  {
+   "name": "xena_kirc_gistic_2026-11-05/TCGA.KIRC.Gistic2_all_thresholded.by_genes.gz",
+   "url": "https://tcga-xena-hub.s3.us-east-1.amazonaws.com/download/TCGA.KIRC.sampleMap%2FGistic2_CopyNumber_Gistic2_all_thresholded.by_genes.gz",
+   "sha256": "a46c024d9d63d9cdb32b4a9e310746f83eb0a5a369e1e5b63ca2212401e6be45",
+   "bytes": 565692
+  },
+  {
+   "name": "cbioportal_hypoxia_2026-11-05/cptac_samples.json",
+   "url": "https://www.cbioportal.org/api/studies/rcc_cptac_gdc/samples?projection=SUMMARY&pageSize=2000",
+   "sha256": "f1d2adae7335704e39ad2e097fe5af74ae11a5d6988d6b56078ff3f9f540d49e",
+   "bytes": 78589
+  },
+  {
+   "name": "cbioportal_hypoxia_2026-11-05/cptac_sample_lists.json",
+   "url": "https://www.cbioportal.org/api/studies/rcc_cptac_gdc/sample-lists?projection=SUMMARY",
+   "sha256": "3a591b2c4376e893935fbcc7f189b1db9cbc7715e605b8097a976c1891548483",
+   "bytes": 989
+  },
+  {
+   "name": "cbioportal_hypoxia_2026-11-05/cptac_clinical_sample.json",
+   "url": "https://www.cbioportal.org/api/studies/rcc_cptac_gdc/clinical-data?clinicalDataType=SAMPLE&projection=SUMMARY&pageSize=20000",
+   "sha256": "0eefd5ed0793983ef251ac0e556cf0d9e12c18489c97699de8b6d3f8d65fe0af",
+   "bytes": 781083
+  },
+  {
+   "name": "cbioportal_hypoxia_2026-11-05/cptac_clinical_patient.json",
+   "url": "https://www.cbioportal.org/api/studies/rcc_cptac_gdc/clinical-data?clinicalDataType=PATIENT&projection=SUMMARY&pageSize=20000",
+   "sha256": "1e2f13d993cd1107bad5d8407f2636968731d024e1d6d1a2d421b62909f38ffe",
+   "bytes": 424488
+  },
+  {
+   "name": "cbioportal_hypoxia_2026-11-05/cptac_mutations.json",
+   "url": "https://www.cbioportal.org/api/molecular-profiles/rcc_cptac_gdc_mutations/mutations/fetch?projection=DETAILED&pageSize=20000",
+   "sha256": "96a9600def876c5aabec589541ad61fe5e550415ae891321b2e5eee406c3dab9",
+   "bytes": 331374
+  },
+  {
+   "name": "cbioportal_hypoxia_2026-11-05/cptac_cna.json",
+   "url": "https://www.cbioportal.org/api/molecular-profiles/rcc_cptac_gdc_cna/discrete-copy-number/fetch?discreteCopyNumberEventType=ALL&projection=DETAILED",
+   "sha256": "3918842c1390cbbb5935f9562d4adcfc0adea8e369c7f9fd61d2461d0e93953b",
+   "bytes": 844580
+  },
+  {
+   "name": "cbioportal_hypoxia_2026-11-05/tcga_pancan_BUFFA_HYPOXIA_SCORE.json (empty response, sample-level query)",
+   "url": "https://www.cbioportal.org/api/studies/kirc_tcga_pan_can_atlas_2018/clinical-data?attributeId=BUFFA_HYPOXIA_SCORE&clinicalDataType=SAMPLE&projection=SUMMARY&pageSize=2000",
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "bytes": 2
+  },
+  {
+   "name": "cbioportal_hypoxia_2026-11-05/tcga_pancan_WINTER_HYPOXIA_SCORE.json (empty response, sample-level query)",
+   "url": "https://www.cbioportal.org/api/studies/kirc_tcga_pan_can_atlas_2018/clinical-data?attributeId=WINTER_HYPOXIA_SCORE&clinicalDataType=SAMPLE&projection=SUMMARY&pageSize=2000",
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "bytes": 2
+  },
+  {
+   "name": "cbioportal_hypoxia_2026-11-05/tcga_pancan_RAGNUM_HYPOXIA_SCORE.json (empty response, sample-level query)",
+   "url": "https://www.cbioportal.org/api/studies/kirc_tcga_pan_can_atlas_2018/clinical-data?attributeId=RAGNUM_HYPOXIA_SCORE&clinicalDataType=SAMPLE&projection=SUMMARY&pageSize=2000",
+   "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+   "bytes": 2
+  },
+  {
+   "name": "cbioportal_hypoxia_2026-11-05/tcga_pancan_BUFFA_HYPOXIA_SCORE_patient.json",
+   "url": "https://www.cbioportal.org/api/studies/kirc_tcga_pan_can_atlas_2018/clinical-data?attributeId=BUFFA_HYPOXIA_SCORE&clinicalDataType=PATIENT&projection=SUMMARY&pageSize=2000",
+   "sha256": "ac8f6e7fc08cbdabb47f7613ef73c53fbc2e48a063591177698de95112242d15",
+   "bytes": 103864
+  },
+  {
+   "name": "cbioportal_hypoxia_2026-11-05/tcga_pancan_WINTER_HYPOXIA_SCORE_patient.json",
+   "url": "https://www.cbioportal.org/api/studies/kirc_tcga_pan_can_atlas_2018/clinical-data?attributeId=WINTER_HYPOXIA_SCORE&clinicalDataType=PATIENT&projection=SUMMARY&pageSize=2000",
+   "sha256": "d1a20ef1b37a1da1ffb477285d31b9a108ebe0344f5bae108b4186553f317663",
+   "bytes": 104732
+  },
+  {
+   "name": "cbioportal_hypoxia_2026-11-05/tcga_pancan_RAGNUM_HYPOXIA_SCORE_patient.json",
+   "url": "https://www.cbioportal.org/api/studies/kirc_tcga_pan_can_atlas_2018/clinical-data?attributeId=RAGNUM_HYPOXIA_SCORE&clinicalDataType=PATIENT&projection=SUMMARY&pageSize=2000",
+   "sha256": "7920c61a6eb4e1b0926466b1064e84426ab205aa7fd22fd5e957db9294670a6b",
+   "bytes": 104590
+  },
+  {
+   "name": "cbioportal_hypoxia_2026-11-05/utokyo_molecular_profiles.json",
+   "url": "https://www.cbioportal.org/api/studies/ccrcc_utokyo_2013/molecular-profiles",
+   "sha256": "fde106ab500860356f9671e4ef60036d6f6959885180c92e38df9212deb23dd6",
+   "bytes": 636
+  },
+  {
+   "name": "cbioportal_hypoxia_2026-11-05/utokyo_sample_lists.json",
+   "url": "https://www.cbioportal.org/api/studies/ccrcc_utokyo_2013/sample-lists?projection=SUMMARY",
+   "sha256": "e965561a82a5a415b0861b86b41a5ae1e5208a117546ace9dfb89b026cce2c30",
+   "bytes": 557
+  },
+  {
+   "name": "cbioportal_hypoxia_2026-11-05/utokyo_mutations.json",
+   "url": "https://www.cbioportal.org/api/molecular-profiles/ccrcc_utokyo_2013_mutations/mutations/fetch?projection=DETAILED&pageSize=20000",
+   "sha256": "351b097740588485cd566e8e63ed6870f5da6d3e37badc3b20986ad1463e599e",
+   "bytes": 79624
+  },
+  {
+   "name": "vuong2026_supp_2026-11-05/NIHMS2184215-supplement-4.xlsx (blocked: the 1817 bytes are an HTML page, not the table)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/instance/13383571/bin/NIHMS2184215-supplement-4.xlsx",
+   "sha256": "2a9c9f078e84a345f0e69bd0e0e6a437133e1bfb947c041e2a547f7fd2e2fdf6",
+   "bytes": 1817
+  },
+  {
+   "name": "vuong2026_supp_2026-11-05/PMC13383571_supplementaryFiles.zip (blocked: the 297 bytes are an XML error, not a zip)",
+   "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC13383571/supplementaryFiles",
+   "sha256": "1a0dd83e62a42121fe4aedaa88f35b15fc4969bdba56b167730cd0912b3837f5",
+   "bytes": 297
+  }
+ ],
+ "not_tested": [
+  "Low tissue oxygen: no oxygen, tracer or pimonidazole measurement in any cohort (fixed in advance as NOT_CURRENTLY_TESTABLE; plan M6).",
+  "HIF-1 versus HIF-2 activity: HIF1A protein in 4 of 110 CPTAC patients, EPAS1 in 26 of 110, the E-MTAB-1980 IHC field is positive in all 101, and the retrieved text names only 2 and 4 preferential genes. The small lists are descriptive only.",
+  "Vuong 2026 SPP1 macrophage signature as published: Table S5 is blocked (1817-byte HTML page; 297-byte XML error). A two-gene proxy from the main text was used, and it is not the published signature.",
+  "Cell-level or spatial immune claims: no spatial data exist. Leukocyte fraction and CIBERSORT are bulk inferences, and the cell-source split rests on 7 patients.",
+  "External image validation: no image cohort outside TCGA is available, and the encoder may have seen these slides in pretraining.",
+  "Exact-slide composition for morphology: only 16 slides are classified, and /Volumes/DATA was not read.",
+  "Attention-based MIL for hypoxia targets: not refit, by decision before results, to save memory under swap. Only mean-pooled ridge and fold-safe tile-cluster shares were used; the cluster shares carried too little information to read either way (within-fold PT rho 0.239 against 0.498 for mean embeddings).",
+  "Specimen ischemia: the two GDC fields were empty on 1055 primary tumor samples, and the CPTAC clamp field was not analyzed (plan M2).",
+  "TCGA RNA plate as a source of the global factor: local barcodes stop at the 16-character sample field.",
+  "Purity adjustment in CPTAC and E-MTAB-1980: no local table; three CPTAC routes failed in stage 2.",
+  "Mediation or mechanism, and any new subtype: no clustering was run and no subtype is claimed."
+ ],
+ "spec_path": "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/hypoxia/SPEC_2026-11-05_S3.md",
+ "tests_result": ".venv/bin/python -m pytest -q tests hne_pipeline/tests ccrcc_analysis/tests: 176 passed, 7 warnings. Stage 3 adds 28 tests, and 9 of 9 injected bugs made their guard fail (results/remediation_2026-11-05/hypoxia/tests/mutation_results.csv). Independent recomputation agreed: partial r to seven decimals and repeat-0 ridge predictions to about 1e-15 (crosscheck.json).",
+ "deliverables": [
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/11_hypoxia_feasibility.tex",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/11_hypoxia_feasibility.pdf",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/12_hypoxia_analysis_plan.tex",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/12_hypoxia_analysis_plan.pdf",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/hypoxia/verdict.json",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/hypoxia/SPEC_2026-11-05_S3.md",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/hypoxia/AMENDMENT_2026-11-05_S3_post_hoc.md",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/hypoxia/AMENDMENT_2_2026-11-05_S3_post_hoc.md",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/results/remediation_2026-11-05/hypoxia/gene_sets.json",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/figures/report_11",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/figures/report_12",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/claims_registry.csv",
+  "/Users/ibrahimshahid/Documents/Github/ccRCC_Network_Rewiring/research_review/opus_f_ledger.md"
+ ],
+ "handoff": "Was it worth doing? The user let this stage decide first, and I decided yes before computing anything conditional, at reduced compute with no MIL. The reason is that Section VI requires a statement on testability and a rule-based answer is useful in either direction. The decision is in the ledger and in report 11 Methods.\n\nRead the verdict narrowly. The rule returned FEASIBLE_NOW with role additional_result. Both limbs read SUPPORTED, and neither is specific to hypoxia. Do not write that hypoxia explains immune or morphological differences.\n\nWhat the manuscript can say, in the five points of report 11's recommendation:\n(i) PT with HIF targets (r 0.508, 0.453) is inside expression-matched random gene sets and absent at the protein level (r 0.134, -0.085 to 0.317).\n(ii) IMmotion150 angiogenesis is recoverable from images beyond PT (T2 0.484), which others have already shown, while HIF targets are not beyond random scores.\n(iii) Hallmark Hypoxia associates with an inflammatory module given PT (partial r 0.495, 0.627, and 0.372 in E-MTAB-1980), while DNA methylation leukocyte fraction does not follow.\n(iv) No hypoxia score adds discrimination beyond PT in TCGA (Delta C -0.0037, -0.0237 to 0.0048).\n(v) None of this measures oxygen.\n\nFragile results to carry forward:\n- The morphology label for Hallmark rests on 28 flagged tumors: it becomes EXCLUDED without them, and random scores reach T2 0.262 with an excess interval of -0.045 to 0.107.\n- Hypoxia ranks 11th of 50 Hallmark sets for images.\n- Genes dominated by malignant cells stay inside random (post hoc, 7-patient reference).\n- Report 11 Table 9 lists the changes to baseline_manuscript; nothing has been edited.\n\nNew finding that reaches beyond hypoxia (post hoc). Random genes share a global factor in TCGA (mean pairwise r 0.281), and in part it is TPM composition (Spearman -0.821 with top-100 share). It correlates 0.405 with PT, and any TCGA correlation between two scores needs a random reference. The main PT results did not weaken: HR 0.608 with G, and FAO r 0.670 given G. PT with myeloid given G is -0.272 (-0.362 to -0.182), so the stage 2 rule label of no association should not be read as absence of a relation. Plan M2 tests this on an RSEM table.\n\nFor the user to review:\n- MSigDB cards: the brief says MSigDB needs a login. The public gene set card pages were readable without one, and I used them for the Buffa and Winter lists, with no file download. This is disclosed in report 11. If you consider that route out of scope, those two scores must be dropped, and the primary score and the limb labels are unaffected.\n- Primary score: choosing Hallmark Hypoxia was mine, written in the spec with reasons. HIF targets as primary would have returned immune EXCLUDED and morphology INDETERMINATE, so FEASIBLE_NOW would not have been the label. That is a post hoc observation, and the sensitivity of the label to this choice is the strongest reason for the narrow reading.\n- Pathology: M1 in report 12, a review of the 38 flagged tumors, needs a pathologist and is the cheapest step that could change these labels.\n\nNext, if continuing: report 12 modules M1 to M3 can start on local or public data. M6 is the only module that can test oxygen, and it needs a clinical collaboration.\n\nOperations: nothing committed; no paths written by the other tool were modified; /Volumes/DATA was not read; new data and outputs total about 21 MB; 13 GB free at close. Both reports built with undefined 0, missing_bib 0, overfull 0, and check_report_numbers found 0 missing. Pages were inspected as contact sheets at 70 to 75 dpi; I re-checked the changed pages and figures after later edits. Note that claims_registry.csv grew to about 12,600 rows."
+}

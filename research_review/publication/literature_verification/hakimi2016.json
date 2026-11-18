@@ -1,0 +1,530 @@
+{
+  "version": "6.9",
+  "hitCount": 1,
+  "request": {
+    "queryString": "DOI:\"10.1016/j.ccell.2015.12.004\"",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 25,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "26766592",
+        "source": "MED",
+        "pmid": "26766592",
+        "pmcid": "PMC4809063",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC4809063"
+          ]
+        },
+        "doi": "10.1016/j.ccell.2015.12.004",
+        "title": "An Integrated Metabolic Atlas of Clear Cell Renal Cell Carcinoma.",
+        "authorString": "Hakimi AA, Reznik E, Lee CH, Creighton CJ, Brannon AR, Luna A, Aksoy BA, Liu EM, Shen R, Lee W, Chen Y, Stirdivant SM, Russo P, Chen YB, Tickoo SK, Reuter VE, Cheng EH, Sander C, Hsieh JJ.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Hakimi AA",
+              "lastName": "Hakimi",
+              "firstName": "A Ari",
+              "initials": "AA"
+            },
+            {
+              "fullName": "Reznik E",
+              "lastName": "Reznik",
+              "firstName": "Ed",
+              "initials": "E",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-6511-5947"
+              }
+            },
+            {
+              "fullName": "Lee CH",
+              "lastName": "Lee",
+              "firstName": "Chung-Han",
+              "initials": "CH"
+            },
+            {
+              "fullName": "Creighton CJ",
+              "lastName": "Creighton",
+              "firstName": "Chad J",
+              "initials": "CJ"
+            },
+            {
+              "fullName": "Brannon AR",
+              "lastName": "Brannon",
+              "firstName": "A Rose",
+              "initials": "AR"
+            },
+            {
+              "fullName": "Luna A",
+              "lastName": "Luna",
+              "firstName": "Augustin",
+              "initials": "A"
+            },
+            {
+              "fullName": "Aksoy BA",
+              "lastName": "Aksoy",
+              "firstName": "B Arman",
+              "initials": "BA"
+            },
+            {
+              "fullName": "Liu EM",
+              "lastName": "Liu",
+              "firstName": "Eric Minwei",
+              "initials": "EM",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-3594-6678"
+              }
+            },
+            {
+              "fullName": "Shen R",
+              "lastName": "Shen",
+              "firstName": "Ronglai",
+              "initials": "R"
+            },
+            {
+              "fullName": "Lee W",
+              "lastName": "Lee",
+              "firstName": "William",
+              "initials": "W"
+            },
+            {
+              "fullName": "Chen Y",
+              "lastName": "Chen",
+              "firstName": "Yang",
+              "initials": "Y"
+            },
+            {
+              "fullName": "Stirdivant SM",
+              "lastName": "Stirdivant",
+              "firstName": "Steve M",
+              "initials": "SM"
+            },
+            {
+              "fullName": "Russo P",
+              "lastName": "Russo",
+              "firstName": "Paul",
+              "initials": "P"
+            },
+            {
+              "fullName": "Chen YB",
+              "lastName": "Chen",
+              "firstName": "Ying Bei",
+              "initials": "YB"
+            },
+            {
+              "fullName": "Tickoo SK",
+              "lastName": "Tickoo",
+              "firstName": "Satish K",
+              "initials": "SK"
+            },
+            {
+              "fullName": "Reuter VE",
+              "lastName": "Reuter",
+              "firstName": "Victor E",
+              "initials": "VE"
+            },
+            {
+              "fullName": "Cheng EH",
+              "lastName": "Cheng",
+              "firstName": "Emily H",
+              "initials": "EH"
+            },
+            {
+              "fullName": "Sander C",
+              "lastName": "Sander",
+              "firstName": "Chris",
+              "initials": "C"
+            },
+            {
+              "fullName": "Hsieh JJ",
+              "lastName": "Hsieh",
+              "firstName": "James J",
+              "initials": "JJ"
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5207-3648"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-5511-0635"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-3594-6678"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-6511-5947"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": [
+            "supporting_data",
+            "related_data"
+          ]
+        },
+        "journalInfo": {
+          "issue": "1",
+          "volume": "29",
+          "journalIssueId": 2363257,
+          "dateOfPublication": "2016 Jan",
+          "monthOfPublication": 1,
+          "yearOfPublication": 2016,
+          "journal": {
+            "medlineAbbreviation": "Cancer Cell",
+            "title": "Cancer cell",
+            "essn": "1878-3686",
+            "issn": "1535-6108",
+            "nlmid": "101130617",
+            "isoabbreviation": "Cancer Cell"
+          },
+          "printPublicationDate": "2016-01-01"
+        },
+        "pubYear": "2016",
+        "pageInfo": "104-116",
+        "abstractText": "Dysregulated metabolism is a hallmark of cancer, manifested through alterations in metabolites. We performed metabolomic profiling on 138 matched clear cell renal cell carcinoma (ccRCC)/normal tissue pairs and found that ccRCC is characterized by broad shifts in central carbon metabolism, one-carbon metabolism, and antioxidant response. Tumor progression and metastasis were associated with metabolite increases in glutathione and cysteine/methionine metabolism pathways. We develop an analytic pipeline and visualization tool (metabolograms) to bridge the gap between TCGA transcriptomic profiling and our metabolomic data, which enables us to assemble an integrated pathway-level metabolic atlas and to demonstrate discordance between transcriptome and metabolome. Lastly, expression profiling was performed on a high-glutathione cluster, which corresponds to a poor-survival subgroup in the ccRCC TCGA cohort.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print",
+        "pubTypeList": {
+          "pubType": [
+            "Research Support, Non-U.S. Gov't",
+            "research-article",
+            "Journal Article",
+            "Research Support, N.I.H., Extramural"
+          ]
+        },
+        "grantsList": {
+          "grant": [
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "P30 CA008748",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "P30 CA125123",
+              "orderIn": 0
+            },
+            {
+              "agency": "J. Randall &amp; Kathleen L. MacDonald Kidney Cancer Research",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "5T32CA160001",
+              "orderIn": 0
+            },
+            {
+              "agency": "MSK Cancer Center",
+              "grantId": "P30 CA008748",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA143840",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIH",
+              "grantId": "5U24CA143843",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIH",
+              "grantId": "P30 CA125123",
+              "orderIn": 0
+            },
+            {
+              "agency": "Jill and Jeffrey Weiss",
+              "orderIn": 0
+            },
+            {
+              "agency": "Sidney Kimmel Center for Prostate",
+              "orderIn": 0
+            },
+            {
+              "agency": "Urologic Cancers",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "5U24CA143843",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "P30CA125123",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "T32 CA160001",
+              "orderIn": 0
+            },
+            {
+              "agency": "MSK Center for Translational Cancer Genomic Analysis",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI",
+              "grantId": "5T32CA160001",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "R01 CA138505",
+              "orderIn": 0
+            }
+          ]
+        },
+        "meshHeadingList": {
+          "meshHeading": [
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Humans"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Carcinoma, Renal Cell",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "DI",
+                    "qualifierName": "diagnosis"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Kidney Neoplasms",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "DI",
+                    "qualifierName": "diagnosis"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Genetic Predisposition to Disease",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Neoplasm Staging"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Prognosis"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Gene Expression Profiling",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "MT",
+                    "qualifierName": "methods"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Gene Expression Regulation, Neoplastic",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Metabolomics",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "MT",
+                    "qualifierName": "methods"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Biomarkers, Tumor",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "chemicalList": {
+          "chemical": [
+            {
+              "name": "Biomarkers, Tumor",
+              "registryNumber": "0"
+            }
+          ]
+        },
+        "subsetList": {
+          "subset": [
+            {
+              "code": "IM",
+              "name": "Index Medicus"
+            }
+          ]
+        },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1016/j.ccell.2015.12.004"
+            },
+            {
+              "availability": "Free",
+              "availabilityCode": "F",
+              "documentStyle": "html",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC4809063"
+            },
+            {
+              "availability": "Free",
+              "availabilityCode": "F",
+              "documentStyle": "pdf",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC4809063?pdf=render"
+            },
+            {
+              "availability": "Free",
+              "availabilityCode": "F",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1016/j.ccell.2015.12.004"
+            }
+          ]
+        },
+        "commentCorrectionList": {
+          "commentCorrection": [
+            {
+              "source": "MED",
+              "id": "26813954",
+              "reference": "Nat Rev Urol. 2016 Mar;13(3):126. doi: 10.1038/nrurol.2016.16",
+              "type": "Comment in",
+              "orderIn": 1
+            },
+            {
+              "source": "MED",
+              "id": "27785441",
+              "reference": "Transl Androl Urol. 2016 Oct;5(5):801-803. doi: 10.21037/tau.2016.06.12",
+              "type": "Comment in",
+              "orderIn": 2
+            },
+            {
+              "source": "MED",
+              "id": "28789930",
+              "reference": "Urol Oncol. 2017 Sep;35(9):579-580. doi: 10.1016/j.urolonc.2017.07.023",
+              "type": "Comment in",
+              "orderIn": 3
+            }
+          ]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 674,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "Y",
+        "dbCrossReferenceList": {
+          "dbName": [
+            "ARXPR",
+            "EMBL"
+          ]
+        },
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "Y",
+        "hasLabsLinks": "Y",
+        "hasData": "Y",
+        "authMan": "Y",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "Y",
+        "manuscriptId": "NIHMS746037",
+        "hasTMAccessionNumbers": "Y",
+        "tmAccessionTypeList": {
+          "accessionType": [
+            "geo"
+          ]
+        },
+        "dateOfCompletion": "2016-05-25",
+        "dateOfCreation": "2016-01-15",
+        "dateOfRevision": "2024-06-10",
+        "firstPublicationDate": "2016-01-01",
+        "firstIndexDate": "2016-01-15",
+        "fullTextReceivedDate": "2025-02-05",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}

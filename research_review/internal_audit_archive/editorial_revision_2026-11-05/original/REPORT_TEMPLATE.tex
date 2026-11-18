@@ -1,0 +1,69 @@
+% Copy this file to research_review/NN_report_name.tex and replace every field.
+% Build with: research_review/build_reports.sh NN_report_name
+\documentclass[11pt]{article}
+\usepackage{ccrccreport}
+\addbibresource{08_verified_references.bib}
+
+\reportnumber{NN}
+\reportshorttitle{Short running title}
+\reporttitle{Full descriptive title stating the question or the main result}
+\reportauthors{Ibrahim Shahid}
+\reportpreparedby{agent role and model, for example \texttt{sonnet\_a} (Claude Sonnet)}
+\reportdate{5 November 2026}
+\reportcommit{e9af89c}
+\reportkeywords{clear-cell renal cell carcinoma; keyword; keyword}
+
+\begin{document}
+\makereporttitle
+
+\begin{abstract}
+Context with a number, the gap, the design with n, results with effect sizes and intervals, and the implication.
+\end{abstract}
+
+\section{Introduction}
+Introduce the subject itself first, then the known background with citations, the gap, and this report's aim.
+
+\section{Methods}
+\subsection{Data and observational units}
+Dataset, cohort version, n, and the independent unit of observation.
+\subsection{Analysis}
+What was done, by which code path (for example \code{hne_pipeline/evaluate.py}), and how it was checked.
+
+\section{Results}
+Lead each paragraph with the finding, then the statistic, then the interpretation.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.9\linewidth]{report_NN/figure_name.pdf}
+  \caption{\textbf{What the figure shows.} Cohort and sample definition, n, what the marks and intervals are, and the source output file (\code{results/.../file.csv}).}
+  \label{fig:example}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{What the table shows.} Cohort, n, and interval definitions.}
+  \label{tab:example}
+  \begin{tabularx}{\linewidth}{Y S[table-format=1.3] Y}
+    \toprule
+    Analysis & {Estimate} & 95\% CI \\
+    \midrule
+    Example row from an output file & 0.000 & (0.000, 0.000) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{keyfinding}
+One sentence stating the result that carries the section, with its number.
+\end{keyfinding}
+
+\section{Discussion}
+Interpret the results against the existing literature. Keep association, predictive recoverability and independent validation distinct.
+
+\subsection{Limitations}
+\section{Conclusions}
+
+\section*{Data and code availability}
+Output paths, code paths, commit, and the exact commands.
+
+\printbibliography
+\end{document}

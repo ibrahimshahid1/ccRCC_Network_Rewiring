@@ -1,0 +1,229 @@
+% Typeset from 05_literature_review.md (working notes kept in place). Non-substantive conversion.
+\documentclass[11pt]{article}
+\usepackage{ccrccreport}
+\addbibresource{08_verified_references.bib}
+
+\reportnumber{05}
+\reportshorttitle{Independent literature review}
+\reporttitle{Independent literature review of ccRCC proximal-tubule identity, hypoxia signalling and H\&E-to-RNA prediction: the axis is established, the hypoxia-conditional design was not found}
+\reportauthors{Ibrahim Shahid}
+\reportpreparedby{\texttt{sonnet\_b} (Claude Sonnet 5.5)}
+\reportdate{5 November 2026}
+\reportcommit{e9af89c}
+\reportkeywords{clear-cell renal cell carcinoma; proximal tubule; HIF-1 and HIF-2; fatty acid oxidation; H\&E to RNA; literature review}
+
+\begin{document}
+\makereporttitle
+
+\begin{abstract}
+Clear-cell renal cell carcinoma (ccRCC) has been described by transcriptomic subtypes, proximal-tubule (PT) similarity, metabolic state, immune composition and VHL/HIF signalling, but how these axes relate to each other and to histology has not been summarised for this repository. This review covers 75 bibliography entries retrieved on 2026-11-05 through NCBI PubMed, Consensus, the bioRxiv/medRxiv API, arXiv, Hugging Face and PMC. Evidence was read at abstract level for most entries and at full-text level only for TCGA 2013 and the Phikon-v2 paper. Three results stand out. First, PT identity or similarity is an established, survival-associated axis in bulk TCGA-KIRC (B\"uttner 2015; Khalil 2026, hazard ratio 0.595 per standard deviation, n = 540) and at single-cell level (Young 2018). Second, FAO suppression is tied to HIF activity by a direct mechanism (CPT1A repression by HIF-1 and HIF-2, Du 2017), and HIF1A mRNA is a poor readout of HIF-1 activity (HIF1A mRNA and protein uncorrelated, R = 0.02, Shenoy 2020). Third, H\&E-to-RNA prediction is a mature field, with one ccRCC conference abstract for angiogenesis and myeloid scores (Pearson r 0.65 and 0.10 on 202 test slides), and no retrieved paper frames hypoxia signalling conditional on PT differentiation or predicts a PT-identity score from ccRCC H\&E. These absences come from weak searches and are not evidence that no such work exists. The review also documents that tumour purity and benign-kidney admixture are literature-supported confounders of every bulk PT-related claim.
+\end{abstract}
+
+\section{Introduction}
+Clear-cell renal cell carcinoma is defined molecularly by biallelic loss of VHL, which leaves HIF-alpha subunits stabilised in a pseudohypoxic state, and its cells resemble a proximal tubule of the nephron more closely than any other nephron cell type. Both features have generated separate literatures. One describes transcriptomic subtypes, from the ccA and ccB classes of Brannon et al.\ to the four TCGA mRNA subsets m1 to m4 and the treatment-linked IMmotion and JAVELIN clusters. A second quantifies how closely tumours retain proximal-tubule differentiation. A third characterises metabolic reprogramming, including loss of oxidative and fatty-acid metabolism in higher-grade tumours. A fourth characterises myeloid and other immune states with single-cell methods. A fifth predicts transcriptomic programs directly from H\&E slides.
+
+The repository under audit studies a proximal-tubule identity axis, its relation to fatty-acid oxidation (FAO) and myeloid biology, and whether image features recover it. This report asks what the published literature already establishes on each link before the project claims are compared with it (report 06). The questions come from Master Prompt Section III.A: ccRCC heterogeneity and differentiation, how PT identity has been quantified, the FAO and myeloid biology, H\&E-to-molecular prediction, hypoxia and HIF signalling, and the pitfalls of network and co-expression analysis. A short summary of Phikon-v2 pretraining is included here and developed in report 07.
+
+\section{Methods}
+\subsection{Retrieval and evidence labels}
+Every reference was retrieved during this run (2026-11-05) with NCBI PubMed (the PubMed MCP \code{lookup_article_by_citation} and E-utilities \code{esearch}/\code{efetch} from the shell), Consensus (3 results per call), the bioRxiv/medRxiv API, the arXiv listing page, Hugging Face (model card, API, commit list and raw \code{preprocessor_config.json}) and PMC full text (TCGA 2013). ``Abstract'' means that the abstract text returned by the tool was read, and ``full text'' means that body text was read. Abstracts only were read for every entry except TCGA 2013 (PMC full text, used for the m1 to m4 statement) and the Phikon-v2 arXiv PDF (full text, used in report 07). No claim below rests on more than that. Items marked PREPRINT are not peer reviewed, and items marked CONFERENCE ABSTRACT are not full papers.
+
+PubMed keyword search was poor because it ANDs every term, so absence in these searches is weak evidence; the logged queries are in report 06. Citation keys refer to \code{research_review/08_verified_references.bib}.
+
+\subsection{Stage independence}
+Sections 3.2 to 3.9 (the review proper, including the summary in \cref{sec:establishes}) were written from the questions in Master Prompt Section III.A alone. The repository README, reports, writeups, artifacts and results had not been opened at that point. \Cref{sec:postclaim} is a post-claim addendum written after Stage 3.
+
+\subsection{Bibliography verification at typesetting}
+At typesetting the bibliography was re-verified programmatically with NCBI E-utilities \code{efetch} (XML, tool parameter \code{ccrcc_review}, no e-mail address, at most 3 requests per second). For each of the 71 entries with a PMID the fetched title was compared with the bib title after normalising case and punctuation, and author lists, journal, year, volume, number, pages, DOI and PMID were replaced from the record. The four non-PubMed items (HIPT and Phikon-v2 on arXiv, Phikon on medRxiv, the ASCO meeting abstract) were handled through the arXiv API, the medRxiv API and Crossref. All 71 titles matched, no PMID or DOI changed, and 72 truncated author fields (``and others'') were replaced by full lists. The per-entry result is in \code{research_review/bib_verification_log.csv}, and the script is \code{research_review/figures/scripts/repair_bibliography.py}.
+
+\section{Results}
+\subsection{Corpus}
+The bibliography holds 75 entries, 23 on H\&E-to-molecular prediction and foundation models, 15 on subtypes and metabolism, 12 on hypoxia and HIF, 9 on co-expression and purity, and 8 each on PT identity and on myeloid biology (\cref{fig:corpus}). Entries were assigned to the topic of their principal section in this review; Vuong 2026 appears in both the myeloid and hypoxia sections and is counted once under myeloid.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{report_05/corpus_by_topic_year.pdf}
+  \caption{\textbf{Reviewed papers by topic and publication year.} All 75 entries of the citable section of \code{research_review/08_verified_references.bib} (counts, not samples). (a) Papers per topic. (b) Papers per publication-year bin, stacked by the same topic colours as panel (a). Each paper is assigned to one topic by the section in which this report discusses it. Source: bibliography file, counted by \code{research_review/figures/scripts/fig_05_literature.py}.}
+  \label{fig:corpus}
+\end{figure}
+
+\subsection{Transcriptomic subtypes and metabolic reprogramming}
+Brannon 2010 \cite{brannon2010} used unsupervised consensus clustering of expression arrays to define two ccRCC subtypes, ccA and ccB, with different survival. ClearCode34 \cite{brooks2014clearcode34} is a 34-gene predictor that assigns the ccA/ccB classification in clinical samples and stratifies risk in localized disease. Beuselinck 2015 \cite{beuselinck2015} found transcriptome clusters in 53 metastatic-bound ccRCC treated with sunitinib that were associated with response.
+
+TCGA 2013 \cite{tcga2013ccrcc}, read as PMC full text, found four stable mRNA subsets m1 to m4 (and miRNA subsets mi1 to mi4). The text states that m1 corresponds to ccA, that ccB splits between m2 and m3, that m4 probably accounts for the roughly 15 percent previously unclassified by ccA/ccB, and that the ccA survival advantage recurred for m1. The same paper reports a metabolic shift in aggressive tumours (down-regulated TCA cycle genes and AMPK complex, upregulated pentose phosphate pathway and fatty acid synthesis genes). Ricketts 2018 \cite{ricketts2018} is the TCGA pan-RCC paper (843 RCC, 488 clear cell) and reports that altered metabolic pathways correlate with subtype-specific outcome. Clark 2019 \cite{clark2019} characterised treatment-naive ccRCC with paired normal adjacent tissue at proteogenomic level and noted a genomic-instability subgroup and dysregulated oxidative-phosphorylation related metabolism.
+
+Treatment-linked subsets were also described. In IMmotion150 \cite{mcdermott2018}, angiogenesis, T-effector/IFN-gamma and myeloid inflammatory expression signatures were strongly and differentially associated with progression-free survival across sunitinib, atezolizumab and atezolizumab plus bevacizumab. Motzer 2020 \cite{motzer2020cancercell} integrated 823 advanced RCC tumours (IMmotion151) into seven transcriptomic subsets with angiogenesis, immune, cell-cycle, metabolism and stromal programs. In JAVELIN Renal 101 \cite{motzer2020javelin}, baseline tumour analysis in 886 patients found that PD-L1 and TMB did not separate progression-free survival, while angiogenesis and immune features did. Braun 2020 \cite{braun2020natmed} analysed 592 advanced ccRCC from PD-1 blockade trials; CD8 infiltration and TMB were not associated with response, and chromosomal alterations were. Turajlic 2018 and Gerlinger 2012 exist in PubMed (matched by citation lookup, PMIDs 29656895 and 22397650), but their abstracts were not read and they are not cited as support (see the UNVERIFIED section of the bibliography).
+
+Metabolic work supports a grade-dependent shift away from oxidative metabolism. Hakimi 2016 \cite{hakimi2016} (metabolomics of 138 matched ccRCC/normal pairs) found broad shifts in central carbon, one-carbon and antioxidant metabolism, progression associated with glutathione and cysteine/methionine increases, and a bridge to TCGA transcriptomes. Wettersten 2015 \cite{wettersten2015} reported that in higher-grade tumours the Warburg effect is more prominent at the expense of the TCA cycle and oxidative metabolism. Li 2014 \cite{li2014fbp1} showed that FBP1 opposes ccRCC progression, and the abstract places lipid and glycogen accumulation in the context of HIF stabilisation after VHL loss (only the first part of that abstract was read).
+
+Du 2017 \cite{du2017cpt1a} identified CPT1A, the rate-limiting step of mitochondrial fatty-acid transport, as a direct HIF target repressed by both HIF-1 and HIF-2, which diverts fatty acids to lipid droplets. This ties FAO suppression directly to HIF activity and not only to loss of proximal-tubule identity. A further PubMed hit, Zhou 2023 (PMID 37729394), concerns malonyl-CoA decarboxylase and FAO in RCC; only its title was seen, and it is listed as unverified.
+
+For PCK1, HNF4A and HNF1A specifically, PubMed returned HNF4A and HNF1A items in ccRCC at title level (ABAT/ALDH6A1 regulated by HNF4A in ccRCC, a MAOB-HNF1A axis, HNF1B degradation by dimethyl fumarate), but no paper that systematically lists PCK1 was retrieved. The only claim made is that a kidney-organoid study \cite{yoshimura2023hnf4a} describes HNF4A as promoting proximal-tubule differentiation, with reabsorption genes depending on it. A dedicated ccRCC paper on a PCK1/HNF4A/HNF1A differentiation axis was not retrieved; this is a gap in coverage and not evidence of absence.
+
+\subsection{Proximal-tubule identity and how it has been quantified}
+This is the area with the strongest precedents, and three are direct (\cref{tab:pt}).
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Precedents for proximal-tubule identity in renal tumours.} Evidence level is as read for this review (abstract only unless stated). Source: abstracts retrieved on 2026-11-05; keys in \code{research_review/08_verified_references.bib}.}
+  \label{tab:pt}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{2.3cm} Y L{2.6cm}@{}}
+    \toprule
+    Study & What it established & Level \\
+    \midrule
+    Young 2018 \cite{young2018} & 72,501 single-cell transcriptomes of human renal tumours and fetal, paediatric and adult kidney; adult RCC showed ``a canonical cancer transcriptome that matched a little-known subtype of proximal convoluted tubular cell''; also cancer-associated normal cells and a VEGF signalling circuit. & Abstract; single cell \\
+    B\"uttner 2015 \cite{buttner2015} & Genes differing between nephron regions were used to correlate TCGA expression of 479 ccRCC (and 212 papillary, 66 chromophobe) with nephron cell types. Cancer-specific survival was significantly associated with similarity to the proximal tubule; an S3-score was validated in an independent cohort and improved on ccA/ccB, ClearCode34 and a stage/size/grade/necrosis score. Intratumour heterogeneity of the score appeared in 6 of 10 tumours. & Abstract; bulk, Eur Urol \\
+    Khalil 2026 \cite{khalil2026tms} & ``Tissue Memory Score'', a continuous measure of retained PT identity (proximity to a kidney centroid in a principal-component space of 2,694 GTEx samples). In TCGA-KIRC (n = 540): HR 0.595 per SD, independent of stage, purity and mutational burden; higher in ccA than ccB (Cohen d 0.93); falls with ISUP grade; separates BAP1-mutant (lower) from PBRM1-mutant (higher); replicated in E-MTAB-1980 and CPTAC-3. & Abstract; bulk, Urol Oncol, 2026 \\
+    Zhang 2021 \cite{zhang2021pnas} & Single-cell atlas and a random-forest model predicting putative cell of origin across more than 10 RCC subtypes; tumour epithelia promote immune infiltration in ccRCC and endothelial cell types are linked to non-response. & Abstract; PNAS \\
+    Zhang 2024 \cite{zhang2024snrcc}; Wang 2022 \cite{wang2022scatac} & Single-nucleus and chromatin-accessibility atlases give related cell-of-origin analyses; Wang 2022 cites PT cells as a papillary RCC cell of origin. & Abstract excerpt only \\
+    Han 2005 \cite{han2005kim1}; Vil\`a 2004 \cite{vila2004havcr1} & Dedifferentiated proximal tubule markers (KIM-1/HAVCR1) are linked to RCC, so the idea of altered PT differentiation predates transcriptomic scores. & Abstract excerpt \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+B\"uttner 2015 is a direct precedent for a bulk PT-similarity score that tracks survival in TCGA-KIRC. The task text mentions ``B\"uttner et al.\ if real'': a B\"uttner et al.\ is real, but it is this PT-similarity paper (Eur Urol 2015) and not a network or co-expression paper, and no B\"uttner network or co-expression paper was found. Khalil 2026 is the closest precedent for PT identity as a continuous axis related to grade, survival and BAP1/PBRM1 status.
+
+ccA/ccB, ClearCode34 and TCGA m1 to m4 are partly differentiation and metabolism axes (the TCGA text links m1 with ccA, and Khalil reports that the Tissue Memory Score separates ccA from ccB), so any PT-like axis is expected to correlate with them.
+
+\begin{keyfinding}
+That ccRCC resembles a proximal tubule, that the degree of PT similarity varies, and that lower PT identity goes with higher grade and worse survival are all established. No precedent was found for the downstream links to FAO and myeloid state, to H\&E morphology, or to hypoxia conditional on PT.
+\end{keyfinding}
+
+\subsection{FAO, metabolism and myeloid biology}
+Hakimi, Wettersten and TCGA (above) establish a grade-dependent shift away from oxidative metabolism, and Du 2017 gives a HIF-driven mechanism for FAO repression and lipid storage. Myeloid states in ccRCC have been described at single-cell level (all abstracts):
+
+\begin{itemize}
+  \item Braun 2021 \cite{braun2021cancercell}: 164,722 cells across stages; pro-inflammatory macrophages decrease and suppressive M2-like macrophages increase in advanced disease, co-occurring with terminally exhausted CD8 T cells and associated with worse prognosis in external cohorts.
+  \item Krishna 2021 \cite{krishna2021}: multiregional scRNA/TCR, immune heterogeneity and tissue-resident T cells related to topology and therapy.
+  \item Bi 2021 \cite{bi2021}: cancer and immune single-cell transcriptomes before and after immune checkpoint blockade in metastatic RCC; macrophages shift toward pro-inflammatory states but upregulate immunosuppressive features after treatment.
+  \item Obradovic 2021 \cite{obradovic2021}: VIPER protein-activity analysis of scRNA identifies recurrence-associated macrophages.
+  \item Li 2022 \cite{li2022cancercell}: more than 270,000 cells, six conserved tumour-cell meta-programs, and an EMT meta-program at the tumour-normal interface co-localised with IL1B macrophages.
+  \item Zhang 2021 \cite{zhang2021pnas}: tumour epithelium promotes immune infiltration.
+  \item Au 2021 \cite{au2021}: the ADAPTeR study, with determinants of anti-PD-1 response including TCR clonality.
+  \item Raghubar 2023 \cite{raghubar2023}: spatial transcriptomics, with high-grade ccRCC microenvironments showing pro-tumour exhausted immune states and TREM2-expressing macrophages and monocytes in recurrent disease (6 patients).
+  \item Vuong 2026 \cite{vuong2026}: hypoxia-responsive SPP1+ tumour-associated macrophages infrequently infiltrate baseline pseudohypoxic tumours and track treatment-induced hypoxia; pre-treatment hypoxia predicted worse outcomes across VEGFR-TKI/aPD-1 trials.
+\end{itemize}
+The IMmotion150 myeloid inflammatory signature \cite{mcdermott2018} is an existing bulk myeloid score linked to outcome. In the searches logged in report 06, no paper was found that directly tests tumour-cell differentiation (PT identity) versus macrophage state via FAO as a tumour-intrinsic program. Several single-cell papers discuss tumour-cell programs and macrophages in the same tissue, but retrieval was by abstract only and the search was weak, so ``no precedent'' is unproven.
+
+\paragraph{Competing explanations raised by the literature.} Bulk expression of immune and oxidative-phosphorylation genes is correlated with tumour purity: Rhee 2018 \cite{rhee2018} found immune genes inversely and OXPHOS genes positively correlated with purity across 21 TCGA tumour types, Aran 2015 \cite{aran2015} showed that purity confounds correlating and clustering tumours, and ESTIMATE \cite{yoshihara2013} infers stromal and immune admixture. For benign kidney admixture, these purity papers are generic, and no ccRCC-specific analysis of normal-nephron contamination in bulk TCGA-KIRC was retrieved. Loss of normal-kidney programs (PT genes) in bulk can therefore reflect either tumour dedifferentiation or lower benign admixture. Khalil 2026 adjusts for purity, and the B\"uttner 2015 abstract does not mention it. This ambiguity is a literature-supported confounder and not a settled point.
+
+\subsection{H\&E to molecular phenotypes}
+General methods are summarised in \cref{tab:he} (all abstract level unless stated).
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{H\&E-to-molecular prediction literature reviewed.} Evidence level is abstract unless stated; PREPRINT and CONFERENCE ABSTRACT flags are those of the bibliography. Source: bibliography entries retrieved on 2026-11-05.}
+  \label{tab:he}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{3.1cm} Y@{}}
+    \toprule
+    Work & Content \\
+    \midrule
+    HE2RNA \cite{schmauch2020he2rna} & Predicts RNA-Seq profiles systematically from whole-slide images without annotation; virtual spatialisation validated by CD3/CD20 staining. \\
+    ST-Net \cite{he2020stnet} & Predicts local expression from H\&E using breast spatial transcriptomics. \\
+    tRNAsformer \cite{alsaafin2023} & Multiple-instance attention model predicting bulk RNA-seq from whole-slide images. \\
+    SEQUOIA \cite{pizurica2024sequoia} & Linearised transformer; 7,584 tumours in 16 cancer types, validated on two independent cohorts of 1,368 tumours; accurately predicted genes associated with inflammatory response, cell cycle and metabolism. \\
+    Fu 2020 \cite{fu2020} & 17,355 slides in 28 cancers; ``widespread associations between bulk gene expression levels and histopathology, which reflect tumor composition''. \\
+    Kather 2020 \cite{kather2020pancancer}; Diao 2021 \cite{diao2021} & Pan-cancer genetic alterations from histology (Kather, title and metadata only); human-interpretable features predicting molecular phenotypes (Diao). \\
+    HIPT \cite{chen2022hipt} & \textbf{PREPRINT}, arXiv:2206.02647; hierarchical ViT pretrained across 33 cancer types. \\
+    Foundation models & UNI \cite{chen2024uni}, CONCH \cite{lu2024conch}, Virchow \cite{vorontsov2024virchow}, Prov-GigaPath \cite{xu2024gigapath}; Phikon \cite{filiot2023phikon} (\textbf{PREPRINT}, medRxiv, iBOT ViT-B on over 40 million histology images from 16 cancer types); Phikon-v2 \cite{filiot2024phikonv2} (\textbf{PREPRINT}, arXiv:2409.09173; see report 07). Benchmarking: Neidlinger 2026 \cite{neidlinger2026} (title only retrieved). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+ccRCC-specific work is as follows. Marostica 2021 \cite{marostica2021} trained CNNs on TCGA, CPTAC and BWH slides for RCC diagnosis and subtyping, stage-I ccRCC survival and image features indicative of copy-number alterations. Cheng 2017 \cite{cheng2017} combined morphology features and eigengenes for ccRCC prognosis in TCGA (n = 410). Tabibu 2019 \cite{tabibu2019} addressed pan-RCC classification and survival from histology. Acosta 2022 \cite{acosta2022} predicted BAP1, PBRM1 and SETD2 status and intratumoral heterogeneity with deep learning, with BAP1 AUC 0.87 to 0.89 on holdout. Chen 2021 \cite{chen2021emt} (Front Oncol; abstract) classified EMT subtype from H\&E in TCGA ccRCC (n = 252). Zheng 2025 \cite{zheng2025} predicted ISUP nuclear grade from whole-slide images plus CT.
+
+\begin{provenancebox}
+\textbf{Nearest precedent for IMmotion-style scores.} Hassanpour 2022, J Clin Oncol meeting abstract 4533 \cite{hassanpour2022asco} (\textbf{CONFERENCE ABSTRACT}, retrieved via Consensus): weakly supervised deep learning on 496 TCGA ccRCC FFPE slides predicting angiogenesis, myeloid and adenosine signature scores. On a test set of 202 slides, Pearson r was 0.65 (95\% CI 0.57 to 0.73) for angiogenesis, 0.10 for myeloid and 0.10 for AdenoSig. A non-foundation-model CNN was used.
+\end{provenancebox}
+
+For hypoxia from H\&E in another cancer, Manescu 2025 \cite{manescu2025} trained HypOxNet, a weakly supervised model on TCGA breast H\&E with Buffa-signature hypoxia scores as weak labels. No ccRCC paper predicting a HIF or hypoxia program from H\&E was found in these searches.
+
+Predicting expression programs from H\&E in TCGA, including KIRC, is well precedented, and the literature notes that predicted bulk expression partly reflects tumour composition. Foundation-model features in ccRCC are now being used; a 2026 Chinese-language pathology-foundation-model driver-gene paper was seen as a title only (PMID 42103618).
+
+\subsection{Hypoxia and HIF signalling}
+\paragraph{VHL, HIF-1 and HIF-2.} Kaelin 2008 exists (PMID 18923434 matched by citation lookup; abstract not read and not used as support). Liao 2024 \cite{liao2024} (Consensus abstract) states that pVHL loss causes HIF accumulation, that HIF2alpha is a key driver, and that belzutifan is approved for VHL-associated disease including advanced ccRCC. Raval 2005 \cite{raval2005} (Consensus abstract) found that in VHL-defective RCC cells HIF-1alpha retards and HIF-2alpha enhances xenograft growth, with mutually suppressive interactions. Gordan 2007 \cite{gordan2007} showed that HIF-2alpha enhances c-Myc activity. Gordan 2008 \cite{gordan2008} segregated 160 primary tumours into three groups by VHL genotype and HIF-alpha expression: pVHL-deficient tumours expressing both HIF-1alpha and HIF-2alpha showed enhanced Akt/mTOR and ERK signalling, whereas HIF-2alpha-only tumours showed elevated c-Myc activity. This is human tumour evidence that variation in HIF isoform pattern among VHL-deficient tumours is molecularly and behaviourally meaningful.
+
+\paragraph{HIF1A on 14q.} Shen 2011 \cite{shen2011} states that HIF1A has ``the credentials of a kidney cancer suppressor gene'', with HIF1alpha activity diminished in 14q-deleted tumours and 14q deletion portending poor prognosis. Monzon 2011 \cite{monzon2011} found 14q loss in 112 ccRCC associated with high stage, recurrence and survival, with HIF1alpha mRNA and protein reduced with 14q loss and HIF2alpha not. As counter-evidence, Shenoy 2020 \cite{shenoy2020} (TCGA/TCPA analysis) found no survival difference by HIF1A mRNA or HIF1alpha protein, proposed L2HGDH co-deletion (about 95 percent of 14q deletions involving HIF1A) as the survival-relevant gene, and noted that HIF1A mRNA and protein were uncorrelated (R = 0.02). The direct consequence is that HIF1A mRNA is a poor readout of HIF-1 activity in ccRCC.
+
+\paragraph{HIF-2 therapeutics and the FAO link.} Chen 2016 \cite{chen2016hif2} tested the HIF-2 antagonist PT2399 in tumourgrafts, and Jonasch 2021 \cite{jonasch2021} reported belzutifan in VHL-disease RCC. The FAO link is Du 2017 (above): CPT1A is repressed by HIF-1 and HIF-2.
+
+\paragraph{Pseudohypoxia.} Vuong 2026 \cite{vuong2026} describes ccRCC as ``pseudohypoxic, hyper-angiogenic'' owing to biallelic VHL loss and uses SPP1+ TAMs as ``a proxy of true hypoxia''; its abstract states that pretreatment hypoxia predicted worse outcomes across VEGFR-TKI/aPD-1 trials. This is the strongest evidence retrieved that ``hypoxia'' in ccRCC has to be defined carefully (HIF/VHL-driven pseudohypoxia versus true oxygen deficiency).
+
+\paragraph{Hypoxia signatures.} Winter 2007 \cite{winter2007} derived a 99-gene hypoxia metagene from head and neck cancer. Buffa 2010 \cite{buffa2010} built a common hypoxia metagene from head-and-neck and breast cancers by co-expression with hypoxia-regulated seed genes. Ragnum 2015 \cite{ragnum2015} stained prostate cancer for pimonidazole and reported an associated transcriptional programme enriched for proliferation, DNA repair and hypoxia response, with a 32-gene signature. All three were derived outside kidney, and their tissues are not VHL-null ccRCC. No paper was found that tests whether these signatures read true hypoxia or constitutive HIF activity in VHL-null tumours. HIF target genes such as CA9, GLUT1 and VEGF seed these signatures (per Winter's abstract), which implies that they would be expected to track HIF output in VHL-null tumours; that is an inference of this review and not a retrieved result.
+
+\paragraph{Direct hypoxia measurement and ccRCC signatures.} A pimonidazole query returned only FMISO/FAZA imaging in RCC xenograft or mouse models (PMIDs 28781672, 22965141, 26116107; titles only), and no human ccRCC pimonidazole-versus-transcriptome study was retrieved; this is a gap. Many bioinformatic ``hypoxia-related prognostic signature'' papers exist in ccRCC (for example PMIDs 35222525, 38023248, 39538070, 34386428; titles only). They are TCGA-only and low-evidence, and they were not read beyond titles.
+
+\paragraph{The conditional question.} Hypoxia signalling among tumours with similar PT differentiation, in relation to morphology or immune states, was searched with six targeted PubMed and Consensus queries (report 06), and no paper framed it that way. The nearest items are Gordan 2008 (HIF isoform subtypes among VHL-deficient tumours, not conditioned on differentiation), Vuong 2026 (hypoxia and SPP1+ TAMs, not conditioned on PT identity), Khalil 2026 (PT identity adjusted for stage, purity and TMB but not hypoxia) and Du 2017 (HIF to FAO). The conditional design therefore appears unasked in what could be retrieved, which is weak evidence.
+
+\subsection{Network rewiring, co-expression and single-cell pitfalls}
+Differential co-expression and networking foundations are de la Fuente 2010 \cite{delafuente2010} (title and metadata retrieved), Tesson 2010 DiffCoEx \cite{tesson2010} (title retrieved) and the Chowdhury 2020 survey of best practices \cite{chowdhury2020}, which reviews (differential) co-expression analysis, differential networking and connectivity and highlights RNA-seq-specific hurdles.
+
+Bulk confounding: Bruns 2025 \cite{bruns2025} states that cell-type heterogeneity in bulk tissue can confound interpretation of co-expression, obscuring intra-cell-type co-expression changes, and Su 2024 \cite{su2024} (title) estimates cell-type-specific co-expression networks from bulk data. Aran 2015 demonstrates the confounding effect of purity on correlating and clustering tumours.
+
+Single cell: Skinnider 2019 \cite{skinnider2019} evaluated 17 measures of association and found that measures of proportionality performed best for reconstructing cellular networks, with scRNA-seq having unique statistical properties. No paper specifically quantifying depth and dropout artefacts in module coordination was retrieved; the only inference is, from Skinnider's framing, that the choice of association measure matters.
+
+In ccRCC, WGCNA-style hub-gene papers exist (PMIDs 34660292, 36053927, 31839812; titles only) and are low-evidence. No ccRCC-specific paper on co-expression loss or gain between conditions, or on single-cell module coordination, was found.
+
+\subsection{Phikon-v2 in brief}
+The pretraining set PANCAN-XL has 58,359 WSIs from 132 public datasets plus 4 internal ones, including TCGA (29,502 slides) and CPTAC (6,193) for malignant tissue and GTEx (13,302) for normal tissue. Extended Table 6 of the paper lists TCGA-KIRC (FFPE) 519, TCGA-KIRC (FF) 1,654 and CPTAC-CCRCC 783 slides. The paper states that there is overlap between TCGA downstream training cohorts and the pretraining data and that leakage was avoided only for external validation cohorts (full text). The Phikon-v2 evaluation used DHMC as an external RCC test set, with TCGA-KIRC, KIRP and KICH as training. The full assessment is in report 07.
+
+\subsection{What the literature already establishes}\label{sec:establishes}
+\Cref{tab:establishes} lists the seven points that the review supports.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Summary of what the retrieved literature establishes (Stage 1).} Source: sections above.}
+  \label{tab:establishes}
+  \small
+  \begin{tabularx}{\linewidth}{@{}r Y@{}}
+    \toprule
+    \# & Established point \\
+    \midrule
+    1 & ccRCC transcriptional states include ccA/ccB, TCGA m1 to m4, ClearCode34 and the IMmotion/Motzer clusters; these are partly angiogenesis, metabolism and immune axes. \\
+    2 & PT identity or similarity is a continuous, survival-associated axis, published at least twice for bulk TCGA-KIRC (B\"uttner 2015; Khalil 2026) and as PT-like malignant cells at single-cell level (Young 2018). \\
+    3 & Grade-dependent loss of oxidative metabolism, and FAO suppression via HIF, are established (Wettersten; Hakimi; Du). \\
+    4 & Myeloid composition and polarisation change with stage and grade at single-cell level. \\
+    5 & H\&E-to-RNA programs is a mature field, including a ccRCC conference abstract for IMmotion-like angiogenesis and myeloid scores. \\
+    6 & HIF-1 and HIF-2 have contrasting roles, 14q loss and HIF1A are contested, and ``hypoxia'' in ccRCC is conceptually ambiguous. \\
+    7 & Bulk co-expression is vulnerable to cell-composition and purity confounding, and single-cell association measures are method-dependent. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\Cref{fig:schematic} summarises how these axes relate in the retrieved literature and where no link was found.
+
+\begin{figure}[t]
+  \centering
+  \input{figures/report_05/axes_schematic.tex}
+  \caption{\textbf{Schematic (not data): biological axes in ccRCC and the literature supporting each link.} Solid arrows are links supported by the cited abstracts or full text; the orange note beneath 14q loss marks the HIF1A role as contested by Shenoy 2020; dashed grey arrows are links for which no precedent was found in these searches, which is weak evidence of absence. Arrow labels give the supporting references. Source: sections 3.2 to 3.7 of this report.}
+  \label{fig:schematic}
+\end{figure}
+
+\subsection{Post-claim additions}\label{sec:postclaim}
+These notes were written after Stage 3; the claim-by-claim comparison is in report 06, and new targeted searches are logged there. Sections 3.2 to 3.9 were not changed after the project claims were read, except that two citation labels were corrected (the Chen EMT paper is Front Oncol 2021 per PubMed, and the Acosta label wording). The project's own \code{buttner_headtohead_report.md} already treats B\"uttner 2015 as prior art and finds equivalence, and Khalil 2026 appears to be a further close precedent not addressed in the project artifacts that were read. Post-claim searches (differential co-expression without differential expression, TOST plus differential correlation, single-cell module coordination in cancer, SPP1-CD44 in RCC, ccA/ccB angiogenesis and FAO, benign-kidney deconvolution) returned no relevant precedent; they are listed in report 06 and are weak evidence of absence only.
+
+\begin{provenancebox}
+\textbf{Note added at typesetting.} The bibliography was repaired programmatically before typesetting (see the repair record under Data and code availability). All 71 PubMed titles matched the bib titles and no PMID or DOI changed, so no claim in this report depended on a mismatched entry and none was altered. The coordinator's brief described a mismatch between the PNAS title of \code{zhang2021pnas} and a PMID/DOI belonging to another paper. In the file as received, the \code{zhang2021pnas} record carried PMID 34099557 and DOI 10.1073/pnas.2103240118, which match the PubMed record for that title; PMID 37696903 and DOI 10.1038/s41698-023-00441-5 belong to \code{raghubar2023}, whose title also matches. Section 3.6 refers to six targeted queries for the hypoxia-conditional question; the search log in report 06 does not mark which queries these are.
+\end{provenancebox}
+
+\section{Discussion}
+The literature supports reading the project's central axis as an existing one. PT identity has been quantified three ways (genome-wide similarity to the nephron, B\"uttner 2015; a GTEx-centroid score, Khalil 2026; PT-like malignant cells at single-cell level, Young 2018), each linking lower identity to higher grade, worse survival or both. The mechanistic literature adds that FAO suppression has a direct HIF-dependent route (CPT1A repression, Du 2017), so FAO loss need not be a consequence of PT identity loss alone. The H\&E literature establishes recoverability of expression programs from slides, with a ccRCC precedent for angiogenesis (r 0.65) and a much lower myeloid correlation (r 0.10) in the same abstract.
+
+Three points are open. First, no retrieved paper frames hypoxia signalling conditional on PT differentiation. The conceptual risk is that signatures built from HIF targets outside kidney probably read constitutive HIF output in VHL-null tumours (an inference from signature construction), and HIF1A mRNA is not a valid proxy for HIF-1 activity. Second, a PT-identity score predicted from ccRCC H\&E was not found. Third, benign-nephron admixture is a literature-supported confounder of every bulk PT-related claim.
+
+\subsection{Limitations}
+Abstracts only were read, apart from TCGA 2013 and Phikon-v2. PubMed free-text search ANDs every term, Consensus returned at most 3 papers per call, and zero-hit results are low-sensitivity, so absence in these searches is weak evidence. Items not retrieved or not read, which should not be relied on, are Kaelin 2008, Turajlic 2018 and Gerlinger 2012 (existence confirmed by citation match only), a dedicated ccRCC FBP1/PCK1/HNF4A/HNF1A differentiation paper, details of CONCH, UNI and Virchow beyond title or abstract, and any quantitative depth or dropout co-expression paper. Several entries were retrieved by title and metadata only (Kather 2020, UNI, Virchow, Prov-GigaPath, Neidlinger 2026, de la Fuente 2010, Tesson 2010, Su 2024) and support no claim beyond their title. The Hassanpour result is a meeting abstract without full text.
+
+\section{Conclusions}
+PT identity as a prognostic axis, its link to grade and BAP1/PBRM1 status, FAO loss with progression and its HIF-dependent mechanism, and H\&E-to-RNA prediction are established in the retrieved literature. A PT-identity score from ccRCC H\&E and the hypoxia-conditional-on-PT design were not found, in searches that are weak evidence of absence. HIF1A mRNA is not a reliable readout of HIF-1 activity, ``hypoxia'' in ccRCC requires a definition that separates HIF output from oxygen tension, and benign admixture limits the interpretation of PT-related bulk results.
+
+\section*{Data and code availability}
+This report is typeset from \code{research_review/05_literature_review.md} (working notes, left in place). The bibliography is \code{research_review/08_verified_references.bib}, with the repair log in \code{research_review/bib_verification_log.csv}. Scripts: \code{research_review/figures/scripts/repair_bibliography.py} (E-utilities repair), \code{research_review/figures/scripts/fig_05_literature.py} (\cref{fig:corpus}); the schematic in \cref{fig:schematic} is TikZ in \code{research_review/figures/report_05/axes_schematic.tex}. Repository state: commit \code{e9af89c}. Build: \code{research_review/build_reports.sh 05_literature_review}.
+
+\subsection*{Bibliography repair record}
+The repair of \code{08_verified_references.bib} replaced all truncated author lists with the full lists from the PubMed, arXiv, medRxiv or Crossref record (journal names are the ISO abbreviations from PubMed), kept all citation keys, kept the \code{verified_via} text in each note, and left the UNVERIFIED block commented out so that it cannot be cited. The file parses with biber without warnings.
+
+\printbibliography
+\end{document}

@@ -1,0 +1,531 @@
+{
+  "version": "6.9",
+  "hitCount": 1,
+  "request": {
+    "queryString": "DOI:\"10.1158/0008-5472.CAN-14-1703\"",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 25,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "25952651",
+        "source": "MED",
+        "pmid": "25952651",
+        "pmcid": "PMC4470795",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC4470795"
+          ]
+        },
+        "doi": "10.1158/0008-5472.can-14-1703",
+        "title": "Grade-Dependent Metabolic Reprogramming in Kidney Cancer Revealed by Combined Proteomics and Metabolomics Analysis.",
+        "authorString": "Wettersten HI, Hakimi AA, Morin D, Bianchi C, Johnstone ME, Donohoe DR, Trott JF, Aboud OA, Stirdivant S, Neri B, Wolfert R, Stewart B, Perego R, Hsieh JJ, Weiss RH.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Wettersten HI",
+              "lastName": "Wettersten",
+              "firstName": "Hiromi I",
+              "initials": "HI",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Division of Nephrology, Department of Internal Medicine, School of Medicine, University of California, Davis, California."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Hakimi AA",
+              "lastName": "Hakimi",
+              "firstName": "A Ari",
+              "initials": "AA",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Urology Service, Department of Surgery, Memorial Sloan Kettering Cancer Center, New York, New York."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Morin D",
+              "lastName": "Morin",
+              "firstName": "Dexter",
+              "initials": "D",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Molecular Biosciences, School of Veterinary Medicine, University of California, Davis, California."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Bianchi C",
+              "lastName": "Bianchi",
+              "firstName": "Cristina",
+              "initials": "C",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-6305-1487"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Health Sciences, School of Medicine, University of Milano-Bicocca, Monza, Italy."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Johnstone ME",
+              "lastName": "Johnstone",
+              "firstName": "Megan E",
+              "initials": "ME",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-7620-9650"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Nutrition, University of Tennessee, Knoxville, Tennessee."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Donohoe DR",
+              "lastName": "Donohoe",
+              "firstName": "Dallas R",
+              "initials": "DR",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-8915-1862"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Nutrition, University of Tennessee, Knoxville, Tennessee."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Trott JF",
+              "lastName": "Trott",
+              "firstName": "Josephine F",
+              "initials": "JF",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-4506-7685"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Division of Nephrology, Department of Internal Medicine, School of Medicine, University of California, Davis, California."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Aboud OA",
+              "lastName": "Aboud",
+              "firstName": "Omran Abu",
+              "initials": "OA",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Division of Nephrology, Department of Internal Medicine, School of Medicine, University of California, Davis, California."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Stirdivant S",
+              "lastName": "Stirdivant",
+              "firstName": "Steven",
+              "initials": "S",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Metabolon, Durham, North Carolina."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Neri B",
+              "lastName": "Neri",
+              "firstName": "Bruce",
+              "initials": "B",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Metabolon, Durham, North Carolina."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Wolfert R",
+              "lastName": "Wolfert",
+              "firstName": "Robert",
+              "initials": "R",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Metabolon, Durham, North Carolina."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Stewart B",
+              "lastName": "Stewart",
+              "firstName": "Benjamin",
+              "initials": "B",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Lawrence Livermore National Laboratory, Livermore, California."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Perego R",
+              "lastName": "Perego",
+              "firstName": "Roberto",
+              "initials": "R",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Health Sciences, School of Medicine, University of Milano-Bicocca, Monza, Italy."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Hsieh JJ",
+              "lastName": "Hsieh",
+              "firstName": "James J",
+              "initials": "JJ",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Human Oncology and Pathogenesis Program, Memorial Sloan Kettering Cancer Center, New York, New York."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Weiss RH",
+              "lastName": "Weiss",
+              "firstName": "Robert H",
+              "initials": "RH",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Division of Nephrology, Department of Internal Medicine, School of Medicine, University of California, Davis, California. Cancer Center, University of California, Davis, California. Medical Service, Sacramento VA Medical Center, Sacramento, California. rhweiss@ucdavis.edu."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6305-1487"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0001-7620-9650"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-4506-7685"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-8915-1862"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": [
+            "altmetrics",
+            "supporting_data"
+          ]
+        },
+        "journalInfo": {
+          "issue": "12",
+          "volume": "75",
+          "journalIssueId": 2295111,
+          "dateOfPublication": "2015 Jun",
+          "monthOfPublication": 6,
+          "yearOfPublication": 2015,
+          "journal": {
+            "medlineAbbreviation": "Cancer Res",
+            "title": "Cancer research",
+            "essn": "1538-7445",
+            "issn": "0008-5472",
+            "isoabbreviation": "Cancer Res",
+            "nlmid": "2984705R"
+          },
+          "printPublicationDate": "2015-06-01"
+        },
+        "pubYear": "2015",
+        "pageInfo": "2541-2552",
+        "abstractText": "Kidney cancer [or renal cell carcinoma (RCC)] is known as \"the internist's tumor\" because it has protean systemic manifestations, suggesting that it utilizes complex, nonphysiologic metabolic pathways. Given the increasing incidence of this cancer and its lack of effective therapeutic targets, we undertook an extensive analysis of human RCC tissue employing combined grade-dependent proteomics and metabolomics analysis to determine how metabolic reprogramming occurring in this disease allows it to escape available therapeutic approaches. After validation experiments in RCC cell lines that were wild-type or mutant for the Von Hippel-Lindau tumor suppressor, in characterizing higher-grade tumors, we found that the Warburg effect is relatively more prominent at the expense of the tricarboxylic acid cycle and oxidative metabolism in general. Further, we found that the glutamine metabolism pathway acts to inhibit reactive oxygen species, as evidenced by an upregulated glutathione pathway, whereas the \u03b2-oxidation pathway is inhibited, leading to increased fatty acylcarnitines. In support of findings from previous urine metabolomics analyses, we also documented tryptophan catabolism associated with immune suppression, which was highly represented in RCC compared with other metabolic pathways. Together, our results offer a rationale to evaluate novel antimetabolic treatment strategies being developed in other disease settings as therapeutic strategies in RCC.",
+        "affiliation": "Division of Nephrology, Department of Internal Medicine, School of Medicine, University of California, Davis, California.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print-Electronic",
+        "pubTypeList": {
+          "pubType": [
+            "Research Support, U.S. Gov't, P.H.S.",
+            "research-article",
+            "Journal Article",
+            "Research Support, N.I.H., Extramural"
+          ]
+        },
+        "grantsList": {
+          "grant": [
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "5UO1CA86402",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U01 CA086402",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "R03 CA181837",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIGMS NIH HHS",
+              "acronym": "GM",
+              "grantId": "P41 GM103483",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "1R01CA135401-01A1",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIDDK NIH HHS",
+              "acronym": "DK",
+              "grantId": "1R01DK082690-01A1",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "R01 CA135401",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIDDK NIH HHS",
+              "acronym": "DK",
+              "grantId": "R01 DK082690",
+              "orderIn": 0
+            },
+            {
+              "agency": "NHLBI NIH HHS",
+              "acronym": "HL",
+              "grantId": "T32 HL086344",
+              "orderIn": 0
+            }
+          ]
+        },
+        "meshHeadingList": {
+          "meshHeading": [
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Cell Line, Tumor"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Humans"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Carcinoma, Renal Cell",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "ME",
+                    "qualifierName": "metabolism"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "PA",
+                    "qualifierName": "pathology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Kidney Neoplasms",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "ME",
+                    "qualifierName": "metabolism"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "PA",
+                    "qualifierName": "pathology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Transfection"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Proteomics",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "MT",
+                    "qualifierName": "methods"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Metabolomics",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "MT",
+                    "qualifierName": "methods"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Neoplasm Grading"
+            }
+          ]
+        },
+        "subsetList": {
+          "subset": [
+            {
+              "code": "IM",
+              "name": "Index Medicus"
+            }
+          ]
+        },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Free",
+              "availabilityCode": "F",
+              "documentStyle": "pdf",
+              "site": "Unpaywall",
+              "url": "https://cancerres.aacrjournals.org/content/canres/75/12/2541.full.pdf"
+            },
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1158/0008-5472.CAN-14-1703"
+            },
+            {
+              "availability": "Free",
+              "availabilityCode": "F",
+              "documentStyle": "html",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC4470795"
+            },
+            {
+              "availability": "Free",
+              "availabilityCode": "F",
+              "documentStyle": "pdf",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC4470795?pdf=render"
+            },
+            {
+              "availability": "Free",
+              "availabilityCode": "F",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1158/0008-5472.can-14-1703"
+            }
+          ]
+        },
+        "commentCorrectionList": {
+          "commentCorrection": [
+            {
+              "source": "MED",
+              "id": "26215688",
+              "reference": "Nat Rev Urol. 2015 Aug;12(8):428-9. doi: 10.1038/nrurol.2015.168",
+              "type": "Comment in",
+              "orderIn": 1
+            }
+          ]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 251,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "Y",
+        "hasLabsLinks": "Y",
+        "hasData": "Y",
+        "authMan": "Y",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "Y",
+        "manuscriptId": "NIHMS683241",
+        "hasTMAccessionNumbers": "Y",
+        "tmAccessionTypeList": {
+          "accessionType": [
+            "nct"
+          ]
+        },
+        "dateOfCompletion": "2015-09-17",
+        "dateOfCreation": "2015-05-09",
+        "dateOfRevision": "2022-02-08",
+        "electronicPublicationDate": "2015-05-07",
+        "firstPublicationDate": "2015-05-07",
+        "firstIndexDate": "2015-05-09",
+        "fullTextReceivedDate": "2026-04-22",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}

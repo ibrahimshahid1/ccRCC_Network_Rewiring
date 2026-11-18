@@ -1,0 +1,271 @@
+{
+  "version": "6.9",
+  "hitCount": 1,
+  "request": {
+    "queryString": "DOI:\"10.1093/database/baz046\"",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 25,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "30951143",
+        "source": "MED",
+        "pmid": "30951143",
+        "pmcid": "PMC6450036",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC6450036"
+          ]
+        },
+        "doi": "10.1093/database/baz046",
+        "title": "PanglaoDB: a web server for exploration of mouse and human single-cell RNA sequencing data.",
+        "authorString": "Franz\u00e9n O, Gan LM, Bj\u00f6rkegren JLM.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Franz\u00e9n O",
+              "lastName": "Franz\u00e9n",
+              "firstName": "Oscar",
+              "initials": "O",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Integrated Cardio Metabolic Centre (ICMC), Department of Medicine, Karolinska Institutet, Novum SE Huddinge, Sweden."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Gan LM",
+              "lastName": "Gan",
+              "firstName": "Li-Ming",
+              "initials": "LM",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Cardiovascular, Renal and Metabolism Translational Medicines Unit, Early Clinical Development, IMED Biotech Unit, AstraZeneca, Pepparedsleden, M\u00f6lndal, Sweden."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Bj\u00f6rkegren JLM",
+              "lastName": "Bj\u00f6rkegren",
+              "firstName": "Johan L M",
+              "initials": "JLM",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-1945-7425"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Integrated Cardio Metabolic Centre (ICMC), Department of Medicine, Karolinska Institutet, Novum SE Huddinge, Sweden."
+                  },
+                  {
+                    "affiliation": "Icahn Institute for Genomics and Multiscale Biology, Department of Genetics and Genomic Sciences, Icahn School of Medicine at Mount Sinai, One Gustave L. Levy Place, New York, NY, USA."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0003-1945-7425"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": [
+            "altmetrics",
+            "related_data",
+            "wikipedia",
+            "supporting_data"
+          ]
+        },
+        "journalInfo": {
+          "volume": "2019",
+          "journalIssueId": 2769383,
+          "dateOfPublication": "2019 Jan",
+          "monthOfPublication": 1,
+          "yearOfPublication": 2019,
+          "journal": {
+            "medlineAbbreviation": "Database (Oxford)",
+            "title": "Database : the journal of biological databases and curation",
+            "essn": "1758-0463",
+            "issn": "1758-0463",
+            "isoabbreviation": "Database (Oxford)",
+            "nlmid": "101517697"
+          },
+          "printPublicationDate": "2019-01-01"
+        },
+        "pubYear": "2019",
+        "pageInfo": "baz046",
+        "abstractText": "Single-cell RNA sequencing is an increasingly used method to measure gene expression at the single cell level and build cell-type atlases of tissues. Hundreds of single-cell sequencing datasets have already been published. However, studies are frequently deposited as raw data, a format difficult to access for biological researchers due to the need for data processing using complex computational pipelines. We have implemented an online database, PanglaoDB, accessible through a user-friendly interface that can be used to explore published mouse and human single cell RNA sequencing studies. PanglaoDB contains pre-processed and pre-computed analyses from more than 1054 single-cell experiments covering most major single cell platforms and protocols, based on more than 4 million cells from a wide range of tissues and organs. The online interface allows users to query and explore cell types, genetic pathways and regulatory networks. In addition, we have established a community-curated cell-type marker compendium, containing more than 6000 gene-cell-type associations, as a resource for automatic annotation of cell types.",
+        "affiliation": "Integrated Cardio Metabolic Centre (ICMC), Department of Medicine, Karolinska Institutet, Novum SE Huddinge, Sweden.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print",
+        "pubTypeList": {
+          "pubType": [
+            "Research Support, Non-U.S. Gov't",
+            "research-article",
+            "Journal Article"
+          ]
+        },
+        "grantsList": {
+          "grant": [
+            {
+              "agency": "Hj\u00e4rt-och Lungfonden",
+              "grantId": "20170265",
+              "orderIn": 0
+            },
+            {
+              "agency": "Vetenskapsr\u00e5det",
+              "grantId": "2018-02529",
+              "orderIn": 0
+            },
+            {
+              "agency": "Fondation Leducq\u2014Transantlantic PlaqOmics Network",
+              "orderIn": 0
+            },
+            {
+              "agency": "Karolinska Institutet",
+              "orderIn": 0
+            },
+            {
+              "agency": "AstraZeneca Integrated Cardio Metabolic Centre",
+              "orderIn": 0
+            }
+          ]
+        },
+        "meshHeadingList": {
+          "meshHeading": [
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Animals"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Humans"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Mice"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "RNA",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "BI",
+                    "qualifierName": "biosynthesis"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Databases, Nucleic Acid"
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "RNA-Seq"
+            }
+          ]
+        },
+        "chemicalList": {
+          "chemical": [
+            {
+              "name": "RNA",
+              "registryNumber": "63231-63-0"
+            }
+          ]
+        },
+        "subsetList": {
+          "subset": [
+            {
+              "code": "IM",
+              "name": "Index Medicus"
+            }
+          ]
+        },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "doi",
+              "site": "Unpaywall",
+              "url": "https://doi.org/10.1093/database/baz046"
+            },
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1093/database/baz046"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "html",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC6450036"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "pdf",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC6450036?pdf=render"
+            }
+          ]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 1364,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "Y",
+        "hasLabsLinks": "Y",
+        "hasData": "Y",
+        "license": "cc by",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "Y",
+        "tmAccessionTypeList": {
+          "accessionType": [
+            "doi"
+          ]
+        },
+        "dateOfCompletion": "2020-01-08",
+        "dateOfCreation": "2019-04-06",
+        "dateOfRevision": "2020-03-09",
+        "firstPublicationDate": "2019-01-01",
+        "firstIndexDate": "2019-04-11",
+        "fullTextReceivedDate": "2025-02-03",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}

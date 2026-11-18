@@ -1,0 +1,288 @@
+{
+  "version": "6.9",
+  "hitCount": 1,
+  "request": {
+    "queryString": "DOI:\"10.1016/j.isci.2019.03.021\"",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 25,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "30981959",
+        "source": "MED",
+        "pmid": "30981959",
+        "pmcid": "PMC6463816",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC6463816"
+          ]
+        },
+        "doi": "10.1016/j.isci.2019.03.021",
+        "title": "Estimating Sample-Specific Regulatory Networks.",
+        "authorString": "Kuijjer ML, Tung MG, Yuan G, Quackenbush J, Glass K.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Kuijjer ML",
+              "lastName": "Kuijjer",
+              "firstName": "Marieke Lydia",
+              "initials": "ML",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0001-6280-3130"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Centre for Molecular Medicine Norway (NCMM), Nordic EMBL Partnership, University of Oslo, 0318 Oslo, Norway."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Tung MG",
+              "lastName": "Tung",
+              "firstName": "Matthew George",
+              "initials": "MG",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Anesthesiology, Critical Care, and Pain Medicine, Massachusetts General Hospital, Boston, MA 02114, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Yuan G",
+              "lastName": "Yuan",
+              "firstName": "GuoCheng",
+              "initials": "G",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Biostatistics, Harvard T.H. Chan School of Public Health, Boston, MA 02115, USA; Department of Biostatistics and Computational Biology, Dana-Farber Cancer Institute, Boston, MA 02215, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Quackenbush J",
+              "lastName": "Quackenbush",
+              "firstName": "John",
+              "initials": "J",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-2702-5879"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Biostatistics, Harvard T.H. Chan School of Public Health, Boston, MA 02115, USA; Channing Division of Network Medicine, Brigham and Women's Hospital, Boston, MA 02115, USA; Department of Medicine, Harvard Medical School, Boston, MA 02115, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Glass K",
+              "lastName": "Glass",
+              "firstName": "Kimberly",
+              "initials": "K",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-4394-5779"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Channing Division of Network Medicine, Brigham and Women's Hospital, Boston, MA 02115, USA; Department of Medicine, Harvard Medical School, Boston, MA 02115, USA. Electronic address: kimberly.glass@channing.harvard.edu."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0001-6280-3130"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-2702-5879"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-4394-5779"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": [
+            "altmetrics",
+            "supporting_data",
+            "related_data"
+          ]
+        },
+        "journalInfo": {
+          "volume": "14",
+          "journalIssueId": 2806087,
+          "dateOfPublication": "2019 Apr",
+          "monthOfPublication": 4,
+          "yearOfPublication": 2019,
+          "journal": {
+            "medlineAbbreviation": "iScience",
+            "title": "iScience",
+            "essn": "2589-0042",
+            "issn": "2589-0042",
+            "isoabbreviation": "iScience",
+            "nlmid": "101724038"
+          },
+          "printPublicationDate": "2019-04-01"
+        },
+        "pubYear": "2019",
+        "pageInfo": "226-240",
+        "abstractText": "Biological systems are driven by intricate interactions among molecules. Many methods have been developed that draw on large numbers of expression samples to infer connections between genes (or their products). The result is an aggregate network representing a single estimate for the likelihood of each interaction, or \"edge,\" in the network. Although informative, aggregate models fail to capture population heterogeneity. Here we propose a method to reverse engineer sample-specific networks from aggregate networks. We demonstrate our approach in several contexts, including simulated, yeast microarray, and human lymphoblastoid cell line RNA sequencing data. We use these sample-specific networks to study changes in network topology across time and to characterize shifts in gene regulation that were not apparent in the expression data. We believe that generating sample-specific networks will greatly facilitate the application of network methods to large, complex, and heterogeneous multi-omic datasets, supporting the emerging field of precision network medicine.",
+        "affiliation": "Centre for Molecular Medicine Norway (NCMM), Nordic EMBL Partnership, University of Oslo, 0318 Oslo, Norway.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print-Electronic",
+        "pubTypeList": {
+          "pubType": [
+            "research-article",
+            "Journal Article"
+          ]
+        },
+        "grantsList": {
+          "grant": [
+            {
+              "agency": "National Institutes of Health",
+              "grantId": "K25HL133599",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "R35 CA220523",
+              "orderIn": 0
+            },
+            {
+              "agency": "National Heart, Lung, and Blood Institute",
+              "orderIn": 0
+            },
+            {
+              "agency": "Sara Elizabeth O&amp;apos;Brien Trust",
+              "orderIn": 0
+            },
+            {
+              "agency": "NHLBI NIH HHS",
+              "acronym": "HL",
+              "grantId": "P01 HL105339",
+              "orderIn": 0
+            },
+            {
+              "agency": "National Institutes of Health",
+              "grantId": "1R35CA220523",
+              "orderIn": 0
+            },
+            {
+              "agency": "National Institutes of Health",
+              "grantId": "P01HL105339",
+              "orderIn": 0
+            },
+            {
+              "agency": "Universitetet i Oslo",
+              "orderIn": 0
+            },
+            {
+              "agency": "National Institutes of Health",
+              "grantId": "R01HL111759",
+              "orderIn": 0
+            },
+            {
+              "agency": "NHLBI NIH HHS",
+              "acronym": "HL",
+              "grantId": "K25 HL133599",
+              "orderIn": 0
+            },
+            {
+              "agency": "NHLBI NIH HHS",
+              "acronym": "HL",
+              "grantId": "R01 HL111759",
+              "orderIn": 0
+            },
+            {
+              "agency": "Norges Forskningsr\u00e5d",
+              "orderIn": 0
+            }
+          ]
+        },
+        "keywordList": {
+          "keyword": [
+            "Bioinformatics",
+            "Biological sciences",
+            "Complex Systems"
+          ]
+        },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1016/j.isci.2019.03.021"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "html",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC6463816"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "pdf",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC6463816?pdf=render"
+            }
+          ]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 161,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "Y",
+        "hasLabsLinks": "Y",
+        "hasData": "Y",
+        "license": "cc by-nc-nd",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "Y",
+        "tmAccessionTypeList": {
+          "accessionType": [
+            "geo"
+          ]
+        },
+        "dateOfCreation": "2019-04-15",
+        "dateOfRevision": "2024-07-16",
+        "electronicPublicationDate": "2019-03-28",
+        "firstPublicationDate": "2019-03-28",
+        "firstIndexDate": "2019-04-15",
+        "fullTextReceivedDate": "2025-02-04",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}

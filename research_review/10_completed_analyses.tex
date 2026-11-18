@@ -1,0 +1,363 @@
+% Report 10: completed analyses (Section IV.B). Assembled from research_review/figures/scripts/report_10_template.tex by report_10_tables.py.
+% Build with: research_review/build_reports.sh 10_completed_analyses
+\documentclass[11pt]{article}
+\usepackage{ccrccreport}
+\addbibresource{08_verified_references.bib}
+\addbibresource{08b_opus_f_references.bib}
+
+\reportnumber{10}
+\reportshorttitle{Completed analyses for the proximal-tubule axis}
+\reporttitle{The proximal-tubule survival association keeps its direction in a third cohort and across tissue source sites, and is not separable from a distal tubule gene set outside TCGA}
+\reportauthors{Ibrahim Shahid}
+\reportpreparedby{\texttt{opus\_f} (Claude Opus), stage 2}
+\reportdate{5 November 2026}
+\reportcommit{e9af89c plus uncommitted working tree}
+\reportkeywords{clear-cell renal cell carcinoma; proximal tubule; external replication; E-MTAB-1980; random-effects meta-analysis; tissue source site; fatty acid oxidation; computational pathology}
+
+\begin{document}
+\makereporttitle
+
+\begin{abstract}
+A 10-gene proximal-tubule (PT) score is associated with overall survival in TCGA-KIRC (adjusted hazard ratio [HR] 0.637 per SD; 483 patients, 164 deaths), but its external support rested on CPTAC with 21 deaths. Thirty-two outstanding items were classified by whether a result could change a claim; 9 were run under dated specifications and 9 are blocked with execution plans. In E-MTAB-1980, a cohort already used for a related score, all 10 genes were measured and the adjusted HR was 0.670 (95 percent interval 0.436, 1.029; 99 patients, 23 deaths), which the pre-specified rule labels direction concordant, interval includes 1. The exploratory pooled estimate across three cohorts was 0.659 (0.495, 0.876). A distal tubule comparator gave 0.561 (0.357, 0.882), and PT was separable from it only in TCGA. Across tissue source sites, within-site image recovery averaged Spearman 0.562 for attention-based MIL (prediction interval 0.469 to 0.642) and the adjusted HR averaged 0.620 (prediction interval 0.480 to 0.802), both labelled low heterogeneity in the primary analysis (Q-based I squared 0 and 0.116); a sensitivity analysis with all covariates free read moderate (0.716), from one site. PT with fatty acid oxidation replicated in three cohorts and at the protein level (r 0.725, 0.745, 0.761; protein 0.622) and exceeded random gene sets. PT with HIF targets did not exceed them. Tumor-labelled samples lacking CA9 and NDUFA4L2 rarely carried VHL calls (1 of 24); removing them left the TCGA HR and image recovery robust and moved the CPTAC interval below 1, post hoc. Measurement of diagnostic-slide composition stopped when the external drive left the system after 9 slides, so 16 slides are descriptive and no label was reached. The data fit retained renal tubular identity at least as well as a PT-specific association.
+\end{abstract}
+
+\section{Introduction}
+Clear-cell renal cell carcinoma (ccRCC) tumors differ in how much of the proximal-tubule (PT) transcriptome they retain, and bulk measures of that retention track survival in TCGA-KIRC \autocite{buttner2015,khalil2026tms}. In this repository a 10-gene PT score has an adjusted hazard ratio (HR) of 0.637 per SD in TCGA-KIRC (483 patients, 164 deaths) and is recovered from H\&E at Spearman 0.479 under site-held-out cross-validation. The stage 1 report (\code{09_statistical_remediation}) found that measured benign nephron content does not explain the score in most tumors, and corrected a scale defect that moved the CPTAC adjusted HR to 0.732 (0.496, 1.080) on 21 deaths.
+
+Four weaknesses remained. External support for the survival association rested on one small cohort whose interval includes 1. Both main results were pooled across tissue source sites with no measure of variation between sites. Several correlations in the manuscript draft, including PT with fatty acid oxidation (FAO) and myeloid inflammation, were point estimates without intervals or a family-wise treatment. Stage 1 also flagged 30 TCGA and 8 CPTAC tumor-labelled samples lacking CA9 and NDUFA4L2, and a possible tumor and normal swap in TCGA-CW-5591, without a full sensitivity analysis. The composition of the diagnostic block was listed as unmeasured.
+
+To address these gaps, every planned, partial or blocked item in the inventory was classified first, with one rule: an item is worth running only if its result could change a claim in the paper. The analyses that met the rule were then run under dated specifications written before the governing result was computed. Hypoxia is the next stage and is not addressed here, except for one result that the next stage needs.
+
+\section{Methods}
+\subsection{Triage and specifications}
+Each item in \code{02_analysis_inventory} marked planned, partial or blocked, and each stage 1 blocker, was classified as already done in stage 1, runnable now, blocked, or not worth running, with one line of reason (\code{s2_triage.py}). For each run, a specification with its decision rule was written first and its SHA-256 was fixed in the analysis script, which refuses to run if the file changes (\code{SPEC_2026-11-05_S2A.md} to \code{S2F.md} under \code{results/remediation_2026-11-05/}). Thresholds were not changed after results were seen. Anything added afterwards is in a separate dated amendment and labelled post hoc here. All labels below are the output of the written rule. Where a label reads poorly against other evidence, the label is still the result and the other reading is marked post hoc.
+
+\subsection{Third cohort}
+E-MTAB-1980 (Sato et al., 101 tumors with expression on Agilent 4x44K arrays \autocite{sato2013}) was retrieved from BioStudies. Its sample table holds sex but no age, grade, stage or outcome, so clinical data came from the public cBioPortal copy of the study (\code{ccrcc_utokyo_2013}) and were checked against Supplementary Table 1 of the paper. This cohort is not untouched: Khalil and Hamdan used it for their Tissue Memory Score \autocite{khalil2026tms}, so a protective direction was expected before this analysis. The specification was written after the outcome attribute names were seen and before any outcome value was read, and the script that printed clinical attributes removed both outcome attributes first. Identity gate: sex inferred from XIST and RPS4Y1 had to agree with clinical sex in at least 95 percent of tumors.
+
+The 10 PT genes and the model form were frozen from TCGA. Replicate features of one probe were averaged, then the probe with the highest mean log2 intensity across tumors was kept for each gene (sensitivity: the mean of probes). The score is the mean of gene-wise z-scores within tumors, standardized in the analysis set. Primary model: Cox with PT, age, sex, grade 3 or 4 against 1 or 2, and stage III or IV against I or II, with all-cause death as the event. The decision rule reads: \emph{replicated} if HR is below 1 and the upper 95 percent limit is below 1; \emph{direction concordant, interval includes 1} if HR is below 1 and the upper limit is at or above 1; \emph{not replicated} otherwise. The specification recorded power before the outcome was read: for a true HR of 0.65 per SD, 0.49 at 20 deaths and 0.58 at 25.
+
+Sparse-event sensitivities were Firth penalization with profile likelihood intervals \autocite{firth1993,heinze2001monotone}, ridge penalties of 0.05 and 0.2, univariate Cox, and leave-one-event-out. Specificity was read from the distal tubule set of PanglaoDB \autocite{franzen2019panglaodb}, the same comparator as stage 1 (136 of 137 genes in TCGA, 131 in CPTAC, 129 in E-MTAB-1980), alone and in a joint model with PT, and from 2000 random 10-gene scores. Secondary analyses were the frozen 16-gene nephron index, PT with FAO and myeloid inflammation, the frozen TCGA coefficients carried to the new cohort, and PT against ccA and ccB. A random-effects estimate across the three cohorts with the same no-purity model form is labelled exploratory, because these are the same three cohorts that Khalil and Hamdan pooled for a correlated score.
+
+\subsection{Site heterogeneity}
+Estimates were pooled with restricted maximum likelihood tau squared and Hartung-Knapp intervals with the variance multiplier floored at 1 \autocite{inthout2014hksj,rover2015hksj}, with DerSimonian-Laird shown beside them. I squared is the Q-based value that the reading rule cites \autocite{higgins2003inconsistency}. Both are corrections made after an independent check of this stage (\code{s4_adjudication/meta_recomputed.csv}): the original run used an unfloored multiplier and a tau-squared-based I squared \autocite{higgins2002quantifying}, those values remain in \code{meta_results.csv}, and the registry marks them superseded. Q-profile intervals for tau squared \autocite{viechtbauer2007} and prediction intervals on k-2 degrees of freedom \autocite{higgins2009reevaluation} are reported. The code is \code{meta_re.py}; metafor was not available, so the estimators were tested against statsmodels and against the REML estimating equation. Within-site Spearman used saved site-held-out predictions in sites with at least 20 image patients (7 sites), Fisher z, and variance 1.06/(n-3). The adjusted HR used sites with at least 20 complete-case patients and at least 5 deaths (5 sites). These cut-offs were set from site counts and death counts, with no site-level HR seen; stage 1 had printed leave-one-site-out Spearman values.
+
+Sites with so few deaths cannot support six site-specific parameters, so the primary site model is Cox with PT and one fixed clinical linear predictor, taken from a site-stratified model on all 483 patients. PT was standardized once across the cohort. The specified sensitivity frees all covariates in the 4 sites with at least 15 deaths, with and without Firth. A one-stage stratified model with a PT by site interaction is the check. Reading rules: I squared below 25 percent low, 25 to 75 moderate, above 75 high; for rho, \emph{recovery expected at a new site} if the lower prediction limit is above 0; for HR, \emph{direction expected at a new site} if the upper prediction limit is below 1.
+
+\subsection{Module axes}
+PT was correlated with 20 axes in three families: the repository modules (A, 8 axes), the treatment-relevant axes (B, 8 axes) and the published signatures (C, 4 axes). Four versions were computed: unadjusted (U); partial on ABSOLUTE purity and infiltration (P); conditional on the nephron index (N); and all of these with age, sex, grade and stage (F). CPTAC has no purity table locally, so its P and F versions use infiltration only (\cref{tab:blocked}). Every gene of the tested axis was removed from the infiltration score and the nephron index first, which covers the mirror problem found in stage 1. Intervals come from 2000 patient resamples with all z-scores and composites rebuilt in each. Multiplicity is applied within a family, across both cohorts and all versions: Benjamini-Hochberg, Benjamini-Yekutieli \autocite{benjamini2001dependency} because gene sets overlap, and a simultaneous interval from the 95th percentile of the maximum studentized deviation. Reading rule by axis and cohort: \emph{stable} if all four versions share a sign and all simultaneous intervals exclude 0; \emph{unadjusted only} if U excludes 0 and another version does not; \emph{no association} if U includes 0. Across cohorts, \emph{replicates} requires stable with the same sign in both. Because stage 1 found that random gene sets correlate with PT, the percentile of each observed r among 2000 random gene sets of the same size was also computed.
+
+\subsection{Phenotype flag and possible swap}
+Five sets were compared: all tumors (A); flagged tumors removed (B); TCGA-CW-5591 removed (C); TCGA-CW-5591 RNA replaced by its -11A profile (D); flagged removed with that replacement kept (E). For each set the PT HR, H1 recovery, nested out-of-bag delta C (500 resamples, same procedure and seed as stage 1) and PT with FAO and myeloid inflammation were recomputed with gene z-scores rebuilt in the set. Ridge was refit with excluded patients out of training. MIL was not refit, since a 30-patient exclusion does not justify a further MIL run under the memory limits and the restricted predictions and ridge refit answer the question. A result reads \emph{robust} if the estimate lies inside the reference 95 percent interval and the status of its interval against the null is unchanged. Flag and swap were both defined post hoc in stage 1, so all of this is exploratory, and no pathologist reviewed either.
+
+\subsection{Other analyses from the triage}
+Protein-level PT with FAO and myeloid inflammation used CPTAC proteomics with 2000 patient resamples. Within malignant cells of GSE159115, Spearman of PT and FAO scores across cells was compared in each of 7 patients with 1000 random 9-gene sets matched to the FAO genes on mean expression decile; the rule reads \emph{present within malignant cells} only if all 7 excesses are positive. Grade and stage were refit at four levels (robust if within 0.1 of the binary-covariate HR with unchanged status against 1). DSS and PFI came from the TCGA Clinical Data Resource \autocite{liu2018cdr}, which also served to check the repository's OS table. The GrandQC values cited in the manuscript were recomputed from saved predictions.
+
+\subsection{Renal texture of the tiles the image model saw}
+The classifier was the published CTM ResNet18 \autocite{brummer2023ctm}, with checkpoint hash and code as in stage 1. It was trained on TCGA-KIRC tiles, its released source covers 499 of the 510 project patients, and its \emph{normal} class means normal renal texture and not PT specifically. The specification covered the 197 slides that the inventory lists on the external drive, read in place, each checked against its GDC MD5. For each slide, each of the 1000 tiles already embedded was read at 0.25 microns per pixel. Softmax was averaged over the four corner 64-micron contexts that cover the tile, and the tile label is the argmax. Test-time flips were a sensitivity on the first 10 slides. Slide measures are the share of tiles per class. Analyses, on these slides only: Spearman of normal and cancer share with RNA PT, image PT, the nephron index and frozen-section percent normal, using a site-cluster bootstrap; partial Spearman of image PT with RNA PT given both shares; ridge on the original site folds restricted to these patients, using all tiles, with normal tiles removed, and using cancer tiles only (slides with at least 100 such tiles), with paired site-cluster differences on identical patients; and Cox with normal share added. Decision rule: \emph{image score tracks visible normal tissue} if Spearman of MIL image PT with normal share is at least 0.30 with interval excluding 0, or if a tile subset lowers Spearman by at least 0.10 with the paired interval excluding 0; \emph{no evidence that visible normal tissue drives image recovery} if neither holds, both subset Spearman intervals exclude 0, and both paired intervals include 0 or lie above 0; otherwise \emph{not determined}. The rule cannot see benign PT that CTM calls cancer. Three amendments followed, none informed by a result. Inference moved from CPU to the Apple MPS device, with tile label agreement 1.0 between devices. Load on the external drive was limited after reads slowed: MD5 and flips stopped after 9 slides, the remaining order became random, and the run was to stop at 100 slides or 4 hours, with no decision label below 60 slides. When the drive left the system, the 7 local GDC working copies of these slides were added as descriptive data only (\code{AMENDMENT_2026-11-05_S2F_*.md}).
+
+\subsection{Data retrieval and implementation}
+Downloads were public tables under 200 MB, sent with a generic client name, each in a versioned directory under \code{data/external/} with a receipt giving URL, SHA-256, byte count and date. Contents were parsed as tables only. New data in this stage total under 100 MB. Jobs ran as one process with at most 4 workers. R \code{survival} reproduced the E-MTAB-1980 primary HR and interval to four decimals (\code{r_crosscheck.txt}). New tests in \code{ccrcc_analysis/tests/test_stage2.py} and 6 injected-bug checks (\code{s2_mutation_checks.py}) guard the new code; one guard exposed a gap in the stage rule tests, which was closed. Every number here is in \code{research_review/claims_registry.csv}.
+
+\section{Results}
+\subsection{Triage}
+Of 32 items, 9 were runnable and were run, 4 were already done in stage 1, 9 are blocked and 10 are not worth running (\cref{tab:triage}). Diagnostic-slide composition was first classified as runnable, because the project's inventory places 197 slides on an external drive that was attached, and it moved to blocked when that drive was lost during the run.
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{7.6cm}}
+\caption{\textbf{Triage of every planned, partial or blocked item, and of the analyses added in this stage.} Inventory numbers (\#) refer to \code{research_review/02_analysis_inventory.md}; E numbers refer to \code{RESEARCH_EXTENSIONS.md}. Source: \code{results/remediation_2026-11-05/s2_triage/triage.csv}.}\label{tab:triage}\\
+\toprule
+Item (inventory status) & Class & Reason \\
+\midrule
+\endfirsthead
+\toprule
+Item (inventory status) & Class & Reason \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+E2 and E4 axes within malignant cells (PLANNED) & runnable now & Bulk PT-FAO could arise between samples from composition; within-cell data can test this. \\
+E4 Protein-level FAO and myeloid (PLANNED) & runnable now & The PT-FAO claim is RNA only; CPTAC proteomics is in hand. \\
+Third-cohort RNA replication (new in this stage) & runnable now & CPTAC has 21 deaths and its interval includes 1. \\
+Site heterogeneity (new in this stage) & runnable now & Both main claims pool over sites without a measure of between-site variation. \\
+PT with module axes, intervals and families (new in this stage) & runnable now & The manuscript gives several axis correlations as point estimates only. \\
+Phenotype flag and TCGA-CW-5591 swap (new in this stage) & runnable now & Both were flagged in stage 1 without a full sensitivity analysis. \\
+Grade and stage at four levels (new in this stage) & runnable now & Binary covariates could leave residual confounding behind the adjusted HR. \\
+Curated TCGA endpoints (CDR) (new in this stage) & runnable now & The OS association could reflect non-cancer death or follow-up errors. \\
+\#24 GrandQC numbers cited in the manuscript (COMPLETED\_UNVERIFIED) & runnable now & Recomputed from saved predictions because the manuscript cites them. \\
+\#26 CTM texture on packet slides (PARTIAL) & already done in stage 1 & Seven slides run in stage 1, descriptive only (d02f). \\
+E1 Differentiation-amplitude control (PLANNED) & already done in stage 1 & Leave-axis-out amplitude (D15) and global score covariate (D14) answer the claim; rank rescoring would not change it. \\
+E2 Deconvolution with a single-cell reference (PLANNED) & already done in stage 1 & NNLS failed its held-out-donor gate (benign PT Spearman 0.739); see the next row for BayesPrism. \\
+E5 PT to treatment-axis mapping (PARTIAL) & already done in stage 1 & Rerun on the corrected CPTAC scale in D30; intervals added here in S2C. \\
+\#22 Primary H2 with exact-slide purity (BLOCKED) & blocked & No validated slide purity exists; reviewer annotation files hold 0 features in 25 files. \\
+\#26 Pathology review and annotation packet (PARTIAL, BLOCKED) & blocked & Needs a human reviewer; pathology\_review\_queue.csv is empty and marked not\_reviewed. \\
+\#26 CTM texture on all available slides, at embedded tile coordinates (PARTIAL) & blocked & Run was started because 197 slides were on the attached drive and this can change the benign-tissue caveat on H1; the drive left the system after 9 slides, so 16 slides are descriptive with no decision label. \\
+\#29 IMmotion151, IMmotion150, JAVELIN treated-cohort interaction (BLOCKED) & blocked & Controlled access; the data access request is an unsent draft and an application is out of scope. \\
+E6 Treated-cohort predictive test (PLANNED) & blocked & Same access blocker as \#29; a treatment interaction also needs the randomized arms. \\
+D05 Re-embedding about 20 slides to confirm encoder identity (BLOCKED in stage 1) & blocked & Encoder weights are about 1.2 GB, over the 200 MB download limit. \\
+D06 Image cohort outside the encoder's pretraining corpus (BLOCKED in stage 1) & blocked & No such slides are local, and each diagnostic slide file is commonly over 200 MB. \\
+CPTAC tumor purity for partial correlations (new in this stage) & blocked & cell.com returned 403, PMC article files returned a 1817-byte HTML page, Europe PMC returned a 190-byte zip with an empty file. \\
+MSigDB gene sets (BLOCKED in stage 1) & blocked & The download redirects to a login and no email may be sent; PanglaoDB is the named substitute. \\
+E2 BayesPrism with the same reference (PLANNED) & not worth running & Same 7 tumors and 3 donors, and no held-out validation beyond the gate NNLS failed, so no result could be trusted over the bound and index evidence. \\
+E3 Discrete state stability (PLANNED) & not worth running & The paper claims no discrete states after D16, so no result can change a claim. \\
+E4 FAO coordination by exact test, malignant versus normal (PLANNED) & not worth running & A network-type contrast at 7 versus 3; contrasts of this kind are closed by D01 and D19. \\
+E7 Drug-vulnerability layer (PLANNED) & not worth running & A hypothesis layer from cell lines; no claim in the paper depends on it. \\
+E8 Network added-value test (PLANNED) & not worth running & Instruction not to add network contrasts; LIONESS gain, D08 and D19 already settle the claim. \\
+E9 Pre-registration wrapper (PLANNED) & not worth running & Not an analysis; prospective registration is impossible for completed work, and dated specifications are used instead. \\
+Braun 2020 as a fallback cohort (new in this stage) & not worth running & E-MTAB-1980 was retrieved and passed its gate; the specification opens no further cohort, and treated metastatic patients ask a different question. \\
+\#8 Coordination timing (COMPLETED\_UNVERIFIED) & not worth running & Not in the manuscript; an inconclusive negative at 11 units cannot change a claim. \\
+\#9 Tumor to myeloid ligand-receptor (COMPLETED\_UNVERIFIED) & not worth running & Not in the manuscript; n = 7. \\
+\#25 Retained-cohort availability (COMPLETED\_UNVERIFIED) & not worth running & Not in the manuscript as a result; its availability table is used as input to S2F. \\
+\end{longtable}
+\endgroup
+
+\subsection{The PT survival association in a third cohort}
+\begin{keyfinding}
+E-MTAB-1980 gives an adjusted PT HR of 0.670 (0.436, 1.029; 99 patients, 23 deaths). The pre-specified label is \emph{direction concordant, interval includes 1}.
+\end{keyfinding}
+
+All 10 PT genes were measured, along with 129 of 137 comparator genes, 9 of 9 FAO genes, 12 of 13 myeloid genes (CXCL8 is absent under that symbol in the 2009 annotation) and 16 of 16 nephron index genes. The identity gate passed at 101 of 101 tumors. The cBioPortal table agreed with Supplementary Table 1 of the paper on sex, age, TNM, grade, outcome, follow-up and cluster for all 106 samples, with two differences of letter case only. Two tumors with undetermined grade were excluded, and all 23 deaths were retained. Median follow-up among living patients was 61 months.
+
+The estimate lies close to TCGA in the same model form (0.648; 0.560, 0.749; 518 patients, 171 deaths), and the interval contains that value (\cref{fig:third}). No heterogeneity was detected between the two (Q 0.021, p 0.886). Firth penalization gave the same label (0.695; 0.447, 1.038). The other sensitivities were 0.668 (0.434, 1.027) with the mean of probes, 0.654 (0.409, 1.044) with four-level grade and stage, and a leave-one-event-out range of 0.617 to 0.733. Ridge penalties gave 0.682 (0.468, 0.994) and 0.727 (0.540, 0.978), whose intervals exclude 1 but treat the penalty as fixed, so they do not change the label. The proportional hazards test gave p 0.577, with 4.6 events per parameter. Unadjusted, the HR was 0.421 (0.291, 0.608), which shows how much of the crude association runs through grade and stage in this cohort.
+
+The exploratory pooled HR across TCGA, CPTAC and E-MTAB-1980 is 0.659 (floored Hartung-Knapp 0.495, 0.876; Wald 0.579, 0.750), with tau squared 0 (Q-profile upper limit 0.128), I squared 0, Q 0.333 and p 0.847. The unfloored interval of 0.586 to 0.740 was narrower than Wald, because the multiplier was 0.166. TCGA carries 80 percent of the weight. The prediction interval on one degree of freedom is 0.284 to 1.528, which is too wide to be informative.
+
+The TCGA model carried unchanged to the new cohort has a calibration slope near 1. With frozen coefficients, the slope was 1.100 (0.729, 1.471) and adding PT changed C from 0.806 to 0.828 (delta C 0.022; $-$0.015, 0.062). CPTAC gave 1.125 (0.602, 1.648) and delta C 0.022 ($-$0.035, 0.073). Fitted within E-MTAB-1980, out-of-bag delta C was $-$0.002 ($-$0.123, 0.077), as expected with so few events. The nephron index did not explain the association: Spearman with PT was +0.020 ($-$0.183, 0.221), and adding the index gave an HR of 0.685 (0.435, 1.080), a log-HR attenuation of 5.6 percent, which reads as not attenuated. Tumors in the lowest decile of both CA9 and NDUFA4L2 (5 tumors, a rate-matched analogue of the flag) did not change the estimate: 0.660 (0.404, 1.080). PT separates the ccA and ccB clusters of the original study closely (AUC 0.910; 63 ccA, 38 ccB).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/report_10/third_cohort.pdf}
+  \caption{\textbf{PT survival association in E-MTAB-1980.} (a) Adjusted HR per SD, with 95 percent intervals, for the 10-gene PT score and the distal tubule comparator; age, sex, binary grade and binary stage in all three cohorts. Pooled rows are exploratory (REML, Hartung-Knapp floored at 1). (b) Unadjusted Kaplan-Meier curves by PT tertile, 101 patients, 23 deaths, log-rank p 0.023; descriptive. (c) Adjusted HR of 2000 random 10-gene scores in E-MTAB-1980 (n = 99); vertical lines mark PT, the distal comparator and the 2.5th percentile. Source: \code{results/remediation_2026-11-05/s2a_third_cohort/}, \code{s4_adjudication/pooled_recomputed.csv}.}
+  \label{fig:third}
+\end{figure}
+
+The association is not specific to PT genes outside TCGA. The distal comparator gave 0.561 (0.357, 0.882) in E-MTAB-1980, 0.608 (0.379, 0.974) in CPTAC and 0.712 (0.604, 0.840) in TCGA, pooled exploratory 0.684 (0.495, 0.945). In joint models the specified rule reads \emph{specific to PT over the distal set} in TCGA (PT 0.680; 0.572, 0.807; distal 0.901; 0.749, 1.083) and \emph{not separable from the distal set} in E-MTAB-1980 (PT 0.889; 0.516, 1.533; distal 0.609; 0.337, 1.102) and CPTAC (PT 0.834; 0.528, 1.318; distal 0.685; 0.406, 1.157). Against random gene sets, PT fell at the 5.65th percentile of 2000 scores, above the 2.5th percentile that the rule requires, so the label is \emph{not specific against random genes in this cohort} (median 0.998; central 95 percent 0.585 to 1.708). The comparator fell at the 1.60th percentile. With 23 deaths the random distribution is wide enough that an HR of 0.65 cannot clear it. In TCGA, stage 1 placed PT below all 2000 random scores.
+
+\subsection{Heterogeneity across tissue source sites}
+\begin{keyfinding}
+Neither main result shows measurable heterogeneity across sites under the primary analysis. Within-site image recovery has a prediction interval of 0.469 to 0.642 for MIL, and the adjusted PT HR has a prediction interval of 0.480 to 0.802. The labels are \emph{recovery expected at a new site} and \emph{direction expected at a new site}.
+\end{keyfinding}
+
+The random-effects mean of within-site Spearman was 0.562 for MIL (0.474, 0.638; 7 sites, 461 patients) and 0.528 for ridge (0.435, 0.611; prediction interval 0.431 to 0.613), with Q-based I squared 0 and 0.032 and tau squared 0 in both (Q-profile upper limits 0.052 and 0.149), labelled low (\cref{fig:sites}). These means exceed the pooled cross-site values of 0.479 and 0.457 because pooling across sites adds between-site offsets in the predictions. The labels did not change under DerSimonian-Laird, a bootstrap variance, or a cut-off of 10 or 30 patients. Leave-one-site-out predictions from stage 1 gave 0.557 (MIL) and 0.533 (ridge). These intervals address variation among sites given models trained on the other sites. The stage 1 site bootstrap with complete refitting (0.251 to 0.535) addresses a different source of variation, the choice of training sites, and stays the wider statement of uncertainty.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/report_10/sites.pdf}
+  \caption{\textbf{Site heterogeneity in TCGA.} (a) Within-site Spearman of saved site-held-out predictions with RNA PT, 7 sites with at least 20 image patients, Fisher z intervals. (b) Within-site PT HR with a fixed clinical linear predictor, 5 sites with at least 20 complete-case patients and at least 5 deaths; the lower row is the specified sensitivity with all covariates free in 4 sites. Diamonds are REML means with Hartung-Knapp intervals floored at 1; the shaded band is the prediction interval. Source: \code{results/remediation_2026-11-05/s2b_site_heterogeneity/}, \code{s4_adjudication/meta_recomputed.csv}.}
+  \label{fig:sites}
+\end{figure}
+
+The primary site model gave a pooled PT HR of 0.620 (0.489, 0.787; 5 sites, 377 patients, 150 deaths), Q-based I squared 0.116, tau squared 0 (Q-profile upper limit 0.567), labelled low. The one-stage model agrees: a common HR of 0.636 (0.544, 0.743) with site strata on all 483 patients, and a PT by site interaction with LR 5.03 on 4 degrees of freedom, p 0.284. The specified sensitivity does not agree. With all covariates free in 4 sites, the pooled HR was 0.479 (0.157, 1.461), Q-based I squared 0.716, labelled moderate by the rule, and the prediction interval includes 1 (0.031 to 7.492). The tau-squared-based value of 0.859 had read high. One site carries this: CZ gave 0.131 (0.048, 0.362) on 40 patients, 17 deaths and six parameters, and Firth gave 0.151 for the same site. Post hoc, without CZ, that sensitivity gives 0.661 (0.435, 1.004) with I squared 0, and the primary model gives 0.649 (0.497, 0.847).
+
+\subsection{PT with FAO, myeloid inflammation and the other axes}
+\begin{keyfinding}
+PT with FAO is stable, replicates, and lies beyond the random gene-set range in both cohorts: r +0.725 (0.682, 0.769) in TCGA, +0.745 (0.659, 0.815) in CPTAC and +0.761 (0.687, 0.829) in E-MTAB-1980. PT with HIF targets and angiogenesis replicates by the same rule but lies inside the random gene-set range.
+\end{keyfinding}
+
+The random gene-set reference is the main new information in this section (\cref{tab:axes}, \cref{fig:axes}). Random gene sets of the same size correlate positively with PT, at median r 0.352 in TCGA and 0.178 in CPTAC for a 9-gene set. Against that baseline, HIF targets (+0.508 and +0.453) fall at the 93.85th and 94.35th percentiles, and angiogenesis (+0.501 and +0.483) at the 93.05th and 95.90th. These sets were matched on size only. Report 11 matches on expression decile as well, which is the better baseline and the one to cite: HIF targets at the 85.15th and 70.60th, angiogenesis at the 81.00th and 81.30th. Both baselines place them inside the random range. These associations are real as correlations and do not distinguish these axes from an arbitrary set of expressed genes. Only FAO exceeds the upper end of the random range in both cohorts (99.95 and 100.00). Myeloid inflammation (0.00 and 0.05), IMmotion myeloid (0.05 and 0.05), mTOR stress (0.65 and 0.15) and EMT (0.40 and 1.00) lie below the lower end in both cohorts. The manuscript sentence that gives positive HIF and glycolysis correlations as a contrast to an expected inverse pattern needs this qualification.
+
+All four manuscript point estimates for FAO and myeloid inflammation lie inside their intervals. The PT and FAO association does not change with adjustment: +0.724 (P), +0.744 (N) and +0.742 (F) in TCGA, and +0.749, +0.747 and +0.761 in CPTAC.
+
+For myeloid inflammation the specified rule returns \emph{no association} in both cohorts, because the unadjusted simultaneous intervals include 0: TCGA $-$0.132 ($-$0.303, 0.040) and CPTAC $-$0.305 ($-$0.651, 0.040). The simultaneous critical value for this family is 3.43 bootstrap SDs. That label is the result. As a separate post hoc reading, the percentile intervals exclude 0 ($-$0.231, $-$0.034; $-$0.496, $-$0.099), BY q is 0.016 and 0.009, r lies below the random range in both cohorts, the third cohort gives $-$0.496 ($-$0.649, $-$0.314), and the TCGA partial estimates clear the simultaneous bound ($-$0.222 in P, $-$0.235 in F). The narrower published IMmotion myeloid set is stable and replicates: $-$0.248 ($-$0.393, $-$0.104) and $-$0.391 ($-$0.672, $-$0.110), simultaneous. PT with the immune axis rises from +0.230 to +0.331 in TCGA after adjustment for purity and stromal content, and shows no association in CPTAC ($-$0.019; $-$0.265, 0.217).
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{\textbf{PT with 20 axes, unadjusted, with the reading rules.} TCGA n = 533, CPTAC n = 110. Parentheses: 2000-resample patient bootstrap percentile interval. State applies the simultaneous interval rule across the four versions: stable, U only (unadjusted only), or none (no association). Random: percentile of the observed r among 2000 random gene sets matched on size only, superseded by report 11 for HIF, VEGF, glycolysis and angiogenesis axes; an asterisk marks r outside the central 95 percent. Families A, B and C are separated by rules. Source: \code{results/remediation_2026-11-05/s2c_module_axes/}.}\label{tab:axes}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabularx}{\linewidth}{Y r l r r l r l}
+\toprule
+Axis & TCGA r & (95\% CI) & State & Random & CPTAC r (95\% CI) & State, random & Across cohorts \\
+\midrule
+HIF targets & +0.508 & (0.422, 0.586) & stable & 93.85 & +0.453 (0.156, 0.659) & stable, 94.35 & replicates \\
+Glycolysis & +0.445 & (0.364, 0.523) & stable & 83.05 & +0.353 (0.060, 0.581) & none, 83.55 & not at this precision \\
+Hypoxia, glycolysis & +0.430 & (0.346, 0.509) & stable & 76.85 & +0.328 (0.013, 0.573) & none, 76.95 & not at this precision \\
+mTOR stress & +0.017 & (-0.074, 0.119) & none & 0.65* & -0.330 (-0.496, -0.113) & none, 0.15* & not at this precision \\
+EMT & -0.016 & (-0.136, 0.100) & none & 0.40* & -0.232 (-0.489, 0.010) & none, 1.00* & not at this precision \\
+Angiogenesis & +0.501 & (0.417, 0.579) & stable & 93.05 & +0.483 (0.214, 0.673) & stable, 95.90 & replicates \\
+Immune & +0.230 & (0.115, 0.334) & stable & 14.05 & -0.019 (-0.265, 0.217) & none, 11.70 & not at this precision \\
+Stromal & -0.084 & (-0.194, 0.027) & none & 0.05* & -0.125 (-0.355, 0.098) & none, 2.70 & not at this precision \\
+\midrule
+VEGF ligand, hypoxia & +0.509 & (0.424, 0.588) & stable & 92.30 & +0.455 (0.155, 0.658) & stable, 94.30 & replicates \\
+Endothelial & +0.442 & (0.356, 0.523) & stable & 81.50 & +0.449 (0.193, 0.637) & stable, 93.25 & replicates \\
+T effector & +0.251 & (0.143, 0.352) & stable & 11.00 & +0.158 (-0.076, 0.368) & none, 38.70 & not at this precision \\
+Myeloid inflammation & -0.132 & (-0.231, -0.034) & none & 0.00* & -0.305 (-0.496, -0.099) & none, 0.05* & not at this precision \\
+mTORC1 & +0.155 & (0.032, 0.267) & none & 7.15 & -0.038 (-0.333, 0.257) & none, 12.50 & not at this precision \\
+Nutrient stress, UPR & +0.171 & (0.088, 0.261) & U only & 6.25 & -0.224 (-0.387, -0.010) & none, 0.65* & not at this precision \\
+OXPHOS, TCA & +0.198 & (0.097, 0.313) & stable & 6.80 & +0.169 (-0.091, 0.447) & none, 45.85 & not at this precision \\
+FAO & +0.725 & (0.682, 0.769) & stable & 99.95* & +0.745 (0.659, 0.815) & stable, 100.00* & replicates \\
+\midrule
+IMmotion angiogenesis & +0.499 & (0.413, 0.577) & stable & 92.10 & +0.469 (0.193, 0.665) & stable, 94.60 & replicates \\
+IMmotion T effector & +0.211 & (0.103, 0.313) & stable & 25.60 & +0.132 (-0.106, 0.347) & none, 48.25 & not at this precision \\
+IMmotion myeloid & -0.248 & (-0.341, -0.158) & stable & 0.05* & -0.391 (-0.555, -0.204) & stable, 0.05* & replicates \\
+JAVELIN 26 & +0.205 & (0.096, 0.306) & stable & 0.95* & +0.092 (-0.153, 0.324) & none, 16.20 & not at this precision \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/report_10/axes.pdf}
+  \caption{\textbf{PT with 20 axes.} (a, b) Pearson r with PT, unadjusted; thick line is the 95 percent patient bootstrap interval, thin line is the simultaneous interval in the family, grey band is the central 95 percent of 2000 random gene sets of the same size (TCGA n = 533, CPTAC n = 110). (c) FAO and myeloid inflammation across adjustment versions, TCGA circles, CPTAC squares, E-MTAB-1980 triangles (n = 101). CPTAC versions lack purity. Source: \code{results/remediation_2026-11-05/s2c_module_axes/}.}
+  \label{fig:axes}
+\end{figure}
+
+\subsection{Sensitivity to the phenotype flag and the possible swap}
+\begin{keyfinding}
+The swap changes nothing, and TCGA-CW-5591 has no slide in the image cohort. The flag leaves the TCGA HR, H1 and delta C robust, and moves three results outside the reference or across the null: PT with FAO and myeloid inflammation in TCGA, and the CPTAC HR.
+\end{keyfinding}
+
+The TCGA HR was 0.637 (0.551, 0.736) in all tumors and 0.635 (0.546, 0.739) without flagged tumors (\cref{tab:flag}, \cref{fig:flag}). H1 moved from 0.479 to 0.446 for restricted MIL predictions, and to 0.448 (0.358, 0.530) with a complete ridge refit, all inside the reference interval. Delta C for image PT beyond RNA PT moved from 0.0041 to 0.0060, and its interval still includes 0. Set A reproduced the stage 1 delta C values to four decimals.
+
+Three results read \emph{sensitive}. In TCGA, PT with FAO rose from +0.725 to +0.773 and PT with myeloid inflammation from $-$0.132 to $-$0.275, each outside the reference interval. Without flagged tumors the myeloid value lies closer to CPTAC ($-$0.463) and E-MTAB-1980 ($-$0.496). In CPTAC, the HR moved from 0.732 (0.496, 1.080) to 0.535 (0.348, 0.821), and Firth gave 0.541 (0.355, 0.823), so the interval no longer includes 1. This is a post hoc subset with 20 deaths and does not replace the reference estimate. Stage 1 gave 0.528 for the same subset, with z-scores from all tumors.
+
+The flagged tumors do not look like typical ccRCC at the DNA level. Nonsilent VHL calls were present in 1 of 24 profiled flagged tumors against 171 of 348 unflagged (4.2 and 49.1 percent; odds ratio 0.045, Fisher p below 0.001), and PBRM1 in 0 of 24 against 153 of 348 (0 and 44.0 percent). BAP1 (0 and 11.5 percent) and SETD2 (8.3 and 12.6 percent) did not differ clearly. VHL calls miss copy number and methylation, so the absolute rates are low, but that applies to both groups. Molecular subtyping of TCGA renal tumors has reclassified cases before \autocite{chen2016taxonomy}, and a tumor-labelled sample lacking both markers and both common driver calls could be a non-clear-cell tumor or a sample with little tumor in the aliquot. No pathology review separates these.
+
+For TCGA-CW-5591 the RNA labels look swapped and the DNA does not settle it. The -01A RNA has CA9 0.713 TPM, NDUFA4L2 11.975, UMOD 414.362 and ALDOB 519.080, which is a normal kidney pattern, and the -11A RNA has CA9 426.151, NDUFA4L2 2284.024, UMOD 1.064 and ALDOB 11.130, which is a tumor pattern. The -01A DNA carries a VHL stop-gain at VAF 0.233 with ABSOLUTE purity 0.58, so that DNA aliquot is tumor. All sets using this patient read robust.
+
+\begin{table}[tbp]
+\centering\footnotesize
+\caption{\textbf{Main results in the reference set and without the flagged tumors.} Set B removes 30 TCGA or 8 CPTAC tumors with CA9 and NDUFA4L2 both low; gene z-scores are recomputed in the set. Sets C, D and E did not change any reading other than those of set B and are in the source file. Read: robust if the estimate is inside the reference interval and the interval's status against the null is unchanged. Everything here is post hoc. Bootstrap limits can differ in the third decimal from \cref{tab:axes} because the resamples differ. Source: \code{results/remediation_2026-11-05/s2d_flag_swap/sensitivity_results.csv}.}\label{tab:flag}
+\begin{tabularx}{\linewidth}{Y r r l r r l l}
+\toprule
+Result & n & A all & (95\% CI) & n & B flag out & (95\% CI) & Read \\
+\midrule
+TCGA PT HR, M3 & 483 & 0.637 & (0.551, 0.736) & 461 & 0.635 & (0.546, 0.739) & robust \\
+TCGA PT HR, no purity & 518 & 0.648 & (0.560, 0.749) & 493 & 0.668 & (0.576, 0.776) & robust \\
+CPTAC PT HR & 104 & 0.732 & (0.496, 1.080) & 96 & 0.535 & (0.348, 0.821) & sensitive \\
+CPTAC PT HR, Firth & 104 & 0.724 & (0.502, 1.080) & 96 & 0.541 & (0.355, 0.823) & sensitive \\
+H1 MIL, restricted & 510 & 0.479 & (0.410, 0.540) & 482 & 0.446 & (0.372, 0.513) & robust \\
+H1 ridge, restricted & 510 & 0.457 & (0.390, 0.521) & 482 & 0.426 & (0.355, 0.490) & robust \\
+H1 ridge, refit & 510 & 0.457 & (0.390, 0.521) & 482 & 0.448 & (0.358, 0.530) & robust \\
+$\Delta$C, RNA PT & 464 & 0.0223 & (-0.0125, 0.0500) & 443 & 0.0241 & (-0.0178, 0.0558) & robust \\
+$\Delta$C, image PT & 464 & 0.0205 & (-0.0211, 0.0467) & 443 & 0.0224 & (-0.0213, 0.0516) & robust \\
+$\Delta$C, image beyond RNA & 464 & 0.0041 & (-0.0155, 0.0170) & 443 & 0.0060 & (-0.0208, 0.0229) & robust \\
+TCGA r, FAO & 533 & 0.725 & (0.682, 0.769) & 503 & 0.773 & (0.735, 0.811) & sensitive \\
+CPTAC r, FAO & 110 & 0.745 & (0.658, 0.814) & 102 & 0.720 & (0.626, 0.797) & robust \\
+TCGA r, myeloid & 533 & -0.132 & (-0.231, -0.034) & 503 & -0.275 & (-0.353, -0.191) & sensitive \\
+CPTAC r, myeloid & 110 & -0.305 & (-0.491, -0.093) & 102 & -0.463 & (-0.627, -0.257) & robust \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/report_10/flag_swap.pdf}
+  \caption{\textbf{Main results across analysis sets.} (a) PT HR per SD. (b) Pearson r of PT with FAO and myeloid inflammation. (c) Spearman of image PT with RNA PT; 510 patients in A, C, D and 482 in B, E. (d) Nested out-of-bag delta C on 464 patients in A, C, D and 443 in B, E. Marks are estimates with 95 percent intervals: Cox for (a), 2000 patient resamples for (b), 2000 site-cluster resamples for (c), 500 resamples for (d). Source: \code{results/remediation_2026-11-05/s2d_flag_swap/sensitivity_results.csv}.}
+  \label{fig:flag}
+\end{figure}
+
+\subsection{Protein, malignant cells, covariates and endpoints}
+PT with FAO replicates at the protein level in CPTAC, and myeloid inflammation does not (\cref{fig:extra}). FAO gave r +0.622 (0.495, 0.727), with 10 of 10 PT and 9 of 9 FAO proteins, and +0.669 (0.558, 0.762) partial on protein immune and stromal scores; the label is \emph{replicated at protein level}. The myeloid set gave +0.003 ($-$0.225, 0.236) on 5 of 13 proteins, labelled not replicated. Secreted chemokines are mostly not detected in the bulk proteome, so this says little about the RNA relation. Gene-wise RNA with protein Spearman ranged from 0.172 (SLC34A1) to 0.861 (CUBN) for PT genes and from 0.412 (CPT1A) to 0.738 (EHHADH) for FAO genes.
+
+Within malignant cells the rule returns \emph{not shown}, because 6 of 7 patients had a positive excess and it requires all 7. Sign test p was 0.125. Observed Spearman ranged from 0.073 to 0.546, with percentiles among matched random sets of 100.0, 100.0, 100.0, 99.7, 97.6, 86.1 and 49.8. As a post hoc reading, the one patient with no excess (SS\_2017) is the patient with the lowest malignant PT score, with only 7 of 10 PT genes detected at all, and the median excess across patients was 0.260. Between patients, mean PT and FAO expression had Spearman 0.821 at n = 7, descriptive.
+
+Grade and stage at four levels changed nothing: 0.637 (0.546, 0.742) in TCGA with purity, 0.657 (0.565, 0.764) without, 0.756 (0.521, 1.097) in CPTAC and 0.654 (0.409, 1.044) in E-MTAB-1980, all robust. Curated endpoints agree. The repository OS events matched the Clinical Data Resource in all 529 patients, and 99.1 percent of follow-up times agreed within 30 days. With M3 covariates, DSS gave 0.553 (0.461, 0.663; 473 patients, 103 events) and PFI 0.684 (0.586, 0.798; 482 patients, 148 events), both robust. The association is stronger for cancer-specific death, which argues against non-cancer death as its source. The GrandQC values in the manuscript recomputed exactly: 0.455 and 0.450, difference $-$0.005 on 76 patients.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/report_10/extra.pdf}
+  \caption{\textbf{Other analyses.} (a) Spearman of PT and FAO scores across malignant cells within each of 7 GSE159115 tumors (dot); band and tick are the central 95 percent and median of 1000 random 9-gene sets matched on expression decile. (b) CPTAC, RNA and protein, with patient bootstrap intervals, n = 110. (c) PT HR per SD with 95 percent intervals: TCGA OS, DSS and PFI with M3 covariates (n = 483, 473, 482), and four-level grade and stage in each cohort. Source: \code{results/remediation_2026-11-05/s2e_extra/}.}
+  \label{fig:extra}
+\end{figure}
+
+\subsection{Renal texture of the embedded tiles}
+\begin{keyfinding}
+This analysis is incomplete. The external drive left the system after 9 slides. On 16 slides the label is \emph{not determined, too few slides}. Four of the 16 slides have at least 20 percent normal-texture tiles, and none of those four has an image PT score in the top quarter.
+\end{keyfinding}
+
+Reads from the external drive fell to about 1 to 4 MB/s under one reader. A status file from an earlier run the same day (\code{drive_io_status.json}) records unresolved stalls on sustained reads of this drive and states that this does not establish failure. That file was not read before the specification was written, which was an oversight, and the load limits above followed. About 5 minutes after the restart, a read of TCGA-BP-4351 returned 0 bytes and the volume left the system. It is no longer in \code{/Volumes}, \code{diskutil} or the USB device list, and the system log gave no cause. A physical disconnect, a fault in the drive or its USB bridge, and a user ejection cannot be told apart from here. No remount was attempted and no further read was tried. The drive also holds the user's personal files, and the user was notified.
+
+Nine slides from the drive and 7 local copies were classified, 16 in all from 8 sites, all with matching GDC MD5. Test-time flips on 9 slides agreed with the identity view at 0.958 of tiles on average (lowest 0.897). The slides are 9 in file order and 7 chosen by earlier project steps, so they are not a sample of anything. The median slide had a normal-texture share of 0.0045 and a cancer-texture share of 0.518 (\cref{fig:texture}). Fourteen of 16 had at least one normal-texture tile, and 4 of 16 had 20 percent or more, up to 0.608. Spearman of normal share was $-$0.292 ($-$0.838, 0.162) with MIL image PT, +0.117 ($-$0.596, 0.472) with RNA PT, and $-$0.024 ($-$0.480, 0.840) with the nephron index; the mean softmax version gave $-$0.429 ($-$0.809, $-$0.203) with MIL image PT. MIL image PT with RNA PT on these slides was 0.524 ($-$0.064, 0.800). The partial correlations, tile-subset ridge, Cox models and decision label were not computed, as the amendment states. Randomly chosen tiles from the local slides look consistent with their labels by eye (\cref{fig:montage}); no pathologist reviewed them.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/report_10/texture.pdf}
+  \caption{\textbf{Renal texture of the embedded tiles, 16 slides, descriptive.} (a) Share of the 1000 embedded tiles per slide by CTM class. (b) MIL image PT score against normal-texture share; a share of 0 is drawn at 0.05 percent. Interval: site-cluster bootstrap across 8 sites. Selection is by file order and earlier project steps, not random. Source: \code{results/remediation_2026-11-05/s2f_slide_texture/slide_texture_table.csv}.}
+  \label{fig:texture}
+\end{figure}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/report_10/tile_montage.png}
+  \caption{\textbf{Embedded H\&E tiles by CTM label.} Twelve randomly chosen tiles per class (seed 20261105) from the 7 local GDC working copies, 112 microns across. Real tiles, not reviewed by a pathologist; shown so that the reader can judge the labels. Source: \code{results/remediation_2026-11-05/s2f_slide_texture/montage_tiles.csv}.}
+  \label{fig:montage}
+\end{figure}
+
+
+\subsection{Blocked items}
+\Cref{tab:blocked} gives the blocker and execution plan for each item that could not be run. Nothing in that table was executed.
+
+\begingroup\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{6.1cm}}
+\caption{\textbf{Blocked items: exact blocker and execution plan.} None of these was executed.}\label{tab:blocked}\\
+\toprule
+Item & Exact blocker & Execution plan \\
+\midrule
+\endfirsthead
+\toprule
+Item & Exact blocker & Execution plan \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Primary H2 with exact-slide purity (\#22); pathology review (\#26) & No validated slide purity. Reviewer GeoJSON: 25 files, 0 features. \code{pathology_review_queue.csv} is not reviewed. & A renal pathologist annotates tumor, benign nephron and stroma on the review packet (\code{prepare_pathology_review.py}, \code{slide_annotations.py}) blind to scores. Then fit \code{hne_pipeline/evaluate.py} H2 with exact-slide purity, and evaluate CTM shares from S2F against the annotations. \\
+Diagnostic-slide composition at scale (S2F, \#26) & \code{/Volumes/DATA} left the system during a read after 9 slides and is not listed by \code{diskutil} or the USB device list; 181 of the 197 specified slides have no readable copy here, and these files commonly exceed 200 MB. & The user checks the drive and backs up its personal files first. Then copy the slides once to healthy storage, verify the GDC md5, point \code{raw_path} in a copy of the plan at them, and resume \code{s2f_slide_texture.py} on the MPS device (per-slide checkpoints), then \code{s2f_analysis.py}. Specification, thresholds and label stay as written. \\
+Treated-cohort interaction (\#29, E6) & Controlled access to IMmotion151, IMmotion150 and JAVELIN Renal 101; the request in \code{immotion_access_email.md} is an unsent draft and an application is out of scope. & After access, freeze the 10-gene score and model form, fit OS or PFS on PT, arm, their interaction and the covariates per trial, and report the interaction with a dated specification written before unblinding. \\
+Encoder identity (D05) & Weights are about 1.2 GB, over the 200 MB limit. & With user approval, fetch the revision pinned in report 09 (2ae989a9), re-embed about 20 slides with \code{hne_pipeline/03_extract_embeddings.py}, compare per-tile cosine with the stored vectors. \\
+External image validation (D06) & No image cohort outside the encoder's pretraining corpus is local, and diagnostic slide files commonly exceed 200 MB. & With user approval, download CPTAC-CCRCC or another non-TCGA cohort to external storage, embed with the frozen encoder at the same scale, apply the frozen ridge and MIL models without refitting, report Spearman with a cohort bootstrap. \\
+CPTAC tumor purity & cell.com: HTTP 403. PMC article files: a 1817-byte HTML page in place of the file. Europe PMC \code{supplementaryFiles}: a 190-byte zip with an empty member. & Download Clark et al. Tables S1 and S7 in a browser with user approval, place them in a new versioned directory with a receipt, and add purity to version P in \code{s2c_module_axes.py}. \\
+MSigDB gene sets & The download redirects to a login, and no email may be sent to any service. & The user registers, or the named PanglaoDB set stays as the comparator. \\
+\end{longtable}
+\endgroup
+
+\subsection{Effect on claims}
+\Cref{tab:claims} collects what these results change.
+
+\begin{table}[H]
+\centering\small
+\caption{\textbf{Claims in the manuscript draft and what changes.} The draft was read as data; it was not modified. Manuscript integration comes later.}
+\label{tab:claims}
+\begin{tabularx}{\linewidth}{L{4.5cm} Y}
+\toprule
+Claim as drafted & Result here \\
+\midrule
+External support for PT and survival is one imprecise cohort & Two external cohorts, same direction, each interval includes 1: 0.732 and 0.670. Exploratory pooled 0.659 (0.495, 0.876). \\
+Association framed around PT & Add: not separable from a distal tubule set in CPTAC or E-MTAB-1980 and not beyond random genes in E-MTAB-1980. The word PT describes the score, not an established specificity outside TCGA. \\
+Positive PT correlations with HIF and glycolysis & Keep the correlations, add that they sit inside the random gene-set range. Do not contrast them with an expected inverse pattern without that qualification. \\
+PT with FAO, point estimates & Replace with +0.725 (0.682, 0.769) and +0.745 (0.659, 0.815), add +0.761 (0.687, 0.829) and protein +0.622 (0.495, 0.727). Do not call it tumor-cell intrinsic: the malignant-cell rule returned not shown. \\
+PT with myeloid inflammation, point estimates & Report the intervals and the rule label (no association at the simultaneous bound). The IMmotion myeloid subset replicates; the values strengthen without flagged tumors. Post hoc reading only. \\
+H1 pooled across sites & Add within-site means 0.562 and 0.528, Q-based I squared 0 and 0.032, prediction interval 0.469 to 0.642 for MIL. H1 stays internal. \\
+Adjusted HR across sites & Add the site random-effects result and report the sensitivity with CZ. \\
+Flagged and swapped samples & State the sensitivity results. TCGA HR and H1 are robust; the CPTAC interval depends on 8 tumors, post hoc. \\
+Endpoint and covariate coding & Add DSS 0.553 and PFI 0.684. Four-level covariates change nothing. \\
+The image model could read benign tissue on the diagnostic block & Still not measured at scale. Keep the caveat. Sixteen slides show that normal texture can be common on a slide, and the direction there does not favor the benign reading, but no label was reached. \\
+
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Discussion}
+The third cohort supports the direction of the PT survival association and adds little precision alone. An HR of 0.670 on 23 deaths lies 0.022 from the TCGA value in the same model form, and its label is the one the power calculation predicted as a likely outcome at this number of deaths. The frozen TCGA model calibrating near 1 in two external cohorts is more informative than either HR alone, because it needs no fitting in the small cohort. The Tissue Memory Score abstract reports HRs of 0.51 and 0.63 (stage-adjusted) in E-MTAB-1980 and 0.78 in CPTAC-3 \autocite{khalil2026tms}. These are close to the present values, as expected for correlated scores on the same patients, so the present result is a reproduction in a known cohort with a different frozen gene set, and not independent evidence beyond it.
+
+The specificity result changes how the association should be named. Stage 1 showed that PT beats random gene sets in TCGA and that a distal comparator also gives a protective HR. With three cohorts, the joint models favor PT only in TCGA, and point estimates favor the distal set in the two smaller cohorts. Both gene sets mark renal tubular epithelium, and PT correlates with the comparator at r 0.452 to 0.676. The data fit a general retention of renal tubular identity at least as well as a PT-specific one. That reading agrees with work relating nephron-segment similarity to ccRCC outcome \autocite{buttner2015} and does not need a benign tissue explanation, since the index of measured non-PT nephron content does not attenuate the HR in any of the three cohorts.
+
+The random gene-set reference matters most for the next stage. PT has a positive baseline correlation with arbitrary expressed genes in bulk data, as stage 1 found, and HIF and angiogenesis correlations do not exceed that baseline. Any hypoxia analysis conditional on PT must be calibrated against random gene sets or a global expression covariate; a raw PT with HIF correlation near 0.5 cannot serve as evidence of a biological link. FAO is different. Its correlation exceeds the random range in both cohorts, repeats in a third cohort on a different platform and at the protein level, and has a positive excess within malignant cells in 6 of 7 tumors, although the rule for that analysis returned not shown. Expression correlation still does not establish FAO activity \autocite{du2017cpt1a,wettersten2015}.
+
+Site heterogeneity supports H1 within its limits. A prediction interval of 0.469 to 0.642 for a new TCGA site is a stronger statement than the pooled estimate, and pooling understates within-site recovery. This is still internal: all sites are TCGA, and encoder exposure to TCGA imagery is unchanged. The disagreement between the primary and free-covariate site analyses for HR comes from one site at low events per parameter. The fixed-predictor model was chosen for that reason in advance, and the one-stage interaction test agrees with it.
+
+The largest open question about H1 is the one this stage could not finish. A diagnostic slide can hold large areas of normal-texture tissue, as 4 of 16 slides here do, so the caveat on the image model is real. If the model read benign PT, slides with much normal texture should have high image PT scores, and on these slides they do not. Sixteen unrepresentative slides cannot carry that claim. The analysis is written, frozen and resumable, and needs only readable slides.
+
+
+\subsection{Limitations}
+E-MTAB-1980 has 23 deaths and 4.6 events per parameter, its clinical data come from a curated copy (checked against the source table), and it is on a different platform with a 2009 annotation, so a few comparator genes are missing under current symbols. It is not untouched. The pooled estimate comes from three cohorts with one dominant weight. Unfloored Hartung-Knapp intervals were narrower than Wald intervals whenever Q fell below its degrees of freedom, so the multiplier is floored at 1 here, which R\"over et al. recommend for few studies of varying precision \autocite{rover2015hksj}. With k of 3 and t on 2 degrees of freedom the pooled intervals are wide. IntHout et al. also advise caution with few studies of unequal size \autocite{inthout2014hksj}. With k of 5 to 7, I squared and tau squared are poorly estimated: the Q-profile upper limit for tau squared on the HR (0.567) allows substantial heterogeneity. Sites are not independent for rho, since models at different sites share training data. Random-set percentiles in this report depend on the pool (mean log2 TPM at least 1), and the sets were not matched on expression, so report 11 supersedes them where it has a counterpart. CPTAC partial correlations lack purity. Flag and swap are post hoc and have no pathology review. The malignant-cell analysis has 7 patients. Scores on log1p CP10K are depth-sensitive, which the matched sets address only in part. MIL was not refit in the flag analysis. The analyses of H1 remain conditional on an encoder that saw TCGA-KIRC during pretraining.
+The slide texture analysis stopped early and its 16 slides are descriptive, with labels from a model trained on TCGA-KIRC and not validated here; \emph{normal} does not isolate PT, and benign PT called cancer would not be seen.
+
+
+\section{Conclusions}
+The PT survival association has the same direction in three cohorts, with no measurable heterogeneity between cohorts or between sites in the primary analyses, and neither external interval excludes 1 alone. It is not separable from a distal tubule gene set outside TCGA. PT with FAO is the one module relation that exceeds random gene sets, replicates in three cohorts, and repeats at the protein level. PT with HIF targets must be calibrated against random gene sets before the hypoxia stage uses it. Diagnostic-slide composition is still unmeasured at scale, and external image validation is still blocked.
+
+\section*{Data and code availability}
+Outputs: \code{results/remediation_2026-11-05/s2_triage}, \code{s2a_third_cohort}, \code{s2b_site_heterogeneity}, \code{s2c_module_axes}, \code{s2d_flag_swap}, \code{s2e_extra}, \code{s2f_slide_texture}, \code{s2_tests}, each with a README giving command, seed, input hashes and date. Specifications and amendments are in the same directories. Code: \code{ccrcc_analysis/remediation/} (\code{meta_re.py}, \code{fetch_public_table.py}, \code{s2_triage.py}, \code{s2a_third_cohort.py}, \code{s2b_site_heterogeneity.py}, \code{s2b_post_hoc.py}, \code{s2c_module_axes.py}, \code{s2d_flag_swap.py}, \code{s2e_extra.py}, \code{s2f_slide_texture.py}, \code{s2f_analysis.py}, \code{s2_mutation_checks.py}), tests in \code{ccrcc_analysis/tests/test_stage2.py}. Data retrieved in this stage, with receipts: \code{data/external/emtab1980_2026-11-05}, \code{a_mexp_2183_2026-11-05}, \code{a_mexp_2183_comments_2026-11-05}, \code{ccrcc_utokyo_2013_cbioportal_2026-11-05}, \code{sato2013_supp1_2026-11-05}, \code{tcga_cdr_2026-11-05}, and \code{clark2019_supp_2026-11-05} (the 190-byte failed retrieval, kept as evidence). Raw slides were read from \code{/Volumes/DATA/ccrcc_data/wsi}, not written to, until that volume was lost, and from \code{data/processed/raw_slides_2026-11-05/gdc_working_cache} for the 7 local copies. Figures: \code{research_review/figures/scripts/report_10_*.py}, outputs in \code{research_review/figures/report_10/}. Nothing was committed. Commit e9af89c plus the uncommitted working tree.
+
+\printbibliography
+\end{document}

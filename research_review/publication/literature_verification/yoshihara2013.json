@@ -1,0 +1,432 @@
+{
+  "version": "6.9",
+  "hitCount": 1,
+  "request": {
+    "queryString": "DOI:\"10.1038/ncomms3612\"",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 25,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "24113773",
+        "source": "MED",
+        "pmid": "24113773",
+        "pmcid": "PMC3826632",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC3826632"
+          ]
+        },
+        "doi": "10.1038/ncomms3612",
+        "title": "Inferring tumour purity and stromal and immune cell admixture from expression data.",
+        "authorString": "Yoshihara K, Shahmoradgoli M, Mart\u00ednez E, Vegesna R, Kim H, Torres-Garcia W, Trevi\u00f1o V, Shen H, Laird PW, Levine DA, Carter SL, Getz G, Stemke-Hale K, Mills GB, Verhaak RG.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Yoshihara K",
+              "lastName": "Yoshihara",
+              "firstName": "Kosuke",
+              "initials": "K",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-2254-3378"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "1] Department of Bioinformatics and Computational Biology, The University of Texas MD Anderson Cancer Centre, Houston, Texas 77030, USA [2] Department of Obstetrics and Gynecology, Niigata University Graduate School of Medical and Dental Sciences, Niigata 951-8510, Japan."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Shahmoradgoli M",
+              "lastName": "Shahmoradgoli",
+              "firstName": "Maria",
+              "initials": "M"
+            },
+            {
+              "fullName": "Mart\u00ednez E",
+              "lastName": "Mart\u00ednez",
+              "firstName": "Emmanuel",
+              "initials": "E"
+            },
+            {
+              "fullName": "Vegesna R",
+              "lastName": "Vegesna",
+              "firstName": "Rahulsimham",
+              "initials": "R"
+            },
+            {
+              "fullName": "Kim H",
+              "lastName": "Kim",
+              "firstName": "Hoon",
+              "initials": "H",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-4244-6126"
+              }
+            },
+            {
+              "fullName": "Torres-Garcia W",
+              "lastName": "Torres-Garcia",
+              "firstName": "Wandaliz",
+              "initials": "W"
+            },
+            {
+              "fullName": "Trevi\u00f1o V",
+              "lastName": "Trevi\u00f1o",
+              "firstName": "Victor",
+              "initials": "V",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-7472-9844"
+              }
+            },
+            {
+              "fullName": "Shen H",
+              "lastName": "Shen",
+              "firstName": "Hui",
+              "initials": "H"
+            },
+            {
+              "fullName": "Laird PW",
+              "lastName": "Laird",
+              "firstName": "Peter W",
+              "initials": "PW"
+            },
+            {
+              "fullName": "Levine DA",
+              "lastName": "Levine",
+              "firstName": "Douglas A",
+              "initials": "DA",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0003-1038-8232"
+              }
+            },
+            {
+              "fullName": "Carter SL",
+              "lastName": "Carter",
+              "firstName": "Scott L",
+              "initials": "SL"
+            },
+            {
+              "fullName": "Getz G",
+              "lastName": "Getz",
+              "firstName": "Gad",
+              "initials": "G"
+            },
+            {
+              "fullName": "Stemke-Hale K",
+              "lastName": "Stemke-Hale",
+              "firstName": "Katherine",
+              "initials": "K",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-1231-4192"
+              }
+            },
+            {
+              "fullName": "Mills GB",
+              "lastName": "Mills",
+              "firstName": "Gordon B",
+              "initials": "GB"
+            },
+            {
+              "fullName": "Verhaak RG",
+              "lastName": "Verhaak",
+              "firstName": "Roel G W",
+              "initials": "RG"
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0002-1231-4192"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-2254-3378"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-7472-9844"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-1038-8232"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0003-4244-6126"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": [
+            "altmetrics",
+            "supporting_data"
+          ]
+        },
+        "journalInfo": {
+          "volume": "4",
+          "journalIssueId": 2012237,
+          "dateOfPublication": "2013 ",
+          "monthOfPublication": 0,
+          "yearOfPublication": 2013,
+          "journal": {
+            "medlineAbbreviation": "Nat Commun",
+            "title": "Nature communications",
+            "essn": "2041-1723",
+            "issn": "2041-1723",
+            "isoabbreviation": "Nat Commun",
+            "nlmid": "101528555"
+          },
+          "printPublicationDate": "2013-01-01"
+        },
+        "pubYear": "2013",
+        "pageInfo": "2612",
+        "abstractText": "Infiltrating stromal and immune cells form the major fraction of normal cells in tumour tissue and not only perturb the tumour signal in molecular studies but also have an important role in cancer biology. Here we describe 'Estimation of STromal and Immune cells in MAlignant Tumours using Expression data' (ESTIMATE)--a method that uses gene expression signatures to infer the fraction of stromal and immune cells in tumour samples. ESTIMATE scores correlate with DNA copy number-based tumour purity across samples from 11 different tumour types, profiled on Agilent, Affymetrix platforms or based on RNA sequencing and available through The Cancer Genome Atlas. The prediction accuracy is further corroborated using 3,809 transcriptional profiles available elsewhere in the public domain. The ESTIMATE method allows consideration of tumour-associated normal cells in genomic and transcriptomic studies. An R-library is available on https://sourceforge.net/projects/estimateproject/.",
+        "affiliation": "1] Department of Bioinformatics and Computational Biology, The University of Texas MD Anderson Cancer Centre, Houston, Texas 77030, USA [2] Department of Obstetrics and Gynecology, Niigata University Graduate School of Medical and Dental Sciences, Niigata 951-8510, Japan.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print",
+        "pubTypeList": {
+          "pubType": [
+            "research-article",
+            "Journal Article",
+            "Research Support, N.I.H., Extramural"
+          ]
+        },
+        "grantsList": {
+          "grant": [
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "P50 CA098258",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA143882",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "U24 CA143883",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "P30 CA008748",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "CA143883",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "P30 CA016672",
+              "orderIn": 0
+            }
+          ]
+        },
+        "meshHeadingList": {
+          "meshHeading": [
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Leukocytes",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "CY",
+                    "qualifierName": "cytology"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "ME",
+                    "qualifierName": "metabolism"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Stromal Cells",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "CY",
+                    "qualifierName": "cytology"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "ME",
+                    "qualifierName": "metabolism"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Humans"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Neoplasms",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "IM",
+                    "qualifierName": "immunology"
+                  },
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "PA",
+                    "qualifierName": "pathology"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Oligonucleotide Array Sequence Analysis"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Cell Separation"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Sensitivity and Specificity"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Gene Expression Profiling"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Gene Library"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Genome, Human"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Algorithms"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Research Design"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Software"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Female"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "DNA Copy Number Variations"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "High-Throughput Nucleotide Sequencing"
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Transcriptome"
+            }
+          ]
+        },
+        "subsetList": {
+          "subset": [
+            {
+              "code": "IM",
+              "name": "Index Medicus"
+            }
+          ]
+        },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1038/ncomms3612"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "html",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC3826632"
+            },
+            {
+              "availability": "Open access",
+              "availabilityCode": "OA",
+              "documentStyle": "pdf",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC3826632?pdf=render"
+            }
+          ]
+        },
+        "isOpenAccess": "Y",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 7812,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "Y",
+        "hasLabsLinks": "Y",
+        "hasData": "Y",
+        "license": "cc by-nc-sa",
+        "authMan": "N",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "N",
+        "hasTMAccessionNumbers": "Y",
+        "tmAccessionTypeList": {
+          "accessionType": [
+            "geo"
+          ]
+        },
+        "dateOfCompletion": "2014-05-01",
+        "dateOfCreation": "2013-10-12",
+        "dateOfRevision": "2022-04-09",
+        "firstPublicationDate": "2013-01-01",
+        "firstIndexDate": "2013-10-12",
+        "fullTextReceivedDate": "2020-07-11",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}

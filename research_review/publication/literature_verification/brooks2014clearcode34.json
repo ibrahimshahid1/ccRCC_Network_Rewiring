@@ -1,0 +1,626 @@
+{
+  "version": "6.9",
+  "hitCount": 1,
+  "request": {
+    "queryString": "DOI:\"10.1016/j.eururo.2014.02.035\"",
+    "resultType": "core",
+    "cursorMark": "*",
+    "pageSize": 25,
+    "sort": "",
+    "synonym": false
+  },
+  "resultList": {
+    "result": [
+      {
+        "id": "24613583",
+        "source": "MED",
+        "pmid": "24613583",
+        "pmcid": "PMC4058355",
+        "fullTextIdList": {
+          "fullTextId": [
+            "PMC4058355"
+          ]
+        },
+        "doi": "10.1016/j.eururo.2014.02.035",
+        "title": "ClearCode34: A prognostic risk predictor for localized clear cell renal cell carcinoma.",
+        "authorString": "Brooks SA, Brannon AR, Parker JS, Fisher JC, Sen O, Kattan MW, Hakimi AA, Hsieh JJ, Choueiri TK, Tamboli P, Maranchie JK, Hinds P, Miller CR, Nielsen ME, Rathmell WK.",
+        "authorList": {
+          "author": [
+            {
+              "fullName": "Brooks SA",
+              "lastName": "Brooks",
+              "firstName": "Samira A",
+              "initials": "SA",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "UNC Lineberger Cancer Center, Chapel Hill, NC, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Brannon AR",
+              "lastName": "Brannon",
+              "firstName": "A Rose",
+              "initials": "AR",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "UNC Lineberger Cancer Center, Chapel Hill, NC, USA; Memorial Sloan Kettering Cancer Center, New York, NY, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Parker JS",
+              "lastName": "Parker",
+              "firstName": "Joel S",
+              "initials": "JS",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "UNC Lineberger Cancer Center, Chapel Hill, NC, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Fisher JC",
+              "lastName": "Fisher",
+              "firstName": "Jennifer C",
+              "initials": "JC",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "UNC Lineberger Cancer Center, Chapel Hill, NC, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Sen O",
+              "lastName": "Sen",
+              "firstName": "Oishee",
+              "initials": "O",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "UNC Lineberger Cancer Center, Chapel Hill, NC, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Kattan MW",
+              "lastName": "Kattan",
+              "firstName": "Michael W",
+              "initials": "MW",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-3840-4161"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Quantitative Health Sciences, Cleveland Clinic, Cleveland, OH, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Hakimi AA",
+              "lastName": "Hakimi",
+              "firstName": "A Ari",
+              "initials": "AA",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Surgery, Urology Service, Memorial Sloan Kettering Cancer Center, New York, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Hsieh JJ",
+              "lastName": "Hsieh",
+              "firstName": "James J",
+              "initials": "JJ",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Surgery, Urology Service, Memorial Sloan Kettering Cancer Center, New York, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Choueiri TK",
+              "lastName": "Choueiri",
+              "firstName": "Toni K",
+              "initials": "TK",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-9201-3217"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Medical Oncology and Kidney Cancer Center, Dana Farber Cancer Institute, Boston, MA, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Tamboli P",
+              "lastName": "Tamboli",
+              "firstName": "Pheroze",
+              "initials": "P",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Pathology, MD Anderson Cancer Center, Houston, TX, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Maranchie JK",
+              "lastName": "Maranchie",
+              "firstName": "Jodi K",
+              "initials": "JK",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-8534-9468"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Urologic Oncology, University of Pittsburgh Medical Center, Pittsburgh, PA, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Hinds P",
+              "lastName": "Hinds",
+              "firstName": "Peter",
+              "initials": "P",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "Department of Urologic Oncology, University of Pittsburgh Medical Center, Pittsburgh, PA, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Miller CR",
+              "lastName": "Miller",
+              "firstName": "C Ryan",
+              "initials": "CR",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-0096-8762"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "UNC Lineberger Cancer Center, Chapel Hill, NC, USA; Department of Pathology, University of North Carolina at Chapel Hill, Chapel Hill, NC, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Nielsen ME",
+              "lastName": "Nielsen",
+              "firstName": "Matthew E",
+              "initials": "ME",
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "UNC Lineberger Cancer Center, Chapel Hill, NC, USA; Department of Urology, University of North Carolina at Chapel Hill, Chapel Hill, NC, USA; Department of Epidemiology, University of North Carolina at Chapel Hill, Chapel Hill, NC, USA."
+                  }
+                ]
+              }
+            },
+            {
+              "fullName": "Rathmell WK",
+              "lastName": "Rathmell",
+              "firstName": "W Kimryn",
+              "initials": "WK",
+              "authorId": {
+                "type": "ORCID",
+                "value": "0000-0002-4984-0225"
+              },
+              "authorAffiliationDetailsList": {
+                "authorAffiliation": [
+                  {
+                    "affiliation": "UNC Lineberger Cancer Center, Chapel Hill, NC, USA; Department of Medicine, Division of Hematology and Oncology, and Department of Genetics, University of North Carolina at Chapel Hill, Chapel Hill, NC, USA. Electronic address: Rathmell@med.unc.edu."
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "authorIdList": {
+          "authorId": [
+            {
+              "type": "ORCID",
+              "value": "0000-0002-0096-8762"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-3840-4161"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-4984-0225"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-8534-9468"
+            },
+            {
+              "type": "ORCID",
+              "value": "0000-0002-9201-3217"
+            }
+          ]
+        },
+        "dataLinksTagsList": {
+          "dataLinkstag": [
+            "altmetrics",
+            "supporting_data"
+          ]
+        },
+        "journalInfo": {
+          "issue": "1",
+          "volume": "66",
+          "journalIssueId": 2170892,
+          "dateOfPublication": "2014 Jul",
+          "monthOfPublication": 7,
+          "yearOfPublication": 2014,
+          "journal": {
+            "medlineAbbreviation": "Eur Urol",
+            "title": "European urology",
+            "essn": "1873-7560",
+            "issn": "0302-2838",
+            "nlmid": "7512719",
+            "isoabbreviation": "Eur Urol"
+          },
+          "printPublicationDate": "2014-07-01"
+        },
+        "pubYear": "2014",
+        "pageInfo": "77-84",
+        "abstractText": "<h4>Background</h4>Gene expression signatures have proven to be useful tools in many cancers to identify distinct subtypes of disease based on molecular features that drive pathogenesis, and to aid in predicting clinical outcomes. However, there are no current signatures for kidney cancer that are applicable in a clinical setting.<h4>Objective</h4>To generate a signature biomarker for the clear cell renal cell carcinoma (ccRCC) good risk (ccA) and poor risk (ccB) subtype classification that could be readily applied to clinical samples to develop an integrated model for biologically defined risk stratification.<h4>Design, setting, and participants</h4>A set of 72 ccRCC sample standards was used to develop a 34-gene classifier (ClearCode34) for assigning ccRCC tumors to subtypes. The classifier was applied to RNA-sequencing data from 380 nonmetastatic ccRCC samples from the Cancer Genome Atlas (TCGA), and to 157 formalin-fixed clinical samples collected at the University of North Carolina.<h4>Outcome measurements and statistical analysis</h4>Kaplan-Meier analyses were performed on the individual cohorts to calculate recurrence-free survival (RFS), cancer-specific survival (CSS), and overall survival (OS). Training and test sets were randomly selected from the combined cohorts to assemble a risk prediction model for disease recurrence.<h4>Results and limitations</h4>The subtypes were significantly associated with RFS (p<0.01), CSS (p<0.01), and OS (p<0.01). Hazard ratios for subtype classification were similar to those of stage and grade in association with recurrence risk, and remained significant in multivariate analyses. An integrated molecular/clinical model for RFS to assign patients to risk groups was able to accurately predict CSS above established, clinical risk-prediction algorithms.<h4>Conclusions</h4>The ClearCode34-based model provides prognostic stratification that improves upon established algorithms to assess risk for recurrence and death for nonmetastatic ccRCC patients.<h4>Patient summary</h4>We developed a 34-gene subtype predictor to classify clear cell renal cell carcinoma tumors according to ccA or ccB subtypes and built a subtype-inclusive model to analyze patient survival outcomes.",
+        "affiliation": "UNC Lineberger Cancer Center, Chapel Hill, NC, USA.",
+        "publicationStatus": "ppublish",
+        "language": "eng",
+        "pubModel": "Print-Electronic",
+        "pubTypeList": {
+          "pubType": [
+            "Research Support, Non-U.S. Gov't",
+            "research-article",
+            "Journal Article",
+            "Research Support, N.I.H., Extramural"
+          ]
+        },
+        "grantsList": {
+          "grant": [
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "K24 CA172355",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "5T32CA160001",
+              "orderIn": 0
+            },
+            {
+              "agency": "NCI NIH HHS",
+              "acronym": "CA",
+              "grantId": "T32 CA160001",
+              "orderIn": 0
+            },
+            {
+              "agency": "NIEHS NIH HHS",
+              "acronym": "ES",
+              "grantId": "T32 ES007126",
+              "orderIn": 0
+            },
+            {
+              "agency": "Howard Hughes Medical Institute",
+              "acronym": "HHMI",
+              "orderIn": 0
+            }
+          ]
+        },
+        "meshHeadingList": {
+          "meshHeading": [
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Animals"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Humans"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Carcinoma, Renal Cell",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "CL",
+                    "qualifierName": "classification"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Kidney Neoplasms",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "CL",
+                    "qualifierName": "classification"
+                  },
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Neoplasm Recurrence, Local",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "RNA, Neoplasm",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "N",
+                    "abbreviation": "AN",
+                    "qualifierName": "analysis"
+                  }
+                ]
+              }
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Disease-Free Survival"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Survival Rate"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Risk Assessment"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Gene Expression Profiling"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Sequence Analysis, RNA"
+            },
+            {
+              "majorTopic_YN": "Y",
+              "descriptorName": "Gene Expression"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Adult"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Aged"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Aged, 80 and over"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Middle Aged"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Female"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Male"
+            },
+            {
+              "majorTopic_YN": "N",
+              "descriptorName": "Biomarkers, Tumor",
+              "meshQualifierList": {
+                "meshQualifier": [
+                  {
+                    "majorTopic_YN": "Y",
+                    "abbreviation": "GE",
+                    "qualifierName": "genetics"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "keywordList": {
+          "keyword": [
+            "Renal cell carcinoma",
+            "Prognosis",
+            "Biomarker",
+            "Kidney cancer",
+            "Ccrcc",
+            "Tcga"
+          ]
+        },
+        "chemicalList": {
+          "chemical": [
+            {
+              "name": "RNA, Neoplasm",
+              "registryNumber": "0"
+            },
+            {
+              "name": "Biomarkers, Tumor",
+              "registryNumber": "0"
+            }
+          ]
+        },
+        "subsetList": {
+          "subset": [
+            {
+              "code": "IM",
+              "name": "Index Medicus"
+            }
+          ]
+        },
+        "fullTextUrlList": {
+          "fullTextUrl": [
+            {
+              "availability": "Free",
+              "availabilityCode": "F",
+              "documentStyle": "pdf",
+              "site": "Unpaywall",
+              "url": "https://cdr.lib.unc.edu/downloads/bg257n72k"
+            },
+            {
+              "availability": "Free",
+              "availabilityCode": "F",
+              "documentStyle": "pdf",
+              "site": "Unpaywall",
+              "url": "https://cdr.lib.unc.edu/downloads/bg257n72k"
+            },
+            {
+              "availability": "Free",
+              "availabilityCode": "F",
+              "documentStyle": "pdf",
+              "site": "Unpaywall",
+              "url": "https://cdr.lib.unc.edu/downloads/bg257n72k"
+            },
+            {
+              "availability": "Free",
+              "availabilityCode": "F",
+              "documentStyle": "pdf",
+              "site": "Unpaywall",
+              "url": "https://cdr.lib.unc.edu/downloads/bg257n72k"
+            },
+            {
+              "availability": "Subscription required",
+              "availabilityCode": "S",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1016/j.eururo.2014.02.035"
+            },
+            {
+              "availability": "Free",
+              "availabilityCode": "F",
+              "documentStyle": "html",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC4058355"
+            },
+            {
+              "availability": "Free",
+              "availabilityCode": "F",
+              "documentStyle": "pdf",
+              "site": "Europe_PMC",
+              "url": "https://europepmc.org/articles/PMC4058355?pdf=render"
+            },
+            {
+              "availability": "Free",
+              "availabilityCode": "F",
+              "documentStyle": "doi",
+              "site": "DOI",
+              "url": "https://doi.org/10.1016/j.eururo.2014.02.035"
+            }
+          ]
+        },
+        "commentCorrectionList": {
+          "commentCorrection": [
+            {
+              "source": "MED",
+              "id": "24674147",
+              "reference": "Eur Urol. 2014 Jul;66(1):85-6. doi: 10.1016/j.eururo.2014.03.004",
+              "type": "Comment in",
+              "orderIn": 1
+            },
+            {
+              "source": "MED",
+              "id": "24877662",
+              "reference": "Eur Urol. 2014 Nov;66(5):e90-1. doi: 10.1016/j.eururo.2014.05.009",
+              "type": "Comment in",
+              "orderIn": 2
+            },
+            {
+              "source": "MED",
+              "id": "25037640",
+              "reference": "Eur Urol. 2014 Nov;66(5):e92. doi: 10.1016/j.eururo.2014.07.002",
+              "type": "Comment in",
+              "orderIn": 3
+            },
+            {
+              "source": "MED",
+              "id": "25523651",
+              "reference": "J Urol. 2015 Jan;193(1):71-2. doi: 10.1016/j.juro.2014.10.015",
+              "type": "Comment in",
+              "orderIn": 4
+            }
+          ]
+        },
+        "isOpenAccess": "N",
+        "inEPMC": "Y",
+        "inPMC": "Y",
+        "citedByCount": 230,
+        "hasReferences": "Y",
+        "hasTextMinedTerms": "Y",
+        "hasDbCrossReferences": "N",
+        "hasPDF": "Y",
+        "hasBook": "N",
+        "hasSuppl": "Y",
+        "hasLabsLinks": "Y",
+        "hasData": "Y",
+        "authMan": "Y",
+        "epmcAuthMan": "N",
+        "nihAuthMan": "Y",
+        "manuscriptId": "NIHMS576995",
+        "hasTMAccessionNumbers": "N",
+        "dateOfCompletion": "2015-02-13",
+        "dateOfCreation": "2014-03-12",
+        "dateOfRevision": "2022-04-09",
+        "electronicPublicationDate": "2014-02-25",
+        "firstPublicationDate": "2014-02-25",
+        "firstIndexDate": "2014-03-12",
+        "fullTextReceivedDate": "2025-02-05",
+        "hasEvaluations": "N"
+      }
+    ]
+  }
+}

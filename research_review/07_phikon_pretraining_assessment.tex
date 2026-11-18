@@ -1,0 +1,198 @@
+% Typeset from 07_phikon_pretraining_assessment.md (working notes kept in place). Non-substantive conversion.
+\documentclass[11pt]{article}
+\usepackage{ccrccreport}
+\addbibresource{08_verified_references.bib}
+
+\reportnumber{07}
+\reportshorttitle{Phikon-v2 pretraining and evaluation}
+\reporttitle{Phikon-v2 was pretrained on TCGA and CPTAC slides, so site-held-out cross-validation tests the downstream head and not the independence of the frozen encoder}
+\reportauthors{Ibrahim Shahid}
+\reportpreparedby{\texttt{sonnet\_b} (Claude Sonnet 5.5)}
+\reportdate{5 November 2026}
+\reportcommit{e9af89c}
+\reportkeywords{Phikon-v2; self-supervised pretraining; data overlap; TCGA-KIRC; site-held-out cross-validation; pathology foundation model}
+
+\begin{document}
+\makereporttitle
+
+\begin{abstract}
+The repository predicts a proximal-tubule identity score from 510 TCGA-KIRC diagnostic slides using a frozen Phikon-v2 encoder, and reports site-held-out cross-validation. Whether the encoder saw the evaluated images during self-supervised pretraining determines how the result may be described. The Phikon-v2 paper (arXiv:2409.09173, full text read; preprint) and model card document that the pretraining corpus PANCAN-XL contains 519 formalin-fixed and 1,654 fresh-frozen TCGA-KIRC slides and 783 CPTAC-CCRCC slides, and the paper states that leakage was avoided only for external validation cohorts. No slide or patient identifier list is published, so overlap with the 510 analysed slides cannot be verified, and the assessment is that it is probable. The pretraining used no labels, so this is exposure of unlabeled images and not label leakage. The 510 historical embedding bags carry no model revision or weight hash (0 of 510), so the claim of the exact checkpoint is unverified, although the pinned revision 2ae989a is the current Hugging Face head. The quoted proposition, that site-held-out cross-validation can assess generalisation of downstream mappings but does not establish that the frozen encoder never saw the evaluation images, is supported. The results are internal evidence from one cohort, not external validation, and independence of the encoder is not claimable.
+\end{abstract}
+
+\begin{tcolorbox}[enhanced,breakable,colback=white,colframe=rrwarn,sharp corners,boxrule=0.9pt,left=7pt,right=7pt,top=5pt,bottom=5pt,fontupper=\footnotesize,before skip=0.7em,after skip=0.9em]
+{\sffamily\small\bfseries\color{rrwarn}Correction note, 2026-11-05\par}\vspace{0.25em}
+This report is left as printed because it records what was found at the time. It was checked against reports 09 and 13, \code{research_review/claims_registry.csv} and \code{phase2b_returns/stage4_adjudication.json}.\par\vspace{0.4em}
+No superseded statement was found in this report. Its encoder findings (pretraining overlap probable and unverifiable, revision 2ae989a unverified for the 510 stored bags) agree with the stage 4 open items. Line 133 uses the word ``replication'' for the CPTAC RNA and protein results; report 09 describes them as directionally consistent but imprecise (HR 0.732, 0.496 to 1.080), which does not change the point made there.
+\end{tcolorbox}
+
+\section{Introduction}
+Phikon-v2 is a ViT-L/16 image encoder released by Owkin that maps 224-pixel histology tiles to 1,024-dimensional embeddings. It was trained without labels, by self-supervised learning following the DINOv2 recipe (DINO, iBOT and KoLeo objectives), on a large public corpus of whole-slide images \cite{filiot2024phikonv2}. Frozen encoders of this kind are widely used as feature extractors for weakly supervised prediction of molecular phenotypes \cite{neidlinger2026,filiot2023phikon,chen2024uni}. A downstream model trained on frozen features can be cross-validated cleanly, but the encoder itself was fitted before and outside that cross-validation, so what the encoder saw during pretraining is a separate question from what the downstream model saw.
+
+The question arises for this repository because the pretraining corpus is documented to include TCGA and CPTAC, and the repository analyses TCGA-KIRC. This report assesses, from primary model documentation and the implementation files, what the pretraining contained, whether overlap with the analysed slides can be established, whether the repository uses the checkpoint it claims, how the quoted methodological proposition should be judged, and how each of the eight distinctions of Master Prompt Section VII applies.
+
+\section{Methods}
+\subsection{Sources and evidence labels}
+Sources are primary model documentation (the Hugging Face model card and API) and the arXiv paper full text, plus the repository implementation files named in the task. Nothing was rerun, and the statistics were not audited (that belongs to the \code{sonnet_a} role). Four evidence labels are used throughout: \textbf{[card]} is Hugging Face model card text that was fetched; \textbf{[paper]} is the arXiv:2409.09173 PDF full text, a preprint that is not peer reviewed per the arXiv listing that could be retrieved; \textbf{[code]} is a repository file; and \textbf{[inference]} is the reviewer's reasoning and not a retrieved fact.
+
+\subsection{Checks carried out}
+The Hugging Face repository file list, commit list and head SHA were fetched through the API. The raw \code{preprocessor_config.json} was compared with the repository preprocessing. The current \code{hne_pipeline/config.py} and \code{hne_pipeline/03_extract_embeddings.py} were compared with the historical XPS copy in \code{data/imports/ccrcc_outputs_2026-11-04/}. All 510 HDF5 bags were opened to read their attributes. At typesetting, the number of bags was recounted from \code{data/embeddings} (510 \code{.h5} files; the directory also holds \code{embedding_log.tsv}, which accounts for the 511 entries) by \code{research_review/figures/scripts/fig_07_phikon.py}, and the kidney rows of Extended Table 6 as transcribed in this report were plotted against it.
+
+\section{Results}
+\subsection{What the documentation says was in pretraining}
+\textbf{Model and weights.} Phikon-v2 is a ViT-L/16 trained with the DINOv2 recipe [card, paper]. The released weights are the checkpoint at iteration 100,000 of a 250,000-iteration schedule with batch size 4,096; the paper says that this means the model ``has seen 400M tiles (93\% of PANCAN-XL)'' [paper 3.2].
+
+\textbf{Corpus.} PANCAN-XL has 58,359 WSIs from 132 public datasets plus 4 internal datasets and 456,060,584 tiles of 224 $\times$ 224 pixels at 20$\times$ (0.5 \textmu m/px) with at least 60 percent tissue [paper 3.1]. The main sources are CPTAC 6,193 slides and TCGA 29,502 slides (malignant) and GTEx 13,302 (normal) [paper; the card repeats the three counts]. Fresh-frozen slides make up 31 percent (17,962) [paper].
+
+\textbf{Kidney rows of Extended Table 6} [paper]: TCGA-KIRC (FFPE) 519; TCGA-KIRC (FF) 1,654; CPTAC-CCRCC 783; TCGA-KIRP (FFPE) 284 and (FF) 473; TCGA-KICH (FFPE) 121 and (FF) 205; GTEx Kidney Cortex 85 and Medulla 4 (\cref{fig:kidney}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{report_07/pancan_xl_kidney_slides.pdf}
+  \caption{\textbf{Kidney whole-slide images in the Phikon-v2 pretraining corpus PANCAN-XL, against the slides analysed here.} Bars are slide counts for the nine kidney rows of Extended Table 6 of the Phikon-v2 paper (arXiv:2409.09173), as transcribed in section 1 of the working notes (TCGA FFPE and fresh-frozen, CPTAC-CCRCC, GTEx). The dashed vertical line marks the 510 TCGA-KIRC diagnostic slides analysed in this repository, recounted at typesetting as the 510 \code{.h5} bags in \code{data/embeddings} (one per patient). The figure shows counts only; whether the 510 are among the 519 FFPE slides cannot be established from the published record. Sources: Extended Table 6 of the paper; \code{data/embeddings}; script \code{research_review/figures/scripts/fig_07_phikon.py}.}
+  \label{fig:kidney}
+\end{figure}
+
+\textbf{Consequence.} TCGA and CPTAC images, including clear-cell kidney, are documented as part of the self-supervised pretraining set. The model card says: ``Phikon-v2 is evaluated on external cohorts to avoid any data contamination with PANCAN-XL pre-training dataset'' [card]. The paper says explicitly: ``there is an overlap between TCGA downstream training cohorts and our pre-training dataset; however, we make sure to avoid any data leakage between PANCAN-XL and downstream external validation cohorts for which we report classification metrics'' [paper 3.4]. The paper's own RCC subtyping task trained on TCGA-KIRC/KIRP/KICH and tested on DHMC (Dartmouth).
+
+\textbf{Attribution.} The repository's \code{CONTINUATION_REPORT.md} says ``the model card documents TCGA/CPTAC self-supervised pretraining overlap''. What could be confirmed from the card is the composition of the corpus and the statement about external-cohort evaluation; the explicit overlap sentence is in the paper, and not in the card text that was retrieved. The substance of the repository's statement is correct.
+
+\textbf{Documentation inconsistencies (not material).} The card says about 450M tiles from 60K WSIs and about 4,300 GPU hours or 33 hours, whereas the paper says 456M tiles, 58,359 WSIs and 83 hours or 11k GPU hours for the full run. These may be different rounding or different run scope; this was not resolved.
+
+\subsection{Slide-level or patient-level overlap cannot be established from the published record}
+\textbf{Finding.} Overlap cannot be established at the identifier level. The Hugging Face repository files (API listing) are \code{.gitattributes}, \code{LICENSE.pdf}, \code{README.md}, \code{config.json}, \code{model.safetensors} and \code{preprocessor_config.json}: no slide manifest and no patient list. The paper's Extended Table 6 gives dataset names and slide counts only. Other places where a manifest could exist (for example a paper GitHub repository or supplementary files not in the arXiv PDF) were not checked, and absence of a list in what was retrieved is not proof that none exists. The defensible statement is therefore that \emph{overlap at the slide or patient identifier level cannot be verified from the published record that was retrieved}.
+
+\textbf{Probability of overlap from the documented corpora [inference].}
+\begin{itemize}
+  \item The repository analyses 510 TCGA-KIRC diagnostic (DX) slides, one per patient (embedding log: 510 ``ok'' bags; 18 tissue source sites). PANCAN-XL contains 519 TCGA-KIRC FFPE slides. If ``FFPE'' denotes the GDC diagnostic slides, the analysed set would be almost entirely contained in the pretraining set. What ``FFPE'' maps to in GDC terms was not verified, so near-complete slide-level containment is likely, not established.
+  \item PANCAN-XL also contains 1,654 TCGA-KIRC fresh-frozen slides. TCGA expression data (the source of the molecular labels in any TCGA-based analysis) is generated from frozen tissue vials, and frozen-section slides come from the same patients. Patient-level overlap is therefore probable even if the DX slides themselves were somehow excluded. This depends on the FF slides being from the same patients, which is how TCGA collected them, but was not verified against the manifests.
+  \item CPTAC-CCRCC (783 slides) is in the pretraining set. The repository uses CPTAC RNA and protein, not CPTAC H\&E, so nothing image-based from CPTAC is currently evaluated. Any future CPTAC H\&E ``external validation'' would not be independent of the pretraining either.
+\end{itemize}
+The probability that the encoder saw the evaluated TCGA-KIRC patients' tissue images is assessed as \textbf{high} (a judgment, not a number that can be computed). The probability that it saw exactly the 510 selected DX slides is high but unverifiable.
+
+\subsection{Checkpoint used: the current code pins, the historical run did not}
+\Cref{tab:pin} compares the two states. The current \code{hne_pipeline/config.py} sets \code{ENCODER = "phikon2"}, \code{ENCODER_MODEL["phikon2"] = "owkin/phikon-v2"} and \code{ENCODER_REVISION} to \code{2ae989a9c40cffaa27f0}\allowbreak\code{a6cb29cc94d1d6f9a5fd}. The current \code{03_extract_embeddings.py} loads with \code{revision=C.ENCODER_REVISION, use_safetensors=True}, freezes parameters, hashes \code{model.safetensors} and records \code{encoder_revision}, \code{weights_sha256} and environment metadata into bags [code].
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Checkpoint provenance: current code versus the historical XPS run.} Source: \code{hne_pipeline/config.py}, \code{hne_pipeline/03_extract_embeddings.py}, the XPS copy under \code{data/imports/ccrcc_outputs_2026-11-04/}, the 510 HDF5 bags, and the Hugging Face API fetched 2026-11-05.}
+  \label{tab:pin}
+  \small
+  \begin{tabularx}{\linewidth}{@{}L{3.0cm} Y Y@{}}
+    \toprule
+    Item & Current code & Historical XPS run \\
+    \midrule
+    Model load & \code{revision=C.ENCODER_REVISION}, \code{use_safetensors=True} & \code{AutoModel.from_pretrained(C.ENCODER_MODEL[C.ENCODER])}: no revision, no safetensors flag, no hash \\
+    Revision constant & \code{ENCODER_REVISION} = \code{2ae989a9c40cffaa27f0}\allowbreak\code{a6cb29cc94d1d6f9a5fd} & none in the XPS \code{config.py} (the Mac snapshot is identical in this respect) \\
+    Weights hash and metadata & \code{model.safetensors} hashed; \code{encoder_revision}, \code{weights_sha256}, environment recorded & bags carry only \code{encoder = "owkin/phikon-v2"}, \code{file_id}, \code{file_name}, \code{mpp}, \code{tile_l0} \\
+    Precision & not stated in notes & fp16 on any non-CPU device, fp32 on CPU \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The Hugging Face API (fetched 2026-11-05) gives the head \code{sha} of \code{owkin/phikon-v2} as exactly \code{2ae989a9c40cffaa27f0}\allowbreak\code{a6cb29cc94d1d6f9a5fd}, last modified 2026-01-19. The commit list shows 16 commits. The head commit message is ``Update README.md''. Weights and processor were uploaded on 2024-05-17 (``Upload model'', ``Upload processor''), and no later commit message mentions model changes. The pinned revision is therefore the current head, a README-only change over the commit that carried the weights.
+
+The 510 HDF5 bags carry only \code{encoder = "owkin/phikon-v2"}, \code{file_id}, \code{file_name}, \code{mpp} and \code{tile_l0}. All 510 were read: \code{encoder_revision} and \code{weights_sha256} are absent in 510 of 510. The continuation report itself states that the original XPS extraction environment is unknown.
+
+\begin{keyfinding}
+The historical embeddings were produced by whatever \code{main} resolved to at run time (2026-11-04, local time on the XPS). The Hugging Face head was already \code{2ae989a} (January 2026) and weight-bearing commits date from May 2024, so it is very likely, but not verified by a hash, that the weights equal the currently pinned revision. The cached Hugging Face snapshot on the XPS, which would settle it, is not in the archive. The repository's newer pinning protects future runs only and does not retroactively document the 510 existing bags.
+\end{keyfinding}
+The claim ``Phikon-v2'' is supported by the \code{encoder} attribute and 1,024-dimensional embeddings (the bags inspected have \code{emb} shape (1000, 1024), matching ViT-L); the claim ``this exact revision'' is not.
+
+\textbf{Preprocessing consistency [code versus card and paper].} The code uses the CLS token of \code{last_hidden_state} (the card snippet is \code{outputs.last_hidden_state[:, 0, :]}, which matches); 224-pixel tiles at 0.5 \textmu m/px (paper 20$\times$, which matches; slides at 0.2527 \textmu m/px were read as 448 px and resized by bicubic interpolation to 224); and mean and standard deviation (0.485, 0.456, 0.406) and (0.229, 0.224, 0.225), which match \code{preprocessor_config.json} (fetched raw). The repository bypasses the Hugging Face image processor (it does its own resize and normalise); the processor's own resize uses \code{resample=3} (bicubic) and center crop 224, so the two are equivalent in principle, which was not tested. The repository uses at most 1,000 randomly drawn tiles per slide (the paper's own downstream protocol used 5,000); this is not an issue for validity.
+
+\subsection{The quoted proposition}
+\begin{quote}
+\small Site-held-out cross-validation can assess generalization of downstream supervised mappings to held-out sites, but it does not automatically establish that the frozen pretrained encoder has never encountered the evaluation images during self-supervised pretraining.
+\end{quote}
+\textbf{Verdict: supported, and in this repository's case the second clause is probably binding.}
+
+\textbf{First clause.} Holding out whole tissue source sites in both the outer and inner loops (per the continuation report: 18 TSS sites, 5 folds by 5 repeats, folds of 88 to 139 patients) is a legitimate test of whether a downstream head fitted on some sites predicts on others. It guards against site-specific batch effects being exploited \emph{by the head}. Whether the implementation actually achieves this is for \code{sonnet_a}.
+
+\textbf{Second clause.} The encoder is frozen and was fitted before and outside the cross-validation. Cross-validation partitions only what is fitted afterwards, so by construction it cannot say anything about what the encoder saw. The paper confirms that TCGA slides, including TCGA-KIRC, were in PANCAN-XL and that no leakage control was applied for TCGA downstream training cohorts. The documentation therefore positively supports the second clause for this data, and identifier-level verification is the only missing piece.
+
+\textbf{A further limit.} The encoder saw images from \emph{all} sites in pretraining, so ``site-held-out'' does not hold out the sites from the encoder. Any site-specific stain or scanner features that the self-supervised model absorbed are available in the held-out sites' features too. The effect of this on downstream generalisation is unknown, and no retrieved evidence quantifies it.
+
+\textbf{What kind of exposure it is.} It is unlabeled-image exposure (transductive in the weak sense that unlabeled test images were part of the unsupervised stage). It is not label leakage: no RNA, outcome or molecular label enters self-supervised pretraining [paper: self-supervised learning on images only]. No retrieved evidence exists on how much unlabeled exposure inflates downstream performance. The paper cites leakage as inflating generalisation error ([paper 3.4], citing its reference 10, which was not read), which is why its authors avoided it for external cohorts.
+
+\subsection{The eight distinctions of Section VII applied to this project}
+The project design descriptions come from \code{CONTINUATION_REPORT.md} and \code{config.py}; the code was not audited. \Cref{tab:eight} lists the eight distinctions with the assessment of each, and \cref{fig:separations} shows which separation each pipeline stage does and does not provide.
+
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}r >{\raggedright\arraybackslash}p{1.15in} >{\raggedright\arraybackslash}p{3.45in} >{\raggedright\arraybackslash}p{1.35in}@{}}
+\caption{\textbf{The eight Section VII distinctions applied to the project.} Source: \code{research_review/07_phikon_pretraining_assessment.md} section 5; the project design is described from \code{CONTINUATION_REPORT.md} and \code{config.py} and was not audited here.}\label{tab:eight}\\
+\toprule
+\# & Distinction & Assessment & Classification \\
+\midrule
+\endfirsthead
+\toprule
+\# & Distinction & Assessment & Classification \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & Exposure of images during foundation-model pretraining & Documented at the dataset level (TCGA-KIRC FFPE 519 and FF 1,654 slides; CPTAC-CCRCC 783). Probable for the analysed patients, not verifiable by identifier. \textit{Claim not justified:} ``the encoder never saw these images''. \textit{Claim justified:} ``the encoder is a general-purpose feature extractor pretrained on public histology that includes TCGA''. & \textbf{Transductive image exposure to unlabeled images, probable and unquantified.} \\
+2 & Exposure of molecular targets or outcome labels during supervised fitting & The self-supervised stage had no labels. Labels (RNA-derived PT score, frozen v1) enter only the head's training folds per the report. This is where ordinary leakage would arise (target built from all patients before CV, preprocessing fit outside folds, hyperparameters tuned on the same folds). The report says that preprocessing was fit on training folds and inner validation held out sites; verification belongs to \code{sonnet_a}. & \textbf{Downstream supervised leakage: not evident from the documented design, unaudited here.} \\
+3 & Patient-level separation & The design is one bag per patient and CV by patient (and by site). This addresses the downstream head only. The encoder's pretraining patient overlap is separate (probable). Patient-level separation is necessary but not informative about the encoder. & Provided downstream; not provided for the encoder. \\
+4 & Slide-level separation & One diagnostic slide per patient is used, so slide-level separation is implied by patient-level separation downstream. Within pretraining the same slides are probably present. This is a separate issue from 3. & Provided downstream; probably not provided for the encoder. \\
+5 & Site-level separation & Whole-TSS holdout. \textit{Justified claim:} ``the head generalises across tissue source sites within TCGA-KIRC''. \textit{Not justified:} ``generalises to new institutions, scanners or staining protocols'' (TSS is a proxy; every site is a TCGA site, and the encoder has seen all of them). & \textbf{Ordinary domain transfer is only partly tested.} \\
+6 & Cohort-level independence & There is one imaging cohort (TCGA-KIRC) and no second image cohort. CPTAC RNA/protein replication of the score (as the continuation report itself states) does not validate the H\&E model. & \textbf{No cohort-level independence.} \\
+7 & Independence of the molecular target construction & The target is a gene-module score computed from TCGA-KIRC RNA of the same patients whose slides are modelled. Its gene content (11 PT genes, with FBP1 excluded in the primary version) is fixed in the repository's \code{modules.py}, and per the report the labels were frozen before the imaging analysis; the justification for the gene choice and any use of the full cohort in deriving it is for \code{sonnet_a}. The same RNA data supplies the competing-explanation tests (purity, grade), and the purity data are not slide-specific (the report says exact-slide purity is unavailable). This limits the claim that image features capture tumour-intrinsic differentiation as opposed to composition. & \textbf{Not an independence problem with the encoder, but a construct-validity limit.} \\
+8 & Independence of external validation data & None for images. For RNA and protein, CPTAC is a different cohort but is not used to validate the image model. If CPTAC H\&E were added, it would still not be independent of the encoder's pretraining. A genuinely independent test requires slides absent from PANCAN-XL (for example a non-public institutional cohort, or a public cohort not listed in Extended Table 6; the Phikon-v2 authors used DHMC for this reason, but whether DHMC is absent from the corpus rests on their statement only, and the 132-dataset list was not checked in detail for it). & \textbf{No independent external validation for images.} \\
+\end{longtable}
+}
+
+\begin{figure}[t]
+  \centering
+  \input{figures/report_07/separation_schematic.tex}
+  \caption{\textbf{Schematic (not data): which separation each stage of the pipeline provides.} Columns are the three stages of the repository pipeline (frozen encoder pretraining, head fitting with site-held-out cross-validation, target and evaluation on TCGA-KIRC, n = 510); rows are the separations of Master Prompt Section VII. Green cells are provided, red cells are not provided, grey cells are not applicable, and orange is unaudited; the text in each cell carries the same status. Assessments are those of \cref{tab:eight} and the text, with the caveat that encoder overlap is probable but unverified at identifier level. Source: \code{research_review/07_phikon_pretraining_assessment.md}, sections 2 to 5.}
+  \label{fig:separations}
+\end{figure}
+
+\paragraph{Four-way summary.} Transductive image exposure is probable (high, unverifiable at identifier level). Downstream supervised leakage is not evident and is unaudited here. Ordinary domain transfer is partially tested by site holdout inside one consortium. Genuine independence for the frozen encoder is \textbf{not achieved and not claimable}.
+
+\subsection{Which claims are and are not justified}
+\textbf{Justified} (if the supervised design is otherwise sound):
+\begin{itemize}
+  \item ``Using a frozen encoder pretrained on public histology that includes TCGA, a head trained on some TCGA-KIRC tissue source sites predicts a PT-identity RNA score on held-out sites with Spearman 0.479 (site-bootstrap CI 0.410 to 0.539)'' (numbers from the continuation report, not recomputed). This characterises the downstream mapping across sites.
+  \item ``Image features carry information about the RNA-defined PT axis beyond a simple grade/stage/site/purity baseline'' (report: $\Delta\rho$ 0.199), as an internal result.
+\end{itemize}
+\textbf{Not justified:}
+\begin{itemize}
+  \item ``Independent validation'', ``external validation'' or ``unseen data'' for the image encoder or for the combined pipeline.
+  \item ``Generalisation to new institutions or scanners''.
+  \item Quantitative claims that the encoder's pretraining did not inflate performance, because that has not been tested.
+\end{itemize}
+The downstream analyses should not be discarded: the exposure is to unlabeled images, and an encoder that saw the images without labels does not invalidate a correctly cross-validated head. The correct framing is a restricted interpretation.
+
+\subsection{Recommended methodological limitation (wording)}
+\begin{provenancebox}
+The frozen Phikon-v2 encoder was self-supervised on a public histology corpus (PANCAN-XL) that its authors report includes 519 formalin-fixed and 1,654 fresh-frozen TCGA-KIRC slides and 783 CPTAC-CCRCC slides. No slide or patient identifier list is published, so overlap with our 510 diagnostic slides cannot be verified, but it is probable. Site-held-out cross-validation therefore evaluates the generalisation of the downstream mapping across tissue source sites, not the independence of the encoder from the evaluation images, and our results should be read as internal evidence from a single cohort, not external validation. The historical embeddings were generated without a pinned model revision or weight hash; the current head revision (2ae989a) is the best available but unverified candidate.
+\end{provenancebox}
+
+\subsection{Suggested checks (not run)}
+These are for the coordinator and \code{opus_f}.
+\begin{itemize}
+  \item Record the XPS Hugging Face cache snapshot hash, or recompute a few embeddings locally at revision \code{2ae989a} and compare to the stored bags (bitwise differences are expected from fp16 and hardware, so compare by correlation). This would upgrade ``very likely'' to ``verified'' for the weights.
+  \item Run a sensitivity analysis with an encoder whose pretraining did not include TCGA, such as UNI. Per the Phikon-v2 paper's Table 1, UNI's pretraining data is listed as MGH, BWH and GTEx (that paper's description; UNI's own documentation was not retrieved). The repository code notes that UNI access was denied for personal-email accounts. A similar-performance result would reduce concern; a drop would be informative about exposure but would not prove leakage, since encoders also differ in quality.
+  \item Do not use CPTAC H\&E as external validation without stating that it is in the pretraining set.
+\end{itemize}
+
+\begin{provenancebox}
+\textbf{Note added at typesetting.} (1) The paper quotation in section 3.1, that the released checkpoint ``has seen 400M tiles (93\% of PANCAN-XL)'', is kept as recorded, but it does not agree with the corpus size recorded in the same section: 400M of 456,060,584 tiles is 87.7 percent, and the nominal 4,096 $\times$ 100,000 = 409.6M tiles is 89.8 percent. Neither equals 93 percent, and the difference was not resolved. (2) The Hugging Face weights are recorded as uploaded on 2024-05-17, whereas the arXiv paper was submitted on 2024-09-13; the earlier date is kept as retrieved and was not investigated. (3) The 510 bags were recounted from \code{data/embeddings} (510 \code{.h5} files) at typesetting and agree with the report. (4) The bibliography repair found no title mismatch, so no claim in this report depended on a mismatched entry; the Phikon-v2 author list is Filiot, Jacob, Mac Kain and Saillard.
+\end{provenancebox}
+
+\section{Discussion}
+The documentation settles the dataset-level question and leaves the identifier-level question open. TCGA-KIRC, TCGA-KIRP, TCGA-KICH, CPTAC-CCRCC and GTEx kidney slides are all in the pretraining corpus, the analysed set of 510 slides is of the same order as the 519 FFPE TCGA-KIRC slides, and the paper states that no leakage control was applied to TCGA downstream training cohorts. The consequence for this repository is a restricted interpretation: the 0.479 Spearman result characterises a downstream head across tissue source sites for a frozen encoder that has probably seen the images without labels. It does not support independent or external validation of the image pipeline. The analyses remain useful as internal evidence, and the framing in the recommended limitation wording follows from the documentation.
+
+\subsection{Limitations}
+Overlap was assessed from published counts only and no identifier list was available. What ``FFPE'' denotes in GDC terms, whether FF slides come from the same patients as the labels, and the effect of unlabeled exposure on downstream performance were not verified or quantified. The historical weights are not hash-verified. Other places for a manifest (a paper GitHub repository, supplementary files) were not checked. The code and statistics were not audited, and the evidence level is the paper full text and the model card as retrieved on 2026-11-05.
+
+\section{Conclusions}
+Phikon-v2 was pretrained on a corpus that includes 519 FFPE and 1,654 fresh-frozen TCGA-KIRC slides and 783 CPTAC-CCRCC slides, so exposure of the 510 analysed slides, or at least of their patients, to the encoder is probable and not verifiable at identifier level. The exposure is to unlabeled images and not to labels. The quoted proposition is supported: site-held-out cross-validation tests the downstream head, not the encoder. The historical embeddings are not pinned to a revision, and the present head revision is the best unverified candidate. Results should be described as internal evidence from one cohort, and independence of the frozen encoder is not claimable.
+
+\section*{Data and code availability}
+Typeset from \code{research_review/07_phikon_pretraining_assessment.md} (working notes, left in place). Sources: the Phikon-v2 paper (arXiv:2409.09173), the Hugging Face model card and API for \code{owkin/phikon-v2}, \code{hne_pipeline/config.py}, \code{hne_pipeline/03_extract_embeddings.py}, the XPS copy under \code{data/imports/ccrcc_outputs_2026-11-04/}, \code{data/embeddings}, and the continuation report at \code{results/hne_pt_morphology/runs/xps_2026-11-04_v1/CONTINUATION_REPORT.md}. Scripts: \code{research_review/figures/scripts/fig_07_phikon.py} (\cref{fig:kidney}); the schematic in \cref{fig:separations} is TikZ in \code{research_review/figures/report_07/separation_schematic.tex}. Bibliography: \code{research_review/08_verified_references.bib}, repair log \code{research_review/bib_verification_log.csv}. Repository state: commit \code{e9af89c}. Build: \code{research_review/build_reports.sh 07_phikon_pretraining_assessment}.
+
+\printbibliography
+\end{document}
