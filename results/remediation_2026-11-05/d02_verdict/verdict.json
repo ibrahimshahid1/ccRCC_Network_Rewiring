@@ -1,0 +1,7 @@
+{
+ "prespecified_label": "mixture",
+ "amended_label": "mostly tumor-intrinsic",
+ "amended_a3": true,
+ "amended_subset_below_10pct": true,
+ "statement": "Mostly tumor-intrinsic at the population level, with a measurable benign-admixed minority of specimens. The pre-specified table labels this a mixture because A3 narrowly misses in TCGA and the cortex-rich subset rule fires at 11.1 percent."
+}

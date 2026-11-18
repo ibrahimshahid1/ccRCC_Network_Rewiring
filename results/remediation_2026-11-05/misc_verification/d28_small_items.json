@@ -1,0 +1,21 @@
+{
+ "h1_beyond_covariates_references": [
+  "hne_pipeline/evaluate.py:165:def h1_beyond_covariates(df, label=C.PRIMARY_LABEL, B=1000, seed=0):",
+  "hne_pipeline/tests/smoke_test.py:132:    beyond = E.h1_beyond_covariates(full, B=100)"
+ ],
+ "bh_definitions": [
+  "ccrcc_analysis/cptac_validate.py:16:def bh_fdr(p: np.ndarray) -> np.ndarray:",
+  "ccrcc_analysis/ligand_receptor_pt_myeloid.py:114:def bh(pvals: np.ndarray) -> np.ndarray:",
+  "ccrcc_analysis/module_axes.py:39:def bh(p):",
+  "ccrcc_analysis/therapeutic_axes.py:35:def bh(p):",
+  "methodology_benchmark/methodology.py:61:def bh_fdr(pvals: np.ndarray) -> np.ndarray:",
+  "methodology_benchmark/reference_method.py:19:def bh_fdr(pvals: np.ndarray) -> np.ndarray:"
+ ],
+ "study_plan_isup_lines": [
+  "ccRCC has a tissue phenotype on H&E that is partly independent of ISUP grade; we test whether",
+  "| PT axis is prognostic **orthogonal to ISUP grade** | **Novel & testable** \u2014 the real claim |",
+  "  survival **after** age + sex + ISUP grade + stage (LR-test p, bootstrap OOB \u0394C-index > 0).",
+  "- **H2 positive:** morphology encodes a molecular dedifferentiation axis beyond ISUP grade that"
+ ],
+ "tss_group_other": 73
+}

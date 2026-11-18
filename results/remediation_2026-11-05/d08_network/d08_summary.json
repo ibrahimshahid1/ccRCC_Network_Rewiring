@@ -1,0 +1,16 @@
+{
+ "benchmark_head": {
+  "benchmark_score": 0.4730435528120713,
+  "auroc": 0.80349451303155,
+  "sensitivity": 0.1425925925925926,
+  "null_fpr": 0.01660126981991577,
+  "de_fcr": 0.002777777777777778,
+  "comp_fcr": 0.010230239504137964,
+  "null_gate": 1.0,
+  "de_gate": 1.0,
+  "comp_gate": 1.0,
+  "gates_pass": 1.0,
+  "eval_seconds": 31.599361181259155,
+  "knobs": "{'STATISTIC': 'edge_sum', 'SKELETON': 'pooled', 'TOPK': 120, 'N_PERM': 150, 'EMBED_DIM': 16, 'USE_FISHER_Z': True, 'CENTER_WITHIN_CONDITION': False, 'COMPOSITION_ADJUST': 'pca', 'N_COMPONENTS_REMOVED': 3, 'BMIND_SHRINKAGE': 1.0, 'FDR_ALPHA': 0.1, 'EQUIV_MARGIN': 0.3, 'EQUIV_MARGIN_MODE': 'standardized', 'EQUIV_SESOI': 0.3, 'EQUIV_ALPHA': 0.05, 'EQUIV_MULTIPLICITY': 'none'}"
+ }
+}

@@ -1,0 +1,7 @@
+check,difference
+"adjusted, with purity (483-patient form), estimate",0.0
+"adjusted, with purity (483-patient form), lo",0.0
+"adjusted, with purity (483-patient form), hi",0.0
+"no purity (518-patient form), estimate",0.0
+"no purity (518-patient form), lo",0.0
+"no purity (518-patient form), hi",0.0

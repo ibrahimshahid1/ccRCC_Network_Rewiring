@@ -1,0 +1,42 @@
+artifact,bytes,mtime,sha256,generating_script,script_last_commit,tracked_in_git,open_defects
+_states_tcga.npz,1528,2026-07-01T21:39:46,1a6f75c5dd376804f15e78e62996028e7e460c582ff4caed3cadd1f6b9befdc2,classifier_states.py,01bd9a6 2026-07-17T15:51:40-04:00,False,
+bulk_module_report.md,1783,2026-06-26T14:46:12,fa0a7614104dc475dd7b5bbc30ff5aad75a0db1ec7fa3e4df6b6a1d403b12506,bulk_module_test.py,e9af89c 2026-11-05T14:14:24-05:00,True,
+bulk_module_scores.csv,54645,2026-06-26T14:46:12,7aafd44a6c657169962303a573c1a339f861c9897b35f6bde202f03f7a6f3182,bulk_module_test.py,e9af89c 2026-11-05T14:14:24-05:00,True,
+buttner_headtohead_report.md,1126,2026-06-28T16:01:05,345b7b3be60ebba076e7deeee198852a906d4b1852ea424ed857561f062fcd37,buttner_headtohead.py,e9af89c 2026-11-05T14:14:24-05:00,True,D18
+buttner_headtohead_table.csv,52583,2026-06-28T16:01:05,c3490276ebfdfededa0c9f76889e397af15cce278dc29c4d98d31a20d60262d7,buttner_headtohead.py,e9af89c 2026-11-05T14:14:24-05:00,True,D18
+buttner_score.csv,26102,2026-06-28T15:35:39,106e6e18b5df8cf34ed9b7cf6b1188be9dea390a0808a8f39530bb4d5a31bb04,buttner_headtohead.py,e9af89c 2026-11-05T14:14:24-05:00,True,D18
+classifier_states_labels.csv,218586,2026-07-01T21:39:46,2efd705d91c1fb0ca09948af1a6578a79507f8d8023196829248a1e19f0c6df2,classifier_states.py,01bd9a6 2026-07-17T15:51:40-04:00,True,"D16, D30"
+classifier_states_report.md,2822,2026-07-01T21:39:59,5b3a5b101606054c59aa67d4d2dc92454e89ca1f6355438e7260067b9908d5cc,classifier_states.py,01bd9a6 2026-07-17T15:51:40-04:00,True,"D16, D30"
+cptac_external_report.md,1475,2026-11-05T15:43:52.062295198,bf59a97e8184de5ed1fa3435239fda1302e496f7bc77e91d21492970c60900de,cptac_external.py,e9af89c 2026-11-05T14:14:24-05:00,True,"D07, D30"
+cptac_external_table.csv,14566,2026-11-05T15:25:01.224386215,06e304c5cb4868e445ea8e0d1909db5cda2c1cf3460ef070bd8889dc72cd6609,cptac_external.py,e9af89c 2026-11-05T14:14:24-05:00,True,"D07, D30"
+driver_mutation_findings.txt,2152,2026-05-24T00:06:20,803393afba6e98df93a929cced494ccf921d4fdb1ba0ec363350eb6218b7dc3f,analyze_mutation_contrast.py,6e3ea7a 2026-06-12T21:45:53-04:00,True,
+km_overall_survival.png,51012,2026-06-26T17:31:23,c4bc159e114f30bf44e1d9a03d578c872d201c635290706ee5415aeecc2f7627,survival_analysis.py,6e3ea7a 2026-06-12T21:45:53-04:00,True,
+ligand_receptor_pt_myeloid_pairs.csv,14559,2026-07-01T22:43:05,8efbd61070d32496afa4a2b698858354cc88dcb509757dba4becc780b3e8760d,ligand_receptor_pt_myeloid.py,01bd9a6 2026-07-17T15:51:40-04:00,True,
+ligand_receptor_pt_myeloid_patient_scores.csv,20339,2026-07-01T22:43:05,2b1d78704693192eddda7738d5a1ebfe2edd204788348450b6b8ee505d3e4ff4,ligand_receptor_pt_myeloid.py,01bd9a6 2026-07-17T15:51:40-04:00,True,
+ligand_receptor_pt_myeloid_report.md,4622,2026-07-01T22:43:05,d555ab7819d0d7a48146c6c33750ec9985c9f6232428e0a482b5ad6cbfee96c6,ligand_receptor_pt_myeloid.py,01bd9a6 2026-07-17T15:51:40-04:00,True,
+module_axes.csv,1547,2026-11-05T15:14:41.443770885,fd9e254e12e0042ca26a0b177d27624008361cf779046072cf7954a90ce6a708,module_axes.py,e9af89c 2026-11-05T14:14:24-05:00,True,D15
+module_axes_report.md,1924,2026-11-05T15:14:41.443992138,a98f3f367c6dcfa0a33b42c50d1231b9351d4acf16bab959fa5680e9c86c5f41,module_axes.py,e9af89c 2026-11-05T14:14:24-05:00,True,D15
+panel.npz,2571940,2026-06-26T17:29:47,049b3b5ccccd4e44ed0450dd6af54f846df5cf0ec29df05bc409aaae45492e07,prep_ccrcc.py,01bd9a6 2026-07-17T15:51:40-04:00,False,
+pt_state_report.md,1439,2026-06-29T03:00:04,f2584d49c957d993e87757f62c9aad0b30a14dad6859e606796bc12da5f9c7ee,pt_state_classifier.py,e9af89c 2026-11-05T14:14:24-05:00,True,D16
+pt_state_table.csv,61120,2026-06-29T03:00:04,291043afddd08f3d34efb448195721248b28ae8725573c7a8b71683e512b3afb,pt_state_classifier.py,e9af89c 2026-11-05T14:14:24-05:00,True,D16
+published_alignment_report.md,1381,2026-11-05T15:14:55.507252455,e476b82e37797d3d2a2cb67a77f841b560321d6de97bdf1d8e1d9f5106faa218,published_signature_alignment.py,e9af89c 2026-11-05T14:14:24-05:00,True,D30
+results_concordant.csv,101876,2026-06-26T17:30:19,97706bcf55f739c8894be7e9fd95aeb3f42bc8ab3d12e156fcb5bc988cf4fddc,analyze_contrast.py,6e3ea7a 2026-06-12T21:45:53-04:00,True,"D08, D29"
+results_grade.csv,101340,2026-06-26T17:30:08,daab1c41af23834ea41bd7cc6218a7f83ce0301e2444fa7bbb4b7ef455ddeabe,analyze_contrast.py,6e3ea7a 2026-06-12T21:45:53-04:00,True,"D08, D29"
+results_stage.csv,101303,2026-06-26T17:30:13,2102946cc433d827784dfa054dea92cc213378074f6cffaa372126b24febb3c0,analyze_contrast.py,6e3ea7a 2026-06-12T21:45:53-04:00,True,"D08, D29"
+results_tumor_normal.csv,103920,2026-06-26T17:30:25,7e9fb0147ba53f6876a115107bd9572ec1dc285093cdcfa47dcc18abc94ea430,analyze_contrast.py,6e3ea7a 2026-06-12T21:45:53-04:00,True,"D08, D29"
+samples.csv,30781,2026-06-26T17:29:47,71df92896995971efe900a8389060291f638b57691ecad5e1e60adbf6cfdaa90,prep_ccrcc.py,01bd9a6 2026-07-17T15:51:40-04:00,True,
+scrna_coordination_timing.png,109830,2026-07-01T22:24:28,a8ddfa207cd224b7ec161a72819f27362cdc52e1f07994e73a6f7ca856f533c8,scrna_coordination_timing.py,01bd9a6 2026-07-17T15:51:40-04:00,True,
+scrna_coordination_timing_report.md,1392,2026-07-01T22:24:28,da028536d89051b1efde428521114cbd1c3b7f16c66a4954dc52d76ee4162a05,scrna_coordination_timing.py,01bd9a6 2026-07-17T15:51:40-04:00,True,
+scrna_panel.npz,13267088,2026-05-24T15:01:40,2360f61d8543794284a700bc1e7891703d202947b6c930bef15e5f2b33c5510a,scrna_panel_split.py,01bd9a6 2026-07-17T15:51:40-04:00,False,D01
+scrna_panel_split_report.md,772,2026-06-26T17:28:48,6b2aa9682aba65d6ac3f9f799add3c901010db4c7e66f62269d3ea0224e4d866,scrna_panel_split.py,01bd9a6 2026-07-17T15:51:40-04:00,True,D01
+scrna_patient_level_coherence.csv,1974,2026-06-26T14:53:40,073138648934f0dc58dc9fdb22c2c7354d0b98e78e4af32a1106ea3b2645ac99,scrna_patient_level.py,01bd9a6 2026-07-17T15:51:40-04:00,True,"D01, D19"
+scrna_patient_level_genes.csv,75138,2026-06-26T14:53:40,d43018d558f1bd7f0fde89e4efa7079f4fda0b69e8e4ed7557b8c42c38b2e810,scrna_patient_level.py,01bd9a6 2026-07-17T15:51:40-04:00,True,"D01, D19"
+scrna_patient_level_report.md,2283,2026-06-26T14:53:40,a15b08a7cbe4dc29c6c19c349b86e3ae1a82dd9c6014a5b880a6dc425713728d,scrna_patient_level.py,01bd9a6 2026-07-17T15:51:40-04:00,True,"D01, D19"
+silent_shifters_aggressiveness.csv,14486,2026-06-28T16:00:34,7a887f084df245a7fd82550c2940ae3a5a9e64b0919033a5aa754f4f698aade8,aggregate_aggressiveness.py,01bd9a6 2026-07-17T15:51:40-04:00,True,D08
+survival_full_report.md,2204,2026-11-05T15:48:33.153231144,0bf11b964b266286709e042b9ec647748277fb0bf973c14b362523e94d32f0f5,survival_full.py,e9af89c 2026-11-05T14:14:24-05:00,True,"D20, D02 wording"
+survival_full_table.csv,107035,2026-11-05T15:48:33.157363653,a31106d49cfc6c3ecbb8799ea8c24cbd8578c95d6edb150f6a62a831d7e186f2,survival_full.py,e9af89c 2026-11-05T14:14:24-05:00,True,"D20, D02 wording"
+survival_report.txt,1180,2026-06-26T17:31:22,bd271002a92c1f8b5d83222ebdeef9a57eb5f2edc5e8f2f5ab3c3483ed2a64d8,survival_analysis.py,6e3ea7a 2026-06-12T21:45:53-04:00,True,
+survival_table.csv,50667,2026-06-26T17:31:22,cad8fc8e9d21666cefc417edcc850b38274de00da82ebe944d566622c0b4a99f,survival_analysis.py,6e3ea7a 2026-06-12T21:45:53-04:00,True,
+tcga_module_expr.csv,1633044,2026-06-29T03:31:39,90b3854d374a155805d9f927fc0fde84cdfce885af8b98d4b7982b3191877b15,modules.py,e9af89c 2026-11-05T14:14:24-05:00,True,
+therapeutic_axes.csv,998,2026-11-05T15:14:55.375253439,df60ea28578caff531ca301aad66261b604c85ecee917e30d6587f3277ea439a,therapeutic_axes.py,e9af89c 2026-11-05T14:14:24-05:00,True,D30
+therapeutic_axes_report.md,2633,2026-11-05T15:14:55.375593662,ce4bfc21c53261dc75d87af998537ae82c9669b5fd83489c0f9bb63fe42932de,therapeutic_axes.py,e9af89c 2026-11-05T14:14:24-05:00,True,D30

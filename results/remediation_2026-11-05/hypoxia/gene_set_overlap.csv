@@ -1,0 +1,137 @@
+set_a,set_b,size_a,size_b,shared,jaccard,shared_genes
+hif_target,vegf_ligand_hypoxia,11,9,7,0.5385,ADM BNIP3 CA9 DDIT4 EGLN3 NDRG1 VEGFA
+hif_target,hallmark_hypoxia,11,197,8,0.04,ADM BNIP3L DDIT4 FAM162A LDHA NDRG1 PGK1 VEGFA
+hif_target,buffa_metagene,11,51,8,0.1481,ADM BNIP3 CA9 DDIT4 LDHA NDRG1 PGK1 VEGFA
+hif_target,winter_up,11,95,6,0.06,BNIP3 CA9 LDHA NDRG1 PGK1 VEGFA
+hif_target,ragnum32,11,32,2,0.0488,ADM DDIT4
+hif_target,ragnum_hypoxia_block,11,12,2,0.0952,ADM DDIT4
+hif_target,immotion_angio,11,6,1,0.0625,VEGFA
+hif_target,hif1_pref,11,2,2,0.1818,BNIP3 PGK1
+hif_target,hif2_pref,11,4,1,0.0714,VEGFA
+hif_target,gordan_h2_up,11,2,0,0.0,
+hif_target,gordan_h2_down,11,2,0,0.0,
+hif_target,glycolysis,11,14,2,0.087,LDHA PGK1
+hif_target,angiogenesis,11,8,1,0.0556,VEGFA
+hif_target,hypoxia_glycolysis,11,23,5,0.1724,BNIP3 BNIP3L FAM162A LDHA PGK1
+hif_target,endothelial_angio,11,12,0,0.0,
+hif_target,spp1_tam_text_proxy,11,2,0,0.0,
+vegf_ligand_hypoxia,hallmark_hypoxia,9,197,5,0.0249,ADM ANGPTL4 DDIT4 NDRG1 VEGFA
+vegf_ligand_hypoxia,buffa_metagene,9,51,6,0.1111,ADM BNIP3 CA9 DDIT4 NDRG1 VEGFA
+vegf_ligand_hypoxia,winter_up,9,95,5,0.0505,ANGPTL4 BNIP3 CA9 NDRG1 VEGFA
+vegf_ligand_hypoxia,ragnum32,9,32,2,0.0513,ADM DDIT4
+vegf_ligand_hypoxia,ragnum_hypoxia_block,9,12,2,0.1053,ADM DDIT4
+vegf_ligand_hypoxia,immotion_angio,9,6,2,0.1538,ANGPTL4 VEGFA
+vegf_ligand_hypoxia,hif1_pref,9,2,1,0.1,BNIP3
+vegf_ligand_hypoxia,hif2_pref,9,4,1,0.0833,VEGFA
+vegf_ligand_hypoxia,gordan_h2_up,9,2,0,0.0,
+vegf_ligand_hypoxia,gordan_h2_down,9,2,0,0.0,
+vegf_ligand_hypoxia,glycolysis,9,14,0,0.0,
+vegf_ligand_hypoxia,angiogenesis,9,8,2,0.1333,ANGPTL4 VEGFA
+vegf_ligand_hypoxia,hypoxia_glycolysis,9,23,1,0.0323,BNIP3
+vegf_ligand_hypoxia,endothelial_angio,9,12,0,0.0,
+vegf_ligand_hypoxia,spp1_tam_text_proxy,9,2,0,0.0,
+hallmark_hypoxia,buffa_metagene,197,51,17,0.0736,ADM AK4 ALDOA DDIT4 ENO1 GAPDH GPI HK2 LDHA MIF NDRG1 P4HA1 PFKP PGK1 SLC2A1 TPI1 VEGFA
+hallmark_hypoxia,winter_up,197,95,16,0.058,ADORA2B AK4 ALDOA ANGPTL4 CA12 GAPDH LDHA MIF NDRG1 P4HA1 PGF PGK1 SLC2A1 TPBG TPI1 VEGFA
+hallmark_hypoxia,ragnum32,197,32,3,0.0133,ADM DDIT4 P4HA1
+hallmark_hypoxia,ragnum_hypoxia_block,197,12,3,0.0146,ADM DDIT4 P4HA1
+hallmark_hypoxia,immotion_angio,197,6,2,0.01,ANGPTL4 VEGFA
+hallmark_hypoxia,hif1_pref,197,2,1,0.0051,PGK1
+hallmark_hypoxia,hif2_pref,197,4,1,0.005,VEGFA
+hallmark_hypoxia,gordan_h2_up,197,2,0,0.0,
+hallmark_hypoxia,gordan_h2_down,197,2,2,0.0102,CDKN1A CDKN1B
+hallmark_hypoxia,glycolysis,197,14,12,0.0603,ALDOA ALDOC ENO1 GAPDH GPI HK1 HK2 LDHA PFKL PFKP PGK1 TPI1
+hallmark_hypoxia,angiogenesis,197,8,2,0.0099,ANGPTL4 VEGFA
+hallmark_hypoxia,hypoxia_glycolysis,197,23,17,0.0837,ALDOA ALDOC BNIP3L CITED2 ENO1 ENO2 FAM162A GAPDH GPI HK1 HK2 LDHA PFKL PFKP PGK1 SLC2A1 TPI1
+hallmark_hypoxia,endothelial_angio,197,12,0,0.0,
+hallmark_hypoxia,spp1_tam_text_proxy,197,2,0,0.0,
+buffa_metagene,winter_up,51,95,22,0.1774,AK4 ALDOA ANKRD37 ANLN BNIP3 CA9 CORO1C GAPDH HILPDA LDHA MIF MRGBP MRPS17 NDRG1 P4HA1 PGAM1 PGK1 PSMA7 SLC16A1 SLC2A1 TPI1 VEGFA
+buffa_metagene,ragnum32,51,32,4,0.0506,ADM DDIT4 HILPDA P4HA1
+buffa_metagene,ragnum_hypoxia_block,51,12,4,0.0678,ADM DDIT4 HILPDA P4HA1
+buffa_metagene,immotion_angio,51,6,1,0.0179,VEGFA
+buffa_metagene,hif1_pref,51,2,2,0.0392,BNIP3 PGK1
+buffa_metagene,hif2_pref,51,4,1,0.0185,VEGFA
+buffa_metagene,gordan_h2_up,51,2,0,0.0,
+buffa_metagene,gordan_h2_down,51,2,0,0.0,
+buffa_metagene,glycolysis,51,14,10,0.1818,ALDOA ENO1 GAPDH GPI HK2 LDHA PFKP PGAM1 PGK1 TPI1
+buffa_metagene,angiogenesis,51,8,1,0.0172,VEGFA
+buffa_metagene,hypoxia_glycolysis,51,23,12,0.1935,ALDOA BNIP3 ENO1 GAPDH GPI HK2 LDHA PFKP PGAM1 PGK1 SLC2A1 TPI1
+buffa_metagene,endothelial_angio,51,12,0,0.0,
+buffa_metagene,spp1_tam_text_proxy,51,2,0,0.0,
+winter_up,ragnum32,95,32,2,0.016,HILPDA P4HA1
+winter_up,ragnum_hypoxia_block,95,12,2,0.019,HILPDA P4HA1
+winter_up,immotion_angio,95,6,2,0.0202,ANGPTL4 VEGFA
+winter_up,hif1_pref,95,2,2,0.0211,BNIP3 PGK1
+winter_up,hif2_pref,95,4,1,0.0102,VEGFA
+winter_up,gordan_h2_up,95,2,0,0.0,
+winter_up,gordan_h2_down,95,2,0,0.0,
+winter_up,glycolysis,95,14,6,0.0583,ALDOA GAPDH LDHA PGAM1 PGK1 TPI1
+winter_up,angiogenesis,95,8,2,0.0198,ANGPTL4 VEGFA
+winter_up,hypoxia_glycolysis,95,23,8,0.0727,ALDOA BNIP3 GAPDH LDHA PGAM1 PGK1 SLC2A1 TPI1
+winter_up,endothelial_angio,95,12,0,0.0,
+winter_up,spp1_tam_text_proxy,95,2,0,0.0,
+ragnum32,ragnum_hypoxia_block,32,12,12,0.375,ADM DDIT4 DSP FER1L4 HILPDA P4HA1 PGAM4 PKM RIMKLA RNASE4 SCD SPAG4
+ragnum32,immotion_angio,32,6,0,0.0,
+ragnum32,hif1_pref,32,2,0,0.0,
+ragnum32,hif2_pref,32,4,0,0.0,
+ragnum32,gordan_h2_up,32,2,0,0.0,
+ragnum32,gordan_h2_down,32,2,0,0.0,
+ragnum32,glycolysis,32,14,1,0.0222,PKM
+ragnum32,angiogenesis,32,8,0,0.0,
+ragnum32,hypoxia_glycolysis,32,23,1,0.0185,PKM
+ragnum32,endothelial_angio,32,12,0,0.0,
+ragnum32,spp1_tam_text_proxy,32,2,0,0.0,
+ragnum_hypoxia_block,immotion_angio,12,6,0,0.0,
+ragnum_hypoxia_block,hif1_pref,12,2,0,0.0,
+ragnum_hypoxia_block,hif2_pref,12,4,0,0.0,
+ragnum_hypoxia_block,gordan_h2_up,12,2,0,0.0,
+ragnum_hypoxia_block,gordan_h2_down,12,2,0,0.0,
+ragnum_hypoxia_block,glycolysis,12,14,1,0.04,PKM
+ragnum_hypoxia_block,angiogenesis,12,8,0,0.0,
+ragnum_hypoxia_block,hypoxia_glycolysis,12,23,1,0.0294,PKM
+ragnum_hypoxia_block,endothelial_angio,12,12,0,0.0,
+ragnum_hypoxia_block,spp1_tam_text_proxy,12,2,0,0.0,
+immotion_angio,hif1_pref,6,2,0,0.0,
+immotion_angio,hif2_pref,6,4,1,0.1111,VEGFA
+immotion_angio,gordan_h2_up,6,2,0,0.0,
+immotion_angio,gordan_h2_down,6,2,0,0.0,
+immotion_angio,glycolysis,6,14,0,0.0,
+immotion_angio,angiogenesis,6,8,6,0.75,ANGPTL4 CD34 ESM1 KDR PECAM1 VEGFA
+immotion_angio,hypoxia_glycolysis,6,23,0,0.0,
+immotion_angio,endothelial_angio,6,12,4,0.2857,CD34 ESM1 KDR PECAM1
+immotion_angio,spp1_tam_text_proxy,6,2,0,0.0,
+hif1_pref,hif2_pref,2,4,0,0.0,
+hif1_pref,gordan_h2_up,2,2,0,0.0,
+hif1_pref,gordan_h2_down,2,2,0,0.0,
+hif1_pref,glycolysis,2,14,1,0.0667,PGK1
+hif1_pref,angiogenesis,2,8,0,0.0,
+hif1_pref,hypoxia_glycolysis,2,23,2,0.087,BNIP3 PGK1
+hif1_pref,endothelial_angio,2,12,0,0.0,
+hif1_pref,spp1_tam_text_proxy,2,2,0,0.0,
+hif2_pref,gordan_h2_up,4,2,0,0.0,
+hif2_pref,gordan_h2_down,4,2,0,0.0,
+hif2_pref,glycolysis,4,14,0,0.0,
+hif2_pref,angiogenesis,4,8,1,0.0909,VEGFA
+hif2_pref,hypoxia_glycolysis,4,23,0,0.0,
+hif2_pref,endothelial_angio,4,12,0,0.0,
+hif2_pref,spp1_tam_text_proxy,4,2,0,0.0,
+gordan_h2_up,gordan_h2_down,2,2,0,0.0,
+gordan_h2_up,glycolysis,2,14,0,0.0,
+gordan_h2_up,angiogenesis,2,8,0,0.0,
+gordan_h2_up,hypoxia_glycolysis,2,23,0,0.0,
+gordan_h2_up,endothelial_angio,2,12,0,0.0,
+gordan_h2_up,spp1_tam_text_proxy,2,2,0,0.0,
+gordan_h2_down,glycolysis,2,14,0,0.0,
+gordan_h2_down,angiogenesis,2,8,0,0.0,
+gordan_h2_down,hypoxia_glycolysis,2,23,0,0.0,
+gordan_h2_down,endothelial_angio,2,12,0,0.0,
+gordan_h2_down,spp1_tam_text_proxy,2,2,0,0.0,
+glycolysis,angiogenesis,14,8,0,0.0,
+glycolysis,hypoxia_glycolysis,14,23,14,0.6087,ALDOA ALDOC ENO1 GAPDH GPI HK1 HK2 LDHA PFKL PFKP PGAM1 PGK1 PKM TPI1
+glycolysis,endothelial_angio,14,12,0,0.0,
+glycolysis,spp1_tam_text_proxy,14,2,0,0.0,
+angiogenesis,hypoxia_glycolysis,8,23,0,0.0,
+angiogenesis,endothelial_angio,8,12,6,0.4286,CD34 ESM1 FLT1 KDR PECAM1 TEK
+angiogenesis,spp1_tam_text_proxy,8,2,0,0.0,
+hypoxia_glycolysis,endothelial_angio,23,12,0,0.0,
+hypoxia_glycolysis,spp1_tam_text_proxy,23,2,0,0.0,
+endothelial_angio,spp1_tam_text_proxy,12,2,0,0.0,

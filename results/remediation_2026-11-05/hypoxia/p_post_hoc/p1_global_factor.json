@@ -1,0 +1,24 @@
+{
+ "TCGA": {
+  "n": 533,
+  "coherence_original": 0.22577237054120924,
+  "coherence_after_renormalizing": 0.08678921024972525,
+  "r_G_with_G_renormalized": 0.6635000176952569,
+  "r_PT_G": 0.4046460638613536,
+  "r_PT_G_renormalized": 0.43118525135453634,
+  "rna_plate": "not available: local barcodes stop at the 16-character sample field",
+  "r2_G_on_TSS": 0.10490626126497449,
+  "levels_TSS": 14,
+  "G_T1": 0.27156506484743376,
+  "G_T2": 0.2775510948332066,
+  "G_direct_recovery_rho": 0.28011872402431387
+ },
+ "CPTAC": {
+  "n": 110,
+  "coherence_original": 0.07946140308252006,
+  "coherence_after_renormalizing": 0.04261619321437088,
+  "r_G_with_G_renormalized": 0.48564446246642445,
+  "r_PT_G": 0.26855734638390305,
+  "r_PT_G_renormalized": 0.39041485621683525
+ }
+}

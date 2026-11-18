@@ -1,0 +1,104 @@
+script,run_all_step,writes_to_artifacts,output_argument,note
+ccrcc_analysis/aggregate_aggressiveness.py,aggregate,True,False,
+ccrcc_analysis/analyze_contrast.py,contrast_tumor_normal,True,True,
+ccrcc_analysis/analyze_mutation_contrast.py,,True,False,
+ccrcc_analysis/analyze_scrna.py,,True,False,
+ccrcc_analysis/bulk_module_test.py,,True,False,
+ccrcc_analysis/buttner_headtohead.py,buttner,True,True,
+ccrcc_analysis/classifier_states.py,,True,True,
+ccrcc_analysis/cptac_external.py,cptac_external,True,True,
+ccrcc_analysis/cptac_io.py,,False,False,
+ccrcc_analysis/cptac_pt_validate.py,,True,False,
+ccrcc_analysis/cptac_validate.py,,True,False,
+ccrcc_analysis/freeze_hne_labels.py,,True,False,
+ccrcc_analysis/ligand_receptor_pt_myeloid.py,ligand_receptor,True,False,
+ccrcc_analysis/lr_pairs.py,,False,False,
+ccrcc_analysis/module_axes.py,module_axes,True,True,
+ccrcc_analysis/modules.py,,True,False,
+ccrcc_analysis/mutation_specificity.py,,True,False,
+ccrcc_analysis/pathology_manifest.py,,True,False,
+ccrcc_analysis/prep_ccrcc.py,prep,True,False,
+ccrcc_analysis/prep_scrna.py,,True,False,
+ccrcc_analysis/pt_state_classifier.py,pt_state_classifier,True,True,
+ccrcc_analysis/published_signature_alignment.py,published_alignment,True,True,
+ccrcc_analysis/purity.py,,False,True,
+ccrcc_analysis/purity_analysis.py,,False,True,
+ccrcc_analysis/scrna_coordination_timing.py,,True,False,
+ccrcc_analysis/scrna_neighborhood.py,,True,False,
+ccrcc_analysis/scrna_panel_split.py,panel_split,True,True,
+ccrcc_analysis/scrna_patient_level.py,patient_level,True,True,
+ccrcc_analysis/survival_analysis.py,survival_legacy,True,False,legacy; kept because survival_table.csv feeds survival_full
+ccrcc_analysis/survival_full.py,survival_full,True,False,
+ccrcc_analysis/therapeutic_axes.py,therapeutic_axes,True,True,
+hne_pipeline/01_gdc_manifest.py,,False,False,
+hne_pipeline/02_tile_slides.py,,False,False,
+hne_pipeline/03_extract_embeddings.py,,False,False,
+hne_pipeline/annotation_sampling.py,,False,True,
+hne_pipeline/artifact_sensitivity.py,,False,True,
+hne_pipeline/audit_embeddings.py,,False,True,
+hne_pipeline/automated_renal_audit.py,,False,True,
+hne_pipeline/config.py,,False,False,
+hne_pipeline/contracts.py,,False,False,
+hne_pipeline/cv.py,,False,False,
+hne_pipeline/download_gdc_slides.py,,False,False,
+hne_pipeline/embed_and_delete.py,,False,False,
+hne_pipeline/evaluate.py,,False,True,
+hne_pipeline/fetch_qc_working_copies.py,,False,True,
+hne_pipeline/grandqc_audit.py,,False,True,
+hne_pipeline/import_outputs.py,,False,False,
+hne_pipeline/inventory_raw_slides.py,,False,True,
+hne_pipeline/ledger.py,,False,False,
+hne_pipeline/prepare_annotation_packet.py,,False,True,
+hne_pipeline/prepare_pathology_review.py,,False,True,
+hne_pipeline/prepare_run.py,,False,True,
+hne_pipeline/raw_slide_qc.py,,False,True,
+hne_pipeline/renal_texture_model.py,,False,False,
+hne_pipeline/render_mounted_analysis.py,,False,False,
+hne_pipeline/render_run.py,,False,True,
+hne_pipeline/resume_pilot_qc.py,,False,True,
+hne_pipeline/retained_cohort_analysis.py,,False,True,
+hne_pipeline/slide_annotations.py,,False,True,
+hne_pipeline/smoke_run.py,,False,True,
+hne_pipeline/train_mil.py,,False,True,
+hne_pipeline/verify_slides.py,,False,False,
+hne_pipeline/wsi_tiling.py,,False,False,
+methodology_benchmark/benchmark.py,benchmark,False,False,
+ccrcc_analysis/remediation/build_claims.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/bulk_io.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/check_report_numbers.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/common.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d01_leave_self_out.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d02_decision.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d02_flag_summary.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d02_index_sensitivity.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d02_sc_tables.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d02a_conditional.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d02a_select_nephron_genes.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d02a_validate_index.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d02b_fetch_gdc.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d02b_slide_records.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d02c_scrna_pt.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d02e_nnls.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d02f_ctm_summary.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d04_h2_nested.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d04_site_cluster_dc.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d07_cptac.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d08_network.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d09_d11_ridge.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d10_unconditional_h2.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d12_coupling.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d14_pt_definitions.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d14_random_sets.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d18_buttner.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d19_d20_d16.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d22_mutation_checks.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/d23_manifest.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/fast_ridge.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/firth_cox.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/mil_refits.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/mil_summary.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/misc_verification.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/nephron_index.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/sc_raw.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/sc_reference.py,,False,True,writes to results/remediation_2026-11-05/
+ccrcc_analysis/remediation/write_rerun_readmes.py,,False,True,writes to results/remediation_2026-11-05/

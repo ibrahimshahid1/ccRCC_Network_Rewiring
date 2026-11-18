@@ -1,0 +1,72 @@
+{
+ "cohort": "TCGA",
+ "score": "buffa_metagene",
+ "n": 483,
+ "events": 164,
+ "covariates": [
+  "age",
+  "sex_male",
+  "grade_high",
+  "purity_absolute"
+ ],
+ "genes_used": 47,
+ "parameters_m2": 6,
+ "deaths_per_parameter_m2": 27.333333333333332,
+ "p_nonlinear_score": 0.05563575467974804,
+ "p_nonlinear_pt": 0.011709832013290403,
+ "spline_score": false,
+ "spline_pt": false,
+ "pt_m1_hr": 0.6546423051036578,
+ "pt_m1_lo": 0.5663086563983518,
+ "pt_m1_hi": 0.7567543649376537,
+ "pt_m1_p": 1.0121486124324574e-08,
+ "pt_m2_hr": 0.6468977037623893,
+ "pt_m2_lo": 0.5579755651468294,
+ "pt_m2_hi": 0.7499909767965042,
+ "pt_m2_p": 7.77943192990788e-09,
+ "score_m2_hr": 1.055182017988145,
+ "score_m2_lo": 0.9097301703502666,
+ "score_m2_hi": 1.2238893766234513,
+ "score_m2_p": 0.47783573477973584,
+ "interaction_m3_hr": 0.8138631790789739,
+ "interaction_m3_lo": 0.7082883155683172,
+ "interaction_m3_hi": 0.9351746452700664,
+ "interaction_m3_p": 0.0036677716767620425,
+ "ph_p_score": 0.36288722846116295,
+ "ph_p_pt": 0.22820647199212957,
+ "delta_c": {
+  "M1-M0": {
+   "estimate": 0.054748920949619,
+   "lo": 0.002851991179207156,
+   "hi": 0.10072335468840998,
+   "resamples": 500
+  },
+  "M2-M1": {
+   "estimate": -0.004331105788397672,
+   "lo": -0.028623912950826343,
+   "hi": 0.007746068412131917,
+   "resamples": 500
+  },
+  "M3-M2": {
+   "estimate": 0.006225070893908235,
+   "lo": -0.028794758681814494,
+   "hi": 0.03273588385186422,
+   "resamples": 500
+  }
+ },
+ "score_m2_stage4_hr": 0.9996487280445733,
+ "score_m2_stage4_lo": 0.8575441197492676,
+ "score_m2_stage4_hi": 1.1653016520867894,
+ "n_stage4": 483,
+ "score_m2_flag_hr": 1.031141273939287,
+ "score_m2_flag_lo": 0.8874237805733111,
+ "score_m2_flag_hi": 1.1981336877565218,
+ "n_flag": 461,
+ "events_flag": 156,
+ "RP_sets": 1000,
+ "RP_median_hr": 1.0447712271087501,
+ "RP_q025_hr": 1.0014581541788108,
+ "RP_q975_hr": 1.0952753507528274,
+ "percentile_RP": 66.3,
+ "beyond_RP": false
+}

@@ -1,0 +1,30 @@
+{
+  "created_by_script": "summarize_null.py",
+  "source_run": "xps_2026-11-04_v1",
+  "model": "ridge on mean-pooled embeddings",
+  "permutation": "whole-cohort patient shuffle of the PT and purity labels, rows kept together; site structure not preserved",
+  "n_seeds": 500,
+  "seeds_expected": 500,
+  "all_labels_are_shuffles_of_the_frozen_labels": true,
+  "seeds_differing_from_true_label_order": 500,
+  "cv_sha256_values": [
+    "84608488ad42d03e4330eda4ee0489df31e50d2c92d741089f72f04d390e1f06"
+  ],
+  "cv_sha256_matches_source_run": true,
+  "covariates_sha256_matches_source_run": true,
+  "unshuffled_control_max_abs_difference_from_saved_ridge": 0.0,
+  "null_mean": -0.055688123464065396,
+  "null_sd": 0.05575514108116149,
+  "null_min": -0.20759945930090423,
+  "null_p2_5": -0.14471314203211766,
+  "null_median": -0.06152625595276731,
+  "null_p97_5": 0.07155921173001321,
+  "null_max": 0.1497196881820791,
+  "observed_ridge_spearman": 0.45703190391531917,
+  "seeds_at_or_above_observed_ridge": 0,
+  "empirical_p_ridge": 0.001996007984031936,
+  "observed_abmil_spearman_for_reference": 0.4789356903242499,
+  "abmil_single_permuted_seed_spearman": -0.11077976417576747,
+  "abmil_single_seed_percentile_in_ridge_null": 14.000000000000002,
+  "note": "The ridge null calibrates the ridge model. ABMIL has one permuted seed, so no ABMIL permutation p value exists."
+}

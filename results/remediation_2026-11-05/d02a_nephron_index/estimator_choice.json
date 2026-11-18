@@ -1,0 +1,16 @@
+{
+  "primary": "median",
+  "rule": "lower mean RMSE over positive known f in both cohorts, chosen before PT, outcomes or images were read",
+  "rmse": [
+    {
+      "cohort": "TCGA",
+      "rmse_median_positive_f": 0.044930154776017917,
+      "rmse_pooled_positive_f": 0.08262339443203594
+    },
+    {
+      "cohort": "CPTAC",
+      "rmse_median_positive_f": 0.02779898451136143,
+      "rmse_pooled_positive_f": 0.04841043213215111
+    }
+  ]
+}

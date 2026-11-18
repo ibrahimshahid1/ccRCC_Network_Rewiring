@@ -1,0 +1,13 @@
+group,dataset,version,source,path,files,bytes,digest
+RNA,"TCGA-KIRC STAR TPM, clinical matrix, GDC clinical, WXS somatic calls, GENCODE probe map",No release number recorded locally; file hashes define the version,"UCSC Xena GDC hub, per PROVENANCE.md",ccrcc_data/tcga_kirc,5,183202242,feef57649481a8048e4bbfe122c5d851696fc66116099364cb1a12b3ece3cfe3
+RNA and protein,"CPTAC-3 ccRCC transcriptomics, proteomics, phosphoproteomics, clinical",Clark et al. 2019 tables; file hashes define the version,Local tables from earlier project work; source recorded in PROVENANCE.md,ccrcc_data/cptac_ccrcc,4,269339133,8a3fa657a8f8e40f128d3d388ce0fb66562bb40a809757e8f9ae955fb3a9d707
+Single cell,GSE159115 raw matrices and annotations,GEO series GSE159115,NCBI GEO,ccrcc_data/scrna/GSE159115,19,242374574,e786a9cf966a9f0b659f35ff0421471c79ca0bd86ad340930e958fc5adac5605
+Images,"510 Phikon-v2 embedding bags, 1000 tiles by 1024 dimensions","Extraction on the XPS 15, 2026-11-04; encoder revision not recorded","data/imports archive, SHA-256 in import_summary.json",data/embeddings/,511,2100289502,2e87b12ae92e3f6faa2d39805cf3a920a8635eac0f9d6b433b8e9d2fe6189fd8
+Images,Tile coordinates,Same run,data/imports archive,data/tiles/,510,36455547,356ab7d80d6e92f2c786f15ec6d4fff000e2bf366a9c956be481715b295db0e7
+Images,Raw SVS working copies,GDC file ids in gdc_slide_manifest.csv,"NCI GDC, open access",data/processed/raw_slides_2026-11-05,491,15325069400,a098a9925612739a1b8c2703dcd8e7c7913d24458c0e144ec2227f07ccc14fe4
+Image labels,Frozen labels and slide manifest,"Frozen at 2026-11-04, not overwritten",This repository,results/hne_pt_morphology/pt_morphology_labels.csv,1,84680,c4d705b7295fa1704f6fcdea12a7b2ee3debc0d5fe433dff200c034dd3f4bc15
+Image labels,GDC slide manifest,Same run,NCI GDC,results/hne_pt_morphology/gdc_slide_manifest.csv,1,60612,8d01f25471ea423c25fa9b46d27e1ce4b27580c6b434627e5374948e95825e17
+Image run,Saved MIL and ridge predictions and fold assignments,Run xps_2026-11-04_v1,"XPS 15 archive, imported 2026-11-05",results/hne_pt_morphology/runs/xps_2026-11-04_v1,144,104220165,d56a2bd5e25f0dc2ff19cef612bc65ce6efbfc40524da01dbfe2e5ac481806cc
+Purity,ABSOLUTE master calls and Aran 2015 CPE,Files with provenance JSON,See provenance files beside the tables,data/external/purity,6,1570001,54894613d9474c3af45f258a9f398f5eb5beb7a71fe5e38b3b81c49c08503617
+Texture,Renal tissue ResNet-18 checkpoint,Receipt JSON beside the file,See the receipt,data/external/renal_texture_models,2,45851550,a63c7ed4db757c1909799b0706f986464a0be5aef0c6338424970dbf9ffed9f1
+Masks,GrandQC KIRC masks,Zenodo record 14041578,Zenodo,data/external/grandqc,534,1110041355,09613a5cd5c6a643b9bab58d51777fa1f7ae5e21a857ac63a552be75b1bf4322

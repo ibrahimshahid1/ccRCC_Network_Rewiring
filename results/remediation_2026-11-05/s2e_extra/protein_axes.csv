@@ -1,0 +1,5 @@
+axis,version,r,lo,hi,n,pt_proteins,axis_proteins,axis_genes,read
+FAO,unadjusted,0.6220919344567393,0.49492764829890457,0.7271744328986988,110,10,9,9,replicated at protein level
+FAO,partial on protein immune and stromal,0.6693570376551284,0.5583871424398891,0.7624378527284761,110,10,9,9,replicated at protein level
+myeloid inflammation,unadjusted,0.0027372863128565794,-0.22510940245053404,0.23557069024747015,110,10,5,13,not replicated at protein level
+myeloid inflammation,partial on protein immune and stromal,0.041171629630762326,-0.19457850038539656,0.26622780828534093,110,10,5,13,not replicated at protein level

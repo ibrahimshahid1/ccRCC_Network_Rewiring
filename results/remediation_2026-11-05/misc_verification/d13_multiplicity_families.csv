@@ -1,0 +1,13 @@
+family,source,tests_run,correction_in_code,note
+A: PT versus axes,module_axes.py,16.0,BH across unadjusted and adjusted; BY added here,Amplitude column is descriptive and outside the family. Gene sets overlap.
+Therapeutic axes,therapeutic_axes.py,12.0,BH,
+B: bulk module test,bulk_module_test.py,,none,"Orphan script, not in run_all.py, superseded by module_axes and survival_full."
+Survival ladder,survival_full.py,7.0,none,Primary M3 plus six named sensitivities. Report as a ladder of estimates.
+CPTAC replication,cptac_external.py,10.0,none,Estimates with intervals; D07 replaces the p value reading.
+Single-cell modules,scrna_patient_level.py,4.0,BH added in d19 summary,Four modules with at least 3 panel genes; five with all expressed genes.
+Single-cell per-gene,scrna_patient_level.py,800.0,BH,"Not interpretable, D01."
+H&E H1 baselines,evaluate.py,7.0,none,Two further baselines unavailable: exact-slide purity. Paired intervals in D04.
+H&E H2 models,evaluate.py,10.0,none,Exploratory by the spec; D04 contrasts are effect sizes.
+Four-state classifier,pt_state_classifier.py,7.0,none,"Replaced by d16 models, reported as descriptive."
+Ligand-receptor,ligand_receptor_pt_myeloid.py,26.0,BH,"n=7, hypothesis only."
+Remediation D02 tests,d02a_conditional.py,,"decision table, no p values",Pre-specified gates and thresholds.

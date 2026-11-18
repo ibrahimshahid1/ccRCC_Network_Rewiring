@@ -1,0 +1,5 @@
+E-MTAB n 99 events 23 HR 0.6698 CI 0.4362 1.0287 concordance 0.834
+       ptz       agez   sex_male grade_high stage_high     GLOBAL 
+ 0.6898331  0.9159377  0.6599438  0.3189232  0.2468125  0.8409551 
+Distal HR 0.5613 CI 0.3571 0.8824
+Joint PT 0.8894 distal 0.6091

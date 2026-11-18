@@ -1,0 +1,107 @@
+{
+ "spec_sha256": "2a4d614257f6d5b93713efad8e5375a9460fa7d643e1e5a566f975bab9c3fd53",
+ "rule": "SPEC_S2B: I squared below 0.25 low, 0.25 to 0.75 moderate, above 0.75 high; I squared is now the Q-based value the rule cites",
+ "mil_i2_label": "low",
+ "ridge_i2_label": "low",
+ "hr_i2_label": "low",
+ "free_covariates_i2_label": "moderate",
+ "free_covariates_firth_i2_label": "moderate",
+ "mil_generalization": "recovery expected at a new site",
+ "ridge_generalization": "recovery expected at a new site",
+ "hr_generalization": "direction expected at a new site",
+ "labels_changed_by_q_based_i2": [
+  {
+   "analysis": "PT HR, all covariates free, at least 15 deaths",
+   "method": "REML",
+   "I2_tau2": 0.8594700604069024,
+   "I2_tau2_label": "high",
+   "I2_q": 0.7158850668077507,
+   "I2_q_label": "moderate"
+  },
+  {
+   "analysis": "PT HR, all covariates free, Firth, at least 15 deaths",
+   "method": "REML",
+   "I2_tau2": 0.8255461819120051,
+   "I2_tau2_label": "high",
+   "I2_q": 0.6891237334006556,
+   "I2_q_label": "moderate"
+  }
+ ],
+ "rows_changed_by_truncation": [
+  {
+   "analysis": "mil rho, sites with at least 20 patients",
+   "method": "REML",
+   "hk_multiplier": 0.5184981046668043
+  },
+  {
+   "analysis": "mil rho, sites with at least 20 patients",
+   "method": "DL",
+   "hk_multiplier": 0.5184981046668043
+  },
+  {
+   "analysis": "mil rho, bootstrap variance",
+   "method": "REML",
+   "hk_multiplier": 0.6612575284803118
+  },
+  {
+   "analysis": "mil rho, bootstrap variance",
+   "method": "DL",
+   "hk_multiplier": 0.6612575284803118
+  },
+  {
+   "analysis": "mil rho, sites with at least 10 patients",
+   "method": "REML",
+   "hk_multiplier": 0.5991936775979613
+  },
+  {
+   "analysis": "mil rho, sites with at least 10 patients",
+   "method": "DL",
+   "hk_multiplier": 0.5991936775979613
+  },
+  {
+   "analysis": "mil rho, sites with at least 30 patients",
+   "method": "REML",
+   "hk_multiplier": 0.1501860225839285
+  },
+  {
+   "analysis": "mil rho, sites with at least 30 patients",
+   "method": "DL",
+   "hk_multiplier": 0.1501860225839285
+  },
+  {
+   "analysis": "ridge rho, sites with at least 30 patients",
+   "method": "REML",
+   "hk_multiplier": 0.2890320944772827
+  },
+  {
+   "analysis": "ridge rho, sites with at least 30 patients",
+   "method": "DL",
+   "hk_multiplier": 0.2890320944772827
+  },
+  {
+   "analysis": "MIL leave-one-site-out",
+   "method": "REML",
+   "hk_multiplier": 0.9662666111107722
+  },
+  {
+   "analysis": "MIL leave-one-site-out",
+   "method": "DL",
+   "hk_multiplier": 0.9662666111107722
+  },
+  {
+   "analysis": "PT HR, PT alone in each site",
+   "method": "REML",
+   "hk_multiplier": 0.3992927047874007
+  },
+  {
+   "analysis": "PT HR, PT alone in each site",
+   "method": "DL",
+   "hk_multiplier": 0.3992927047874007
+  }
+ ],
+ "max_abs_difference_from_saved": {
+  "meta_results": 0.0,
+  "post_hoc_leave_one_site_out": 0.0,
+  "pooled_exploratory": 0.0
+ }
+}

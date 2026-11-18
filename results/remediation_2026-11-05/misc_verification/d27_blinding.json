@@ -1,0 +1,10 @@
+{
+ "tracked_owner_files": 26,
+ "examples": [
+  "results/hne_pt_morphology/runs/raw_slides_2026-11-05/annotation_methodology/review_packet_v1/owner_only/metadata/R001.json",
+  "results/hne_pt_morphology/runs/raw_slides_2026-11-05/annotation_methodology/review_packet_v1/owner_only/metadata/R002.json",
+  "results/hne_pt_morphology/runs/raw_slides_2026-11-05/annotation_methodology/review_packet_v1/owner_only/metadata/R003.json"
+ ],
+ "reviewer_annotations_features": 0,
+ "reviewer_geojson_files": 25
+}

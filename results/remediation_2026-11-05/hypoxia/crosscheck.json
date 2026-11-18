@@ -1,0 +1,11 @@
+{
+ "TCGA_partial_r": 0.4945096818163143,
+ "CPTAC_partial_r": 0.6272983012439212,
+ "TCGA_partial_r_saved": 0.4945096853570194,
+ "CPTAC_partial_r_saved": 0.6272982976478828,
+ "repeat0_pearson_sklearn_fast_ridge": 0.9999999999999999,
+ "repeat0_max_abs_difference": 4.052314039881821e-15,
+ "repeat0_T1_sklearn": 0.3389900122221064,
+ "repeat0_T1_fast_ridge": 0.3389900122221064,
+ "repeat0_T1_linear_rank_by_hand": 0.34058435780560264
+}

@@ -1,0 +1,30 @@
+{
+ "gate": {
+  "saved_rows": 33,
+  "cells_compared": 726,
+  "largest_difference": 1.4210854715202004e-14,
+  "tolerance": 1e-09
+ },
+ "pools": {
+  "TCGA": {
+   "pool_genes": 16627,
+   "shared_with_fao": 0,
+   "shared_with_myeloid": 0,
+   "shared_with_pt": 0
+  },
+  "CPTAC": {
+   "pool_genes": 20960,
+   "shared_with_fao": 0,
+   "shared_with_myeloid": 0,
+   "shared_with_pt": 0
+  },
+  "E-MTAB-1980": {
+   "pool_genes": 23636,
+   "shared_with_fao": 0,
+   "shared_with_myeloid": 0,
+   "shared_with_pt": 0
+  }
+ },
+ "seconds": 21,
+ "max_rss_gb": 1.061
+}

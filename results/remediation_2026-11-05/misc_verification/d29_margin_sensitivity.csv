@@ -1,0 +1,16 @@
+contrast,margin_sd,equivalent_genes,silent_shifter_recomputed,saved_silent_shifters
+grade,0.1,0,0,72
+grade,0.2,163,29,72
+grade,0.3,450,74,72
+grade,0.5,974,169,72
+grade,0.8,1187,203,72
+stage,0.1,0,0,57
+stage,0.2,144,16,57
+stage,0.3,432,56,57
+stage,0.5,985,121,57
+stage,0.8,1192,169,57
+concordant,0.1,0,0,36
+concordant,0.2,52,5,36
+concordant,0.3,249,35,36
+concordant,0.5,688,112,36
+concordant,0.8,1092,172,36

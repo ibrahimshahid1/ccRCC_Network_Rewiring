@@ -1,0 +1,45 @@
+{
+ "python": "3.12.14",
+ "platform": "macOS-15.8-arm64-arm-64bit",
+ "machine": "Apple M3 Pro, 11 cores, 18 GB",
+ "packages": {
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "pandas": "2.3.3",
+  "scikit-learn": "1.9.1",
+  "statsmodels": "0.15.0",
+  "lifelines": "0.30.0",
+  "h5py": "3.16.0",
+  "matplotlib": "3.10.9",
+  "torch": "2.15.0",
+  "openslide-python": "1.4.7",
+  "pytest": "9.2.0"
+ },
+ "git_head": "e9af89c89eceb2eb2af77cbfc9093ff9390deef9",
+ "git_branch": "main",
+ "git_commit_subject": "Implementation of H&E Image Pipeline",
+ "modified_tracked": [
+  "crcc_analysis/analyze_contrast.py",
+  "ccrcc_analysis/buttner_headtohead.py",
+  "ccrcc_analysis/classifier_states.py",
+  "ccrcc_analysis/cptac_external.py",
+  "ccrcc_analysis/cptac_io.py",
+  "ccrcc_analysis/module_axes.py",
+  "ccrcc_analysis/modules.py",
+  "ccrcc_analysis/pt_state_classifier.py",
+  "ccrcc_analysis/published_signature_alignment.py",
+  "ccrcc_analysis/scrna_panel_split.py",
+  "ccrcc_analysis/scrna_patient_level.py",
+  "ccrcc_analysis/therapeutic_axes.py",
+  "run_all.py"
+ ],
+ "untracked": [
+  "ccrcc_analysis/remediation/",
+  "ccrcc_analysis/tests/",
+  "research_review/",
+  "results/hne_pt_morphology/runs/permutation_null_2026-11-05/",
+  "results/manuscript_2026-11-05/",
+  "results/remediation_2026-11-05/"
+ ],
+ "diffstat": " 13 files changed, 182 insertions(+), 77 deletions(-)"
+}

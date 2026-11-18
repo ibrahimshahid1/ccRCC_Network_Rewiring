@@ -1,0 +1,3 @@
+Independent check of opus_f stage 2 and 3 (sonnet_a). Date 2026-11-05. No commits. Writes only here and to research_review/opus_f_stage23_check.md.
+Code in code/ was written from raw inputs (E-MTAB-1980 matrix, annotation and cBioPortal json; TCGA STAR TPM; CPTAC transcriptomics; survival_full_table.csv; Enrichr Hallmark file; mean embeddings recomputed from data/embeddings h5 files; cv_assignments.csv). It imports nothing from ccrcc_analysis/remediation.
+Environment: .venv/bin/python -I, 1 to 3 threads. Intermediate pickles in the session scratchpad. comparisons.csv lists every comparison. rp_morph_T1T2.npz holds the 100 matched random scores.

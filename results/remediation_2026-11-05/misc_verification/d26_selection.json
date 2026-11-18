@@ -1,0 +1,18 @@
+{
+ "rna_patients": 533,
+ "manifest_patients": 510,
+ "excluded": 23,
+ "excluded_sites": {
+  "CW": 15,
+  "BP": 3,
+  "B0": 2,
+  "CJ": 1,
+  "MM": 1,
+  "MW": 1
+ },
+ "pt_mean_included": -0.007569153025186804,
+ "pt_mean_excluded": 0.16783774099327115,
+ "mwu_p": 0.25091892354524425,
+ "event_rate_included": 0.3300395256916996,
+ "event_rate_excluded": 0.2608695652173913
+}

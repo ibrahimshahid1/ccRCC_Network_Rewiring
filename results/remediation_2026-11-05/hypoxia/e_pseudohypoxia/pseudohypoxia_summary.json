@@ -1,0 +1,80 @@
+{
+ "coverage": {
+  "TCGA": {
+   "VHL_mut": 372,
+   "PBRM1_mut": 372,
+   "BAP1_mut": 372,
+   "SETD2_mut": 372,
+   "arm_3p_loss": 382,
+   "arm_14q_loss": 462,
+   "aneuploidy": 481,
+   "HIF1A_cn": 525,
+   "HIF1A_loss": 525,
+   "EPAS1_cn": 525,
+   "EPAS1_loss": 525,
+   "L2HGDH_cn": 525,
+   "L2HGDH_loss": 525,
+   "VHL_cn": 525,
+   "VHL_loss": 525
+  },
+  "TCGA_carriers": {
+   "VHL_mut": 172.0,
+   "PBRM1_mut": 153.0,
+   "BAP1_mut": 40.0,
+   "SETD2_mut": 46.0,
+   "arm_3p_loss": 328.0,
+   "arm_14q_loss": 171.0,
+   "HIF1A_loss": 223.0,
+   "EPAS1_loss": 16.0,
+   "L2HGDH_loss": 214.0,
+   "VHL_loss": 460.0
+  },
+  "CPTAC": {
+   "VHL_mut": 110,
+   "PBRM1_mut": 110,
+   "BAP1_mut": 110,
+   "SETD2_mut": 110,
+   "VHL_cn": 110,
+   "VHL_loss": 110,
+   "HIF1A_cn": 110,
+   "HIF1A_loss": 110,
+   "EPAS1_cn": 110,
+   "EPAS1_loss": 110,
+   "L2HGDH_cn": 110,
+   "L2HGDH_loss": 110
+  },
+  "CPTAC_carriers": {
+   "VHL_mut": 81.0,
+   "PBRM1_mut": 42.0,
+   "BAP1_mut": 15.0,
+   "SETD2_mut": 14.0,
+   "VHL_loss": 42.0,
+   "HIF1A_loss": 17.0,
+   "EPAS1_loss": 3.0,
+   "L2HGDH_loss": 15.0
+  },
+  "EMTAB_carriers": {
+   "VHL_mut": 41.0,
+   "PBRM1_mut": 30.0,
+   "BAP1_mut": 9.0,
+   "SETD2_mut": 12.0
+  },
+  "TCGA_14q_HIF1A_agreement": 0.9199134199134199
+ },
+ "emtab_hif_ihc_field": {
+  "+": 101
+ },
+ "protein_named_genes_measured": {
+  "CA9": true,
+  "HIF1A": true,
+  "EPAS1": true,
+  "ARNT": true,
+  "VEGFA": true,
+  "EGLN3": false
+ },
+ "protein_patients": 110,
+ "protein_random_pool": 9068,
+ "rna_protein_genes": 282,
+ "rna_protein_median_spearman": 0.5301670310844624,
+ "rna_protein_q05": 225
+}

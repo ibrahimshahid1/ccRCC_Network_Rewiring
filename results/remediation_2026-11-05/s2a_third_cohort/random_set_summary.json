@@ -1,0 +1,11 @@
+{
+ "reps": 2000,
+ "eligible_genes": 12067,
+ "median_hr": 0.9980684144341327,
+ "q025": 0.585064395838052,
+ "q975": 1.7077081734265134,
+ "pt_hr": 0.6698353994295986,
+ "pt_percentile": 5.65,
+ "comparator_percentile": 1.6,
+ "pt_specific_against_random": false
+}

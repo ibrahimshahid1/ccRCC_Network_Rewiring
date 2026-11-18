@@ -1,0 +1,11 @@
+{
+ "script_sha256": "1999520726db9cb0df41776b7d803e2045a1245906a5bba1896d4a38df8a0730",
+ "common_sha256": "6d36134698bc4198acf59bd2df8b43523d9cfd980588a33680820fb819b47551",
+ "columns_compared": 40,
+ "columns_within_tolerance": 40,
+ "largest_abs_diff": 0.0,
+ "any_nonfinite_mismatch": false,
+ "labels_identical": true,
+ "tied": true,
+ "tolerance": 1e-09
+}

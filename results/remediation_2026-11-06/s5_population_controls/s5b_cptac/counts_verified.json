@@ -1,0 +1,91 @@
+{
+ "labels": {
+  "Clear cell renal cell carcinoma": 103,
+  "non-Clear Cell renal cell carcinoma": 7
+ },
+ "tumors_in_rna_table": 110,
+ "clear_cell_in_rna_table": 103,
+ "annotated_non_clear_cell": [
+  "C3L-00359",
+  "C3N-00313",
+  "C3N-00435",
+  "C3N-00492",
+  "C3N-00832",
+  "C3N-01175",
+  "C3N-01180"
+ ],
+ "flagged": [
+  "C3L-00359",
+  "C3N-00313",
+  "C3N-00315",
+  "C3N-00492",
+  "C3N-00832",
+  "C3N-01175",
+  "C3N-01180",
+  "C3N-01648"
+ ],
+ "flagged_and_annotated": [
+  "C3L-00359",
+  "C3N-00313",
+  "C3N-00492",
+  "C3N-00832",
+  "C3N-01175",
+  "C3N-01180"
+ ],
+ "flagged_and_clear_cell": [
+  "C3N-00315",
+  "C3N-01648"
+ ],
+ "annotated_and_unflagged": [
+  "C3N-00435"
+ ],
+ "cox_complete_cases": {
+  "A all tumors": {
+   "n": 104,
+   "deaths": 21
+  },
+  "B flagged excluded": {
+   "n": 96,
+   "deaths": 20
+  },
+  "R labeled clear-cell": {
+   "n": 97,
+   "deaths": 20
+  },
+  "RF labeled clear-cell, flagged excluded": {
+   "n": 95,
+   "deaths": 20
+  }
+ },
+ "tumors_per_set": {
+  "A all tumors": 110,
+  "B flagged excluded": 102,
+  "R labeled clear-cell": 103,
+  "RF labeled clear-cell, flagged excluded": 101
+ },
+ "annotated_in_cox_model": [
+  "C3L-00359",
+  "C3N-00313",
+  "C3N-00435",
+  "C3N-00492",
+  "C3N-00832",
+  "C3N-01175",
+  "C3N-01180"
+ ],
+ "deaths_among_annotated": [
+  "C3L-00359"
+ ],
+ "deaths_among_flagged": [
+  "C3L-00359"
+ ],
+ "flagged_and_clear_cell_in_cox_model": [
+  "C3N-00315",
+  "C3N-01648"
+ ],
+ "mean_pt_all_tumor_score": {
+  "annotated": -0.8095805996047513,
+  "clear_cell": 0.055020040749837525
+ },
+ "protein_tumors": 110,
+ "protein_clear_cell": 103
+}

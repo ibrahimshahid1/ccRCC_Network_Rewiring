@@ -1,0 +1,311 @@
+design,module,group,unit,coordination,genes,module_mean_cp10k
+"all cells, full depth",PT_identity,malignant,SS_2005,0.1844084393034702,25,0.6836202738832182
+"all cells, full depth",hypoxia_HIF,malignant,SS_2005,0.06150869960547487,30,3.1712785690727325
+"all cells, full depth",glycolysis,malignant,SS_2005,0.15056180292935614,21,6.744471424361064
+"all cells, full depth",OXPHOS_mito,malignant,SS_2005,0.05562530279423939,20,3.5504600694939867
+"all cells, full depth",dedifferentiation_EMT,malignant,SS_2005,0.0448222481092487,15,2.83929353780584
+"all cells, full depth",PT_identity,malignant,SS_2006,0.2581483888972242,25,0.8437062215103187
+"all cells, full depth",hypoxia_HIF,malignant,SS_2006,0.08603433141850264,30,4.4867479381191755
+"all cells, full depth",glycolysis,malignant,SS_2006,0.1054475242023617,21,7.257594699147996
+"all cells, full depth",OXPHOS_mito,malignant,SS_2006,0.1313501196781355,20,2.538447146060634
+"all cells, full depth",dedifferentiation_EMT,malignant,SS_2006,0.08154354299026244,15,4.586054193905496
+"all cells, full depth",PT_identity,malignant,SS_2007,0.16564779264259297,25,1.2371624047174112
+"all cells, full depth",hypoxia_HIF,malignant,SS_2007,0.037916293053227225,30,4.096745692975867
+"all cells, full depth",glycolysis,malignant,SS_2007,0.07003709276863523,21,7.037917340031114
+"all cells, full depth",OXPHOS_mito,malignant,SS_2007,0.06875545539414442,20,3.2872160295322304
+"all cells, full depth",dedifferentiation_EMT,malignant,SS_2007,0.03333765507676864,15,2.37194356882541
+"all cells, full depth",PT_identity,malignant,SS_2017,0.2960207088742514,25,0.12118791935734588
+"all cells, full depth",hypoxia_HIF,malignant,SS_2017,0.04510629332742046,30,3.516629276222145
+"all cells, full depth",glycolysis,malignant,SS_2017,0.05845598932230019,21,6.701985633915156
+"all cells, full depth",OXPHOS_mito,malignant,SS_2017,0.05361287748034945,20,4.557950876178519
+"all cells, full depth",dedifferentiation_EMT,malignant,SS_2017,0.09213820099196332,15,4.225826576144988
+"all cells, full depth",PT_identity,malignant,SS_2022,0.23542678915026832,25,0.2832447463976441
+"all cells, full depth",hypoxia_HIF,malignant,SS_2022,0.0838466027469033,30,3.1125558406915337
+"all cells, full depth",glycolysis,malignant,SS_2022,0.1999198307624899,21,8.58791993340352
+"all cells, full depth",OXPHOS_mito,malignant,SS_2022,0.14794050653254073,20,3.9339244743865143
+"all cells, full depth",dedifferentiation_EMT,malignant,SS_2022,0.0790198081413155,15,4.587580498800498
+"all cells, full depth",PT_identity,malignant,SS_2023,0.1675119506840298,25,0.9626941571011253
+"all cells, full depth",hypoxia_HIF,malignant,SS_2023,0.03919069912403394,30,2.657842262410376
+"all cells, full depth",glycolysis,malignant,SS_2023,0.09631892342225476,21,5.814883503978433
+"all cells, full depth",OXPHOS_mito,malignant,SS_2023,0.0875112304003932,20,5.0242576098652645
+"all cells, full depth",dedifferentiation_EMT,malignant,SS_2023,0.025208808228425965,15,2.4899536151484325
+"all cells, full depth",PT_identity,malignant,SS_2026,0.17159845890263886,25,0.4068942207956134
+"all cells, full depth",hypoxia_HIF,malignant,SS_2026,0.053555258405060945,30,3.067870839026183
+"all cells, full depth",glycolysis,malignant,SS_2026,0.08280898569517356,21,5.319702051041002
+"all cells, full depth",OXPHOS_mito,malignant,SS_2026,0.05064821771667175,20,5.327880088832007
+"all cells, full depth",dedifferentiation_EMT,malignant,SS_2026,0.04771377381573151,15,4.742268712223373
+"all cells, full depth",PT_identity,normal,SS_2014,0.08150795681626789,25,8.311628662447028
+"all cells, full depth",hypoxia_HIF,normal,SS_2014,0.15613569295935478,30,0.9705512984360012
+"all cells, full depth",glycolysis,normal,SS_2014,0.1324228453942975,21,3.2571140472488995
+"all cells, full depth",OXPHOS_mito,normal,SS_2014,0.053855805930701856,20,6.710672303213784
+"all cells, full depth",dedifferentiation_EMT,normal,SS_2014,0.1834922152003607,15,0.05495453916420502
+"all cells, full depth",PT_identity,normal,SS_2017,0.09247687335806648,25,7.217827966646381
+"all cells, full depth",hypoxia_HIF,normal,SS_2017,0.19094119988907957,30,1.313591109350082
+"all cells, full depth",glycolysis,normal,SS_2017,0.12859677961366278,21,3.2526853479510645
+"all cells, full depth",OXPHOS_mito,normal,SS_2017,0.06390705072828268,20,7.996194885177767
+"all cells, full depth",dedifferentiation_EMT,normal,SS_2017,0.1578629236740667,15,0.14412745643704847
+"all cells, full depth",PT_identity,normal,SS_2022,0.19825150293775043,25,9.5994012440867
+"all cells, full depth",hypoxia_HIF,normal,SS_2022,0.19605352115177538,30,1.01089313032507
+"all cells, full depth",glycolysis,normal,SS_2022,0.15516249685465136,21,4.516697132631219
+"all cells, full depth",OXPHOS_mito,normal,SS_2022,0.1312329026439745,20,6.788780730292355
+"all cells, full depth",dedifferentiation_EMT,normal,SS_2022,0.18841584989475138,15,0.10517915643226301
+"190 cells per unit, thinned to 750 UMI, 30 draws",PT_identity,malignant,SS_2005,0.09394511348339875,25,0.6836202738832182
+"190 cells per unit, thinned to 750 UMI, 30 draws",hypoxia_HIF,malignant,SS_2005,0.059618688164557045,30,3.1712785690727325
+"190 cells per unit, thinned to 750 UMI, 30 draws",glycolysis,malignant,SS_2005,0.06365174936186194,21,6.744471424361064
+"190 cells per unit, thinned to 750 UMI, 30 draws",OXPHOS_mito,malignant,SS_2005,0.05869678465456149,20,3.5504600694939867
+"190 cells per unit, thinned to 750 UMI, 30 draws",dedifferentiation_EMT,malignant,SS_2005,0.07581990560531884,15,2.83929353780584
+"190 cells per unit, thinned to 750 UMI, 30 draws",PT_identity,malignant,SS_2006,0.11921445312987958,25,0.8437062215103187
+"190 cells per unit, thinned to 750 UMI, 30 draws",hypoxia_HIF,malignant,SS_2006,0.0608056876777179,30,4.4867479381191755
+"190 cells per unit, thinned to 750 UMI, 30 draws",glycolysis,malignant,SS_2006,0.06205491320745563,21,7.257594699147996
+"190 cells per unit, thinned to 750 UMI, 30 draws",OXPHOS_mito,malignant,SS_2006,0.060248315702942486,20,2.538447146060634
+"190 cells per unit, thinned to 750 UMI, 30 draws",dedifferentiation_EMT,malignant,SS_2006,0.06795451109150087,15,4.586054193905496
+"190 cells per unit, thinned to 750 UMI, 30 draws",PT_identity,malignant,SS_2007,0.0901326798316206,25,1.2371624047174112
+"190 cells per unit, thinned to 750 UMI, 30 draws",hypoxia_HIF,malignant,SS_2007,0.05872958057029355,30,4.096745692975867
+"190 cells per unit, thinned to 750 UMI, 30 draws",glycolysis,malignant,SS_2007,0.060691795765470034,21,7.037917340031114
+"190 cells per unit, thinned to 750 UMI, 30 draws",OXPHOS_mito,malignant,SS_2007,0.06021973056095668,20,3.2872160295322304
+"190 cells per unit, thinned to 750 UMI, 30 draws",dedifferentiation_EMT,malignant,SS_2007,0.05286910056214186,15,2.37194356882541
+"190 cells per unit, thinned to 750 UMI, 30 draws",PT_identity,malignant,SS_2017,0.32047070230379976,25,0.12118791935734588
+"190 cells per unit, thinned to 750 UMI, 30 draws",hypoxia_HIF,malignant,SS_2017,0.060074623987566016,30,3.516629276222145
+"190 cells per unit, thinned to 750 UMI, 30 draws",glycolysis,malignant,SS_2017,0.06223575040913722,21,6.701985633915156
+"190 cells per unit, thinned to 750 UMI, 30 draws",OXPHOS_mito,malignant,SS_2017,0.05898282103859624,20,4.557950876178519
+"190 cells per unit, thinned to 750 UMI, 30 draws",dedifferentiation_EMT,malignant,SS_2017,0.0897359896241288,15,4.225826576144988
+"190 cells per unit, thinned to 750 UMI, 30 draws",PT_identity,malignant,SS_2022,0.1530125768308646,25,0.2832447463976441
+"190 cells per unit, thinned to 750 UMI, 30 draws",hypoxia_HIF,malignant,SS_2022,0.061190866111227794,30,3.1125558406915337
+"190 cells per unit, thinned to 750 UMI, 30 draws",glycolysis,malignant,SS_2022,0.08082764875249744,21,8.58791993340352
+"190 cells per unit, thinned to 750 UMI, 30 draws",OXPHOS_mito,malignant,SS_2022,0.060936598063538544,20,3.9339244743865143
+"190 cells per unit, thinned to 750 UMI, 30 draws",dedifferentiation_EMT,malignant,SS_2022,0.08270731523958254,15,4.587580498800498
+"190 cells per unit, thinned to 750 UMI, 30 draws",PT_identity,malignant,SS_2023,0.10521276480443077,25,0.9626941571011253
+"190 cells per unit, thinned to 750 UMI, 30 draws",hypoxia_HIF,malignant,SS_2023,0.05746122072109963,30,2.657842262410376
+"190 cells per unit, thinned to 750 UMI, 30 draws",glycolysis,malignant,SS_2023,0.060129671271264694,21,5.814883503978433
+"190 cells per unit, thinned to 750 UMI, 30 draws",OXPHOS_mito,malignant,SS_2023,0.06027941486466645,20,5.0242576098652645
+"190 cells per unit, thinned to 750 UMI, 30 draws",dedifferentiation_EMT,malignant,SS_2023,0.05669637787824008,15,2.4899536151484325
+"190 cells per unit, thinned to 750 UMI, 30 draws",PT_identity,malignant,SS_2026,0.13881176696459238,25,0.4068942207956134
+"190 cells per unit, thinned to 750 UMI, 30 draws",hypoxia_HIF,malignant,SS_2026,0.05955673625330143,30,3.067870839026183
+"190 cells per unit, thinned to 750 UMI, 30 draws",glycolysis,malignant,SS_2026,0.05949938173506766,21,5.319702051041002
+"190 cells per unit, thinned to 750 UMI, 30 draws",OXPHOS_mito,malignant,SS_2026,0.05793797738320651,20,5.327880088832007
+"190 cells per unit, thinned to 750 UMI, 30 draws",dedifferentiation_EMT,malignant,SS_2026,0.056764929890770845,15,4.742268712223373
+"190 cells per unit, thinned to 750 UMI, 30 draws",PT_identity,normal,SS_2014,0.07103645502498733,25,8.311628662447028
+"190 cells per unit, thinned to 750 UMI, 30 draws",hypoxia_HIF,normal,SS_2014,0.15901980387543527,30,0.9705512984360012
+"190 cells per unit, thinned to 750 UMI, 30 draws",glycolysis,normal,SS_2014,0.13437401169907748,21,3.2571140472488995
+"190 cells per unit, thinned to 750 UMI, 30 draws",OXPHOS_mito,normal,SS_2014,0.06342090181357427,20,6.710672303213784
+"190 cells per unit, thinned to 750 UMI, 30 draws",dedifferentiation_EMT,normal,SS_2014,0.31762985009978517,15,0.05495453916420502
+"190 cells per unit, thinned to 750 UMI, 30 draws",PT_identity,normal,SS_2017,0.07197370570161861,25,7.217827966646381
+"190 cells per unit, thinned to 750 UMI, 30 draws",hypoxia_HIF,normal,SS_2017,0.16039093117288258,30,1.313591109350082
+"190 cells per unit, thinned to 750 UMI, 30 draws",glycolysis,normal,SS_2017,0.1379824165464096,21,3.2526853479510645
+"190 cells per unit, thinned to 750 UMI, 30 draws",OXPHOS_mito,normal,SS_2017,0.06605230342985566,20,7.996194885177767
+"190 cells per unit, thinned to 750 UMI, 30 draws",dedifferentiation_EMT,normal,SS_2017,0.2455292900263339,15,0.14412745643704847
+"190 cells per unit, thinned to 750 UMI, 30 draws",PT_identity,normal,SS_2022,0.08899350168307003,25,9.5994012440867
+"190 cells per unit, thinned to 750 UMI, 30 draws",hypoxia_HIF,normal,SS_2022,0.22472413262750404,30,1.01089313032507
+"190 cells per unit, thinned to 750 UMI, 30 draws",glycolysis,normal,SS_2022,0.1926921337876974,21,4.516697132631219
+"190 cells per unit, thinned to 750 UMI, 30 draws",OXPHOS_mito,normal,SS_2022,0.06437546504578774,20,6.788780730292355
+"190 cells per unit, thinned to 750 UMI, 30 draws",dedifferentiation_EMT,normal,SS_2022,0.33843314658028495,15,0.10517915643226301
+"panel genes only, full depth",PT_identity,malignant,SS_2005,0.16543241570178607,16,0.6836202738832182
+"panel genes only, full depth",hypoxia_HIF,malignant,SS_2005,0.11697794909532531,10,3.1712785690727325
+"panel genes only, full depth",glycolysis,malignant,SS_2005,0.30474559362214226,10,6.744471424361064
+"panel genes only, full depth",OXPHOS_mito,malignant,SS_2005,0.06762395854951335,15,3.5504600694939867
+"panel genes only, full depth",PT_identity,malignant,SS_2006,0.24704409759936172,16,0.8437062215103187
+"panel genes only, full depth",hypoxia_HIF,malignant,SS_2006,0.09200845088031798,10,4.4867479381191755
+"panel genes only, full depth",glycolysis,malignant,SS_2006,0.20029875060203556,10,7.257594699147996
+"panel genes only, full depth",OXPHOS_mito,malignant,SS_2006,0.1530246964882494,15,2.538447146060634
+"panel genes only, full depth",PT_identity,malignant,SS_2007,0.14839040113735902,16,1.2371624047174112
+"panel genes only, full depth",hypoxia_HIF,malignant,SS_2007,0.06062658095990683,10,4.096745692975867
+"panel genes only, full depth",glycolysis,malignant,SS_2007,0.17213214004310712,10,7.037917340031114
+"panel genes only, full depth",OXPHOS_mito,malignant,SS_2007,0.088816945745235,15,3.2872160295322304
+"panel genes only, full depth",PT_identity,malignant,SS_2017,0.26344799128263935,16,0.12118791935734588
+"panel genes only, full depth",hypoxia_HIF,malignant,SS_2017,0.04953113293617292,10,3.516629276222145
+"panel genes only, full depth",glycolysis,malignant,SS_2017,0.1167081837102592,10,6.701985633915156
+"panel genes only, full depth",OXPHOS_mito,malignant,SS_2017,0.0659435132961589,15,4.557950876178519
+"panel genes only, full depth",PT_identity,malignant,SS_2022,0.21292564143292558,16,0.2832447463976441
+"panel genes only, full depth",hypoxia_HIF,malignant,SS_2022,0.1425660612580448,10,3.1125558406915337
+"panel genes only, full depth",glycolysis,malignant,SS_2022,0.4138308035456275,10,8.58791993340352
+"panel genes only, full depth",OXPHOS_mito,malignant,SS_2022,0.1840518969859773,15,3.9339244743865143
+"panel genes only, full depth",PT_identity,malignant,SS_2023,0.13736139216899365,16,0.9626941571011253
+"panel genes only, full depth",hypoxia_HIF,malignant,SS_2023,0.06947078252247353,10,2.657842262410376
+"panel genes only, full depth",glycolysis,malignant,SS_2023,0.2164585051955876,10,5.814883503978433
+"panel genes only, full depth",OXPHOS_mito,malignant,SS_2023,0.1186045549632838,15,5.0242576098652645
+"panel genes only, full depth",PT_identity,malignant,SS_2026,0.14291549835588568,16,0.4068942207956134
+"panel genes only, full depth",hypoxia_HIF,malignant,SS_2026,0.06770512396656146,10,3.067870839026183
+"panel genes only, full depth",glycolysis,malignant,SS_2026,0.1929746358107014,10,5.319702051041002
+"panel genes only, full depth",OXPHOS_mito,malignant,SS_2026,0.06490168341872792,15,5.327880088832007
+"panel genes only, full depth",PT_identity,normal,SS_2014,0.09881257110147589,16,8.311628662447028
+"panel genes only, full depth",hypoxia_HIF,normal,SS_2014,0.045966882579191196,10,0.9705512984360012
+"panel genes only, full depth",glycolysis,normal,SS_2014,0.06375584148666305,10,3.2571140472488995
+"panel genes only, full depth",OXPHOS_mito,normal,SS_2014,0.06062912912108331,15,6.710672303213784
+"panel genes only, full depth",PT_identity,normal,SS_2017,0.10950519743521922,16,7.217827966646381
+"panel genes only, full depth",hypoxia_HIF,normal,SS_2017,0.06124313309788608,10,1.313591109350082
+"panel genes only, full depth",glycolysis,normal,SS_2017,0.07075501787828671,10,3.2526853479510645
+"panel genes only, full depth",OXPHOS_mito,normal,SS_2017,0.074066406256335,15,7.996194885177767
+"panel genes only, full depth",PT_identity,normal,SS_2022,0.23993717125112338,16,9.5994012440867
+"panel genes only, full depth",hypoxia_HIF,normal,SS_2022,0.07016613607227608,10,1.01089313032507
+"panel genes only, full depth",glycolysis,normal,SS_2022,0.1194476688987651,10,4.516697132631219
+"panel genes only, full depth",OXPHOS_mito,normal,SS_2022,0.155337937612886,15,6.788780730292355
+"genes detected in 10 percent of both groups, full depth",PT_identity,malignant,SS_2005,0.14168318898810192,19,0.6836202738832182
+"genes detected in 10 percent of both groups, full depth",hypoxia_HIF,malignant,SS_2005,0.0913747628009624,13,3.1712785690727325
+"genes detected in 10 percent of both groups, full depth",glycolysis,malignant,SS_2005,0.2069947052418717,14,6.744471424361064
+"genes detected in 10 percent of both groups, full depth",OXPHOS_mito,malignant,SS_2005,0.055625302794239384,20,3.5504600694939867
+"genes detected in 10 percent of both groups, full depth",PT_identity,malignant,SS_2006,0.22709343488798583,19,0.8437062215103187
+"genes detected in 10 percent of both groups, full depth",hypoxia_HIF,malignant,SS_2006,0.07825119898122708,13,4.4867479381191755
+"genes detected in 10 percent of both groups, full depth",glycolysis,malignant,SS_2006,0.13550644645862137,14,7.257594699147996
+"genes detected in 10 percent of both groups, full depth",OXPHOS_mito,malignant,SS_2006,0.1313501196781355,20,2.538447146060634
+"genes detected in 10 percent of both groups, full depth",PT_identity,malignant,SS_2007,0.1277674331933626,19,1.2371624047174112
+"genes detected in 10 percent of both groups, full depth",hypoxia_HIF,malignant,SS_2007,0.045978328649855,13,4.096745692975867
+"genes detected in 10 percent of both groups, full depth",glycolysis,malignant,SS_2007,0.10526900370630955,14,7.037917340031114
+"genes detected in 10 percent of both groups, full depth",OXPHOS_mito,malignant,SS_2007,0.0687554553941444,20,3.2872160295322304
+"genes detected in 10 percent of both groups, full depth",PT_identity,malignant,SS_2017,0.2309146304534575,19,0.12118791935734588
+"genes detected in 10 percent of both groups, full depth",hypoxia_HIF,malignant,SS_2017,0.047957591973772966,13,3.516629276222145
+"genes detected in 10 percent of both groups, full depth",glycolysis,malignant,SS_2017,0.07705641167505375,14,6.701985633915156
+"genes detected in 10 percent of both groups, full depth",OXPHOS_mito,malignant,SS_2017,0.05361287748034945,20,4.557950876178519
+"genes detected in 10 percent of both groups, full depth",PT_identity,malignant,SS_2022,0.1817502666675636,19,0.2832447463976441
+"genes detected in 10 percent of both groups, full depth",hypoxia_HIF,malignant,SS_2022,0.11731054953162993,13,3.1125558406915337
+"genes detected in 10 percent of both groups, full depth",glycolysis,malignant,SS_2022,0.2883442458590931,14,8.58791993340352
+"genes detected in 10 percent of both groups, full depth",OXPHOS_mito,malignant,SS_2022,0.14794050653254073,20,3.9339244743865143
+"genes detected in 10 percent of both groups, full depth",PT_identity,malignant,SS_2023,0.12745647320651307,19,0.9626941571011253
+"genes detected in 10 percent of both groups, full depth",hypoxia_HIF,malignant,SS_2023,0.05633371413468389,13,2.657842262410376
+"genes detected in 10 percent of both groups, full depth",glycolysis,malignant,SS_2023,0.13501303236412882,14,5.814883503978433
+"genes detected in 10 percent of both groups, full depth",OXPHOS_mito,malignant,SS_2023,0.0875112304003932,20,5.0242576098652645
+"genes detected in 10 percent of both groups, full depth",PT_identity,malignant,SS_2026,0.11434142009869665,19,0.4068942207956134
+"genes detected in 10 percent of both groups, full depth",hypoxia_HIF,malignant,SS_2026,0.05878915497784243,13,3.067870839026183
+"genes detected in 10 percent of both groups, full depth",glycolysis,malignant,SS_2026,0.1151768081739946,14,5.319702051041002
+"genes detected in 10 percent of both groups, full depth",OXPHOS_mito,malignant,SS_2026,0.05064821771667175,20,5.327880088832007
+"genes detected in 10 percent of both groups, full depth",PT_identity,normal,SS_2014,0.08215534757782343,19,8.311628662447028
+"genes detected in 10 percent of both groups, full depth",hypoxia_HIF,normal,SS_2014,0.042756737631589624,13,0.9705512984360012
+"genes detected in 10 percent of both groups, full depth",glycolysis,normal,SS_2014,0.051722703731571076,14,3.2571140472488995
+"genes detected in 10 percent of both groups, full depth",OXPHOS_mito,normal,SS_2014,0.05385580593070186,20,6.710672303213784
+"genes detected in 10 percent of both groups, full depth",PT_identity,normal,SS_2017,0.08734120659271762,19,7.217827966646381
+"genes detected in 10 percent of both groups, full depth",hypoxia_HIF,normal,SS_2017,0.05859418782792514,13,1.313591109350082
+"genes detected in 10 percent of both groups, full depth",glycolysis,normal,SS_2017,0.05439580274110552,14,3.2526853479510645
+"genes detected in 10 percent of both groups, full depth",OXPHOS_mito,normal,SS_2017,0.06390705072828268,20,7.996194885177767
+"genes detected in 10 percent of both groups, full depth",PT_identity,normal,SS_2022,0.2148449794149624,19,9.5994012440867
+"genes detected in 10 percent of both groups, full depth",hypoxia_HIF,normal,SS_2022,0.056585220651881124,13,1.01089313032507
+"genes detected in 10 percent of both groups, full depth",glycolysis,normal,SS_2022,0.07823786575546418,14,4.516697132631219
+"genes detected in 10 percent of both groups, full depth",OXPHOS_mito,normal,SS_2022,0.1312329026439745,20,6.788780730292355
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",PT_identity,malignant,SS_2005,0.06260362421369785,16,0.6836202738832182
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",hypoxia_HIF,malignant,SS_2005,0.06215018570844673,10,3.1712785690727325
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",glycolysis,malignant,SS_2005,0.07146412794847483,10,6.744471424361064
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",OXPHOS_mito,malignant,SS_2005,0.057780623986000014,15,3.5504600694939867
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",PT_identity,malignant,SS_2006,0.08548064021417691,16,0.8437062215103187
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",hypoxia_HIF,malignant,SS_2006,0.062028022582983344,10,4.4867479381191755
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",glycolysis,malignant,SS_2006,0.07179932505411976,10,7.257594699147996
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",OXPHOS_mito,malignant,SS_2006,0.05961304040788022,15,2.538447146060634
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",PT_identity,malignant,SS_2007,0.06310527117975137,16,1.2371624047174112
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",hypoxia_HIF,malignant,SS_2007,0.05857042384882261,10,4.096745692975867
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",glycolysis,malignant,SS_2007,0.06760380072329115,10,7.037917340031114
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",OXPHOS_mito,malignant,SS_2007,0.05854352317800668,15,3.2872160295322304
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",PT_identity,malignant,SS_2017,0.22698564101702196,16,0.12118791935734588
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",hypoxia_HIF,malignant,SS_2017,0.05800929456906864,10,3.516629276222145
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",glycolysis,malignant,SS_2017,0.06972268803866287,10,6.701985633915156
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",OXPHOS_mito,malignant,SS_2017,0.05840743269900572,15,4.557950876178519
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",PT_identity,malignant,SS_2022,0.09881606003095555,16,0.2832447463976441
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",hypoxia_HIF,malignant,SS_2022,0.06596846542864518,10,3.1125558406915337
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",glycolysis,malignant,SS_2022,0.1489124416278615,10,8.58791993340352
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",OXPHOS_mito,malignant,SS_2022,0.06332237545402317,15,3.9339244743865143
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",PT_identity,malignant,SS_2023,0.06540487975622247,16,0.9626941571011253
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",hypoxia_HIF,malignant,SS_2023,0.059986788454028765,10,2.657842262410376
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",glycolysis,malignant,SS_2023,0.06792901987873032,10,5.814883503978433
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",OXPHOS_mito,malignant,SS_2023,0.057298939802498464,15,5.0242576098652645
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",PT_identity,malignant,SS_2026,0.07379417380908136,16,0.4068942207956134
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",hypoxia_HIF,malignant,SS_2026,0.0593391143072919,10,3.067870839026183
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",glycolysis,malignant,SS_2026,0.06175089207789762,10,5.319702051041002
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",OXPHOS_mito,malignant,SS_2026,0.059325214055408686,15,5.327880088832007
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",PT_identity,normal,SS_2014,0.0737608707879854,16,8.311628662447028
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",hypoxia_HIF,normal,SS_2014,0.06736381398513848,10,0.9705512984360012
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",glycolysis,normal,SS_2014,0.06888075010185919,10,3.2571140472488995
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",OXPHOS_mito,normal,SS_2014,0.06425085096583329,15,6.710672303213784
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",PT_identity,normal,SS_2017,0.07256186001569027,16,7.217827966646381
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",hypoxia_HIF,normal,SS_2017,0.06675801955130974,10,1.313591109350082
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",glycolysis,normal,SS_2017,0.0812397087710581,10,3.2526853479510645
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",OXPHOS_mito,normal,SS_2017,0.06974335659185645,15,7.996194885177767
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",PT_identity,normal,SS_2022,0.09530152462505971,16,9.5994012440867
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",hypoxia_HIF,normal,SS_2022,0.07084865823013213,10,1.01089313032507
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",glycolysis,normal,SS_2022,0.10070115359986878,10,4.516697132631219
+"panel genes only, 190 cells per unit, thinned to 750 UMI, 30 draws",OXPHOS_mito,normal,SS_2022,0.06518363096035672,15,6.788780730292355
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",PT_identity,malignant,SS_2005,0.09183506192194679,25,0.6836202738832182
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",hypoxia_HIF,malignant,SS_2005,0.0601001407016993,30,3.1712785690727325
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",glycolysis,malignant,SS_2005,0.06890262406503062,21,6.744471424361064
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",OXPHOS_mito,malignant,SS_2005,0.059755851148100815,20,3.5504600694939867
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",dedifferentiation_EMT,malignant,SS_2005,0.06587984586797198,15,2.83929353780584
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",PT_identity,malignant,SS_2006,0.13677216190732056,25,0.8437062215103187
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",hypoxia_HIF,malignant,SS_2006,0.06367563720497867,30,4.4867479381191755
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",glycolysis,malignant,SS_2006,0.06816477119883661,21,7.257594699147996
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",OXPHOS_mito,malignant,SS_2006,0.061574914505121314,20,2.538447146060634
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",dedifferentiation_EMT,malignant,SS_2006,0.0659469393833501,15,4.586054193905496
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",PT_identity,malignant,SS_2007,0.09470380707172518,25,1.2371624047174112
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",hypoxia_HIF,malignant,SS_2007,0.06076569238567001,30,4.096745692975867
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",glycolysis,malignant,SS_2007,0.06687064140044403,21,7.037917340031114
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",OXPHOS_mito,malignant,SS_2007,0.06096095834704889,20,3.2872160295322304
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",dedifferentiation_EMT,malignant,SS_2007,0.05769112532000153,15,2.37194356882541
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",PT_identity,malignant,SS_2017,0.2798285610557716,25,0.12118791935734588
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",hypoxia_HIF,malignant,SS_2017,0.06136186338391425,30,3.516629276222145
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",glycolysis,malignant,SS_2017,0.06592988744262243,21,6.701985633915156
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",OXPHOS_mito,malignant,SS_2017,0.06121191596020478,20,4.557950876178519
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",dedifferentiation_EMT,malignant,SS_2017,0.0838911997945692,15,4.225826576144988
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",PT_identity,malignant,SS_2022,0.17720973194260778,25,0.2832447463976441
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",hypoxia_HIF,malignant,SS_2022,0.06503694017232398,30,3.1125558406915337
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",glycolysis,malignant,SS_2022,0.10409077157527215,21,8.58791993340352
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",OXPHOS_mito,malignant,SS_2022,0.06639145436352878,20,3.9339244743865143
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",dedifferentiation_EMT,malignant,SS_2022,0.07361156345169477,15,4.587580498800498
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",PT_identity,malignant,SS_2023,0.09534856643747323,25,0.9626941571011253
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",hypoxia_HIF,malignant,SS_2023,0.05879744449718568,30,2.657842262410376
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",glycolysis,malignant,SS_2023,0.06518511180511648,21,5.814883503978433
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",OXPHOS_mito,malignant,SS_2023,0.06099159451165406,20,5.0242576098652645
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",dedifferentiation_EMT,malignant,SS_2023,0.055051938350103365,15,2.4899536151484325
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",PT_identity,malignant,SS_2026,0.11892115812702267,25,0.4068942207956134
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",hypoxia_HIF,malignant,SS_2026,0.058833934411540965,30,3.067870839026183
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",glycolysis,malignant,SS_2026,0.06167196561946773,21,5.319702051041002
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",OXPHOS_mito,malignant,SS_2026,0.05834648289974801,20,5.327880088832007
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",dedifferentiation_EMT,malignant,SS_2026,0.059885255129269475,15,4.742268712223373
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",PT_identity,normal,SS_2014,0.08218532797660573,25,8.311628662447028
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",hypoxia_HIF,normal,SS_2014,0.1506584284454106,30,0.9705512984360012
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",glycolysis,normal,SS_2014,0.1364549172881082,21,3.2571140472488995
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",OXPHOS_mito,normal,SS_2014,0.06739276909504428,20,6.710672303213784
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",dedifferentiation_EMT,normal,SS_2014,0.2697735008120896,15,0.05495453916420502
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",PT_identity,normal,SS_2017,0.09331050610070253,25,7.217827966646381
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",hypoxia_HIF,normal,SS_2017,0.18969249290875992,30,1.313591109350082
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",glycolysis,normal,SS_2017,0.16249587500248316,21,3.2526853479510645
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",OXPHOS_mito,normal,SS_2017,0.09205894767861146,20,7.996194885177767
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",dedifferentiation_EMT,normal,SS_2017,0.20416467342439054,15,0.14412745643704847
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",PT_identity,normal,SS_2022,0.1165819065166968,25,9.5994012440867
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",hypoxia_HIF,normal,SS_2022,0.23613095377570262,30,1.01089313032507
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",glycolysis,normal,SS_2022,0.19079668055547155,21,4.516697132631219
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",OXPHOS_mito,normal,SS_2022,0.07580998638346567,20,6.788780730292355
+"all expressed genes, 190 cells per unit, thinned to 1500 UMI, 30 draws",dedifferentiation_EMT,normal,SS_2022,0.2854689679295977,15,0.10517915643226301
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",PT_identity,malignant,SS_2005,0.06517812506960426,16,0.6836202738832182
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",hypoxia_HIF,malignant,SS_2005,0.06448658426867232,10,3.1712785690727325
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",glycolysis,malignant,SS_2005,0.09538508244186256,10,6.744471424361064
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",OXPHOS_mito,malignant,SS_2005,0.059988436420117204,15,3.5504600694939867
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",PT_identity,malignant,SS_2006,0.10758522455722477,16,0.8437062215103187
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",hypoxia_HIF,malignant,SS_2006,0.06118627457710166,10,4.4867479381191755
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",glycolysis,malignant,SS_2006,0.09923107138038323,10,7.257594699147996
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",OXPHOS_mito,malignant,SS_2006,0.06327786892909851,15,2.538447146060634
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",PT_identity,malignant,SS_2007,0.07175556354571007,16,1.2371624047174112
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",hypoxia_HIF,malignant,SS_2007,0.06431967312653031,10,4.096745692975867
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",glycolysis,malignant,SS_2007,0.09105107247462571,10,7.037917340031114
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",OXPHOS_mito,malignant,SS_2007,0.0635981602943099,15,3.2872160295322304
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",PT_identity,malignant,SS_2017,0.20136124040300793,16,0.12118791935734588
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",hypoxia_HIF,malignant,SS_2017,0.062314459425421714,10,3.516629276222145
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",glycolysis,malignant,SS_2017,0.09152124955724812,10,6.701985633915156
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",OXPHOS_mito,malignant,SS_2017,0.06164126790759557,15,4.557950876178519
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",PT_identity,malignant,SS_2022,0.1255603820277723,16,0.2832447463976441
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",hypoxia_HIF,malignant,SS_2022,0.0734489579907086,10,3.1125558406915337
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",glycolysis,malignant,SS_2022,0.2238684768938704,10,8.58791993340352
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",OXPHOS_mito,malignant,SS_2022,0.07087116372887853,15,3.9339244743865143
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",PT_identity,malignant,SS_2023,0.06663979652990684,16,0.9626941571011253
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",hypoxia_HIF,malignant,SS_2023,0.060697363177844445,10,2.657842262410376
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",glycolysis,malignant,SS_2023,0.0840066067190945,10,5.814883503978433
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",OXPHOS_mito,malignant,SS_2023,0.061933630496745454,15,5.0242576098652645
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",PT_identity,malignant,SS_2026,0.07189172568246346,16,0.4068942207956134
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",hypoxia_HIF,malignant,SS_2026,0.05886781263077599,10,3.067870839026183
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",glycolysis,malignant,SS_2026,0.07261843608660253,10,5.319702051041002
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",OXPHOS_mito,malignant,SS_2026,0.05872068936490746,15,5.327880088832007
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",PT_identity,normal,SS_2014,0.09220238101610516,16,8.311628662447028
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",hypoxia_HIF,normal,SS_2014,0.06960845202888989,10,0.9705512984360012
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",glycolysis,normal,SS_2014,0.07376174893843791,10,3.2571140472488995
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",OXPHOS_mito,normal,SS_2014,0.07116033250446394,15,6.710672303213784
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",PT_identity,normal,SS_2017,0.10445603661584367,16,7.217827966646381
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",hypoxia_HIF,normal,SS_2017,0.07955775183736559,10,1.313591109350082
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",glycolysis,normal,SS_2017,0.10177747888268929,10,3.2526853479510645
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",OXPHOS_mito,normal,SS_2017,0.10981021245679798,15,7.996194885177767
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",PT_identity,normal,SS_2022,0.13256616304106852,16,9.5994012440867
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",hypoxia_HIF,normal,SS_2022,0.0721430438988003,10,1.01089313032507
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",glycolysis,normal,SS_2022,0.10761685999022332,10,4.516697132631219
+"panel genes only, 190 cells per unit, thinned to 1500 UMI, 30 draws",OXPHOS_mito,normal,SS_2022,0.08306635689440052,15,6.788780730292355

@@ -1,0 +1,7 @@
+{
+ "gate_values_compared": 56,
+ "largest_difference": 2.220446049250313e-16,
+ "evaluator_reproduces_saved_table": true,
+ "seconds": 71,
+ "max_rss_gb": 1.123
+}

@@ -1,0 +1,12 @@
+{
+ "pairs": 35,
+ "benign_pt_mae": 0.03830618385663847,
+ "benign_pt_spearman": 0.739148045575312,
+ "benign_total_mae": 0.04321908687045147,
+ "benign_total_spearman": 0.9499951492204708,
+ "malignant_mae": 0.08229351858838307,
+ "benign_est_at_zero_mean": 0.020362462604931082,
+ "benign_pt_est_at_zero_mean": 0.016341006738178402,
+ "validation_gate_pass": false,
+ "all_gates_pass": false
+}

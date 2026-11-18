@@ -1,0 +1,158 @@
+{
+  "artifact_rewired": 491,
+  "table": [
+    {
+      "estimator": "V0 self-inclusive reference (original code)",
+      "genes": 800,
+      "rewired_q10": 491,
+      "at_exact_floor": 269,
+      "distinct_p": 17,
+      "mean_rewiring_malignant": 18.77643846702695,
+      "mean_rewiring_normal": 12.547451211584967,
+      "min_gene_p": 0.008333333333333333,
+      "min_q": 0.024783147459727387,
+      "rewired_q10_after_unit_shift_removed": 0,
+      "r_gene_mean_rewiring_malignant_vs_normal": 0.9348607436671043,
+      "units_malignant_above_all_normal": 7
+    },
+    {
+      "estimator": "V1 normal donors leave self out; malignant units use full pool",
+      "genes": 800,
+      "rewired_q10": 0,
+      "at_exact_floor": 33,
+      "distinct_p": 22,
+      "mean_rewiring_malignant": 18.77643846702695,
+      "mean_rewiring_normal": 17.983048243737144,
+      "min_gene_p": 0.008333333333333333,
+      "min_q": 0.20202020202020202,
+      "rewired_q10_after_unit_shift_removed": 0,
+      "r_gene_mean_rewiring_malignant_vs_normal": 0.9312100861964754,
+      "units_malignant_above_all_normal": 1
+    },
+    {
+      "estimator": "V2 every unit excludes own donor; unequal reference size",
+      "genes": 800,
+      "rewired_q10": 0,
+      "at_exact_floor": 34,
+      "distinct_p": 22,
+      "mean_rewiring_malignant": 19.08067497126399,
+      "mean_rewiring_normal": 17.983048243737144,
+      "min_gene_p": 0.008333333333333333,
+      "min_q": 0.19607843137254902,
+      "rewired_q10_after_unit_shift_removed": 0,
+      "r_gene_mean_rewiring_malignant_vs_normal": 0.9385584293981458,
+      "units_malignant_above_all_normal": 1
+    },
+    {
+      "estimator": "V3 own donor excluded; reference 2 donors at 500 cells each; unit 190 cells; mean of 50 resamples",
+      "genes": 800,
+      "rewired_q10": 161,
+      "at_exact_floor": 106,
+      "distinct_p": 21,
+      "mean_rewiring_malignant": 22.707040373909717,
+      "mean_rewiring_normal": 20.852105018843446,
+      "min_gene_p": 0.008333333333333333,
+      "min_q": 0.06289308176100629,
+      "rewired_q10_after_unit_shift_removed": 0,
+      "r_gene_mean_rewiring_malignant_vs_normal": 0.9619758922225979,
+      "units_malignant_above_all_normal": 1,
+      "per_resample_rewired_median": 72.0,
+      "per_resample_rewired_max": 152,
+      "per_resample_floor_median": 72.0
+    },
+    {
+      "estimator": "V4 V3 design after thinning every cell to 750 UMI; mean of 30 resamples",
+      "genes": 800,
+      "rewired_q10": 507,
+      "at_exact_floor": 363,
+      "distinct_p": 22,
+      "mean_rewiring_malignant": 15.807343884895195,
+      "mean_rewiring_normal": 13.953363971654793,
+      "min_gene_p": 0.008333333333333333,
+      "min_q": 0.018365472910927456,
+      "rewired_q10_after_unit_shift_removed": 0,
+      "r_gene_mean_rewiring_malignant_vs_normal": 0.9774112683421574,
+      "units_malignant_above_all_normal": 7,
+      "per_resample_rewired_median": 271.0,
+      "per_resample_rewired_max": 320
+    }
+  ],
+  "partition": [
+    {
+      "estimator": "V0",
+      "observed": 491,
+      "partitions": 120,
+      "partitions_with_at_least_observed": 1,
+      "median_count": 0.0,
+      "max_count": 491
+    },
+    {
+      "estimator": "V2",
+      "observed": 0,
+      "partitions": 120,
+      "partitions_with_at_least_observed": 120,
+      "median_count": 0.0,
+      "max_count": 0
+    },
+    {
+      "estimator": "V3",
+      "observed": 161,
+      "partitions": 120,
+      "partitions_with_at_least_observed": 1,
+      "median_count": 0.0,
+      "max_count": 161
+    },
+    {
+      "estimator": "V4",
+      "observed": 507,
+      "partitions": 120,
+      "partitions_with_at_least_observed": 1,
+      "median_count": 0.0,
+      "max_count": 507
+    }
+  ],
+  "split": {
+    "orig_naive": 0.60125,
+    "orig_split": 0.5275,
+    "lso_naive": 0.0,
+    "lso_split": 0.0
+  },
+  "power": [
+    {
+      "planted_fraction": 0.01,
+      "planted": 8,
+      "recovered_mean": 1.0,
+      "false_calls_mean": 78.2,
+      "reps_any_recovered": 6
+    },
+    {
+      "planted_fraction": 0.05,
+      "planted": 40,
+      "recovered_mean": 5.6,
+      "false_calls_mean": 99.8,
+      "reps_any_recovered": 10
+    },
+    {
+      "planted_fraction": 0.1,
+      "planted": 80,
+      "recovered_mean": 6.5,
+      "false_calls_mean": 67.0,
+      "reps_any_recovered": 7
+    },
+    {
+      "planted_fraction": 0.25,
+      "planted": 200,
+      "recovered_mean": 39.3,
+      "false_calls_mean": 114.6,
+      "reps_any_recovered": 10
+    },
+    {
+      "planted_fraction": 0.5,
+      "planted": 400,
+      "recovered_mean": 96.3,
+      "false_calls_mean": 97.0,
+      "reps_any_recovered": 10
+    }
+  ],
+  "bh_floor_note": "At 7 versus 3 the smallest exact p is 1/120; BH at 0.10 over 800 genes needs at least 67 genes at that floor before any gene is called."
+}

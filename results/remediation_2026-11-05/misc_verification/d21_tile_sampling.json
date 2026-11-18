@@ -1,0 +1,25 @@
+{
+ "log_columns": [
+  "seq",
+  "patient",
+  "status",
+  "n_tiles",
+  "n_tissue",
+  "mpp",
+  "mpp_source",
+  "tile_l0",
+  "emb_std",
+  "seconds"
+ ],
+ "n": 510,
+ "n_tissue_min": 1304.0,
+ "n_tissue_mean": 17440.66862745098,
+ "fraction_min": 0.021921171467403217,
+ "fraction_max": 0.7668711656441718,
+ "spearman_fraction_vs_abs_residual": 0.010848223498634357,
+ "spearman_fraction_vs_rna_pt": 0.09098152117434993,
+ "spearman_fraction_vs_image_pt": 0.09909544613391007,
+ "tiling_mask_line": [
+  "stained = saturation > max(15, saturation.mean() * 0.5)"
+ ]
+}

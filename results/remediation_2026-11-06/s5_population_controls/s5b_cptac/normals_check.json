@@ -1,0 +1,22 @@
+{
+ "normals_in_rna_table": 75,
+ "paired_with_annotated_tumors": [
+  "C3N-00435",
+  "C3N-01175"
+ ],
+ "count_paired_with_annotated": 2,
+ "type_of_analyzed_samples_for_annotated": {
+  "C3L-00359": "Tumor",
+  "C3N-00313": "Tumor",
+  "C3N-00435": "Tumor_and_Normal",
+  "C3N-00492": "Tumor_and_Normal",
+  "C3N-00832": "Tumor",
+  "C3N-01175": "Tumor_and_Normal",
+  "C3N-01180": "Tumor"
+ },
+ "normals_with_ca9_at_least_20_tpm": {},
+ "largest_normal_ca9_tpm": 1.3503211761256861,
+ "source_statement_as_quoted_in_supplement": "one adjacent normal with histological evidence of tumor and three normals paired with non-ccRCC tumors",
+ "checked": "Which of our 75 normals are paired with the 7 annotated tumors, from local tables.",
+ "not_checked": "No local table lists the source study's excluded normals by identifier, so whether any of our 75 is the normal with histological evidence of tumor was not checked. The CA9 list is descriptive and identifies no source exclusion. Anchors were not changed in this stage."
+}

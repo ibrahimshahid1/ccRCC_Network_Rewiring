@@ -1,0 +1,9 @@
+{
+ "max_rss_gb": 0.862,
+ "flagged": 30,
+ "flagged_status": {
+  "ChRCC": 11,
+  "ccRCC": 10,
+  "not in Table S1": 9
+ }
+}

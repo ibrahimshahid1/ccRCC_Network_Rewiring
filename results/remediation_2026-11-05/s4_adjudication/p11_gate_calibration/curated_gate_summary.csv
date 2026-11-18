@@ -1,0 +1,51 @@
+score,CPTAC,TCGA,both,rp_sets_min
+Adipogenesis,True,True,True,200
+Allograft Rejection,True,True,True,200
+Androgen Response,True,True,True,200
+Angiogenesis,True,False,False,200
+Apical Junction,True,True,True,200
+Apical Surface,False,False,False,200
+Apoptosis,True,True,True,200
+Bile Acid Metabolism,True,True,True,200
+Cholesterol Homeostasis,True,False,False,200
+Coagulation,True,True,True,200
+Complement,True,True,True,200
+DNA Repair,True,True,True,200
+E2F Targets,True,True,True,200
+Epithelial Mesenchymal Transition,False,False,False,200
+Estrogen Response Early,True,True,True,200
+Estrogen Response Late,True,True,True,200
+Fatty Acid Metabolism,True,True,True,200
+G2-M Checkpoint,True,True,True,200
+Glycolysis,True,True,True,200
+Hedgehog Signaling,False,False,False,200
+Hypoxia,True,True,True,200
+IL-2/STAT5 Signaling,True,True,True,200
+IL-6/JAK/STAT3 Signaling,True,True,True,200
+Inflammatory Response,True,True,True,200
+Interferon Alpha Response,True,True,True,200
+Interferon Gamma Response,False,True,False,200
+KRAS Signaling Dn,False,False,False,200
+KRAS Signaling Up,True,True,True,200
+Mitotic Spindle,True,True,True,200
+Myc Targets V1,True,True,True,200
+Myc Targets V2,True,True,True,200
+Myogenesis,True,True,True,200
+Notch Signaling,False,False,False,200
+Oxidative Phosphorylation,True,True,True,200
+PI3K/AKT/mTOR  Signaling,True,True,True,200
+Pancreas Beta Cells,False,False,False,200
+Pperoxisome,True,True,True,200
+Protein Secretion,True,True,True,200
+Reactive Oxygen Species Pathway,True,True,True,200
+Spermatogenesis,False,True,False,200
+TGF-beta Signaling,True,True,True,200
+TNF-alpha Signaling via NF-kB,True,True,True,200
+UV Response Dn,True,True,True,200
+UV Response Up,True,False,False,200
+Unfolded Protein Response,True,True,True,200
+Wnt-beta Catenin Signaling,True,True,True,200
+Xenobiotic Metabolism,True,True,True,200
+heme Metabolism,True,True,True,200
+mTORC1 Signaling,True,True,True,200
+p53 Pathway,True,False,False,200

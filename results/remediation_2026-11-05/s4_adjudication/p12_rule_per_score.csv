@@ -1,0 +1,8 @@
+score,gate_passes,myeloid_label,immune_label,immune_limb,morphology_label,verdict,role,limbs_positive,limbs_negative,rpc_run
+hallmark_hypoxia,True,SUPPORTED,INDETERMINATE,SUPPORTED,SUPPORTED,FEASIBLE_NOW,additional_result,2,0,True
+hif_target,True,EXCLUDED,EXCLUDED,EXCLUDED,INDETERMINATE,PARTIALLY_TESTABLE,additional_result,0,1,True
+vegf_ligand_hypoxia,True,EXCLUDED,EXCLUDED,EXCLUDED,INDETERMINATE,PARTIALLY_TESTABLE,additional_result,0,1,False
+buffa_metagene,True,INDETERMINATE,EXCLUDED,INDETERMINATE,EXCLUDED,PARTIALLY_TESTABLE,additional_result,0,1,True
+winter_up,True,SUPPORTED,INDETERMINATE,SUPPORTED,EXCLUDED,FEASIBLE_NOW,additional_result,1,1,False
+ragnum32,True,EXCLUDED,EXCLUDED,EXCLUDED,EXCLUDED,FEASIBLE_NOW,additional_result,0,2,False
+immotion_angio,True,INDETERMINATE,INDETERMINATE,INDETERMINATE,SUPPORTED,PARTIALLY_TESTABLE,additional_result,1,0,False

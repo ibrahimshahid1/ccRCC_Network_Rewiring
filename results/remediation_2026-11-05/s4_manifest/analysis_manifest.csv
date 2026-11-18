@@ -1,0 +1,51 @@
+directory,date,command,seed,python,n_inputs,readme_has_code_hash
+_cache,,,,,0,False
+d01_scrna_reference,2026-11-05,.venv/bin/python ccrcc_analysis/remediation/d01_leave_self_out.py,20261105,3.12.14,2,False
+d02_scrna_tables,2026-11-05,.venv/bin/python ccrcc_analysis/remediation/d02_sc_tables.py,none (deterministic),3.12.14,3,False
+d02_verdict,2026-11-05,.venv/bin/python ccrcc_analysis/remediation/d02_decision.py,20261105,3.12.14,3,False
+d02a_nephron_index,2026-11-05,.venv/bin/python ccrcc_analysis/remediation/d02a_select_nephron_genes.py; d02a_validate_index.py; d02a_conditional.py,20261105,3.12.14,10,False
+d02b_gdc_slides_raw,2026-11-05,.venv/bin/python -I ccrcc_analysis/remediation/d02b_fetch_gdc.py results/remediation_2026-11-05/d02b_gdc_slides_raw,none,3.12.14,2,False
+d02b_slide_records,2026-11-05,.venv/bin/python -I ccrcc_analysis/remediation/d02b_slide_records.py results/remediation_2026-11-05/d02b_gdc_slides_raw/gdc_cases_response.json,20261105,3.12.14,3,False
+d02c_scrna_pt,2026-11-05,.venv/bin/python ccrcc_analysis/remediation/d02c_scrna_pt.py,20261105,3.12.14,2,False
+d02e_nnls,2026-11-05,.venv/bin/python ccrcc_analysis/remediation/d02e_nnls.py,none (deterministic),3.12.14,2,False
+d02f_ctm_audit,2026-11-05,.venv/bin/python -m hne_pipeline.automated_renal_audit --checkpoint data/external/renal_texture_models/resnet18_tissue_classification.pth --output results/remediation_2026-11-05/d02f_ctm_audit/run --device cpu --batch-size 32,none,3.12.14,2,False
+d04_h2_nested,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python ccrcc_analysis/remediation/d04_h2_nested.py,20261105,3.12.14,5,False
+d07_cptac,2026-11-05,.venv/bin/python ccrcc_analysis/remediation/d07_cptac.py,20261105,3.12.14,4,False
+d08_network,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python ccrcc_analysis/remediation/d08_network.py,20261105,3.12.14,8,False
+d09_d11_mil_refits,2026-11-05,.venv/bin/python ccrcc_analysis/remediation/mil_refits.py --threads 4; .venv/bin/python ccrcc_analysis/remediation/mil_summary.py,C.SEED + k + 1000*replicate; see script,3.12.14,4,False
+d09_d11_ridge,2026-11-05,OMP_NUM_THREADS=1 .venv/bin/python ccrcc_analysis/remediation/d09_d11_ridge.py --workers 4,20261105,3.12.14,3,False
+d12_coupling,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python ccrcc_analysis/remediation/d12_coupling.py,20261105,3.12.14,4,False
+d14_pt_definitions,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python -I ccrcc_analysis/remediation/d14_pt_definitions.py,20261105,3.12.14,5,False
+d15_module_axes,2026-11-05,.venv/bin/python ccrcc_analysis/module_axes.py --output-dir results/remediation_2026-11-05/d15_module_axes,none (deterministic),3.12.14,3,False
+d16_two_axis,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python ccrcc_analysis/remediation/d19_d20_d16.py,20261105,3.12.14,2,False
+d17_regenerated,2026-11-05,.venv/bin/python ccrcc_analysis/pt_state_classifier.py --output-dir .../pt_state; ccrcc_analysis/classifier_states.py tcga .../classifier_states; ccrcc_analysis/classifier_states.py cptac .../classifier_states,classifier_states uses numpy seed 0,3.12.14,3,False
+d18_buttner,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python ccrcc_analysis/remediation/d18_buttner.py,20261105,3.12.14,3,False
+d19_module_coordination,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python ccrcc_analysis/remediation/d19_d20_d16.py,20261105,3.12.14,2,False
+d20_purity_models,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python ccrcc_analysis/remediation/d19_d20_d16.py,20261105,3.12.14,2,False
+d22_tests,2026-11-05,.venv/bin/python ccrcc_analysis/remediation/d22_mutation_checks.py,tests use fixed seeds,3.12.14,2,False
+d23_run_manifest,2026-11-05,.venv/bin/python ccrcc_analysis/remediation/d23_manifest.py,none,3.12.14,1,False
+d30_rerun,2026-11-05,".venv/bin/python ccrcc_analysis/{cptac_external,therapeutic_axes,published_signature_alignment}.py --output-dir results/remediation_2026-11-05/d30_rerun/<name>",none (deterministic),3.12.14,4,False
+hypoxia,2026-11-05,see the README in each subdirectory; .venv/bin/python -I ccrcc_analysis/remediation/s3g_decide.py,20261105,3.12.14,3,False
+hypoxia/a_axes,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python -I ccrcc_analysis/remediation/s3a_axes.py,20261105,3.12.14,6,False
+hypoxia/c_immune,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python -I ccrcc_analysis/remediation/s3b_immune.py,20261105,3.12.14,5,False
+hypoxia/d_morphology,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python -I ccrcc_analysis/remediation/s3c_morphology.py,20261105,3.12.14,5,False
+hypoxia/e_pseudohypoxia,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python -I ccrcc_analysis/remediation/s3d_pseudohypoxia.py,20261105,3.12.14,11,False
+hypoxia/f_flag_labels,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python -I ccrcc_analysis/remediation/s3f_flag_labels.py,20261105,3.12.14,5,False
+hypoxia/g_survival,2026-11-05,OMP_NUM_THREADS=1 .venv/bin/python -I ccrcc_analysis/remediation/s3e_survival.py --workers 4,20261105,3.12.14,5,False
+hypoxia/h_tile_clusters,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python -I ccrcc_analysis/remediation/s3h_tile_clusters.py,20261105,3.12.14,3,False
+hypoxia/p_post_hoc,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python -I ccrcc_analysis/remediation/s3p_post_hoc.py,20261105,3.12.14,6,False
+hypoxia/tests,2026-11-05,.venv/bin/python ccrcc_analysis/remediation/s3_mutation_checks.py,tests use fixed seeds,3.12.14,1,False
+independent_check,,,,,0,False
+misc_verification,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python ccrcc_analysis/remediation/misc_verification.py,20261105,3.12.14,4,False
+s2_tests,2026-11-05,.venv/bin/python ccrcc_analysis/remediation/s2_mutation_checks.py,tests use fixed seeds,3.12.14,1,False
+s2_triage,2026-11-05,.venv/bin/python -I ccrcc_analysis/remediation/s2_triage.py,none (deterministic),3.12.14,2,False
+s2a_third_cohort,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python -I ccrcc_analysis/remediation/s2a_third_cohort.py,20261105,3.12.14,10,False
+s2b_site_heterogeneity,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python -I ccrcc_analysis/remediation/s2b_site_heterogeneity.py,20261105,3.12.14,6,False
+s2c_module_axes,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python -I ccrcc_analysis/remediation/s2c_module_axes.py,20261105,3.12.14,5,False
+s2d_flag_swap,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python -I ccrcc_analysis/remediation/s2d_flag_swap.py,20261105,3.12.14,10,False
+s2e_extra,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python -I ccrcc_analysis/remediation/s2e_extra.py,20261105,3.12.14,9,False
+s2f_slide_texture,2026-11-05,OMP_NUM_THREADS=4 .venv/bin/python -I ccrcc_analysis/remediation/s2f_slide_texture.py --device mps --md5-first 9 --tta-first 9 --order-seed 20261105 --max-total 100 --max-hours 4 --max-slide-seconds 900; OMP_NUM_THREADS=4 .venv/bin/python -I ccrcc_analysis/remediation/s2f_slide_texture.py --device mps --local-only --tta-first 0; OMP_NUM_THREADS=2 .venv/bin/python -I ccrcc_analysis/remediation/s2f_analysis.py,20261105,3.12.14,10,False
+s4_adjudication,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python -I ccrcc_analysis/remediation/s4a_meta_recompute.py; OMP_NUM_THREADS=2 .venv/bin/python -I ccrcc_analysis/remediation/s4b_replay_immune.py; OMP_NUM_THREADS=2 .venv/bin/python -I ccrcc_analysis/remediation/s4d_sensitivities.py; OMP_NUM_THREADS=1 .venv/bin/python -I ccrcc_analysis/remediation/s4c_gate_calibration.py --workers 4; .venv/bin/python -I ccrcc_analysis/remediation/s4e_verdict_qualified.py,20261105,3.12.14,10,True
+s4_adjudication/c_immune_replay,2026-11-05,OMP_NUM_THREADS=2 .venv/bin/python -I ccrcc_analysis/remediation/s3b_immune.py,20261105,3.12.14,5,True
+s4_adjudication/p11_gate_calibration,2026-11-05,OMP_NUM_THREADS=1 .venv/bin/python -I ccrcc_analysis/remediation/s4c_gate_calibration.py --workers 4,20261105,3.12.14,6,True
+s4_adjudication/tests,2026-11-05,.venv/bin/python ccrcc_analysis/remediation/s4_mutation_checks.py,tests use fixed seeds,3.12.14,1,True

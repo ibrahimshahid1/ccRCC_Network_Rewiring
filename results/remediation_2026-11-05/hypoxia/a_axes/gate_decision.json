@@ -1,0 +1,28 @@
+{
+ "primary_score": "hallmark_hypoxia",
+ "gate_by_cohort": {
+  "TCGA": true,
+  "CPTAC": true
+ },
+ "gate_passes": true,
+ "summary": {
+  "TCGA": {
+   "n": 533,
+   "pool_genes": 16691,
+   "r_pt_G": 0.4046460638613536,
+   "pt_genes_used": 10
+  },
+  "CPTAC": {
+   "n": 110,
+   "pool_genes": 21025,
+   "r_pt_G": 0.26855734638390305,
+   "pt_genes_used": 10
+  },
+  "E-MTAB-1980": {
+   "n": 101,
+   "pool_genes": 23699,
+   "r_pt_G": -0.09029760378574805,
+   "pt_genes_used": 10
+  }
+ }
+}

@@ -1,0 +1,82 @@
+order,stage,command,output,seed,n_inputs
+1,Stage 1,ccrcc_analysis/remediation/d01_leave_self_out.py,d01_scrna_reference,20261105,2
+2,Stage 1,ccrcc_analysis/remediation/d02_sc_tables.py,d02_scrna_tables,none (deterministic),3
+3,Stage 1,ccrcc_analysis/remediation/d02a_select_nephron_genes.py,d02a_nephron_index,20261105,10
+4,Stage 1,ccrcc_analysis/remediation/d02a_validate_index.py,d02a_nephron_index,20261105,10
+5,Stage 1,ccrcc_analysis/remediation/d02a_conditional.py,d02a_nephron_index,20261105,10
+6,Stage 1,ccrcc_analysis/remediation/d02c_scrna_pt.py,d02c_scrna_pt,20261105,2
+7,Stage 1,ccrcc_analysis/remediation/d02b_fetch_gdc.py results/remediation_2026-11-05/d02b_gdc_slides_raw,d02b_gdc_slides_raw,none,2
+8,Stage 1,ccrcc_analysis/remediation/d02b_slide_records.py results/remediation_2026-11-05/d02b_gdc_slides_raw/gdc_cases_response.json,d02b_slide_records,20261105,3
+9,Stage 1,ccrcc_analysis/remediation/d02e_nnls.py,d02e_nnls,none (deterministic),2
+10,Stage 1,-m hne_pipeline.automated_renal_audit --checkpoint data/external/renal_texture_models/resnet18_tissue_classification.pth --output results/remediation_2026-11-05/d02f_ctm_audit/run --device cpu --batch-size 32,d02f_ctm_audit,none,2
+11,Stage 1,ccrcc_analysis/remediation/d02f_ctm_summary.py,d02f_ctm_audit,none,2
+12,Stage 1,ccrcc_analysis/remediation/d02_decision.py,d02_verdict,20261105,3
+13,Stage 1,ccrcc_analysis/remediation/d04_h2_nested.py,d04_h2_nested,20261105,5
+14,Stage 1,ccrcc_analysis/remediation/d04_site_cluster_dc.py,d04_h2_nested,20261105,5
+15,Stage 1,ccrcc_analysis/remediation/d10_unconditional_h2.py --workers 3,d04_h2_nested,20261105,5
+16,Stage 1,ccrcc_analysis/remediation/d02_index_sensitivity.py,d02_verdict,20261105,3
+17,Stage 1,ccrcc_analysis/remediation/d02_flag_summary.py,d02_verdict,20261105,3
+18,Stage 1,ccrcc_analysis/remediation/d07_cptac.py,d07_cptac,20261105,4
+19,Stage 1,ccrcc_analysis/module_axes.py --output-dir results/remediation_2026-11-05/d15_module_axes,d15_module_axes,none (deterministic),3
+20,Stage 1,ccrcc_analysis/cptac_external.py --output-dir results/remediation_2026-11-05/d30_rerun/cptac_external,d30_rerun,none (deterministic),4
+21,Stage 1,ccrcc_analysis/therapeutic_axes.py --output-dir results/remediation_2026-11-05/d30_rerun/therapeutic_axes,d30_rerun,none (deterministic),4
+22,Stage 1,ccrcc_analysis/published_signature_alignment.py --output-dir results/remediation_2026-11-05/d30_rerun/published_alignment,d30_rerun,none (deterministic),4
+23,Stage 1,ccrcc_analysis/pt_state_classifier.py --output-dir results/remediation_2026-11-05/d17_regenerated/pt_state,d17_regenerated,classifier_states uses numpy seed 0,3
+24,Stage 1,ccrcc_analysis/classifier_states.py tcga results/remediation_2026-11-05/d17_regenerated/classifier_states,d17_regenerated,classifier_states uses numpy seed 0,3
+25,Stage 1,ccrcc_analysis/classifier_states.py cptac results/remediation_2026-11-05/d17_regenerated/classifier_states,d17_regenerated,classifier_states uses numpy seed 0,3
+26,Stage 1,ccrcc_analysis/scrna_patient_level.py --output-dir results/remediation_2026-11-05/d01_scrna_reference/rerun_patched_code,d01_scrna_reference,20261105,2
+27,Stage 1,ccrcc_analysis/scrna_panel_split.py --output-dir results/remediation_2026-11-05/d01_scrna_reference/rerun_patched_code,d01_scrna_reference,20261105,2
+28,Stage 1,ccrcc_analysis/remediation/d09_d11_ridge.py --workers 4,d09_d11_ridge,20261105,3
+29,Stage 1,ccrcc_analysis/remediation/mil_refits.py --threads 4,d09_d11_mil_refits,C.SEED + k + 1000*replicate; see script,4
+30,Stage 1,ccrcc_analysis/remediation/mil_summary.py,d09_d11_mil_refits,C.SEED + k + 1000*replicate; see script,4
+31,Stage 1,ccrcc_analysis/remediation/d12_coupling.py,d12_coupling,20261105,4
+32,Stage 1,ccrcc_analysis/remediation/d14_pt_definitions.py,d14_pt_definitions,20261105,5
+33,Stage 1,ccrcc_analysis/remediation/d14_random_sets.py,d14_pt_definitions,20261105,5
+34,Stage 1,ccrcc_analysis/remediation/d18_buttner.py,d18_buttner,20261105,3
+35,Stage 1,ccrcc_analysis/remediation/d19_d20_d16.py,d19_module_coordination,20261105,2
+36,Stage 1,ccrcc_analysis/remediation/d08_network.py,d08_network,20261105,8
+37,Stage 1,ccrcc_analysis/remediation/misc_verification.py,misc_verification,20261105,4
+38,Stage 1,ccrcc_analysis/remediation/d23_manifest.py,d23_run_manifest,none,1
+39,Stage 1,ccrcc_analysis/remediation/d22_mutation_checks.py,d22_tests,tests use fixed seeds,2
+40,Stage 1,"ccrcc_analysis/analyze_contrast.py {grade,stage,concordant,tumor_normal} --output-dir results/remediation_2026-11-05/d08_network/contrasts_rerun_head",d08_network,20261105,8
+41,Stage 1,ccrcc_analysis/remediation/write_rerun_readmes.py,d30_rerun,none (deterministic),4
+42,Stage 1,ccrcc_analysis/remediation/build_claims.py,registry,,
+43,Stage 1,ccrcc_analysis/remediation/check_report_numbers.py research_review/09_statistical_remediation.tex,standard output,,
+44,Stage 2,"ccrcc_analysis/remediation/fetch_public_table.py, one call per receipt row",data/external,,
+45,Stage 2,ccrcc_analysis/remediation/s2_triage.py,s2_triage,none (deterministic),2
+46,Stage 2,ccrcc_analysis/remediation/s2a_third_cohort.py,s2a_third_cohort,20261105,10
+47,Stage 2,Rscript ccrcc_analysis/remediation/s2a_r_crosscheck.R,s2a_third_cohort,20261105,10
+48,Stage 2,ccrcc_analysis/remediation/s2b_site_heterogeneity.py,s2b_site_heterogeneity,20261105,6
+49,Stage 2,ccrcc_analysis/remediation/s2b_post_hoc.py,s2b_site_heterogeneity,20261105,6
+50,Stage 2,ccrcc_analysis/remediation/s2c_module_axes.py,s2c_module_axes,20261105,5
+51,Stage 2,ccrcc_analysis/remediation/s2d_flag_swap.py,s2d_flag_swap,20261105,10
+52,Stage 2,ccrcc_analysis/remediation/s2e_extra.py,s2e_extra,20261105,9
+53,Stage 2,"ccrcc_analysis/remediation/s2f_slide_texture.py --device mps, needs /Volumes/DATA",s2f_slide_texture,20261105,10
+54,Stage 2,ccrcc_analysis/remediation/s2f_analysis.py,s2f_slide_texture,20261105,10
+55,Stage 2,ccrcc_analysis/remediation/s2_mutation_checks.py,s2_tests,tests use fixed seeds,1
+56,Stage 2,ccrcc_analysis/remediation/build_claims.py,registry,,
+57,Stage 3,ccrcc_analysis/remediation/s3_gene_sets.py,hypoxia,20261105,3
+58,Stage 3,ccrcc_analysis/remediation/s3_fetch_cbio.py,data/external,,
+59,Stage 3,ccrcc_analysis/remediation/s3a_axes.py,hypoxia/a_axes,20261105,6
+60,Stage 3,ccrcc_analysis/remediation/s3b_immune.py,hypoxia/c_immune,20261105,5
+61,Stage 3,ccrcc_analysis/remediation/s3c_morphology.py,hypoxia/d_morphology,20261105,5
+62,Stage 3,ccrcc_analysis/remediation/s3d_pseudohypoxia.py,hypoxia/e_pseudohypoxia,20261105,11
+63,Stage 3,ccrcc_analysis/remediation/s3e_survival.py --workers 4,hypoxia/g_survival,20261105,5
+64,Stage 3,ccrcc_analysis/remediation/s3f_flag_labels.py,hypoxia/f_flag_labels,20261105,5
+65,Stage 3,ccrcc_analysis/remediation/s3p_post_hoc.py,hypoxia/p_post_hoc,20261105,6
+66,Stage 3,ccrcc_analysis/remediation/s3q_post_hoc2.py,hypoxia/p_post_hoc,20261105,6
+67,Stage 3,ccrcc_analysis/remediation/s3h_tile_clusters.py,hypoxia/h_tile_clusters,20261105,3
+68,Stage 3,ccrcc_analysis/remediation/s3_crosscheck.py,hypoxia,20261105,3
+69,Stage 3,ccrcc_analysis/remediation/s3_power_plan.py,hypoxia,20261105,3
+70,Stage 3,ccrcc_analysis/remediation/s3g_decide.py,hypoxia,20261105,3
+71,Stage 3,ccrcc_analysis/remediation/s3_mutation_checks.py,hypoxia/tests,tests use fixed seeds,1
+72,Stage 3,ccrcc_analysis/remediation/build_claims.py,registry,,
+73,Independent check,"results/remediation_2026-11-05/independent_check/code/, scripts ic_*.py",independent_check,,0
+74,Stage 4,ccrcc_analysis/remediation/s4a_meta_recompute.py,s4_adjudication,20261105,10
+75,Stage 4,ccrcc_analysis/remediation/s4b_replay_immune.py,s4_adjudication/c_immune_replay,20261105,5
+76,Stage 4,ccrcc_analysis/remediation/s4d_sensitivities.py,s4_adjudication,20261105,10
+77,Stage 4,ccrcc_analysis/remediation/s4c_gate_calibration.py --workers 4,s4_adjudication/p11_gate_calibration,20261105,6
+78,Stage 4,ccrcc_analysis/remediation/s4e_verdict_qualified.py,s4_adjudication,20261105,10
+79,Stage 4,ccrcc_analysis/remediation/s4_mutation_checks.py,s4_adjudication/tests,tests use fixed seeds,1
+80,Stage 4,ccrcc_analysis/remediation/s4f_manifest.py,s4_manifest,,
+81,Stage 4,ccrcc_analysis/remediation/build_claims.py,registry,,

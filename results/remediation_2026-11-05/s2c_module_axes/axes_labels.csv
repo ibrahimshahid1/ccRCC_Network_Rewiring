@@ -1,0 +1,21 @@
+axis,family,tcga_state,cptac_state,across,tcga_beyond_random,cptac_beyond_random
+hif_target,A,stable,stable,replicates,False,False
+glycolysis,A,stable,no association,not replicated at this precision,False,False
+hypoxia_glycolysis,A,stable,no association,not replicated at this precision,False,False
+mtor_stress,A,no association,no association,not replicated at this precision,True,True
+emt,A,no association,no association,not replicated at this precision,True,True
+angiogenesis,A,stable,stable,replicates,False,False
+immune,A,stable,no association,not replicated at this precision,False,False
+stromal,A,no association,no association,not replicated at this precision,True,False
+vegf_ligand_hypoxia,B,stable,stable,replicates,False,False
+endothelial_angio,B,stable,stable,replicates,False,False
+t_effector,B,stable,no association,not replicated at this precision,False,False
+myeloid_inflammation,B,no association,no association,not replicated at this precision,True,True
+mtorc1,B,no association,no association,not replicated at this precision,False,False
+nutrient_stress_upr,B,unadjusted only,no association,not replicated at this precision,False,True
+oxphos_tca,B,stable,no association,not replicated at this precision,False,False
+fatty_acid_oxidation,B,stable,stable,replicates,True,True
+immotion_angio,C,stable,stable,replicates,False,False
+immotion_teff,C,stable,no association,not replicated at this precision,False,False
+immotion_myeloid,C,stable,stable,replicates,True,True
+javelin26,C,stable,no association,not replicated at this precision,True,False

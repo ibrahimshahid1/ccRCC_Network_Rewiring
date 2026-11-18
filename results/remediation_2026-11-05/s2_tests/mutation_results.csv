@@ -1,0 +1,7 @@
+bug,inject,tests,clean_exit,clean_result,bug_exit,bug_result,guard_works
+REML estimator replaced by DL,s2_reml_is_dl,test_reml_solves_its_estimating_equation,0,"1 passed, 41 deselected in 0.29s",1,"1 failed, 41 deselected in 0.25s",True
+Hartung-Knapp interval on the normal quantile,s2_hk_wrong_df,test_dl_and_hartung_knapp_match_statsmodels,0,"1 passed, 41 deselected, 1 warning in 0.26s",1,"1 failed, 41 deselected, 1 warning in 0.25s",True
+Probe rule keeps the lowest mean,s2_probe_lowest_mean,test_probe_rule_keeps_highest_mean,0,"1 passed, 41 deselected in 0.45s",1,"1 failed, 41 deselected in 0.06s",True
+Infiltration keeps genes of the tested axis,s2_infiltration_keeps_axis,test_infiltration_drops_tested_axis_genes,0,"1 passed, 41 deselected in 0.28s",1,"1 failed, 41 deselected in 0.05s",True
+Stage rule ignores N,s2_stage_rule_ignores_n,test_stage_high_rule,0,"12 passed, 30 deselected in 0.39s",1,"1 failed, 10 passed, 30 deselected in 0.06s",True
+Tile contexts at the wrong physical scale,s2_contexts_wrong_scale,test_tile_contexts_are_four_corners,0,"1 passed, 41 deselected in 0.92s",1,"1 failed, 41 deselected in 0.04s",True

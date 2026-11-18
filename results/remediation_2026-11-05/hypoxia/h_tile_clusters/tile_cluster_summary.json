@@ -1,0 +1,9 @@
+{
+ "k": 32,
+ "tiles_fit_per_slide": 100,
+ "repeats_used": 1,
+ "patients": 510,
+ "pt_recovery_rho_pooled": -0.06834803611939169,
+ "pt_recovery_rho_mean_of_folds": 0.2392012553444769,
+ "pt_recovery_rho_mean_of_folds_mean_embedding": 0.49751924206559606
+}

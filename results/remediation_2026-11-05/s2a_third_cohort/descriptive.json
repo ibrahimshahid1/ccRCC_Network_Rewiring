@@ -1,0 +1,14 @@
+{
+ "auc_pt_ccA": 0.9097744360902256,
+ "n_auc": 101,
+ "ccA": 63,
+ "ccB": 38,
+ "logrank_p_tertiles": 0.0226849540155721,
+ "km_n": 101,
+ "km_events": 23,
+ "median_followup_alive_months": 61.0,
+ "deaths_in_table": 23,
+ "grade_undetermined": 2,
+ "stage_high_share": 0.24752475247524752,
+ "grade_high_share": 0.2727272727272727
+}

@@ -1,0 +1,7 @@
+bug,inject,tests,clean_exit,clean_result,bug_exit,bug_result,guard_works
+I squared computed from the REML tau squared,s4_i2_tau2_based,test_i2_q_is_the_higgins_formula or test_i2_q_does_not_depend_on_the_tau2_estimator,0,"2 passed, 12 deselected in 0.24s",1,"1 failed, 12 deselected in 0.25s",True
+Hartung-Knapp multiplier allowed below 1,s4_hk_not_floored,test_trunc_hk_never_narrower_than_t_on_the_usual_variance,0,"1 passed, 13 deselected in 0.80s",1,"1 failed, 13 deselected in 0.23s",True
+README omits the code hash,s4_readme_no_code_hash,test_readme_records_code_hash,0,"1 passed, 13 deselected in 0.22s",1,"1 failed, 13 deselected in 0.30s",True
+Replay comparison ignores value differences,s4_replay_ignores_values,test_replay_comparison_flags_a_difference,0,"1 passed, 13 deselected in 0.70s",1,"1 failed, 13 deselected in 0.08s",True
+Qualified verdict alters a rule label,s4_qualified_changes_label,test_qualified_verdict_keeps_every_label,0,"1 passed, 13 deselected in 0.23s",1,"1 failed, 13 deselected in 0.06s",True
+Buffa reading ignores the change in the statistic,s4_buffa_rule_ignores_change,test_buffa_reading_rule,0,"1 passed, 13 deselected in 0.46s",1,"1 failed, 13 deselected in 0.06s",True

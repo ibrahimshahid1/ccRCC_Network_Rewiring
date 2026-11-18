@@ -1,0 +1,61 @@
+{
+ "spec_sha256": "2a4d614257f6d5b93713efad8e5375a9460fa7d643e1e5a566f975bab9c3fd53",
+ "n_sets": 50,
+ "curated_pass_both": 38,
+ "curated_pass_TCGA": 40,
+ "curated_pass_CPTAC": 42,
+ "curated_limit": 45,
+ "curated_read": "selects among curated sets",
+ "sets_failing_both_or_either": [
+  "Angiogenesis",
+  "Apical Surface",
+  "Cholesterol Homeostasis",
+  "Epithelial Mesenchymal Transition",
+  "Hedgehog Signaling",
+  "Interferon Gamma Response",
+  "KRAS Signaling Dn",
+  "Notch Signaling",
+  "Pancreas Beta Cells",
+  "Spermatogenesis",
+  "UV Response Up",
+  "p53 Pathway"
+ ],
+ "sets_with_few_rp": [],
+ "random_share_passing": {
+  "CPTAC": 0.97,
+  "TCGA": 1.0
+ },
+ "random_limit": 0.95,
+ "random_read": "A1, A2, A3 and A5 do not separate Hallmark from random genes",
+ "random_medians": {
+  "CPTAC": {
+   "A1": 0.07967950488960535,
+   "A2": 0.9598087065509813,
+   "A3": 0.823760288563413,
+   "A5": 0.12642774209778168
+  },
+  "TCGA": {
+   "A1": 0.13718641272825693,
+   "A2": 0.8773134383034187,
+   "A3": 0.8906567543716697,
+   "A5": 0.4469484271931167
+  }
+ },
+ "hypoxia_row": {
+  "TCGA": {
+   "A1_r2_on_pt": 0.11013851554954535,
+   "A2_decile_sd_ratio": 0.9024863588563384,
+   "A3_residual_reliability": 0.9462933726657683,
+   "A4_percentile_in_RP": 100.0,
+   "A5_r2_residual_on_composition": 0.4982677144338643
+  },
+  "CPTAC": {
+   "A1_r2_on_pt": 0.08768364280153818,
+   "A2_decile_sd_ratio": 0.9125482071729234,
+   "A3_residual_reliability": 0.9634199249167081,
+   "A4_percentile_in_RP": 100.0,
+   "A5_r2_residual_on_composition": 0.0975974542945709
+  }
+ },
+ "seconds": 22
+}

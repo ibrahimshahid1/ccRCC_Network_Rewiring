@@ -1,0 +1,72 @@
+{
+ "cohort": "TCGA",
+ "score": "vegf_ligand_hypoxia",
+ "n": 483,
+ "events": 164,
+ "covariates": [
+  "age",
+  "sex_male",
+  "grade_high",
+  "purity_absolute"
+ ],
+ "genes_used": 9,
+ "parameters_m2": 6,
+ "deaths_per_parameter_m2": 27.333333333333332,
+ "p_nonlinear_score": 0.7008407546060598,
+ "p_nonlinear_pt": 0.008915189756142448,
+ "spline_score": false,
+ "spline_pt": true,
+ "pt_m1_hr": 0.6546423051036578,
+ "pt_m1_lo": 0.5663086563983518,
+ "pt_m1_hi": 0.7567543649376537,
+ "pt_m1_p": 1.0121486124324574e-08,
+ "pt_m2_hr": 0.6649320640028131,
+ "pt_m2_lo": 0.5589179004028364,
+ "pt_m2_hi": 0.7910547316884564,
+ "pt_m2_p": 4.125071434745631e-06,
+ "score_m2_hr": 0.9705401160156697,
+ "score_m2_lo": 0.8091179965542946,
+ "score_m2_hi": 1.1641665626114912,
+ "score_m2_p": 0.7473130313528673,
+ "interaction_m3_hr": 0.8895698174311786,
+ "interaction_m3_lo": 0.7909703212456896,
+ "interaction_m3_hi": 1.000460369787677,
+ "interaction_m3_p": 0.050904369545227555,
+ "ph_p_score": 0.4300756922499346,
+ "ph_p_pt": 0.44180335775094626,
+ "delta_c": {
+  "M1-M0": {
+   "estimate": 0.06100014927550008,
+   "lo": 0.0025830003116453825,
+   "hi": 0.11504457587755665,
+   "resamples": 500
+  },
+  "M2-M1": {
+   "estimate": -0.004481437094647862,
+   "lo": -0.028318764510625816,
+   "hi": 0.007599347900868912,
+   "resamples": 500
+  },
+  "M3-M2": {
+   "estimate": -0.0026168526703392934,
+   "lo": -0.023755556732763822,
+   "hi": 0.00953101363099373,
+   "resamples": 500
+  }
+ },
+ "score_m2_stage4_hr": 0.9436783759582258,
+ "score_m2_stage4_lo": 0.7847346441972569,
+ "score_m2_stage4_hi": 1.134815295636807,
+ "n_stage4": 483,
+ "score_m2_flag_hr": 0.9558376235917364,
+ "score_m2_flag_lo": 0.8044697848820846,
+ "score_m2_flag_hi": 1.135686609792825,
+ "n_flag": 461,
+ "events_flag": 156,
+ "RP_sets": 1000,
+ "RP_median_hr": 0.9982775389029407,
+ "RP_q025_hr": 0.9164871468431319,
+ "RP_q975_hr": 1.102658720516751,
+ "percentile_RP": 25.8,
+ "beyond_RP": false
+}

@@ -1,0 +1,10 @@
+{
+ "patients_repo": 529,
+ "patients_in_cdr": 529,
+ "both": 529,
+ "os_event_agree": 1.0,
+ "os_event_disagree": 0,
+ "os_time_within_30d": 0.9905482041587902,
+ "os_time_disagree_over_30d": 5,
+ "median_abs_diff": 0.0
+}

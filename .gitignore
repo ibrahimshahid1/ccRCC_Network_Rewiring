@@ -162,3 +162,13 @@ cancer_texts/
 /data/ledgers/
 **/checkpoints/
 /data/pathology/gdc_tcga_kirc/slides_smoke8/
+
+# Remediation data products (small .npz/.npy) are read by later stages, so they are tracked.
+# Caches of the full expression tables are rebuilt from ccrcc_data/ and stay out of git.
+!results/remediation_2026-11-0[56]/**/*.npz
+!results/remediation_2026-11-0[56]/**/*.npy
+results/remediation_2026-11-06/independent_check/_*.npz
+
+# LaTeX build directories for the research review
+research_review/.build/
+research_review/.build_journal/

@@ -1,0 +1,10 @@
+{
+ "n_sets": 50,
+ "immune_rank_hypoxia": {
+  "TCGA": 4.0,
+  "CPTAC": 5.0,
+  "E-MTAB-1980": 10.0
+ },
+ "image_rank_hypoxia": 11.0,
+ "specific_against_curated": false
+}

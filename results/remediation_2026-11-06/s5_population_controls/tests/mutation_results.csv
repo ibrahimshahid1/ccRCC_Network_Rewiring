@@ -1,0 +1,11 @@
+bug,inject,tests,clean_exit,clean_result,bug_exit,bug_result,guard_works
+"Clear-cell selection by substring, which also takes the non-clear-cell label",s5_subset_substring,test_clear_cell_selection_is_an_exact_match or test_clear_cell_selection_on_the_real_table,0,"2 passed, 23 deselected in 0.18s",1,"1 failed, 23 deselected in 0.05s",True
+Flagged sensitivity keeps the flagged tumors,s5_subset_keeps_flagged,test_flagged_exclusion_inside_the_restricted_set or test_without_keeps_the_given_order,0,"2 passed, 23 deselected in 0.18s",1,"1 failed, 23 deselected in 0.06s",True
+Published-list selection takes every kidney type in the table,s5_list_any_kidney_type,test_published_list_keeps_only_listed_ccrcc,0,"1 passed, 24 deselected in 0.19s",1,"1 failed, 24 deselected in 0.05s",True
+The two standardizations carry each other's names,s5_standardizations_swapped,test_rebuilt_uses_means_of_the_subset or test_all_tumor_uses_means_of_all_tumors or test_names_match_the_two_saved_values,0,"3 passed, 22 deselected in 0.57s",1,"1 failed, 22 deselected in 0.06s",True
+Filter keeps a gene shared with the PT panel,s5_filter_keeps_pt_panel,test_filter_removes_genes_shared_with_the_pt_panel,0,"1 passed, 24 deselected in 0.20s",1,"1 failed, 24 deselected in 0.06s",True
+Filter keeps PT-dominant and other non-distal genes,s5_filter_keeps_pt_dominant,test_filter_keeps_only_genes_highest_in_distal_types or test_real_filter_drops_every_pt_panel_and_pt_dominant_gene,0,"2 passed, 23 deselected in 0.89s",1,"1 failed, 23 deselected in 0.06s",True
+Filter table ignores the 20-cell threshold,s5_filter_no_cell_threshold,test_filter_table_drops_donors_below_the_cell_threshold or test_real_table_reproduces_the_printed_composition,0,"2 passed, 23 deselected in 0.51s",1,"1 failed, 23 deselected in 0.06s",True
+Robustness rule ignores the status against the null,s5_rule_ignores_status,test_robustness_rule_reads_inside_and_status,0,"1 passed, 24 deselected in 0.20s",1,"1 failed, 24 deselected in 0.04s",True
+S5-A rule passes on one cohort,s5a_rule_one_cohort,test_s5a_rule_needs_both_cohorts,0,"1 passed, 24 deselected in 0.18s",1,"1 failed, 24 deselected in 0.04s",True
+Subset element uses the median anchor,s5_subset_rule_median_anchor,test_element_evaluator_reproduces_the_saved_decision_table,0,"1 passed, 24 deselected in 0.19s",1,"1 failed, 24 deselected in 0.06s",True

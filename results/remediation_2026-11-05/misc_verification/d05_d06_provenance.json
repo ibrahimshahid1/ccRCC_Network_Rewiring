@@ -1,0 +1,41 @@
+{
+ "bag_attributes": [
+  "encoder",
+  "file_id",
+  "file_name",
+  "mpp",
+  "tile_l0"
+ ],
+ "bag_datasets": [
+  "coords",
+  "emb"
+ ],
+ "bag_shape": [
+  1000,
+  1024
+ ],
+ "audit_patients_missing_provenance": 510,
+ "xps_from_pretrained_lines": [
+  "model = AutoModel.from_pretrained(C.ENCODER_MODEL[C.ENCODER]).eval().to(device, dtype=dtype)"
+ ],
+ "xps_requirements": [
+  "# Core analysis",
+  "numpy",
+  "pandas",
+  "scipy",
+  "scikit-learn",
+  "lifelines",
+  "tabulate",
+  "matplotlib",
+  "tqdm",
+  "",
+  "# Whole-slide reading. openslide-bin ships the native library on Windows, macOS and Linux.",
+  "openslide-python"
+ ],
+ "head_revision_pin": [
+  "ENCODER_REVISION = os.environ.get(\"CCRCC_ENCODER_REVISION\", \"2ae989a9c40cffaa27f0a6cb29cc94d1d6f9a5fd\")"
+ ],
+ "executed_source_sha256": "d9120f0b7cf1e3ee28848c421741d8fea5e624d7c63a6fb5595b35201a0f0276",
+ "remedy": "Re-embed about 20 slides at revision 2ae989a9c40cffaa27f0a6cb29cc94d1d6f9a5fd and compare per-tile cosine with stored vectors. Requires the approximately 1.2 GB encoder weights, over the 200 MB download rule, so it was not attempted.",
+ "image_cohorts_on_disk": "TCGA-KIRC only; CPTAC is RNA and protein only in this repository."
+}

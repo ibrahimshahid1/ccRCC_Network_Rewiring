@@ -1,0 +1,10 @@
+bug,inject,tests,clean_exit,clean_result,bug_exit,bug_result,guard_works
+Residual model fit on test rows as well,s3_fold_residuals_use_all_rows,test_fold_residuals_ignore_test_rows,0,"1 passed, 27 deselected in 0.20s",1,"1 failed, 27 deselected in 0.06s",True
+Permutation crosses PT blocks and sites,s3_permute_ignores_blocks,test_block_permutation_stays_in_site_and_block,0,"1 passed, 27 deselected in 0.18s",1,"1 failed, 27 deselected in 0.04s",True
+Partial Spearman drops its covariates,s3_partial_ignores_covariates,test_partial_spearman_removes_a_confounder,0,"1 passed, 27 deselected in 0.19s",1,"1 failed, 27 deselected in 0.04s",True
+Spline not restricted in the tails,s3_spline_unrestricted,test_rcs_linear_beyond_boundary_knots,0,"1 passed, 27 deselected in 0.18s",1,"1 failed, 27 deselected in 0.05s",True
+Immune label ignores CPTAC,s3_immune_ignores_cptac,test_immune_label_truth_table,0,"1 passed, 27 deselected in 0.18s",1,"1 failed, 27 deselected in 0.04s",True
+Morphology label ignores the matched random scores,s3_morphology_ignores_random,test_morphology_label_truth_table,0,"1 passed, 27 deselected in 0.18s",1,"1 failed, 27 deselected in 0.04s",True
+Verdict ignores the separability gate,s3_verdict_ignores_gate,test_verdict,0,"7 passed, 21 deselected in 0.19s",1,"1 failed, 21 deselected in 0.05s",True
+Random sets leave the expression decile,s3_swaps_cross_deciles,test_matched_expression_keeps_deciles or test_matched_pt_hits_target_and_deciles,0,"2 passed, 26 deselected in 0.20s",1,"1 failed, 26 deselected in 0.05s",True
+"Card parser returns identifiers, not symbols",s3_card_wrong_column,test_card_parser_reads_symbols,0,"1 passed, 27 deselected in 0.19s",1,"1 failed, 27 deselected in 0.06s",True

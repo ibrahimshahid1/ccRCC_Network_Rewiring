@@ -1,0 +1,92 @@
+{
+ "composition": {
+  "total": 137,
+  "absent": 4,
+  "reach_1cp10k": 74,
+  "reach_1cp10k_pt": 16,
+  "DCT or CNT": 37,
+  "PT state": 34,
+  "thin limb or TAL": 22,
+  "principal or intercalated": 21,
+  "elsewhere": 19
+ },
+ "unfiltered": 137,
+ "filtered": 64,
+ "filtered_dct_cnt_only": 37,
+ "kept_by_type": {
+  "DCT": 26,
+  "CNT": 11,
+  "IC-A": 11,
+  "PC": 7,
+  "TAL": 6,
+  "IC-PC": 3
+ },
+ "kept_reach_1cp10k": 42,
+ "shared_with_index": [
+  "AQP2",
+  "CALB1",
+  "CLCNKB",
+  "EGF",
+  "RHCG",
+  "SLC12A3",
+  "TMEM213",
+  "UMOD"
+ ],
+ "shared_with_index_strict": [
+  "CALB1",
+  "EGF",
+  "SLC12A3"
+ ],
+ "unfiltered_shared_with_index": [
+  "AQP2",
+  "CALB1",
+  "CLCNKB",
+  "EGF",
+  "RHCG",
+  "SLC12A3",
+  "TMEM213",
+  "UMOD"
+ ],
+ "shared_with_pt": [],
+ "fbp1_kept": false,
+ "removed_pck1": true,
+ "kept_podo_above_table_value": [
+  "CMYA5"
+ ],
+ "podo_cells": 6,
+ "podo_donors": 2,
+ "types_absent_at_20_cells": [
+  "Podo",
+  "Mesangial",
+  "IC-B"
+ ],
+ "types_in_table": [
+  "AEA-DVR",
+  "AVR",
+  "Bcell",
+  "CNT",
+  "DCT",
+  "DL",
+  "GC",
+  "IC-A",
+  "IC-PC",
+  "Macro",
+  "Mono",
+  "NKcell",
+  "PC",
+  "PT-A",
+  "PT-B",
+  "PT-C",
+  "Peri",
+  "TAL",
+  "Tcell",
+  "UC",
+  "tAL",
+  "vSMC"
+ ],
+ "gate_marginal_joint_largest_difference": 2.220446049250313e-16,
+ "gate_random_largest_difference": 0.0,
+ "stated_before_run": "Deaths of 21 and 23 cannot separate two correlated scores, so an unchanged label is likely either way.",
+ "seconds": 61,
+ "max_rss_gb": 1.047
+}

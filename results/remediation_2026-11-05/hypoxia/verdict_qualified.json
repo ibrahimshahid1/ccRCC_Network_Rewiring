@@ -1,0 +1,354 @@
+{
+ "status": "post hoc qualifiers beside labels from the dated rule; no label here was changed",
+ "source": "results/remediation_2026-11-05/hypoxia/verdict.json",
+ "source_sha256": "3638df1aaeaeca8a5e70b61e4b769dfa006f26a4227695f4ddfbfec1ef3e89a9",
+ "spec_sha256": "2a4d614257f6d5b93713efad8e5375a9460fa7d643e1e5a566f975bab9c3fd53",
+ "rule_labels": {
+  "primary_score": "hallmark_hypoxia",
+  "gate_passes": true,
+  "immune_limb": "SUPPORTED",
+  "immune_labels": {
+   "myeloid_inflammation": "SUPPORTED",
+   "immune": "INDETERMINATE"
+  },
+  "morphology_limb": "SUPPORTED",
+  "verdict": "FEASIBLE_NOW",
+  "oxygen_question": "NOT_CURRENTLY_TESTABLE, fixed in the specification",
+  "manuscript_role": "additional_result",
+  "immune_beyond_RPC_myeloid": true,
+  "morphology_beyond_RPC": true,
+  "survival_adds_discrimination": false,
+  "survival_direction_replicated": true,
+  "secondary_immune_labels": {
+   "hif_target|myeloid_inflammation": "EXCLUDED",
+   "hif_target|immune": "EXCLUDED",
+   "vegf_ligand_hypoxia|myeloid_inflammation": "EXCLUDED",
+   "vegf_ligand_hypoxia|immune": "EXCLUDED",
+   "buffa_metagene|myeloid_inflammation": "INDETERMINATE",
+   "buffa_metagene|immune": "EXCLUDED",
+   "winter_up|myeloid_inflammation": "SUPPORTED",
+   "winter_up|immune": "INDETERMINATE",
+   "ragnum32|myeloid_inflammation": "EXCLUDED",
+   "ragnum32|immune": "EXCLUDED",
+   "immotion_angio|myeloid_inflammation": "INDETERMINATE",
+   "immotion_angio|immune": "INDETERMINATE"
+  },
+  "secondary_morphology_labels": {
+   "hallmark_hypoxia": "SUPPORTED",
+   "hif_target": "INDETERMINATE",
+   "vegf_ligand_hypoxia": "INDETERMINATE",
+   "buffa_metagene": "EXCLUDED",
+   "winter_up": "EXCLUDED",
+   "ragnum32": "EXCLUDED",
+   "immotion_angio": "SUPPORTED"
+  },
+  "flagged_excluded": {
+   "status": "exploratory: flag defined post hoc in stage 1",
+   "immune_labels": {
+    "myeloid_inflammation": "SUPPORTED",
+    "immune": "INDETERMINATE"
+   },
+   "immune_limb": "SUPPORTED",
+   "morphology_labels": {
+    "hallmark_hypoxia": "EXCLUDED",
+    "hif_target": "EXCLUDED",
+    "vegf_ligand_hypoxia": "EXCLUDED",
+    "buffa_metagene": "EXCLUDED",
+    "winter_up": "EXCLUDED",
+    "ragnum32": "EXCLUDED",
+    "immotion_angio": "SUPPORTED"
+   },
+   "morphology_label_primary": "EXCLUDED",
+   "shuffled_label_mean_T2": {
+    "all": -0.016513735703007675,
+    "within site": 0.008636699976890537
+   }
+  }
+ },
+ "post_hoc_qualifiers": {
+  "survival": {
+   "rule_flags": {
+    "direction_replicated": true,
+    "specific_beyond_RP": true,
+    "adds_discrimination": false,
+    "interaction": false
+   },
+   "cohorts": {
+    "TCGA": {
+     "hr": 1.0133725369750086,
+     "lo": 0.8638697103493591,
+     "hi": 1.1887485883488902,
+     "n": 483,
+     "deaths": 164,
+     "deaths_per_parameter": 27.333333333333332,
+     "rp_median_hr": 1.0535729435332482,
+     "rp_q025_hr": 1.0289838772814524,
+     "rp_q975_hr": 1.081321296999168,
+     "percentile_rp": 0.1,
+     "position": "below the central 95 percent of matched random scores"
+    },
+    "CPTAC": {
+     "hr": 1.778007461557748,
+     "lo": 1.085395766402639,
+     "hi": 2.9125878607695848,
+     "n": 104,
+     "deaths": 21,
+     "deaths_per_parameter": 4.2,
+     "rp_median_hr": 1.5761506640269791,
+     "rp_q025_hr": 1.4008891174616585,
+     "rp_q975_hr": 1.7529546042833068,
+     "percentile_rp": 99.0,
+     "position": "above the central 95 percent of matched random scores"
+    },
+    "E-MTAB-1980": {
+     "hr": 1.0320984029379796,
+     "lo": 0.768813140236679,
+     "hi": 1.3855474855947418,
+     "n": 99,
+     "deaths": 23,
+     "deaths_per_parameter": 4.6,
+     "rp_median_hr": 1.1056856383561893,
+     "rp_q025_hr": 0.808596444025471,
+     "rp_q975_hr": 1.6674751118286728,
+     "percentile_rp": 34.0,
+     "position": "inside the central 95 percent of matched random scores"
+    }
+   },
+   "tcga_delta_c": {
+    "estimate": -0.0036518200927576,
+    "lo": -0.0236800911099753,
+    "hi": 0.0047834840215127
+   },
+   "reading": "The rule asks only that CPTAC and E-MTAB-1980 lie on the same side of 1 as TCGA. The TCGA HR has an interval that includes 1 and is a null. The specific flag is true because the TCGA HR is below matched random scores, which is the opposite of a hazard. Neither flag supports a prognostic hypoxia term."
+  },
+  "morphology": {
+   "label": "SUPPORTED",
+   "excess_T2": 0.0659166503780169,
+   "excess_lo": -0.0449553576405815,
+   "excess_hi": 0.1072567812970123,
+   "excluded_margin": 0.1,
+   "point_excess_below_margin": true,
+   "interval_includes_zero": true,
+   "percentile_rp_T2": 99.95,
+   "flagged_excluded_label": "EXCLUDED",
+   "t3": 0.1649857151503906,
+   "deciding_clause": "T1 and T2 at or above the 97.5th R-P percentile with permutation q at most 0.05. The SUPPORTED branch is evaluated first and does not read the excess interval. The excess limit of 0.10 enters only the EXCLUDED branch, so the two labels are on different scales: this label can coexist with an excess smaller than the margin that EXCLUDED treats as negligible."
+  },
+  "immune": {
+   "label": "SUPPORTED",
+   "immune_labels": {
+    "myeloid_inflammation": "SUPPORTED",
+    "immune": "INDETERMINATE"
+   },
+   "rank_among_50": {
+    "CPTAC": 5,
+    "E-MTAB-1980": 10,
+    "TCGA": 4
+   },
+   "sets_above": {
+    "CPTAC": {
+     "TNF-alpha Signaling via NF-kB": 0.7801352269500182,
+     "Coagulation": 0.6911408635321211,
+     "Inflammatory Response": 0.6478405855029096,
+     "Apoptosis": 0.6326002847959915
+    },
+    "E-MTAB-1980": {
+     "TNF-alpha Signaling via NF-kB": 0.6344573614724048,
+     "Inflammatory Response": 0.5831692235807152,
+     "KRAS Signaling Up": 0.5721490353375569,
+     "IL-6/JAK/STAT3 Signaling": 0.4973282053070723,
+     "Complement": 0.4831836438899849,
+     "Coagulation": 0.4822591764369929,
+     "IL-2/STAT5 Signaling": 0.4430755321857254,
+     "Apoptosis": 0.4302273322080829,
+     "Epithelial Mesenchymal Transition": 0.3940855992128278
+    },
+    "TCGA": {
+     "TNF-alpha Signaling via NF-kB": 0.6474294455293876,
+     "Inflammatory Response": 0.5543034419307529,
+     "IL-6/JAK/STAT3 Signaling": 0.5263398725167188
+    }
+   },
+   "sets_within_0_02_below": {
+    "CPTAC": {},
+    "E-MTAB-1980": {
+     "p53 Pathway": 0.3578313584304495
+    },
+    "TCGA": {
+     "IL-2/STAT5 Signaling": 0.4877785797508908,
+     "Complement": 0.4814421145813332,
+     "Cholesterol Homeostasis": 0.4814025650846962
+    }
+   },
+   "own_partial_r": {
+    "CPTAC": 0.6272982976478828,
+    "E-MTAB-1980": 0.3716869741809417,
+    "TCGA": 0.4945096853570194
+   },
+   "amendment_read_specific": false,
+   "amendment_read_note": "The amendment's read is conjunctive. Immune ranks of 4 and 5 meet its top-5 limb on their own, and the read is false only because the image rank is 11. The sets above Hypoxia are inflammatory sets, so the immune limb must not be quoted as linked to hypoxia specifically.",
+   "leukocyte_fraction_partial_r": -0.1287925845424905
+  },
+  "primary_choice": {
+   "reading": "The specification records that narrow HIF sets lay inside random sets before Hallmark was declared primary. This table applies the same rule with each score in the primary seat.",
+   "rule_per_score": [
+    {
+     "score": "hallmark_hypoxia",
+     "gate_passes": true,
+     "myeloid_label": "SUPPORTED",
+     "immune_label": "INDETERMINATE",
+     "immune_limb": "SUPPORTED",
+     "morphology_label": "SUPPORTED",
+     "verdict": "FEASIBLE_NOW",
+     "role": "additional_result",
+     "limbs_positive": 2,
+     "limbs_negative": 0,
+     "rpc_run": true
+    },
+    {
+     "score": "hif_target",
+     "gate_passes": true,
+     "myeloid_label": "EXCLUDED",
+     "immune_label": "EXCLUDED",
+     "immune_limb": "EXCLUDED",
+     "morphology_label": "INDETERMINATE",
+     "verdict": "PARTIALLY_TESTABLE",
+     "role": "additional_result",
+     "limbs_positive": 0,
+     "limbs_negative": 1,
+     "rpc_run": true
+    },
+    {
+     "score": "vegf_ligand_hypoxia",
+     "gate_passes": true,
+     "myeloid_label": "EXCLUDED",
+     "immune_label": "EXCLUDED",
+     "immune_limb": "EXCLUDED",
+     "morphology_label": "INDETERMINATE",
+     "verdict": "PARTIALLY_TESTABLE",
+     "role": "additional_result",
+     "limbs_positive": 0,
+     "limbs_negative": 1,
+     "rpc_run": false
+    },
+    {
+     "score": "buffa_metagene",
+     "gate_passes": true,
+     "myeloid_label": "INDETERMINATE",
+     "immune_label": "EXCLUDED",
+     "immune_limb": "INDETERMINATE",
+     "morphology_label": "EXCLUDED",
+     "verdict": "PARTIALLY_TESTABLE",
+     "role": "additional_result",
+     "limbs_positive": 0,
+     "limbs_negative": 1,
+     "rpc_run": true
+    },
+    {
+     "score": "winter_up",
+     "gate_passes": true,
+     "myeloid_label": "SUPPORTED",
+     "immune_label": "INDETERMINATE",
+     "immune_limb": "SUPPORTED",
+     "morphology_label": "EXCLUDED",
+     "verdict": "FEASIBLE_NOW",
+     "role": "additional_result",
+     "limbs_positive": 1,
+     "limbs_negative": 1,
+     "rpc_run": false
+    },
+    {
+     "score": "ragnum32",
+     "gate_passes": true,
+     "myeloid_label": "EXCLUDED",
+     "immune_label": "EXCLUDED",
+     "immune_limb": "EXCLUDED",
+     "morphology_label": "EXCLUDED",
+     "verdict": "FEASIBLE_NOW",
+     "role": "additional_result",
+     "limbs_positive": 0,
+     "limbs_negative": 2,
+     "rpc_run": false
+    },
+    {
+     "score": "immotion_angio",
+     "gate_passes": true,
+     "myeloid_label": "INDETERMINATE",
+     "immune_label": "INDETERMINATE",
+     "immune_limb": "INDETERMINATE",
+     "morphology_label": "SUPPORTED",
+     "verdict": "PARTIALLY_TESTABLE",
+     "role": "additional_result",
+     "limbs_positive": 1,
+     "limbs_negative": 0,
+     "rpc_run": false
+    }
+   ]
+  },
+  "gate": {
+   "summary": {
+    "spec_sha256": "2a4d614257f6d5b93713efad8e5375a9460fa7d643e1e5a566f975bab9c3fd53",
+    "n_sets": 50,
+    "curated_pass_both": 38,
+    "curated_pass_TCGA": 40,
+    "curated_pass_CPTAC": 42,
+    "curated_limit": 45,
+    "curated_read": "selects among curated sets",
+    "sets_failing_both_or_either": [
+     "Angiogenesis",
+     "Apical Surface",
+     "Cholesterol Homeostasis",
+     "Epithelial Mesenchymal Transition",
+     "Hedgehog Signaling",
+     "Interferon Gamma Response",
+     "KRAS Signaling Dn",
+     "Notch Signaling",
+     "Pancreas Beta Cells",
+     "Spermatogenesis",
+     "UV Response Up",
+     "p53 Pathway"
+    ],
+    "sets_with_few_rp": [],
+    "random_share_passing": {
+     "CPTAC": 0.97,
+     "TCGA": 1.0
+    },
+    "random_limit": 0.95,
+    "random_read": "A1, A2, A3 and A5 do not separate Hallmark from random genes",
+    "random_medians": {
+     "CPTAC": {
+      "A1": 0.07967950488960535,
+      "A2": 0.9598087065509813,
+      "A3": 0.823760288563413,
+      "A5": 0.12642774209778168
+     },
+     "TCGA": {
+      "A1": 0.13718641272825693,
+      "A2": 0.8773134383034187,
+      "A3": 0.8906567543716697,
+      "A5": 0.4469484271931167
+     }
+    },
+    "hypoxia_row": {
+     "TCGA": {
+      "A1_r2_on_pt": 0.11013851554954535,
+      "A2_decile_sd_ratio": 0.9024863588563384,
+      "A3_residual_reliability": 0.9462933726657683,
+      "A4_percentile_in_RP": 100.0,
+      "A5_r2_residual_on_composition": 0.4982677144338643
+     },
+     "CPTAC": {
+      "A1_r2_on_pt": 0.08768364280153818,
+      "A2_decile_sd_ratio": 0.9125482071729234,
+      "A3_residual_reliability": 0.9634199249167081,
+      "A4_percentile_in_RP": 100.0,
+      "A5_r2_residual_on_composition": 0.0975974542945709
+     }
+    },
+    "seconds": 22
+   },
+   "reading": "See p11_gate_calibration for what the separability gate can reject."
+  },
+  "feasible_now_meaning": "FEASIBLE_NOW means both limbs were decided. A decided limb may be negative, so the verdict does not by itself state support for either association."
+ }
+}

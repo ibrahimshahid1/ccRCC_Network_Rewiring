@@ -1,0 +1,21 @@
+{
+ "spec_sha256": "2efacb550398fc98b0b7ecb0642ee6a64646820f090ab11c14217e20c7d6355b",
+ "label_primary": "direction concordant, interval includes 1",
+ "label_firth": "direction concordant, interval includes 1",
+ "hr": 0.6698353994295986,
+ "lo": 0.43615644790488933,
+ "hi": 1.0287122074757253,
+ "n": 99,
+ "events": 23,
+ "interval_contains_tcga_hr": true,
+ "tcga_hr_same_form": 0.6480016479987258,
+ "q_vs_tcga": 0.020558845061197588,
+ "q_vs_tcga_p": 0.8859872666325322,
+ "loo_hr_min": 0.617189014628266,
+ "loo_hr_max": 0.7326650271262287,
+ "specificity_joint_labels": {
+  "E-MTAB-1980": "not separable from the distal set in this cohort",
+  "TCGA": "specific to PT over the distal set",
+  "CPTAC": "not separable from the distal set in this cohort"
+ }
+}

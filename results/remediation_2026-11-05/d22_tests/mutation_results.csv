@@ -1,0 +1,13 @@
+bug,inject,tests,clean_exit,clean_result,bug_exit,bug_result,guard_works
+D01 self-inclusive reference,d01_self_inclusive,test_reference_excludes_own_donor or test_leave_self_out_has_no_null_deflation or test_saved_artifact_reproduces or test_matched_rewiring,0,"4 passed, 24 deselected in 1.40s",1,"1 failed, 24 deselected in 0.32s",True
+D18 double argsort ranks,d18_double_argsort,test_spearman_to_ref_handles_ties,0,"1 passed, 27 deselected in 0.42s",1,"1 failed, 27 deselected in 0.07s",True
+CPTAC .N rows kept,cptac_keeps_normals,test_cptac_loader_drops_normal_rows,0,"1 passed, 27 deselected in 0.27s",1,"1 failed, 27 deselected in 0.11s",True
+D30 CPTAC RNA left linear,cptac_linear_rna,test_cptac_rna_is_log2_tpm or test_cptac_real_file,0,"2 passed, 26 deselected, 2 warnings in 42.03s",1,"1 failed, 26 deselected in 0.07s",True
+CV leakage check disabled,cv_no_leak_check,test_cv_leakage_check,0,"1 passed, 27 deselected in 0.26s",1,"1 failed, 27 deselected in 0.06s",True
+Site-crossing folds,cv_site_crossing,test_site_splits_never_cross_sites,0,"1 passed, 27 deselected in 0.32s",1,"1 failed, 27 deselected in 0.05s",True
+Firth Cox coefficient sign,firth_sign_flip,test_firth_cox_recovers,0,"1 passed, 27 deselected in 1.30s",1,"1 failed, 27 deselected in 0.93s",True
+Ridge scaler fit on train and test,ridge_scaler_uses_all,test_fast_ridge_matches_sklearn,0,"1 passed, 27 deselected in 1.09s",1,"1 failed, 27 deselected in 0.16s",True
+D15 immune and stromal mirror,module_axes_tautology,test_infiltration_adjustment,0,"1 passed, 27 deselected in 0.34s",1,"1 failed, 27 deselected in 0.12s",True
+D15 amplitude includes the axis,amplitude_self_inclusive,test_leave_out_amplitude,0,"1 passed, 27 deselected in 0.27s",1,"1 failed, 27 deselected in 0.11s",True
+D02 mixing on the log scale,mixing_on_log_scale,test_mix_is_linear,0,"1 passed, 27 deselected in 0.34s",1,"1 failed, 27 deselected in 0.06s",True
+D02 consensus reduced to gene median,consensus_is_gene_median,test_consensus_estimator,0,"1 passed, 27 deselected in 0.29s",1,"1 failed, 27 deselected in 0.07s",True

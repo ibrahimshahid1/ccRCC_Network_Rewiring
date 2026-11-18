@@ -1,0 +1,359 @@
+{
+ "TCGA|hallmark_hypoxia": {
+  "residual low": {
+   "PT low": 73,
+   "PT mid": 47,
+   "PT high": 58
+  },
+  "residual mid": {
+   "PT low": 33,
+   "PT mid": 65,
+   "PT high": 79
+  },
+  "residual high": {
+   "PT low": 72,
+   "PT mid": 65,
+   "PT high": 41
+  }
+ },
+ "TCGA|hif_target": {
+  "residual low": {
+   "PT low": 77,
+   "PT mid": 43,
+   "PT high": 58
+  },
+  "residual mid": {
+   "PT low": 31,
+   "PT mid": 71,
+   "PT high": 75
+  },
+  "residual high": {
+   "PT low": 70,
+   "PT mid": 63,
+   "PT high": 45
+  }
+ },
+ "TCGA|vegf_ligand_hypoxia": {
+  "residual low": {
+   "PT low": 75,
+   "PT mid": 46,
+   "PT high": 57
+  },
+  "residual mid": {
+   "PT low": 29,
+   "PT mid": 73,
+   "PT high": 75
+  },
+  "residual high": {
+   "PT low": 74,
+   "PT mid": 58,
+   "PT high": 46
+  }
+ },
+ "TCGA|buffa_metagene": {
+  "residual low": {
+   "PT low": 76,
+   "PT mid": 47,
+   "PT high": 55
+  },
+  "residual mid": {
+   "PT low": 26,
+   "PT mid": 67,
+   "PT high": 84
+  },
+  "residual high": {
+   "PT low": 76,
+   "PT mid": 63,
+   "PT high": 39
+  }
+ },
+ "TCGA|winter_up": {
+  "residual low": {
+   "PT low": 76,
+   "PT mid": 48,
+   "PT high": 54
+  },
+  "residual mid": {
+   "PT low": 32,
+   "PT mid": 66,
+   "PT high": 79
+  },
+  "residual high": {
+   "PT low": 70,
+   "PT mid": 63,
+   "PT high": 45
+  }
+ },
+ "TCGA|ragnum32": {
+  "residual low": {
+   "PT low": 79,
+   "PT mid": 45,
+   "PT high": 54
+  },
+  "residual mid": {
+   "PT low": 27,
+   "PT mid": 71,
+   "PT high": 79
+  },
+  "residual high": {
+   "PT low": 72,
+   "PT mid": 61,
+   "PT high": 45
+  }
+ },
+ "TCGA|immotion_angio": {
+  "residual low": {
+   "PT low": 75,
+   "PT mid": 49,
+   "PT high": 54
+  },
+  "residual mid": {
+   "PT low": 35,
+   "PT mid": 65,
+   "PT high": 77
+  },
+  "residual high": {
+   "PT low": 68,
+   "PT mid": 63,
+   "PT high": 47
+  }
+ },
+ "CPTAC|hallmark_hypoxia": {
+  "residual low": {
+   "PT low": 14,
+   "PT mid": 14,
+   "PT high": 9
+  },
+  "residual mid": {
+   "PT low": 7,
+   "PT mid": 13,
+   "PT high": 16
+  },
+  "residual high": {
+   "PT low": 16,
+   "PT mid": 9,
+   "PT high": 12
+  }
+ },
+ "CPTAC|hif_target": {
+  "residual low": {
+   "PT low": 12,
+   "PT mid": 12,
+   "PT high": 13
+  },
+  "residual mid": {
+   "PT low": 12,
+   "PT mid": 15,
+   "PT high": 9
+  },
+  "residual high": {
+   "PT low": 13,
+   "PT mid": 9,
+   "PT high": 15
+  }
+ },
+ "CPTAC|vegf_ligand_hypoxia": {
+  "residual low": {
+   "PT low": 12,
+   "PT mid": 14,
+   "PT high": 11
+  },
+  "residual mid": {
+   "PT low": 14,
+   "PT mid": 12,
+   "PT high": 10
+  },
+  "residual high": {
+   "PT low": 11,
+   "PT mid": 10,
+   "PT high": 16
+  }
+ },
+ "CPTAC|buffa_metagene": {
+  "residual low": {
+   "PT low": 13,
+   "PT mid": 16,
+   "PT high": 8
+  },
+  "residual mid": {
+   "PT low": 10,
+   "PT mid": 9,
+   "PT high": 17
+  },
+  "residual high": {
+   "PT low": 14,
+   "PT mid": 11,
+   "PT high": 12
+  }
+ },
+ "CPTAC|winter_up": {
+  "residual low": {
+   "PT low": 10,
+   "PT mid": 16,
+   "PT high": 11
+  },
+  "residual mid": {
+   "PT low": 13,
+   "PT mid": 9,
+   "PT high": 14
+  },
+  "residual high": {
+   "PT low": 14,
+   "PT mid": 11,
+   "PT high": 12
+  }
+ },
+ "CPTAC|ragnum32": {
+  "residual low": {
+   "PT low": 15,
+   "PT mid": 13,
+   "PT high": 9
+  },
+  "residual mid": {
+   "PT low": 6,
+   "PT mid": 13,
+   "PT high": 17
+  },
+  "residual high": {
+   "PT low": 16,
+   "PT mid": 10,
+   "PT high": 11
+  }
+ },
+ "CPTAC|immotion_angio": {
+  "residual low": {
+   "PT low": 15,
+   "PT mid": 11,
+   "PT high": 11
+  },
+  "residual mid": {
+   "PT low": 10,
+   "PT mid": 14,
+   "PT high": 12
+  },
+  "residual high": {
+   "PT low": 12,
+   "PT mid": 11,
+   "PT high": 14
+  }
+ },
+ "E-MTAB-1980|hallmark_hypoxia": {
+  "residual low": {
+   "PT low": 10,
+   "PT mid": 13,
+   "PT high": 11
+  },
+  "residual mid": {
+   "PT low": 10,
+   "PT mid": 13,
+   "PT high": 10
+  },
+  "residual high": {
+   "PT low": 14,
+   "PT mid": 7,
+   "PT high": 13
+  }
+ },
+ "E-MTAB-1980|hif_target": {
+  "residual low": {
+   "PT low": 11,
+   "PT mid": 14,
+   "PT high": 9
+  },
+  "residual mid": {
+   "PT low": 7,
+   "PT mid": 14,
+   "PT high": 12
+  },
+  "residual high": {
+   "PT low": 16,
+   "PT mid": 5,
+   "PT high": 13
+  }
+ },
+ "E-MTAB-1980|vegf_ligand_hypoxia": {
+  "residual low": {
+   "PT low": 12,
+   "PT mid": 15,
+   "PT high": 7
+  },
+  "residual mid": {
+   "PT low": 7,
+   "PT mid": 12,
+   "PT high": 14
+  },
+  "residual high": {
+   "PT low": 15,
+   "PT mid": 6,
+   "PT high": 13
+  }
+ },
+ "E-MTAB-1980|buffa_metagene": {
+  "residual low": {
+   "PT low": 12,
+   "PT mid": 13,
+   "PT high": 9
+  },
+  "residual mid": {
+   "PT low": 9,
+   "PT mid": 13,
+   "PT high": 11
+  },
+  "residual high": {
+   "PT low": 13,
+   "PT mid": 7,
+   "PT high": 14
+  }
+ },
+ "E-MTAB-1980|winter_up": {
+  "residual low": {
+   "PT low": 12,
+   "PT mid": 13,
+   "PT high": 9
+  },
+  "residual mid": {
+   "PT low": 10,
+   "PT mid": 10,
+   "PT high": 13
+  },
+  "residual high": {
+   "PT low": 12,
+   "PT mid": 10,
+   "PT high": 12
+  }
+ },
+ "E-MTAB-1980|ragnum32": {
+  "residual low": {
+   "PT low": 15,
+   "PT mid": 14,
+   "PT high": 5
+  },
+  "residual mid": {
+   "PT low": 5,
+   "PT mid": 11,
+   "PT high": 17
+  },
+  "residual high": {
+   "PT low": 14,
+   "PT mid": 8,
+   "PT high": 12
+  }
+ },
+ "E-MTAB-1980|immotion_angio": {
+  "residual low": {
+   "PT low": 12,
+   "PT mid": 13,
+   "PT high": 9
+  },
+  "residual mid": {
+   "PT low": 6,
+   "PT mid": 14,
+   "PT high": 13
+  },
+  "residual high": {
+   "PT low": 16,
+   "PT mid": 6,
+   "PT high": 12
+  }
+ }
+}

@@ -1,0 +1,44 @@
+# Remediation run order, from the repository root, with .venv/bin/python
+ccrcc_analysis/remediation/d01_leave_self_out.py
+ccrcc_analysis/remediation/d02_sc_tables.py
+ccrcc_analysis/remediation/d02a_select_nephron_genes.py
+ccrcc_analysis/remediation/d02a_validate_index.py
+ccrcc_analysis/remediation/d02a_conditional.py
+ccrcc_analysis/remediation/d02c_scrna_pt.py
+ccrcc_analysis/remediation/d02b_fetch_gdc.py results/remediation_2026-11-05/d02b_gdc_slides_raw   # -I; needs a new directory
+ccrcc_analysis/remediation/d02b_slide_records.py results/remediation_2026-11-05/d02b_gdc_slides_raw/gdc_cases_response.json   # -I
+ccrcc_analysis/remediation/d02e_nnls.py
+-m hne_pipeline.automated_renal_audit --checkpoint data/external/renal_texture_models/resnet18_tissue_classification.pth --output results/remediation_2026-11-05/d02f_ctm_audit/run --device cpu --batch-size 32
+ccrcc_analysis/remediation/d02f_ctm_summary.py
+ccrcc_analysis/remediation/d02_decision.py
+ccrcc_analysis/remediation/d04_h2_nested.py
+ccrcc_analysis/remediation/d04_site_cluster_dc.py
+ccrcc_analysis/remediation/d10_unconditional_h2.py --workers 3
+ccrcc_analysis/remediation/d02_index_sensitivity.py
+ccrcc_analysis/remediation/d02_flag_summary.py
+ccrcc_analysis/remediation/d07_cptac.py
+ccrcc_analysis/module_axes.py --output-dir results/remediation_2026-11-05/d15_module_axes
+ccrcc_analysis/cptac_external.py --output-dir results/remediation_2026-11-05/d30_rerun/cptac_external
+ccrcc_analysis/therapeutic_axes.py --output-dir results/remediation_2026-11-05/d30_rerun/therapeutic_axes
+ccrcc_analysis/published_signature_alignment.py --output-dir results/remediation_2026-11-05/d30_rerun/published_alignment
+ccrcc_analysis/pt_state_classifier.py --output-dir results/remediation_2026-11-05/d17_regenerated/pt_state
+ccrcc_analysis/classifier_states.py tcga results/remediation_2026-11-05/d17_regenerated/classifier_states
+ccrcc_analysis/classifier_states.py cptac results/remediation_2026-11-05/d17_regenerated/classifier_states
+ccrcc_analysis/scrna_patient_level.py --output-dir results/remediation_2026-11-05/d01_scrna_reference/rerun_patched_code
+ccrcc_analysis/scrna_panel_split.py --output-dir results/remediation_2026-11-05/d01_scrna_reference/rerun_patched_code
+ccrcc_analysis/remediation/d09_d11_ridge.py --workers 4
+ccrcc_analysis/remediation/mil_refits.py --threads 4
+ccrcc_analysis/remediation/mil_summary.py
+ccrcc_analysis/remediation/d12_coupling.py
+ccrcc_analysis/remediation/d14_pt_definitions.py
+ccrcc_analysis/remediation/d14_random_sets.py
+ccrcc_analysis/remediation/d18_buttner.py
+ccrcc_analysis/remediation/d19_d20_d16.py
+ccrcc_analysis/remediation/d08_network.py
+ccrcc_analysis/remediation/misc_verification.py
+ccrcc_analysis/remediation/d23_manifest.py
+ccrcc_analysis/remediation/d22_mutation_checks.py
+ccrcc_analysis/analyze_contrast.py {grade,stage,concordant,tumor_normal} --output-dir results/remediation_2026-11-05/d08_network/contrasts_rerun_head
+ccrcc_analysis/remediation/write_rerun_readmes.py
+ccrcc_analysis/remediation/build_claims.py
+ccrcc_analysis/remediation/check_report_numbers.py research_review/09_statistical_remediation.tex

@@ -1,0 +1,25 @@
+{
+ "table_rows": 843,
+ "table_counts": {
+  "ccRCC": 488,
+  "PRCC T1": 160,
+  "ChRCC": 81,
+  "PRCC T2": 70,
+  "PRCC Unc": 34,
+  "KIRP CIMP": 10
+ },
+ "our_tumors": 533,
+ "our_status_counts": {
+  "ccRCC": 485,
+  "not in Table S1": 33,
+  "ChRCC": 15
+ },
+ "listed_ccrcc_in_our_533": 485,
+ "published_ccrcc_not_in_our_533": [
+  "TCGA-AK-3430",
+  "TCGA-CJ-4913",
+  "TCGA-CW-6096"
+ ],
+ "table_sha256": "972d2d8fe2a064874d18087296a1688eb29c73b1781ca81e22c5b4ac7167fffe",
+ "reading": "Table S1 lists the 843 approved tumors, so a KIRC case absent from it was not approved by that study's review, or was not submitted; the table does not state a reason for an absence."
+}

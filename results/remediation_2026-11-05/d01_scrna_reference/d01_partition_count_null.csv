@@ -1,0 +1,5 @@
+estimator,observed,partitions,partitions_with_at_least_observed,median_count,max_count
+V0,491,120,1,0.0,491
+V2,0,120,120,0.0,0
+V3,161,120,1,0.0,161
+V4,507,120,1,0.0,507

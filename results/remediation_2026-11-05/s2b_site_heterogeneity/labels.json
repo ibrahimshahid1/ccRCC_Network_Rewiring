@@ -1,0 +1,27 @@
+{
+ "pooled_cross_site_rho": {
+  "mil": 0.4789356903242499,
+  "ridge": 0.45707505490556427
+ },
+ "mil_generalization": "recovery expected at a new site",
+ "ridge_generalization": "recovery expected at a new site",
+ "mil_i2_label": "low",
+ "ridge_i2_label": "low",
+ "hr_generalization": "direction expected at a new site",
+ "hr_i2_label": "low",
+ "one_stage": {
+  "n_all": 483,
+  "events_all": 164,
+  "hr_common_all_sites": 0.635715013554779,
+  "lo": 0.5439683966733483,
+  "hi": 0.7429357678321782,
+  "sites_all": 19,
+  "n_eligible": 377,
+  "events_eligible": 150,
+  "hr_common_eligible": 0.6125401946790374,
+  "lr_interaction": 5.031166426610753,
+  "lr_df": 4,
+  "lr_p": 0.28411454901919697
+ },
+ "spec_sha256": "eff1c02f6166c403183c190d9208fd1a276e429dac146b71a118457799d746e3"
+}

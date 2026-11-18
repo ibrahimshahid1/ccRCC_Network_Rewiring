@@ -1,0 +1,6 @@
+cell_class,annotations,patients
+tumor,Tumor,7
+myeloid,Macro Macro_MKI67 Mast,7
+lymphoid,Bcell Plasma Tcell Tcell_CD8,7
+endothelial,Endo_ACKR1 Endo_PLVAP,7
+stromal,Peri vSMC,7

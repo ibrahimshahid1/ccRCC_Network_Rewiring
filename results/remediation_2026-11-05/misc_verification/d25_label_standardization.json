@@ -1,0 +1,6 @@
+{
+ "mean_fold_rho_fold_safe": 0.496101065930875,
+ "mean_fold_rho_transductive": 0.4958531522987507,
+ "max_abs_fold_difference": 0.0028941096356825957,
+ "n_folds": 25
+}

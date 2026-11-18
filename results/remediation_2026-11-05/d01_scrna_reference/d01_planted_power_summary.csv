@@ -1,0 +1,6 @@
+planted_fraction,planted,recovered_mean,false_calls_mean,reps_any_recovered
+0.01,8,1.0,78.2,6
+0.05,40,5.6,99.8,10
+0.1,80,6.5,67.0,7
+0.25,200,39.3,114.6,10
+0.5,400,96.3,97.0,10

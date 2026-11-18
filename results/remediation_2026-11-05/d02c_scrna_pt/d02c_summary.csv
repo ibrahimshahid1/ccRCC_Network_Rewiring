@@ -1,0 +1,8 @@
+genes_passing_ambient_rule,8.0
+between_patient_var,0.07888346373896324
+sampling_var,0.0003504384654077113
+share_cell_variance_between_patients,0.2511646580192928
+malignant_score_min,-0.5255243870920057
+malignant_score_max,0.2500916404408157
+benign_score_min,5.796478038074801
+benign_score_max,6.526326355511077

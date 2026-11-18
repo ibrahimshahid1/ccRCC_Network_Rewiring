@@ -1,0 +1,13 @@
+purpose,effect,effect_value,required_n,power
+minimal partial r in the spec,partial r 0.20,0.2,202,0.8
+tumor-region hypoxia with immune state,partial r 0.30,0.3,93,0.8
+tracer or pimonidazole with signature,partial r 0.40,0.4,55,0.8
+PT-sized effect per SD,HR 0.65,0.65,43,0.8
+hypoxia term per SD,HR 1.25,1.25,158,0.8
+"hypoxia term per SD, larger",HR 1.40,1.4,70,0.8
+"available power, CPTAC",partial r 0.20,0.2,110,0.5228068455329974
+"available power, CPTAC",partial r 0.30,0.3,110,0.8685828518959672
+"available power, E-MTAB-1980",partial r 0.20,0.2,101,0.4853724281749845
+"available power, E-MTAB-1980",partial r 0.30,0.3,101,0.8355660678397274
+"available power, TCGA complete cases",partial r 0.20,0.2,483,0.9927476371262295
+"available power, TCGA complete cases",partial r 0.30,0.3,483,0.999999053495618

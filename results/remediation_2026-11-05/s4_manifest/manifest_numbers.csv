@@ -1,0 +1,47 @@
+key,description,value,unit
+run_steps,Steps in the run order,81.0,step
+run_steps_stage1,"Run order steps, stage 1",43.0,step
+run_steps_stage2,"Run order steps, stage 2",13.0,step
+run_steps_stage3,"Run order steps, stage 3",16.0,step
+run_steps_stage4,"Run order steps, stage 4",8.0,step
+code_files,Source files hashed,186.0,file
+code_changed,Source files changed in stage 4,12.0,file
+code_new,Source files new in stage 4,11.0,file
+output_files,Output and figure files hashed,1066.0,file
+output_gb,"Output and figure bytes, GB",0.15952535,GB
+analysis_dirs,Output directories with a README,50.0,directory
+analysis_input_rows,Input hash rows across READMEs,213.0,row
+receipt_files,Files with a download receipt,48.0,file
+receipt_dirs,Directories with a download receipt,15.0,directory
+receipt_verified,Receipted files whose hash matches today,48.0,file
+receipt_gb,"Receipted bytes, GB",0.080703631,GB
+receipt_largest_mb,"Largest receipted file, MB",53.072899,MB
+late_scripts,Directories whose named script is newer than its last output,1.0,directory
+readme_with_code_hash,"READMEs with a code hash, before the stage 4 outputs",0.0,directory
+modified_tracked,"Tracked files modified, uncommitted",13.0,file
+untracked_paths,Untracked top-level paths,6.0,path
+input_gb,"Input dataset bytes, GB",19.418558761,GB
+check_comparisons,Independent check: comparisons,27.0,comparison
+check_exact,Independent check: exact,18.0,comparison
+check_exact_point,Independent check: exact point estimate with a qualified interval or definition,4.0,comparison
+check_close,Independent check: close,3.0,comparison
+check_rounding,Independent check: within rounding,1.0,comparison
+check_pass,Independent check: passed as documented,1.0,comparison
+encoder_weights_gb,"Encoder weights, GB, as stated in the stage 1 blocker; hub file size not read in this stage",1.2,GB
+gate_ref_tolerance,"Tolerance the gate reference sets were found at, specified",0.03,threshold
+reported_tolerance,"Tolerance reported for gate reference sets, misleading column",0.05,threshold
+late_minutes,Minutes by which s3b_immune.py is newer than its outputs,10.3,minute
+null_mean_unrounded,All-patient ridge null mean,-0.05748397977874037,Spearman
+mil_repro_mean,MIL refit mean absolute difference,0.0,value
+input_ccrcc_data_tcga_kirc_gb,"Bytes, GB, ccrcc_data/tcga_kirc",0.183202242,GB
+input_ccrcc_data_cptac_ccrcc_gb,"Bytes, GB, ccrcc_data/cptac_ccrcc",0.269339133,GB
+input_ccrcc_data_scrna_gse159115_gb,"Bytes, GB, ccrcc_data/scrna/GSE159115",0.242374574,GB
+input_data_embeddings_gb,"Bytes, GB, data/embeddings/",2.100289502,GB
+input_data_tiles_gb,"Bytes, GB, data/tiles/",0.036455547,GB
+input_data_processed_raw_slides_2026_11_05_gb,"Bytes, GB, data/processed/raw_slides_2026-11-05",15.3250694,GB
+input_results_hne_pt_morphology_pt_morphology_labels_csv_gb,"Bytes, GB, results/hne_pt_morphology/pt_morphology_labels.csv",8.468e-05,GB
+input_results_hne_pt_morphology_gdc_slide_manifest_csv_gb,"Bytes, GB, results/hne_pt_morphology/gdc_slide_manifest.csv",6.0612e-05,GB
+input_results_hne_pt_morphology_runs_xps_2026_11_04_v1_gb,"Bytes, GB, results/hne_pt_morphology/runs/xps_2026-11-04_v1",0.104220165,GB
+input_data_external_purity_gb,"Bytes, GB, data/external/purity",0.001570001,GB
+input_data_external_renal_texture_models_gb,"Bytes, GB, data/external/renal_texture_models",0.04585155,GB
+input_data_external_grandqc_gb,"Bytes, GB, data/external/grandqc",1.110041355,GB

@@ -1,0 +1,64 @@
+{
+  "created": "2026-11-05",
+  "genes": {
+    "DCT_CNT": [
+      "SLC12A3",
+      "CALB1"
+    ],
+    "IC": [
+      "TMEM213",
+      "ATP6V0D2",
+      "ATP6V1G3",
+      "RHCG",
+      "SLC26A7",
+      "ATP6V1B1",
+      "CLCNKB"
+    ],
+    "PC": [
+      "FXYD4",
+      "AQP2"
+    ],
+    "TAL": [
+      "UMOD",
+      "SLC12A1",
+      "KNG1",
+      "EGF"
+    ],
+    "thin_limb": [
+      "PAPPA2"
+    ]
+  },
+  "podocyte_note": "Podo has 6 annotated cells across 2 donors; no donor-level profile can be built, so no podocyte genes were selected.",
+  "segments": {
+    "DCT_CNT": [
+      "DCT",
+      "CNT"
+    ],
+    "IC": [
+      "IC-A"
+    ],
+    "PC": [
+      "PC"
+    ],
+    "TAL": [
+      "TAL"
+    ],
+    "thin_limb": [
+      "tAL",
+      "DL"
+    ]
+  },
+  "source": "GSE159115 annotated cells only",
+  "thresholds": {
+    "MAX_DETECT_MALIGNANT": 0.05,
+    "MAX_RATIO_MALIGNANT": 0.02,
+    "MAX_RATIO_NORMAL_OTHER": 0.15,
+    "MAX_RATIO_PT": 0.1,
+    "MAX_RATIO_TUMOR_OTHER": 0.02,
+    "MIN_DONORS": 3,
+    "MIN_TARGET_CP10K": 3.0,
+    "MIN_TARGET_DETECT": 0.3,
+    "MIN_TYPE_CELLS": 10,
+    "TOP_PER_SEGMENT": 8
+  }
+}

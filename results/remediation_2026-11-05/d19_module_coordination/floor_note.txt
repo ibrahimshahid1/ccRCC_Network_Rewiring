@@ -1,0 +1,1 @@
+Mean |r| of independent normal genes at 190 cells, 30 genes: 0.0578

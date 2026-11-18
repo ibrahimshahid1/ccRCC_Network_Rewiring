@@ -1,0 +1,7 @@
+cohort,score,genes_total,genes_measured,genes_used,below_floor,not_measured,shared_with_pt,genes_in_printed_r
+TCGA,fatty_acid_oxidation,9,9,9,,,,9
+TCGA,myeloid_inflammation,13,13,13,,,,13
+CPTAC,fatty_acid_oxidation,9,9,9,,,,9
+CPTAC,myeloid_inflammation,13,13,13,,,,13
+E-MTAB-1980,fatty_acid_oxidation,9,9,9,,,,9
+E-MTAB-1980,myeloid_inflammation,13,12,12,,CXCL8,,12

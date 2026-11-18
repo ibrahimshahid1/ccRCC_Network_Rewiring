@@ -1,0 +1,21 @@
+{
+  "url": "https://api.gdc.cancer.gov/cases",
+  "method": "POST",
+  "body": {
+    "filters": {
+      "op": "in",
+      "content": {
+        "field": "project.project_id",
+        "value": [
+          "TCGA-KIRC"
+        ]
+      }
+    },
+    "fields": "submitter_id,samples.submitter_id,samples.sample_type,samples.tissue_type,samples.portions.submitter_id,samples.portions.portion_number,samples.portions.slides.submitter_id,samples.portions.slides.section_location,samples.portions.slides.percent_normal_cells,samples.portions.slides.percent_tumor_cells,samples.portions.slides.percent_tumor_nuclei,samples.portions.slides.percent_necrosis,samples.portions.slides.percent_stromal_cells,samples.portions.slides.percent_lymphocyte_infiltration,samples.portions.slides.percent_monocyte_infiltration,samples.portions.slides.percent_neutrophil_infiltration,samples.portions.slides.number_proliferating_cells,samples.portions.analytes.analyte_type,samples.portions.analytes.aliquots.submitter_id",
+    "format": "JSON",
+    "size": "2000"
+  },
+  "retrieved_utc": "2026-11-05T22:44:40.265169+00:00",
+  "bytes": 1757217,
+  "sha256": "8bed4ab61437a2e2f6c6f44c785e36bd07d23a0038ba44c09a9abe3ec5a4de9a"
+}

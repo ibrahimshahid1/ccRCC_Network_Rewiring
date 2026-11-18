@@ -1,0 +1,44 @@
+{
+ "primary_score": "hallmark_hypoxia",
+ "labels": {
+  "myeloid_inflammation": "SUPPORTED",
+  "immune": "INDETERMINATE"
+ },
+ "limb": "SUPPORTED",
+ "secondary_labels": {
+  "hif_target|myeloid_inflammation": "EXCLUDED",
+  "hif_target|immune": "EXCLUDED",
+  "vegf_ligand_hypoxia|myeloid_inflammation": "EXCLUDED",
+  "vegf_ligand_hypoxia|immune": "EXCLUDED",
+  "buffa_metagene|myeloid_inflammation": "INDETERMINATE",
+  "buffa_metagene|immune": "EXCLUDED",
+  "winter_up|myeloid_inflammation": "SUPPORTED",
+  "winter_up|immune": "INDETERMINATE",
+  "ragnum32|myeloid_inflammation": "EXCLUDED",
+  "ragnum32|immune": "EXCLUDED",
+  "immotion_angio|myeloid_inflammation": "INDETERMINATE",
+  "immotion_angio|immune": "INDETERMINATE"
+ },
+ "flagged_excluded_partial_r": [
+  {
+   "cohort": "TCGA",
+   "outcome": "myeloid_inflammation",
+   "partial_r": 0.45871205406964977
+  },
+  {
+   "cohort": "TCGA",
+   "outcome": "immune",
+   "partial_r": 0.29374838159860417
+  },
+  {
+   "cohort": "CPTAC",
+   "outcome": "myeloid_inflammation",
+   "partial_r": 0.5546632895276745
+  },
+  {
+   "cohort": "CPTAC",
+   "outcome": "immune",
+   "partial_r": 0.0772044423400199
+  }
+ ]
+}

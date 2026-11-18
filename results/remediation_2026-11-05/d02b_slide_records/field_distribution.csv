@@ -1,0 +1,9 @@
+field,present,zero_share,distinct_values,p50,p90,max
+percent_normal_cells,1108,0.9124548736462094,16,0.0,0.0,55.0
+percent_tumor_cells,1127,0.0,39,90.0,95.0,100.0
+percent_tumor_nuclei,1134,0.0,23,85.0,90.0,100.0
+percent_necrosis,1134,0.8694885361552028,13,0.0,3.0,30.0
+percent_stromal_cells,1118,0.04114490161001789,27,10.0,25.0,70.0
+percent_lymphocyte_infiltration,144,0.16666666666666666,14,2.0,10.0,25.0
+percent_monocyte_infiltration,108,0.6944444444444444,8,0.0,3.0,100.0
+percent_neutrophil_infiltration,107,0.9252336448598131,3,0.0,0.0,2.0

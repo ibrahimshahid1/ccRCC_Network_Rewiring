@@ -1,0 +1,42 @@
+{
+ "primary_score": "hallmark_hypoxia",
+ "label": "SUPPORTED",
+ "labels_all_scores": {
+  "hallmark_hypoxia": "SUPPORTED",
+  "hif_target": "INDETERMINATE",
+  "vegf_ligand_hypoxia": "INDETERMINATE",
+  "buffa_metagene": "EXCLUDED",
+  "winter_up": "EXCLUDED",
+  "ragnum32": "EXCLUDED",
+  "immotion_angio": "SUPPORTED"
+ },
+ "validity_ok": true,
+ "shuffled_label": {
+  "all": {
+   "mean_T1": -0.012482611570250282,
+   "sd_T1": 0.05648158653979493,
+   "mean_T2": -0.017586373611702205,
+   "sd_T2": 0.05669955300434951,
+   "q975_T2": 0.10845890148532625
+  },
+  "within site": {
+   "mean_T1": -0.025230370859220058,
+   "sd_T1": 0.06207073665415154,
+   "mean_T2": -0.028180195430223015,
+   "sd_T2": 0.06060616111309996,
+   "q975_T2": 0.10983799169674296
+  }
+ },
+ "image_pt_rho": 0.457207402701641,
+ "image_pt_pearson_with_saved": 0.9999998021896959,
+ "direct_recovery": {
+  "hallmark_hypoxia": 0.28085925653195853,
+  "hif_target": 0.25826939651711806,
+  "vegf_ligand_hypoxia": 0.3286188087205709,
+  "buffa_metagene": 0.15000075763006984,
+  "winter_up": 0.17598760471974134,
+  "ragnum32": 0.1722620549686624,
+  "immotion_angio": 0.5420638702503097
+ },
+ "beyond_coherent_T2": true
+}

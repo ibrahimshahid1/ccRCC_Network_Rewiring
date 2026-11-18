@@ -1,0 +1,14 @@
+rule,kind,tcga,cptac,met,note
+"G1 normal versus tumor AUC at least 0.98, pooled ratio at least 20",gate,"0.989, 1784","0.999, 468",True,
+G2 detection limit at most 0.05,gate,0.005,0.005,True,
+G3 sub-index mean Spearman at least 0.2,gate,0.412,0.38,True,
+E1 spline R2 at least 0.30 in both,for admixture,0.006,-1.438,False,CPTAC value is unstable because of index outliers; rank-transformed R2 is reported post hoc.
+E2 TCGA log-HR attenuation at least 50 percent,for admixture,-0.038,,False,
+E3 median attributable share at least 50 percent,for admixture,0.029,0.104,False,
+E4 fingerprint cosine at least 0.95,for admixture,0.655,0.635,False,"Uninformative: simulated pure admixture reaches only 0.703 and 0.652, so the threshold cannot be reached."
+"A1 spline R2 at most 0.10 in both, upper bound at most 0.20",against admixture,0.006 (upper 0.063),-1.438 (upper 0.165),True,
+A2 TCGA log-HR attenuation at most 20 percent,against admixture,-0.038,,True,
+A3 cortex-rich anchor: median at most 0.20 and p90 at most 0.50,against admixture,"0.141, 0.540","0.121, 0.365",False,"Missed in TCGA only, by the p90 limit."
+A4 low-index half: SD ratio at least 0.8 and HR below 1,against admixture,"0.857, HR 0.576","0.884, HR 0.520",True,
+A5 fold spread of tumor over normal among PT genes at least 3,against admixture,314.0,303.4,True,
+Subset rule: at least 10 percent of tumors above 0.5 attributable share,mixture trigger,median anchor 0.047; cortex-rich 0.111,median anchor 0.064; cortex-rich 0.073,True,

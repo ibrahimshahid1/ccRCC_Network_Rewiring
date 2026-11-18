@@ -1,0 +1,4 @@
+cohort,filtered_total,filtered_measured,filtered_nonzero_sd,strict_total,strict_measured,unfiltered_total,unfiltered_measured,filtered_missing,shared_with_index_measured
+TCGA,64,64,64,37,37,137,136,,8
+CPTAC,64,62,62,37,37,137,131,ADGRF1 ADGRF5,8
+E-MTAB-1980,64,60,60,37,36,137,129,ADGRF1 ADGRF5 MROH7 TMEM52B,8

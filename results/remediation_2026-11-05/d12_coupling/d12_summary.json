@@ -1,0 +1,42 @@
+{
+ "n_sets": 2000,
+ "calibration_slope": 0.9593912870104363,
+ "calibration_intercept": 0.1931429774010882,
+ "calibration_r": 0.8337833646657408,
+ "n_uncoupled_pairs": 26,
+ "uncoupled_median_abs_image_r": 0.15380102364772885,
+ "uncoupled_p90_abs_image_r": 0.22992247485936274,
+ "uncoupled_median_recovery": 0.17900948575463238,
+ "independent_mil": [
+  {
+   "head": "pt",
+   "recovery_rho": 0.4600654094832217,
+   "rna_r_with_pt": 1.0,
+   "independent_mil_r_with_pt": 1.0
+  },
+  {
+   "head": "fao",
+   "recovery_rho": 0.26744119829485746,
+   "rna_r_with_pt": 0.719545049914266,
+   "independent_mil_r_with_pt": 0.87039684738803
+  },
+  {
+   "head": "myeloid",
+   "recovery_rho": 0.14147983923768395,
+   "rna_r_with_pt": -0.11086834078391207,
+   "independent_mil_r_with_pt": -0.3240233773708282
+  },
+  {
+   "head": "emt",
+   "recovery_rho": 0.37728426031445494,
+   "rna_r_with_pt": -0.008929530361437846,
+   "independent_mil_r_with_pt": 0.04690307303057422
+  },
+  {
+   "head": "faoshuffled",
+   "recovery_rho": -0.2239978306902598,
+   "rna_r_with_pt": 0.08351238810603782,
+   "independent_mil_r_with_pt": 0.19533493906133248
+  }
+ ]
+}

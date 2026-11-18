@@ -1,0 +1,313 @@
+{
+  "automatically_eligible_for_primary_h2": false,
+  "biological_limit": "CTM normal is not benign proximal tubule; cancer texture area is not nuclei/cell/DNA purity; TCGA overlap prevents independent validation",
+  "design": "stratified SRS frame inclusion probabilities; all cells within every selected frame; no foreground filtering",
+  "engineering_unknown_sensitivity": {
+    "0.5": {
+      "accepted_nonempty_area_ht_um2": 325322558.21906245,
+      "conditional_on_accepted_model_nonempty_area": {
+        "blood": 0.08720956740762872,
+        "cancer": 0.5321442616728911,
+        "normal": 0.0031442917331026754,
+        "other": 0.24940194266827045,
+        "stroma": 0.1280999365181071
+      },
+      "full_image_area_ratio": {
+        "blood": 0.05804857984922175,
+        "cancer": 0.3542067640427468,
+        "empty": 0.31873310071735694,
+        "engineering_unknown": 0.01564520690690454,
+        "normal": 0.002092908784710842,
+        "other": 0.16600734316065072,
+        "stroma": 0.08526609653840694
+      },
+      "threshold_basis": "engineering raw softmax maximum; uncalibrated, not an error probability"
+    },
+    "0.7": {
+      "accepted_nonempty_area_ht_um2": 274883102.84083486,
+      "conditional_on_accepted_model_nonempty_area": {
+        "blood": 0.08991235202892198,
+        "cancer": 0.5720012433565961,
+        "normal": 0.00372125103299749,
+        "other": 0.22566302193998763,
+        "stroma": 0.10870213164149693
+      },
+      "full_image_area_ratio": {
+        "blood": 0.05056857216745352,
+        "cancer": 0.32170536641335795,
+        "empty": 0.3176350373465748,
+        "engineering_unknown": 0.11994421593347175,
+        "normal": 0.002092908784710842,
+        "other": 0.12691756530656884,
+        "stroma": 0.061136334047861264
+      },
+      "threshold_basis": "engineering raw softmax maximum; uncalibrated, not an error probability"
+    },
+    "0.9": {
+      "accepted_nonempty_area_ht_um2": 222219731.74272227,
+      "conditional_on_accepted_model_nonempty_area": {
+        "blood": 0.09937210303445823,
+        "cancer": 0.6408625019875774,
+        "normal": 0.0,
+        "other": 0.17160330053612252,
+        "stroma": 0.08816209444184182
+      },
+      "full_image_area_ratio": {
+        "blood": 0.04518147327039611,
+        "cancer": 0.2913806905496449,
+        "empty": 0.3176350373465748,
+        "engineering_unknown": 0.22769537339526955,
+        "normal": 0.0,
+        "other": 0.07802280217010242,
+        "stroma": 0.04008462326801082
+      },
+      "threshold_basis": "engineering raw softmax maximum; uncalibrated, not an error probability"
+    }
+  },
+  "estimated_full_image_area_ht_um2": 488749934.0021824,
+  "file_id": "6d8caf8b-a815-42bc-bb36-ca52862b24c6",
+  "file_name": "TCGA-EU-5906-01Z-00-DX1.49598f26-e980-424e-be04-98c9f6cb3d25.svs",
+  "full_image_ratio_denominator": "ratio of class HT area total to total HT image area; ratio estimator is not exactly unbiased",
+  "human_review_used": false,
+  "known_area_diagnostic": "class HT area divided by known full image area can exceed one under sampling variation and is not clipped",
+  "known_full_image_area_um2": 484914083.156496,
+  "measurement_basis": "classifying full 256x256 contexts and assigning each class distribution to its clipped inner-frame cell",
+  "methods": {
+    "raw_argmax": {
+      "classes": {
+        "blood": {
+          "area_ht_over_known_image_area": 0.05961451517772918,
+          "area_ht_um2": 28907917.97022756,
+          "conditional_on_model_nonempty_area": 0.08681860704267887,
+          "full_image_area_ratio": 0.059146643220003944,
+          "full_image_area_ratio_sampling_se": 0.02275168419310421,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        },
+        "cancer": {
+          "area_ht_over_known_image_area": 0.36032891973696113,
+          "area_ht_um2": 174728567.74901915,
+          "conditional_on_model_nonempty_area": 0.5247590254737662,
+          "full_image_area_ratio": 0.3575009541550934,
+          "full_image_area_ratio_sampling_se": 0.045179698165388124,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        },
+        "empty": {
+          "area_ht_over_known_image_area": 0.3212543981521035,
+          "area_ht_um2": 155780781.93991917,
+          "conditional_on_model_nonempty_area": null,
+          "full_image_area_ratio": 0.31873310071735694,
+          "full_image_area_ratio_sampling_se": 0.03458395297807056,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        },
+        "normal": {
+          "area_ht_over_known_image_area": 0.002109464472018416,
+          "area_ht_um2": 1022909.0304000119,
+          "conditional_on_model_nonempty_area": 0.0030720834769965,
+          "full_image_area_ratio": 0.002092908784710842,
+          "full_image_area_ratio_sampling_se": 0.0014570900436658434,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        },
+        "other": {
+          "area_ht_over_known_image_area": 0.17153945196431938,
+          "area_ht_um2": 83181896.07444572,
+          "conditional_on_model_nonempty_area": 0.24981862601761795,
+          "full_image_area_ratio": 0.17019316073007243,
+          "full_image_area_ratio_sampling_se": 0.04270436678029069,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        },
+        "stroma": {
+          "area_ht_over_known_image_area": 0.09306362262035196,
+          "area_ht_um2": 45127861.23817011,
+          "conditional_on_model_nonempty_area": 0.13553165798894057,
+          "full_image_area_ratio": 0.09233323239276099,
+          "full_image_area_ratio_sampling_se": 0.026377041629843376,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        }
+      },
+      "model_nonempty_fraction_of_estimated_full_image": 0.6812668992826416,
+      "nonempty_denominator": "sum of this method's blood+cancer+normal+stroma+other model areas; not nuclei or validated tissue",
+      "nonempty_model_area_ht_um2": 332969152.06226254
+    },
+    "raw_softmax": {
+      "classes": {
+        "blood": {
+          "area_ht_over_known_image_area": 0.05714055338344611,
+          "area_ht_um2": 27708259.054988585,
+          "conditional_on_model_nonempty_area": 0.08345597793494552,
+          "full_image_area_ratio": 0.056692097793439006,
+          "full_image_area_ratio_sampling_se": 0.02213503377150098,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        },
+        "cancer": {
+          "area_ht_over_known_image_area": 0.3559361349292752,
+          "area_ht_um2": 172598444.53149635,
+          "conditional_on_model_nonempty_area": 0.5198584274039086,
+          "full_image_area_ratio": 0.35314264519312577,
+          "full_image_area_ratio_sampling_se": 0.043217183043424,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        },
+        "empty": {
+          "area_ht_over_known_image_area": 0.3232313981208583,
+          "area_ht_um2": 156739457.06716835,
+          "conditional_on_model_nonempty_area": null,
+          "full_image_area_ratio": 0.3206945846185392,
+          "full_image_area_ratio_sampling_se": 0.03372881849651042,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        },
+        "normal": {
+          "area_ht_over_known_image_area": 0.005767395739591521,
+          "area_ht_um2": 2796691.417264703,
+          "conditional_on_model_nonempty_area": 0.008423503502941057,
+          "full_image_area_ratio": 0.005722131549693908,
+          "full_image_area_ratio_sampling_se": 0.0021395011264656707,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        },
+        "other": {
+          "area_ht_over_known_image_area": 0.17556083742177167,
+          "area_ht_um2": 85131922.51656505,
+          "conditional_on_model_nonempty_area": 0.25641336155411776,
+          "full_image_area_ratio": 0.17418298519132877,
+          "full_image_area_ratio_sampling_se": 0.03992646700581944,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        },
+        "stroma": {
+          "area_ht_over_known_image_area": 0.09027405296663846,
+          "area_ht_um2": 43775159.62713844,
+          "conditional_on_model_nonempty_area": 0.13184872960408697,
+          "full_image_area_ratio": 0.0895655560885313,
+          "full_image_area_ratio_sampling_se": 0.023524137841530058,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        }
+      },
+      "model_nonempty_fraction_of_estimated_full_image": 0.6793054158161188,
+      "nonempty_denominator": "sum of this method's blood+cancer+normal+stroma+other model areas; not nuclei or validated tissue",
+      "nonempty_model_area_ht_um2": 332010477.1474531
+    },
+    "tta_mean_argmax": {
+      "classes": {
+        "blood": {
+          "area_ht_over_known_image_area": 0.06182801409904967,
+          "area_ht_um2": 29981274.770227578,
+          "conditional_on_model_nonempty_area": 0.09004219935851993,
+          "full_image_area_ratio": 0.06134276996156832,
+          "full_image_area_ratio_sampling_se": 0.023311889403162162,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        },
+        "cancer": {
+          "area_ht_over_known_image_area": 0.36635498904334457,
+          "area_ht_um2": 177650693.62176156,
+          "conditional_on_model_nonempty_area": 0.5335349912190734,
+          "full_image_area_ratio": 0.36347972912660953,
+          "full_image_area_ratio_sampling_se": 0.04594659118745419,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        },
+        "empty": {
+          "area_ht_over_known_image_area": 0.3212543981521035,
+          "area_ht_um2": 155780781.93991917,
+          "conditional_on_model_nonempty_area": null,
+          "full_image_area_ratio": 0.31873310071735694,
+          "full_image_area_ratio_sampling_se": 0.03458395297807056,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        },
+        "normal": {
+          "area_ht_over_known_image_area": 0.004218928944036832,
+          "area_ht_um2": 2045818.0608000238,
+          "conditional_on_model_nonempty_area": 0.006144166953993,
+          "full_image_area_ratio": 0.004185817569421684,
+          "full_image_area_ratio_sampling_se": 0.002499406552523334,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        },
+        "other": {
+          "area_ht_over_known_image_area": 0.17706342002938616,
+          "area_ht_um2": 85860545.98410334,
+          "conditional_on_model_nonempty_area": 0.2578633649763691,
+          "full_image_area_ratio": 0.17567377509603907,
+          "full_image_area_ratio_sampling_se": 0.044636549003229734,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        },
+        "stroma": {
+          "area_ht_over_known_image_area": 0.07719062185556284,
+          "area_ht_um2": 37430819.62537004,
+          "conditional_on_model_nonempty_area": 0.11241527749204461,
+          "full_image_area_ratio": 0.07658480752900296,
+          "full_image_area_ratio_sampling_se": 0.024041567064826366,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        }
+      },
+      "model_nonempty_fraction_of_estimated_full_image": 0.6812668992826416,
+      "nonempty_denominator": "sum of this method's blood+cancer+normal+stroma+other model areas; not nuclei or validated tissue",
+      "nonempty_model_area_ht_um2": 332969152.06226254
+    },
+    "tta_mean_softmax": {
+      "classes": {
+        "blood": {
+          "area_ht_over_known_image_area": 0.05822256158722916,
+          "area_ht_um2": 28232940.07109385,
+          "conditional_on_model_nonempty_area": 0.08504347530627991,
+          "full_image_area_ratio": 0.05776561408388401,
+          "full_image_area_ratio_sampling_se": 0.02229463690620272,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        },
+        "cancer": {
+          "area_ht_over_known_image_area": 0.35602542727655917,
+          "area_ht_um2": 172641743.64821243,
+          "conditional_on_model_nonempty_area": 0.5200327640624295,
+          "full_image_area_ratio": 0.35323123674824175,
+          "full_image_area_ratio_sampling_se": 0.04317856455293454,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        },
+        "empty": {
+          "area_ht_over_known_image_area": 0.3232892265677387,
+          "area_ht_um2": 156767498.8954677,
+          "conditional_on_model_nonempty_area": null,
+          "full_image_area_ratio": 0.32075195921104244,
+          "full_image_area_ratio_sampling_se": 0.033945563786773346,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        },
+        "normal": {
+          "area_ht_over_known_image_area": 0.005612444741497089,
+          "area_ht_um2": 2721553.496089558,
+          "conditional_on_model_nonempty_area": 0.008197883994957413,
+          "full_image_area_ratio": 0.005568396651849789,
+          "full_image_area_ratio_sampling_se": 0.002096233467991198,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        },
+        "other": {
+          "area_ht_over_known_image_area": 0.18156719379307146,
+          "area_ht_um2": 88044489.30946508,
+          "conditional_on_model_nonempty_area": 0.26520827563791943,
+          "full_image_area_ratio": 0.1801422019405775,
+          "full_image_area_ratio_sampling_se": 0.040880630843414985,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        },
+        "stroma": {
+          "area_ht_over_known_image_area": 0.08319351934504059,
+          "area_ht_um2": 40341709.15776257,
+          "conditional_on_model_nonempty_area": 0.12151760099841367,
+          "full_image_area_ratio": 0.08254059254273462,
+          "full_image_area_ratio_sampling_se": 0.02139234359687181,
+          "sampling_se_status": "sampling_only_fixed_model_ratio_linearization"
+        }
+      },
+      "model_nonempty_fraction_of_estimated_full_image": 0.6792480419672877,
+      "nonempty_denominator": "sum of this method's blood+cancer+normal+stroma+other model areas; not nuclei or validated tissue",
+      "nonempty_model_area_ht_um2": 331982435.6826235
+    }
+  },
+  "n_cells": 800,
+  "n_frames": 50,
+  "patient": "TCGA-EU-5906",
+  "review_id": "R012",
+  "scale": "primary_0p25_um_per_pixel",
+  "schema_version": "automated_renal_texture_audit_v1",
+  "status": "exploratory_unvalidated_automated_texture_composition",
+  "uncertainty_limit": "Sampling SE treats the fixed classifier as truth and does not include classification error; softmax/TTA are uncalibrated",
+  "weighted_mean_diagnostics": {
+    "context_outside_image_fraction": 0.0,
+    "entropy": 0.20293103414019345,
+    "tta_expected_entropy": 0.19734949585228204,
+    "tta_js_disagreement": 0.017048511557593127,
+    "tta_predictive_entropy": 0.21439800740987514,
+    "tta_vote_disagreement": 0.03559363412270811
+  }
+}

@@ -1,0 +1,6 @@
+estimator,genes,rewired_q10,at_exact_floor,distinct_p,mean_rewiring_malignant,mean_rewiring_normal,min_gene_p,min_q,rewired_q10_after_unit_shift_removed,r_gene_mean_rewiring_malignant_vs_normal,units_malignant_above_all_normal,per_resample_rewired_median,per_resample_rewired_max,per_resample_floor_median
+V0 self-inclusive reference (original code),800,491,269,17,18.77643846702695,12.547451211584967,0.008333333333333333,0.024783147459727387,0,0.9348607436671043,7,,,
+V1 normal donors leave self out; malignant units use full pool,800,0,33,22,18.77643846702695,17.983048243737144,0.008333333333333333,0.20202020202020202,0,0.9312100861964754,1,,,
+V2 every unit excludes own donor; unequal reference size,800,0,34,22,19.08067497126399,17.983048243737144,0.008333333333333333,0.19607843137254902,0,0.9385584293981458,1,,,
+V3 own donor excluded; reference 2 donors at 500 cells each; unit 190 cells; mean of 50 resamples,800,161,106,21,22.707040373909717,20.852105018843446,0.008333333333333333,0.06289308176100629,0,0.9619758922225979,1,72.0,152.0,72.0
+V4 V3 design after thinning every cell to 750 UMI; mean of 30 resamples,800,507,363,22,15.807343884895195,13.953363971654793,0.008333333333333333,0.018365472910927456,0,0.9774112683421574,7,271.0,320.0,
